@@ -16,6 +16,19 @@ const dateKey=(d)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'
 const format=(d)=>d?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'등록 처리 중';
 const today=()=>dateKey(new Date());
 function chosen(){return entries.filter(i=>!i.trashedAt&&(tab==='overview'||category(i)===tab))}
+// Administrator-provided aggregate, kept separate from individual Firebase records.
+const careerReported={male:11,female:27,reviewing:38,asOf:'2026-11-30'};
+function careerSummary(){
+ let panel=el('careerReportedSummary');
+ if(!panel){
+ panel=document.createElement('section');panel.id='careerReportedSummary';panel.className='box';
+ document.querySelector('.main > .stats').after(panel);
+ }
+ panel.hidden=!['overview','career'].includes(tab);
+ const total=careerReported.male+careerReported.female;
+ const actual=entries.filter(i=>!i.trashedAt&&category(i)==='career').length;
+ panel.innerHTML='<h2>2027 디자이너 채용 · 관리자 집계</h2><div class="stats" style="margin-bottom:12px">'+[['전체 지원자',total],['남성',careerReported.male],['여성',careerReported.female],['검토 중',careerReported.reviewing]].map(([label,count])=>'<article class="stat"><span>'+label+'</span><strong>'+count+'</strong></article>').join('')+'</div><p class="muted">2026.11.30 기준 관리자 입력 집계 · Firebase 접수 기록 '+actual+'건. 개별 지원서 및 실시간 통계와 별도로 표시됩니다.</p><p class="muted">서류 합격 0명 · 면접 예정 0명 · 최종 합격 0명</p>';
+}
 function stats(){
  const active=entries.filter(i=>!i.trashedAt),day=today();
  for(const type of ['business','career','freelancer','consulting']){
@@ -34,7 +47,7 @@ function chart(){
  el('dailyChart').innerHTML=dateList.map((day,i)=>'<div class="day" title="'+day+': '+counts[i]+'건"><div class="bar-zone"><div class="bar" style="height:'+Math.max(2,counts[i]/top*100)+'%"></div></div><div class="number">'+counts[i]+'</div><div class="label">'+day.slice(5)+'</div></div>').join('');
 }
 function render(){
- stats();chart();
+ stats();chart();careerSummary();
  const terms=el('search').value.trim().toLowerCase();
  const selected=chosen().filter(i=>[i.company,i.contactName,i.email,i.phone,i.projectType,i.industry,i.message].some(v=>String(v||'').toLowerCase().includes(terms))).sort((a,b)=>(dateOf(b)?.getTime()||0)-(dateOf(a)?.getTime()||0));
  el('resultCount').textContent=selected.length+'건';
@@ -56,7 +69,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
  el('applicationList').closest('.box').hidden=tab==='visitors';
  document.querySelector('.main > .stats').hidden=tab==='visitors';
  window.dispatchEvent(new CustomEvent('nw-admin2-tab',{detail:{tab}}));
- if(tab!=='visitors')render();
+ if(tab!=='visitors')render();else if(el('careerReportedSummary'))el('careerReportedSummary').hidden=true;
 }));
 el('search').addEventListener('input',render);
 el('dailyType').addEventListener('change',chart);
