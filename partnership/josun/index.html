@@ -305,15 +305,15 @@ body[data-pdf-mode="full"] #p07.sheet{break-after:page!important;page-break-afte
 .pdf-project .pdf-copy h3{border-top:1px solid #444;padding-top:4mm;margin-top:7mm;font-size:10pt}
 .pdf-project .pdf-copy .pdf-note{font-size:7.5pt;color:#bbb}
 .pdf-project .pdf-link{display:inline-block;color:#fff;font-size:8pt;text-decoration:underline;margin-top:3mm}
-.pdf-project .pdf-visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:85mm 47mm;gap:3mm;min-width:0;min-height:0}
-.pdf-project .pdf-visual{margin:0;display:grid;place-items:center;background:#191919;overflow:hidden;min-width:0;min-height:0}
+.pdf-project .pdf-visuals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,88mm) minmax(0,44mm);gap:3mm;min-width:0;min-height:0;height:135mm;align-items:stretch;justify-items:stretch}
+.pdf-project .pdf-visual{position:relative;margin:0;display:block;background:#111;overflow:hidden;min-width:0;min-height:0;width:100%;height:100%}
 .pdf-project .pdf-visual.hero{grid-column:1/-1}
-.pdf-project .pdf-visual img{width:100%;height:100%;max-height:100%;object-fit:contain;aspect-ratio:auto;background:transparent}
+.pdf-project .pdf-visual img{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;aspect-ratio:auto;background:transparent}
 .pdf-project .pdf-visual img[hidden]{display:none}
-.pdf-project .pdf-visuals.count-1{grid-template-columns:1fr;grid-template-rows:1fr}
-.pdf-project .pdf-visuals.count-2{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pdf-project .pdf-visuals.count-1{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.pdf-project .pdf-visuals.count-2{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
 .pdf-project .pdf-visuals.count-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pdf-project .pdf-image-error{font-size:8pt;color:#bbb}
+.pdf-project .pdf-image-error{position:absolute;inset:0;place-content:center;text-align:center;font-size:8pt;color:#bbb}.pdf-project .pdf-image-error:not([hidden]){display:grid}
 }
 
 </style></head><body><header><nav><a href="https://9works.kr/"><img class="nw-mark" src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS"></a><div class="links"><a href="#p01">About</a><a href="#p02">Expertise</a><a href="#p03">Portfolio</a><a href="#p05">Process</a><a href="#p06">Partnership</a><a href="#additional-portfolio">Additional Portfolio</a></div><div class="pdf-menu"><button id="download" type="button" aria-expanded="false" aria-controls="pdf-options">제안소개서 PDF 저장</button><div id="pdf-options" hidden><button type="button" data-pdf-mode="basic">기본 제안소개서 <span>8페이지</span></button><button type="button" data-pdf-mode="full">전체 제안소개서 <span>21페이지</span></button><button type="button" data-pdf-mode="portfolio">추가 포트폴리오 <span>13페이지</span></button></div></div></nav></header><main><section id="cover" class="sheet cover"><div class="print-body"><div class="cover-brand"><img class="nw-mark" src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS"></div><div class="cover-main"><div class="eyebrow">Prepared for Josun Hotels &amp; Resorts</div><h1>조선호텔 제안서</h1><p class="cover-sub">Brand &amp; Business Design Proposal</p><p class="cover-desc">나인웍스 기업 소개 및 디자인 협력 제안</p><p class="cover-note">브랜드의 가치와 사업의 방향을 이해하고, 디자인부터 실행까지 연결합니다.</p></div></div><footer><span>9works.kr</span><span>2026.11</span></footer></section>
@@ -361,8 +361,8 @@ main>.pdf-project{display:block!important}
 .sheet>.print-body>.print-fit{width:100%;transform-origin:top left}
 .output-controls{position:fixed;right:12px;top:12px;z-index:99;display:flex;gap:10px;align-items:center;background:#222;color:#fff;border:1px solid #555;padding:12px;font-size:13px}
 .output-controls button{background:#fff;color:#111;padding:8px 12px;border:0;cursor:pointer}.output-controls button:disabled{opacity:.5}
-@media screen{main>.sheet{margin-bottom:10px!important}.output-controls{display:flex}}
-@media print{@page{size:320mm 180mm;margin:0}.output-controls{display:none!important}main>.sheet{margin:0!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+@media screen{html,body{width:100%!important;overflow-x:hidden}main{margin:60px auto 20px!important;zoom:var(--preview-scale,1)}main>.sheet{margin-bottom:10px!important}.output-controls{display:flex;max-width:calc(100vw - 24px);flex-wrap:wrap}}
+@media print{@page{size:320mm 180mm;margin:0}.output-controls{display:none!important}main{zoom:1!important;margin:0!important}main>.sheet{margin:0!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
 `;
 function timeout(p,ms){let id;return Promise.race([p,new Promise((_,reject)=>{id=setTimeout(()=>reject(Error('timeout')),ms)})]).finally(()=>clearTimeout(id))}
 async function optimizeImage(source,win){
@@ -392,6 +392,7 @@ async function exportProposal(mode){
   const doc=win.document;
   doc.open();doc.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>'+titles[mode]+'</title><base href="'+location.origin+'/"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>'+outputCSS()+isolatedCSS+'</style></head><body><div class="output-controls"><span id="status">이미지 준비 중…</span><button id="print-now" disabled>PDF 저장 / 인쇄</button><button id="close-output">닫기</button></div><main>'+getPages(mode)+'</main></body></html>');doc.close();
   const status=doc.getElementById('status'),printBtn=doc.getElementById('print-now');
+  const fitPreview=()=>{doc.documentElement.style.setProperty('--preview-scale',String(Math.min(1,Math.max(.15,(doc.documentElement.clientWidth-24)/(320*96/25.4))))) };fitPreview();win.addEventListener('resize',fitPreview);
   doc.getElementById('close-output').onclick=()=>win.close();
   const imgs=[...doc.querySelectorAll('main img[data-source]')];let done=0,failed=0;
   const cache=new Map();const objectUrls=new Set();
