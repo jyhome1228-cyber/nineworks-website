@@ -31,6 +31,7 @@
     website: '웹사이트',
     system: '시스템',
     content: '콘텐츠',
+    instagram: '인스타그램',
     editorial: '편집',
     event: '이벤트',
     detailpage: '상세페이지',
