@@ -16,7 +16,7 @@
 - Isolated styles: \`renewal/assets/css/portfolio-data-hub.css\`
 - Audit report: \`renewal/portfolio-data-audit.md\`
 
-The data hub loads the existing portfolio sources read-only and exposes \`window.NW_PORTFOLIO_HUB\` after \`ready\` resolves. It normalizes the main project list, adds a small set of dedicated-page-only projects, indexes archive collections, and supports Korean/English alias search.
+The data hub loads the existing portfolio sources read-only and exposes \`window.NW_PORTFOLIO_HUB\` after \`ready\` resolves. It normalizes the main project list, adds a small set of dedicated-page-only projects, indexes archive collections, and supports Korean/English alias search, category synonyms, request words, and quantity queries.
 
 Available methods:
 - \`getStats()\`
