@@ -310,6 +310,7 @@
         id,
         canonicalId: id,
         sourcePath: source.sourcePath || current?.sourcePath || projectSourceFiles.get(id) || 'NW_PORTFOLIO',
+        detailSource: source.detailSource || current?.detailSource || DETAIL_FILES[id] || source.detailUrl || (window.NW_IMAGE_ARCHIVE?.w?.[id] ? 'NW_IMAGE_ARCHIVE + NW_SUMMARY_ARCHIVE' : null),
         aliases: [...new Set([...(current?.aliases || []), ...(PROJECT_ALIASES[id] || [])])]
       });
     });
