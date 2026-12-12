@@ -266,7 +266,7 @@
         ...source,
         id,
         canonicalId: id,
-        sourcePath: source.sourcePath || current?.sourcePath || ('assets/js/portfolio-list-' + id),
+        sourcePath: source.sourcePath || current?.sourcePath || 'NW_PORTFOLIO',
         aliases: [...new Set([...(current?.aliases || []), ...(PROJECT_ALIASES[id] || [])])]
       });
     });
