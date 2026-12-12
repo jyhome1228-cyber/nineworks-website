@@ -225,7 +225,40 @@
 
   const canonicalId = (id) => ID_ALIASES[String(id || '').trim().toLowerCase()] || String(id || '').trim().toLowerCase();
 
-  const cleanQuery = (value) => String(value || '').replace(/(가져와|불러와|가져오기|불러오기|찾아줘|찾아|넣어줘|넣어|추가해줘|추가해|보여줘|꺼내줘|프로젝트|포트폴리오)/g, ' ').trim();
+  const cleanQuery = (value) => String(value || '')
+    .replace(/(가져와|불러와|가져오기|불러오기|찾아줘|찾아|넣어줘|넣어|추가해줘|추가해|보여줘|꺼내줘|프로젝트|포트폴리오|작업물?|디자인)/g, ' ')
+    .replace(/\d+\s*(개|건|종)/g, ' ')
+    .trim();
+
+  const CATEGORY_TERMS = [
+    { key: 'package', terms: ['패키지 디자인', '패키지', '포장', 'package'] },
+    { key: 'branding', terms: ['브랜드 아이덴티티', '브랜딩', '브랜드', 'branding'] },
+    { key: 'develop', terms: ['프로그램 개발', '개발', 'develop'] },
+    { key: 'website', terms: ['웹사이트', '홈페이지', '웹', 'website'] },
+    { key: 'system', terms: ['시스템', '관리자', 'crm', 'system'] },
+    { key: 'content', terms: ['콘텐츠', '인스타그램', '상세 콘텐츠', 'content'] },
+    { key: 'editorial', terms: ['편집', '브로셔', '카탈로그', 'editorial'] },
+    { key: 'event', terms: ['행사', '이벤트', 'event'] },
+    { key: 'detailpage', terms: ['상세페이지', '상세 페이지', 'detail page'] },
+    { key: 'ir', terms: ['ir', 'ppt', '제안서', '발표자료'] },
+    { key: 'localbranding', terms: ['로컬 브랜딩', '지역 브랜딩', 'local branding'] }
+  ];
+
+  const parseSearch = (value, options = {}) => {
+    const cleaned = cleanQuery(value);
+    const normalized = normalize(cleaned);
+    const detected = CATEGORY_TERMS.filter((group) => group.terms.some((term) => normalized.includes(normalize(term))));
+    let term = cleaned;
+    detected.forEach((group) => {
+      group.terms.slice().sort((a, b) => b.length - a.length).forEach((token) => {
+        term = term.replace(new RegExp(token, 'gi'), ' ');
+      });
+    });
+    const countMatch = String(value || '').match(/(\d+)\s*(?:개|건|종)/);
+    const limit = Math.max(1, Number(options.limit) || (countMatch ? Number(countMatch[1]) : 100));
+    const categories = options.category ? [String(options.category).toLowerCase()] : detected.map((group) => group.key);
+    return { term: term.trim(), categories: [...new Set(categories)], limit };
+  };
 
   const textFor = (item) => [
     item?.id, item?.title, item?.client, item?.subtitle, item?.scope,
@@ -326,15 +359,18 @@
   };
 
   const search = (query = '', options = {}) => {
-    const q = cleanQuery(query);
-    const category = String(options.category || '').trim().toLowerCase();
-    const limit = Math.max(1, Number(options.limit) || 100);
-    const filterCategory = (item) => !category || (Array.isArray(item.filters) && item.filters.includes(category));
+    const parsed = parseSearch(query, options);
+    const q = parsed.term;
+    const categories = parsed.categories;
+    const limit = parsed.limit;
+    const filterCategory = (item) => !categories.length || (Array.isArray(item.filters) && categories.some((category) => item.filters.includes(category)));
     const projects = projectRecords.filter((project) => projectMatches(project, q) && filterCategory(project)).slice(0, limit);
     const collections = getArchiveCollections();
     const matches = (items) => items.filter((item) => archiveMatches(item, q) && filterCategory(item)).slice(0, limit);
     return {
-      query: q,
+      query: String(query || '').trim(),
+      normalizedQuery: q,
+      categories,
       projects,
       visualArchive: matches(collections.visual.filter((item) => !(item.filters || []).includes('instagram'))),
       detailPageArchive: matches(collections.detailPages),
