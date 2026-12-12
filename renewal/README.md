@@ -27,6 +27,8 @@ Available methods:
 - \`loadCase(id)\`
 - \`resolveImageUrl(value)\`
 
+The current index includes 78 runtime main-list records (77 list records plus the existing runtime-added STEAPIN record) and 9 additional dedicated-page-only records, for 87 searchable project records in the renewal index. The visual archive and Instagram collection are counted separately to avoid double counting.
+
 The hub does not write to or delete the legacy portfolio sources. Project selection in the QA page is temporary browser state only; it is not yet the final featured-project configuration for the new homepage.
 
 Important: the QA page is marked noindex but is not access-controlled. Do not put confidential client data or private material in it.
