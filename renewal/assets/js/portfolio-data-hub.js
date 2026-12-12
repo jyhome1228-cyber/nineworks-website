@@ -225,6 +225,8 @@
 
   const canonicalId = (id) => ID_ALIASES[String(id || '').trim().toLowerCase()] || String(id || '').trim().toLowerCase();
 
+  const cleanQuery = (value) => String(value || '').replace(/(가져와|불러와|가져오기|불러오기|찾아줘|찾아|넣어줘|넣어|추가해줘|추가해|보여줘|꺼내줘|프로젝트|포트폴리오)/g, ' ').trim();
+
   const textFor = (item) => [
     item?.id, item?.title, item?.client, item?.subtitle, item?.scope,
     item?.category, item?.role, item?.lead, item?.summary,
@@ -243,7 +245,13 @@
     return normalize(textFor(project) + ' ' + aliases.join(' ')).includes(q);
   };
 
-  const archiveMatches = (item, query) => normalize(textFor(item)).includes(normalize(query));
+  const archiveMatches = (item, query) => normalize(textFor(item)).includes(normalize(cleanQuery(query)));
+
+  const relatedMatches = (item, project) => {
+    const haystack = normalize(textFor(item));
+    const terms = [project.title, project.client, ...(PROJECT_ALIASES[project.id] || [])].filter(Boolean);
+    return terms.some((term) => normalize(term).length > 1 && haystack.includes(normalize(term)));
+  };
 
   const resolveImageUrl = (value) => {
     if (!value) return '';
@@ -318,7 +326,7 @@
   };
 
   const search = (query = '', options = {}) => {
-    const q = String(query || '').trim();
+    const q = cleanQuery(query);
     const category = String(options.category || '').trim().toLowerCase();
     const limit = Math.max(1, Number(options.limit) || 100);
     const filterCategory = (item) => !category || (Array.isArray(item.filters) && item.filters.includes(category));
@@ -374,8 +382,8 @@
         }))
       } : null,
       caseData: collections.cases[key] || null,
-      relatedVisualArchive: collections.visual.filter((item) => archiveMatches(item, project.title) || archiveMatches(item, project.client)),
-      relatedDetailPages: collections.detailPages.filter((item) => archiveMatches(item, project.title) || archiveMatches(item, project.client))
+      relatedVisualArchive: collections.visual.filter((item) => relatedMatches(item, project)),
+      relatedDetailPages: collections.detailPages.filter((item) => relatedMatches(item, project))
     };
   };
 
