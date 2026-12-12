@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#090909">
+  <title>Portfolio Data Hub | NINEWORKS</title>
+  <meta name="description" content="NINEWORKS 기존 포트폴리오 데이터를 통합 검색하고 확인하는 리뉴얼 검증 도구입니다.">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="./assets/css/style.css?v=2">
+  <link rel="stylesheet" href="./assets/css/portfolio-data-hub.css?v=1">
+  <script defer src="./assets/js/portfolio-data-hub.js?v=1"></script>
+  <script defer src="./assets/js/portfolio-data-browser.js?v=1"></script>
+</head>
+<body class="data-hub-page">
+  <header class="data-header">
+    <a href="./" class="data-brand">NINEWORKS<span>/</span>RENEWAL</a>
+    <div class="data-header-meta"><span>PHASE 02</span><span>PORTFOLIO DATA HUB</span></div>
+  </header>
+
+  <main class="data-shell">
+    <section class="data-intro">
+      <p class="data-eyebrow">NINEWORKS / DATA INFRASTRUCTURE</p>
+      <h1>Portfolio Data Hub</h1>
+      <p>기존 포트폴리오 원본은 그대로 보존하고, 프로젝트·이미지·설명·아카이브를 한곳에서 검색하고 불러옵니다.</p>
+      <div class="data-status"><span class="status-dot" data-hub-status-dot></span><span data-hub-status>기존 데이터 연결 준비 중</span></div>
+    </section>
+
+    <section class="data-stats" aria-label="데이터 현황">
+      <article><span>통합 프로젝트</span><strong data-stat="indexedProjects">—</strong></article>
+      <article><span>시각 아카이브</span><strong data-stat="visualArchive">—</strong></article>
+      <article><span>상세페이지</span><strong data-stat="detailPageArchive">—</strong></article>
+      <article><span>인스타그램 이미지</span><strong data-stat="instagramImages">—</strong></article>
+      <article><span>상세 이미지 참조</span><strong data-stat="imageReferences">—</strong></article>
+    </section>
+
+    <section class="data-search">
+      <div class="data-search-heading">
+        <div><p class="data-eyebrow">SEARCH & RETRIEVE</p><h2>프로젝트 데이터 검색</h2></div>
+        <span class="data-search-hint">한글명 · 영문명 · 클라이언트 · 프로젝트 ID</span>
+      </div>
+      <form id="data-hub-search-form" class="data-search-form">
+        <label class="sr-only" for="data-hub-query">프로젝트 검색</label>
+        <input id="data-hub-query" type="search" value="할리스" placeholder="예: 할리스, 테라클, 리림, 패키지">
+        <label class="sr-only" for="data-hub-category">카테고리</label>
+        <select id="data-hub-category">
+          <option value="">전체 카테고리</option>
+          <option value="branding">브랜딩</option>
+          <option value="package">패키지</option>
+          <option value="develop">개발</option>
+          <option value="website">웹사이트</option>
+          <option value="system">시스템</option>
+          <option value="content">콘텐츠</option>
+          <option value="editorial">편집</option>
+          <option value="event">이벤트</option>
+          <option value="detailpage">상세페이지</option>
+          <option value="ir">IR / PPT</option>
+          <option value="localbranding">로컬 브랜딩</option>
+        </select>
+        <button type="submit">검색</button>
+      </form>
+      <div class="data-query-note" data-hub-query-note>기본 검색어: 할리스</div>
+    </section>
+
+    <section class="data-workspace">
+      <div class="data-results">
+        <div class="data-section-heading">
+          <div><p class="data-eyebrow">01 / PROJECT INDEX</p><h2>프로젝트</h2></div>
+          <span data-hub-project-count>0개</span>
+        </div>
+        <div class="project-results" data-hub-project-results></div>
+
+        <div class="data-section-heading archive-heading">
+          <div><p class="data-eyebrow">02 / ARCHIVE COLLECTIONS</p><h2>연결된 아카이브</h2></div>
+          <span data-hub-archive-count>0개</span>
+        </div>
+        <div class="archive-results" data-hub-archive-results></div>
+      </div>
+
+      <aside class="data-detail">
+        <div class="data-section-heading">
+          <div><p class="data-eyebrow">03 / PROJECT DETAIL</p><h2>선택한 프로젝트</h2></div>
+          <span data-hub-selected-count>0 selected</span>
+        </div>
+        <div class="detail-content" data-hub-detail-content>
+          <div class="detail-empty">프로젝트를 선택하면 원본 데이터와 연결된 이미지, 설명을 확인할 수 있습니다.</div>
+        </div>
+        <div class="selected-projects">
+          <div class="selected-heading"><strong>신규 사이트 노출 후보</strong><span data-hub-selected-label>0개 선택</span></div>
+          <div class="selected-list" data-hub-selected-list><span>아직 선택한 프로젝트가 없습니다.</span></div>
+          <button type="button" class="copy-selected" data-hub-copy disabled>선택한 프로젝트 ID 복사</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="data-integrity">
+      <div class="data-section-heading">
+        <div><p class="data-eyebrow">04 / INTEGRITY CHECK</p><h2>데이터 점검</h2></div>
+        <span>읽기 전용 검사</span>
+      </div>
+      <div class="integrity-grid" data-hub-integrity>
+        <p>데이터 연결 후 점검 결과가 표시됩니다.</p>
+      </div>
+      <details class="source-details">
+        <summary>연결된 원본 파일 및 오류 확인</summary>
+        <div class="source-list" data-hub-sources></div>
+      </details>
+    </section>
+
+    <footer class="data-footer">
+      <span>NINEWORKS · BM DEVELOPER</span>
+      <span>DATA HUB / READ-ONLY PREVIEW</span>
+    </footer>
+  </main>
+</body>
+</html>
