@@ -226,7 +226,7 @@
   const canonicalId = (id) => ID_ALIASES[String(id || '').trim().toLowerCase()] || String(id || '').trim().toLowerCase();
 
   const cleanQuery = (value) => String(value || '')
-    .replace(/(가져와|불러와|가져오기|불러오기|찾아줘|찾아|넣어줘|넣어|추가해줘|추가해|보여줘|꺼내줘|프로젝트|포트폴리오|작업물?|디자인)/g, ' ')
+    .replace(/(가져와|불러와|가져오기|불러오기|찾아줘|찾아|넣어줘|넣어|추가해줘|추가해|보여줘|꺼내줘|프로젝트|포트폴리오|작업물?|디자인|제작|구축)/g, ' ')
     .replace(/\d+\s*(개|건|종)/g, ' ')
     .trim();
 
@@ -236,8 +236,9 @@
     { key: 'develop', terms: ['프로그램 개발', '개발', 'develop'] },
     { key: 'website', terms: ['웹사이트', '홈페이지', '웹', 'website'] },
     { key: 'system', terms: ['시스템', '관리자', 'crm', 'system'] },
-    { key: 'content', terms: ['콘텐츠', '인스타그램', '상세 콘텐츠', 'content'] },
-    { key: 'editorial', terms: ['편집', '브로셔', '카탈로그', 'editorial'] },
+    { key: 'content', terms: ['콘텐츠', '상세 콘텐츠', 'content'] },
+    { key: 'instagram', terms: ['인스타그램', '인스타', 'instagram'] },
+    { key: 'editorial', terms: ['편집', '인쇄', '브로셔', '카탈로그', 'editorial'] },
     { key: 'event', terms: ['행사', '이벤트', 'event'] },
     { key: 'detailpage', terms: ['상세페이지', '상세 페이지', 'detail page'] },
     { key: 'ir', terms: ['ir', 'ppt', '제안서', '발표자료'] },
