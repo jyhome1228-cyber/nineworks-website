@@ -175,6 +175,7 @@
         '<div class="detail-fact"><span>PROJECT ID</span><span>' + escapeHTML(project.id) + '</span></div>' +
         '<div class="detail-fact"><span>수행 범위</span><span>' + escapeHTML(project.scope || '확인 필요') + '</span></div>' +
         '<div class="detail-fact"><span>원본 경로</span><span>' + escapeHTML(source) + '</span></div>' +
+        '<div class="detail-fact"><span>상세 데이터</span><span>' + escapeHTML(project.detailSource || '이미지·요약 아카이브') + '</span></div>' +
         '<div class="detail-fact"><span>연결 아카이브</span><span>' + number(relatedCount) + '개 검색 결과</span></div>' +
         '<div class="detail-fact"><span>이미지 참조</span><span>' + number(uniqueImages.length) + '개</span></div>' +
       '</div>' +
