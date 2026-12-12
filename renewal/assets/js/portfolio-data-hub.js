@@ -269,6 +269,7 @@
   ].filter(Boolean).join(' ');
 
   let projectRecords = [];
+  const projectSourceFiles = new Map();
   let singleWorkQueue = Promise.resolve();
 
   const projectMatches = (project, query) => {
@@ -308,7 +309,7 @@
         ...source,
         id,
         canonicalId: id,
-        sourcePath: source.sourcePath || current?.sourcePath || 'NW_PORTFOLIO',
+        sourcePath: source.sourcePath || current?.sourcePath || projectSourceFiles.get(id) || 'NW_PORTFOLIO',
         aliases: [...new Set([...(current?.aliases || []), ...(PROJECT_ALIASES[id] || [])])]
       });
     });
@@ -481,7 +482,17 @@
   api.ready = (async () => {
     for (const file of CORE_FILES) {
       try {
-        await loadScript(file);
+        if (/^portfolio-list-[1-5]\.js$/.test(file)) {
+          const before = new Set((window.NW_PORTFOLIO || []).map((project) => project?.id).filter(Boolean));
+          await loadScript(file);
+          (window.NW_PORTFOLIO || []).forEach((project) => {
+            if (project?.id && !before.has(project.id) && !projectSourceFiles.has(project.id)) {
+              projectSourceFiles.set(project.id, 'assets/js/' + file);
+            }
+          });
+        } else {
+          await loadScript(file);
+        }
       } catch (_) {
         // Continue loading so the QA page can report partial data and failed sources.
       }
