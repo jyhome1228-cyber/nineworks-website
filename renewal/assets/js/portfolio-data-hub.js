@@ -343,8 +343,9 @@
     };
   };
 
-  const getClient = (query) => {
+  const getClient = async (query) => {
     const result = search(query);
+    await Promise.all(result.projects.map((project) => loadCase(project.id)));
     const projectIds = new Set(result.projects.map((project) => project.id));
     const collections = getArchiveCollections();
     const imageGroups = {};
@@ -417,6 +418,11 @@
     return task;
   };
 
+  const getProjectBundle = async (id) => {
+    await loadCase(id);
+    return getProject(id);
+  };
+
   const api = {
     version: '1.0.0',
     state,
@@ -427,6 +433,7 @@
     search,
     getClient,
     getProject,
+    getProjectBundle,
     loadCase,
     resolveImageUrl,
     canonicalId
