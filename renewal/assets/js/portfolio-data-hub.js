@@ -309,7 +309,7 @@
     return {
       mainProjects: Array.isArray(window.NW_PORTFOLIO) ? window.NW_PORTFOLIO.length : 0,
       indexedProjects: projectRecords.length,
-      visualArchive: collections.visual.length,
+      visualArchive: collections.visual.filter((item) => !(item.filters || []).includes('instagram')).length,
       detailPageArchive: collections.detailPages.length,
       localBrandingArchive: collections.localBranding.length,
       instagramGroups: collections.instagram.length,
@@ -336,7 +336,7 @@
     return {
       query: q,
       projects,
-      visualArchive: matches(collections.visual),
+      visualArchive: matches(collections.visual.filter((item) => !(item.filters || []).includes('instagram'))),
       detailPageArchive: matches(collections.detailPages),
       localBrandingArchive: matches(collections.localBranding),
       instagramArchive: matches(collections.instagram)
@@ -382,7 +382,7 @@
         }))
       } : null,
       caseData: collections.cases[key] || null,
-      relatedVisualArchive: collections.visual.filter((item) => relatedMatches(item, project)),
+      relatedVisualArchive: collections.visual.filter((item) => !(item.filters || []).includes('instagram') && relatedMatches(item, project)),
       relatedDetailPages: collections.detailPages.filter((item) => relatedMatches(item, project))
     };
   };
