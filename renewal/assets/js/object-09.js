@@ -29,7 +29,8 @@ function measure(){
 function draw(t){
  if(!w||!h)return;
  ctx.clearRect(0,0,w,h);
- const scale=Math.min(w*.235,h*.31),cy=h*.49,cx=w*.5;
+ const compact=!!document.querySelector('.nw-header[data-nw-shell]')&&w<=720;
+ const scale=compact?Math.min(w*.28,h*.36):Math.min(w*.235,h*.31),cy=h*.49,cx=w*.5;
  const phase=(t%12)/12;
  const pulse=smooth(Math.pow(Math.sin(Math.PI*phase),2));
  const separation=.035+.26*pulse;
