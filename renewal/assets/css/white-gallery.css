@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:fo
 .nw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;align-items:start}
 .nw-card{min-width:0}.nw-card a{display:block}
 .nw-image{aspect-ratio:3/2;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.nw-image img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s cubic-bezier(.2,.7,.2,1)}.nw-card a:hover .nw-image img{transform:scale(1.025)}.nw-image.is-text{border:1px solid var(--line);text-align:center;padding:20px;font-size:15px}
+.nw-image img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s cubic-bezier(.2,.7,.2,1)}.nw-image.is-text{border:1px solid var(--line);text-align:center;padding:20px;font-size:15px}
 .nw-card-meta{display:block;padding-top:13px;text-align:left}.nw-card h3{font-size:18px;line-height:1.45;font-weight:550;margin:0;overflow-wrap:anywhere}.nw-card p{font-size:14px;line-height:1.55;margin:4px 0 0}.nw-card-type{display:none}
 .nw-about{display:grid;grid-template-columns:minmax(160px,.58fr) minmax(0,1.42fr);gap:70px}.nw-about-copy h3{font-size:clamp(25px,3vw,38px);font-weight:500;line-height:1.24;margin:0 0 20px;letter-spacing:-.045em}.nw-about-copy p{max-width:740px;margin:0 0 14px;font-size:16px;line-height:1.9}.nw-about-copy .nw-link{margin-top:12px}
 .nw-intro{max-width:760px;line-height:1.8;margin:12px 0 27px}
@@ -40,3 +40,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:fo
 .gallery-stage .gallery-control:not(:focus-visible){width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media(max-width:560px){.nw-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}.nw-card h3{font-size:16px}.nw-card p{font-size:13px}}
+
+/* R02 — Gallery image transition; only enabled on the white renewal homepage. */
+[data-gallery-hover] .nw-image{position:relative;isolation:isolate}
+[data-gallery-hover] .nw-image .nw-image-primary{position:relative;z-index:0;transform:none}
+[data-gallery-hover] .nw-image .nw-image-alternate{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none;transform:none;transition:opacity .42s cubic-bezier(.22,.61,.36,1)}
+[data-gallery-hover] .nw-image.is-alternate .nw-image-alternate{opacity:1}
+@media(prefers-reduced-motion:reduce){[data-gallery-hover] .nw-image .nw-image-alternate{transition:none!important;opacity:0!important}}
