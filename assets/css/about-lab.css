@@ -1,0 +1,111 @@
+/* Standalone company and research pages. Public navigation styles stay shared. */
+.nw-company-page .nw-company-intro,.nw-research-page .nw-research-intro{padding:60px 0 48px}
+.nw-company-page h1,.nw-research-page h1{margin:0;font-size:32px;font-weight:550;line-height:1.35;letter-spacing:-.03em}
+.nw-company-page .nw-company-intro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:60px;align-items:center}
+.nw-company-page .nw-company-intro p,.nw-research-page .nw-research-intro p{max-width:740px;font-size:15px;line-height:1.9;margin:16px 0 0}
+.nw-company-page .nw-company-intro .nw-company-lead,.nw-research-page .nw-research-intro .nw-research-lead{font-size:21px;font-weight:500;line-height:1.6;margin-top:20px}
+.nw-company-page .nw-company-identity{justify-self:end;width:min(100%,380px);padding:0 12px}
+.nw-company-page .nw-company-mark{display:block;width:100%;height:auto;color:#171717}
+.nw-company-page .nw-company-identity p{font-size:12px;font-weight:500;line-height:1.6;text-align:center;margin:10px 0 0}
+.nw-company-page .nw-company-section,.nw-research-page .nw-research-section{border-top:1px solid var(--line);padding:56px 0}
+.nw-company-page .nw-company-section h2,.nw-research-page .nw-research-section h2{font-size:24px;font-weight:550;line-height:1.45;letter-spacing:-.03em;margin:0}
+.nw-company-page .nw-company-overview{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(36px,6vw,96px);align-items:start}
+.nw-company-page .nw-company-copy p{max-width:760px;font-size:15px;line-height:1.9;margin:18px 0 0}
+.nw-company-page .nw-company-questions{border-top:1px solid #171717;border-bottom:1px solid var(--line);padding:22px 0}
+.nw-company-page .nw-company-questions h3{font-size:16px;font-weight:550;margin:0 0 16px;line-height:1.5}
+.nw-company-page .nw-company-questions ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.nw-company-page .nw-company-questions li{font-size:14px;line-height:1.7}
+.nw-company-page .nw-company-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 36px;margin-bottom:28px}
+.nw-company-page .nw-company-section-head p,.nw-research-page .nw-research-section-head p{font-size:14px;line-height:1.8;margin:12px 0 0}
+.nw-company-page .nw-company-section-head .nw-link{flex:none;margin-bottom:3px}
+.nw-company-page .nw-capability-list{margin:0;padding:0;border-top:1px solid #171717}
+.nw-company-page .nw-capability-list>div{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:36px;padding:23px 0;border-bottom:1px solid var(--line)}
+.nw-company-page .nw-capability-list dt{font-size:17px;font-weight:500;line-height:1.6;margin:0}
+.nw-company-page .nw-capability-list dd{font-size:14px;line-height:1.9;margin:0;max-width:790px}
+.nw-company-page .nw-company-method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.nw-company-page .nw-company-method article{border-top:1px solid #171717;padding-top:19px;min-width:0}
+.nw-company-page .nw-company-method h3{font-size:17px;font-weight:550;line-height:1.6;margin:0 0 12px}
+.nw-company-page .nw-company-method p{font-size:14px;line-height:1.9;margin:0}
+.nw-company-page .nw-company-destinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.nw-company-page .nw-company-destinations>a{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px 0 0;border-top:1px solid var(--line)}
+.nw-company-page .nw-company-destinations h3{font-size:18px;font-weight:550;line-height:1.5;margin:0 0 12px}
+.nw-company-page .nw-company-destinations p{font-size:14px;line-height:1.85;margin:0 0 20px}
+.nw-company-page .nw-company-destinations span{font-size:13px;line-height:1.6;border-bottom:1px solid #aaa;padding-bottom:3px;margin-top:auto}
+.nw-company-page .nw-company-destinations>a:hover span{border-color:#171717}
+.nw-company-page .nw-company-destinations>a:focus-visible{outline-offset:7px}
+.nw-company-page .nw-company-contact,.nw-research-page .nw-company-contact{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.nw-company-page .nw-company-contact p,.nw-research-page .nw-company-contact p{font-size:14px;line-height:1.8;margin:12px 0 0}
+.nw-company-page .nw-company-contact>a,.nw-research-page .nw-company-contact>a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:46px;padding:10px 22px;border:1px solid #171717;border-radius:5px;font-size:14px;line-height:1.7}
+.nw-company-page .nw-company-contact>a:hover,.nw-research-page .nw-company-contact>a:hover{background:#171717;color:#fff}
+
+.nw-research-page .nw-research-section-head{margin-bottom:30px}
+.nw-research-page .nw-research-project-list{display:grid;gap:46px}
+.nw-research-page .nw-research-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.nw-research-page .nw-research-project+.nw-research-project{padding-top:40px;border-top:1px solid var(--line)}
+.nw-research-page .nw-research-visual{margin:0;min-width:0;position:relative;background:#f7f7f7;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.nw-research-page .nw-research-visual svg{display:block;width:100%;height:auto;aspect-ratio:600/340}
+.nw-research-page .nw-research-visual figcaption{font-size:12px;line-height:1.6;text-align:center;margin:0;padding:0 15px 16px}
+.nw-research-page .nw-research-project-copy{min-width:0}
+.nw-research-page .nw-research-project-copy .nw-research-status{display:inline-block;font-size:12px;font-weight:500;line-height:1.6;border:1px solid #cfcfcf;border-radius:4px;padding:3px 8px;margin:0 0 15px}
+.nw-research-page .nw-research-project-copy h3{font-size:25px;font-weight:550;line-height:1.4;letter-spacing:-.03em;margin:0 0 10px;overflow-wrap:anywhere}
+.nw-research-page .nw-research-project-copy p{max-width:660px;font-size:14px;line-height:1.85;margin:0 0 14px}
+.nw-research-page .nw-research-project-copy .nw-research-subtitle{font-size:17px;font-weight:500;line-height:1.65;margin-bottom:14px}
+.nw-research-page .nw-research-scope{padding:0;margin:22px 0;border-top:1px solid var(--line)}
+.nw-research-page .nw-research-scope>div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}
+.nw-research-page .nw-research-scope dt{font-weight:500;margin:0}
+.nw-research-page .nw-research-scope dd{margin:0}
+.nw-research-page .nw-research-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.nw-research-page .nw-research-areas article{border-top:1px solid #171717;padding-top:19px;min-width:0}
+.nw-research-page .nw-research-areas h3{font-size:18px;font-weight:550;line-height:1.5;margin:0 0 12px}
+.nw-research-page .nw-research-areas p{font-size:14px;line-height:1.9;margin:0}
+
+@media(max-width:1000px){
+ .nw-company-page .nw-company-intro-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px}
+ .nw-company-page .nw-company-identity{padding:0}
+ .nw-company-page .nw-company-overview{gap:32px}
+ .nw-company-page .nw-company-method{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ .nw-company-page .nw-company-destinations{gap:20px}
+ .nw-research-page .nw-research-project{gap:30px}
+}
+@media(max-width:760px){
+ .nw-company-page .nw-company-intro,.nw-research-page .nw-research-intro{padding:38px 0 34px}
+ .nw-company-page h1,.nw-research-page h1{font-size:27px;line-height:1.4}
+ .nw-company-page .nw-company-intro-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .nw-company-page .nw-company-intro p,.nw-research-page .nw-research-intro p{font-size:14px;line-height:1.85;margin-top:14px}
+ .nw-company-page .nw-company-intro .nw-company-lead,.nw-research-page .nw-research-intro .nw-research-lead{font-size:19px;line-height:1.65;margin-top:16px}
+ .nw-company-page .nw-company-identity{justify-self:center;width:260px;max-width:100%}
+ .nw-company-page .nw-company-section,.nw-research-page .nw-research-section{padding:36px 0}
+ .nw-company-page .nw-company-section h2,.nw-research-page .nw-research-section h2{font-size:21px;line-height:1.5}
+ .nw-company-page .nw-company-overview{grid-template-columns:minmax(0,1fr);gap:24px}
+ .nw-company-page .nw-company-copy p{font-size:14px;margin-top:14px;line-height:1.85}
+ .nw-company-page .nw-company-questions{padding:18px 0}
+ .nw-company-page .nw-company-questions li{font-size:13px}
+ .nw-company-page .nw-company-section-head{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:23px}
+ .nw-company-page .nw-company-section-head p,.nw-research-page .nw-research-section-head p{font-size:14px;line-height:1.85;margin-top:10px}
+ .nw-company-page .nw-capability-list>div{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+ .nw-company-page .nw-capability-list dt{font-size:16px}
+ .nw-company-page .nw-capability-list dd{font-size:14px;line-height:1.85}
+ .nw-company-page .nw-company-method{gap:24px 20px}
+ .nw-company-page .nw-company-method h3{font-size:16px;margin-bottom:10px}
+ .nw-company-page .nw-company-method p{font-size:13px;line-height:1.85}
+ .nw-company-page .nw-company-destinations{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+ .nw-company-page .nw-company-destinations>a{padding-top:18px}
+ .nw-company-page .nw-company-destinations h3{font-size:17px;margin-bottom:9px}
+ .nw-company-page .nw-company-destinations p{font-size:14px;line-height:1.85;margin-bottom:14px}
+ .nw-company-page .nw-company-contact,.nw-research-page .nw-company-contact{flex-direction:column;align-items:flex-start;gap:20px}
+ .nw-research-page .nw-research-project{grid-template-columns:minmax(0,1fr);gap:23px}
+ .nw-research-page .nw-research-project-list{gap:32px}
+ .nw-research-page .nw-research-project+.nw-research-project{padding-top:30px}
+ .nw-research-page .nw-research-project-copy h3{font-size:23px}
+ .nw-research-page .nw-research-project-copy .nw-research-subtitle{font-size:16px}
+ .nw-research-page .nw-research-scope{margin:18px 0}
+ .nw-research-page .nw-research-scope>div{grid-template-columns:76px minmax(0,1fr);gap:12px}
+ .nw-research-page .nw-research-areas{grid-template-columns:minmax(0,1fr);gap:24px}
+ .nw-research-page .nw-research-areas h3{font-size:17px;margin-bottom:10px}
+ .nw-research-page .nw-research-section-head{margin-bottom:24px}
+}
+@media(max-width:360px){
+ .nw-company-page h1,.nw-research-page h1{font-size:25px}
+ .nw-company-page .nw-company-method{grid-template-columns:minmax(0,1fr)}
+ .nw-research-page .nw-research-scope>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}

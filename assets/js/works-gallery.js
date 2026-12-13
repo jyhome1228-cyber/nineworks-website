@@ -7,6 +7,9 @@
   const INDEX_PATH = '/portfolio.html';
   const DETAIL_PATH = '/portfolio-detail.html';
   const PAGE_SIZE = 24;
+  const presentationCovers = {
+    'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png'
+  };
   const labels = {
     all: '전체 작업', major: '주요 프로젝트', branding: '브랜딩',
     package: '패키지 디자인', detailpage: '상세페이지 디자인',
@@ -51,12 +54,13 @@
     if (src) node.src = src;
     return node;
   }
-  const imageUrl = p => safeUrl(p.thumbnail || p.image || list(p.images)[0]);
+  const imageUrl = p => safeUrl(presentationCovers[p.id] || p.thumbnail || p.image || list(p.images)[0]);
   const visibleFilters = p => list(p.filters).filter(key => labels[key] && key !== 'all' && key !== 'major');
   const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
   function contextParams() {
     const current = new URLSearchParams(location.search), result = new URLSearchParams();
     ['filter', 'q', 'page'].forEach(key => { if (current.get(key)) result.set(key, current.get(key)); });
+    if (['home', 'selected', 'projects'].includes(current.get('from'))) result.set('from', current.get('from'));
     return result;
   }
   function detailHref(p) {
@@ -66,7 +70,15 @@
   }
   function backHref(id) {
     const params = contextParams();
+    if (params.get('from') === 'home') return '/';
+    if (params.get('from') === 'selected') return '/selected-works.html' + (id ? '#work-' + encodeURIComponent(id) : '');
+    if (params.get('from') === 'projects') return '/projects.html';
     return INDEX_PATH + (params.toString() ? '?' + params.toString() : '') + (id ? '#work-' + encodeURIComponent(id) : '');
+  }
+  function backLabel(full = false) {
+    const source = new URLSearchParams(location.search).get('from');
+    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['주요 포트폴리오', '주요 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기']};
+    return (names[source] || ['작업 목록', '작업 목록으로 돌아가기'])[full ? 1 : 0];
   }
   function externalLink(label, href, cls = 'nw-link') {
     const anchor = link(label, href, cls);
@@ -105,7 +117,8 @@
     const media = el('div', 'nw-image nw-work-thumbnail');
     const filters = visibleFilters(p), src = imageUrl(p);
     if (filters.includes('detailpage')) media.classList.add('is-detail-preview');
-    else if (p.kind === 'archive' || filters.includes('website')) media.classList.add('is-contained');
+    else if (p.kind === 'archive') media.classList.add('is-contained');
+    else if (filters.includes('website')) media.classList.add('is-web-preview');
     if (filters.includes('instagram')) media.classList.add('is-social-preview');
     function fallback() {
       media.classList.add('is-text');
@@ -381,18 +394,19 @@
     document.title = data.title + ' | NINEWORKS';
     const description = text(work.lead) || text(p.subtitle) || categoryText(p);
     const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
+    const previewImage = safeUrl(presentationCovers[p.id] || data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png';
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', document.title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', canonical);
-    setMeta('property', 'og:image', safeUrl(data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png');
+    setMeta('property', 'og:image', previewImage);
     setMeta('property', 'og:type', 'article');
     setMeta('name', 'twitter:title', document.title);
     setMeta('name', 'twitter:description', description);
-    setMeta('name', 'twitter:image', safeUrl(data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png');
+    setMeta('name', 'twitter:image', previewImage);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     const top = el('nav', 'nw-work-back', null); top.setAttribute('aria-label', '포트폴리오 이동');
-    top.append(link('작업 목록', backHref(p.id)), link('프로젝트 문의', '/contact.html'));
+    top.append(link(backLabel(), backHref(p.id)), link('프로젝트 문의', '/contact.html'));
     const intro = el('header', 'nw-work-intro');
     intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
     appendCopy(intro, data.subtitle, 'nw-work-subtitle');
@@ -412,7 +426,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = safeUrl(work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = safeUrl(presentationCovers[p.id] || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && !p.systemCard) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
@@ -479,7 +493,7 @@
     const grid = el('div', 'nw-grid nw-work-grid'); matching.forEach(({ item }, index) => grid.append(card(item, index)));
     if (grid.childElementCount) { related.append(grid); navigation.append(link('관련 작업', '#related-works', '')); } else related.hidden = true;
     const end = el('section', 'nw-work-next-step');
-    end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', '/contact.html'), link('작업 목록으로 돌아가기', backHref(p.id)));
+    end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', '/contact.html'), link(backLabel(true), backHref(p.id)));
     const nodes = [top, intro];
     if (navigation.childElementCount > 1) nodes.push(navigation);
     nodes.push(story, related, end);
