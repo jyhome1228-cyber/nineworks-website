@@ -52,7 +52,7 @@ let count=0;
 for(const selection of list){
  const p=source.get(selection.id);if(!p||p.id==='nineworks-crm')continue;
  const card=el('article','nw-card'),a=el('a');
- a.href=p.detailUrl?new URL(p.detailUrl,location.origin+'/').href:'/portfolio-detail.html?work='+encodeURIComponent(p.id);
+ a.href=root.hasAttribute('data-gallery-hover')?'/renewal/work.html?work='+encodeURIComponent(p.id):(p.detailUrl?new URL(p.detailUrl,location.origin+'/').href:'/portfolio-detail.html?work='+encodeURIComponent(p.id));
  const media=el('div','nw-image');
  if(p.thumbnail){const image=el('img');image.src=new URL(p.thumbnail,location.origin+'/').href;image.alt=p.title+' 프로젝트';image.loading=count<3?'eager':'lazy';image.decoding='async';image.className='nw-image-primary';image.addEventListener('error',()=>{media.classList.add('is-text');media.replaceChildren(el('span','',p.title))},{once:true});media.append(image);attachHover(a,media,image,selection)}
  else{media.classList.add('is-text');media.append(el('span','',p.title))}
