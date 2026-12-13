@@ -77,3 +77,41 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:fo
 .nw-about-page .nw-method p{font-size:14px;line-height:1.75;margin:0}
 @media(max-width:760px){.nw-about-editorial{padding:48px 0 52px}.nw-about-editorial .nw-about,.nw-about-page .nw-editorial-layout{grid-template-columns:minmax(0,1fr);gap:24px}.nw-about-lead{gap:17px}.nw-about-lead h2,.nw-about-page .nw-editorial-layout h2{font-size:22px}.nw-about-mark{max-width:300px;margin:0 auto}.nw-about-editorial .nw-about-copy h3{font-size:27px}.nw-about-editorial .nw-about-copy p{font-size:14px}.nw-about-principles li{gap:12px;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr)}.nw-about-page .nw-page-intro{padding:44px 0 40px}.nw-about-page .nw-page-intro h2{font-size:17px}.nw-about-page .nw-page-intro p{font-size:14px}.nw-about-page .nw-method{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.nw-about-page .nw-editorial-layout .nw-about-principles strong{font-size:14px}.nw-about-page .nw-editorial-layout .nw-about-principles span{font-size:13px}}
 @media(max-width:360px){.nw-about-principles li{grid-template-columns:1fr;gap:5px}.nw-about-page .nw-method{grid-template-columns:1fr}}
+
+/* R04 — Business: five related visual studies, one editorial interface. */
+.nw-business-explorer{margin-top:30px}
+.nw-business-tabs{display:none}
+.nw-business-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.nw-business-panel{min-width:0;border-top:1px solid var(--line);padding-top:20px}
+.nw-business-panel[hidden]{display:none}
+.nw-business-panel h3{margin:0 0 9px;font-size:20px;font-weight:550;line-height:1.5;letter-spacing:-.035em}
+.nw-business-panel p{font-size:15px;line-height:1.85;margin:0;max-width:580px}
+.nw-business-study{width:100%;height:auto;display:block;color:#171717;margin:0 auto 18px;max-width:560px}
+.nw-business-explorer.is-enhanced{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);column-gap:clamp(35px,6vw,100px);align-items:start}
+.nw-business-explorer.is-enhanced .nw-business-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.nw-business-tab{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:19px 0;color:#171717;cursor:pointer;transition:padding .25s ease}
+.nw-business-tab strong{font-size:20px;font-weight:500;line-height:1.4;letter-spacing:-.035em}
+.nw-business-tab span{font-size:14px;line-height:1.5}
+.nw-business-tab[aria-selected="true"]{border-bottom-color:#171717;padding-left:12px;box-shadow:inset 2px 0 #171717}
+.nw-business-tab[aria-selected="true"] strong{font-weight:650}
+.nw-business-tab:focus-visible{outline-offset:3px}
+.nw-business-explorer.is-enhanced .nw-business-panels{display:block;min-width:0}
+.nw-business-explorer.is-enhanced .nw-business-panel{border:0;padding:0}
+.nw-business-explorer.is-enhanced .nw-business-panel:not([hidden]){animation:nw-business-reveal .34s ease both}
+.nw-business-explorer.is-enhanced .nw-business-study{max-height:265px}
+.nw-business-panel-copy{border-top:1px solid var(--line);padding-top:20px}
+@keyframes nw-business-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .nw-business-explorer{margin-top:22px}
+ .nw-business-panels{grid-template-columns:1fr;gap:24px}
+ .nw-business-explorer.is-enhanced{grid-template-columns:minmax(0,1fr);gap:26px}
+ .nw-business-tab{padding:13px 0;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+ .nw-business-tab strong{font-size:16px}
+ .nw-business-tab span{font-size:13px}
+ .nw-business-panel h3{font-size:18px}
+ .nw-business-panel p{font-size:14px}
+ .nw-business-study{max-width:400px;margin-bottom:10px}
+ .nw-business-explorer.is-enhanced .nw-business-study{max-height:220px}
+ .nw-business-panel-copy{padding-top:15px}
+}
+@media(prefers-reduced-motion:reduce){.nw-business-explorer.is-enhanced .nw-business-panel:not([hidden]){animation:none}}
