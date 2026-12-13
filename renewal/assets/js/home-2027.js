@@ -1,10 +1,12 @@
 (() => {
 'use strict';
+if(!document.querySelector('.nw-header[data-nw-shell]')){
 const menu=document.querySelector('.nw-menu'),nav=document.querySelector('.nw-nav');
 const close=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','메뉴 열기')};
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus()}});
+}
 const root=document.querySelector('[data-featured-projects]');
 const source=new Map((window.NW_PORTFOLIO||[]).map(p=>[p.id,p]));
 const el=(tag,cls,value)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(value)node.textContent=value;return node};
