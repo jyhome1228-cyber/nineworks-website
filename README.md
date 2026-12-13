@@ -4,7 +4,7 @@ Official website: https://9works.kr/ — static HTML, CSS and JavaScript served 
 
 ## Public pages
 
-- `index.html`: compact introduction and six representative works in an accessible autoplay carousel
+- `index.html`: original animated sculpture hero and a three-column rolling grid of six representative works
 - `about.html`: company, capabilities and working process
 - `projects.html`: five project types, scope, deliverables and related cases
 - `selected-works.html`: ten curated project stories
@@ -21,7 +21,7 @@ The eight main navigation items link directly to independent URLs. The homepage 
 
 The public UI uses `assets/css/white-gallery.css`, `site-shell.css`, `responsive-gallery.css`, `works-gallery.css` and `site-pages.css`. Navigation behavior is in `assets/js/site-shell.js`.
 
-The homepage uses static representative-work markup and `home-showcase.css/js`; it does not load the complete portfolio data. The carousel warms only its next image, pauses on hover/focus/hidden tabs, supports touch and keyboard input, and starts paused when reduced motion is requested. `selected-works.css/js`, `about-lab.css` and `editorial-pages.css` provide the independent page layouts. News content lives in `assets/js/news-data.js`.
+The homepage keeps the original sculpture motion in `object-09.js`, followed by static representative-work markup and `home-showcase.css/js`; it does not load the complete portfolio data. The portfolio displays three cards per page on desktop, two on tablet and one on mobile. The carousel warms its next group of images, pauses on hover/focus/hidden tabs, supports touch and keyboard input, and starts paused when reduced motion is requested. `selected-works.css/js`, `about-lab.css` and `editorial-pages.css` provide the independent page layouts. News content lives in `assets/js/news-data.js`.
 
 Original portfolio records remain in `assets/js/portfolio-list-*.js`, archive files and `assets/js/works/`. The read-only `portfolio-data-hub.js` indexes these files. `portfolio-dedicated-cases.js` contains content extracted from the existing dedicated HTML cases and loads only when needed. `works-gallery.js` renders the list and detail pages.
 

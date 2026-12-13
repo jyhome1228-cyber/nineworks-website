@@ -1,4 +1,4 @@
-/* Homepage carousel: the portfolio remains usable before JavaScript loads. */
+/* Responsive project grid: three, two or one cards per carousel page. */
 (() => {
   'use strict';
   const root = document.querySelector('[data-home-showcase]');
@@ -6,16 +6,19 @@
   const slides = [...root.querySelectorAll('[data-showcase-slide]')];
   const viewport = root.querySelector('[data-showcase-viewport]');
   const controls = root.querySelector('[data-showcase-controls]');
-  const title = root.querySelector('[data-showcase-title]');
-  const scope = root.querySelector('[data-showcase-scope]');
   const counter = root.querySelector('[data-showcase-counter]');
   const toggle = root.querySelector('[data-showcase-toggle]');
   const progress = root.querySelector('[data-showcase-progress]');
   const status = root.querySelector('[data-showcase-status]');
-  if (!slides.length || !viewport || !controls || !title || !scope || !counter || !toggle) return;
+  if (!slides.length || !viewport || !controls || !counter || !toggle) return;
   const duration = 5500;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const hoverQuery = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+  const mobileQuery = window.matchMedia?.('(max-width: 560px)');
+  const tabletQuery = window.matchMedia?.('(max-width: 900px)');
+  const pageSize = () => (mobileQuery ? mobileQuery.matches : window.innerWidth <= 560) ? 1 : (tabletQuery ? tabletQuery.matches : window.innerWidth <= 900) ? 2 : 3;
+  let perPage = pageSize();
+  const pageCount = () => Math.ceil(slides.length / perPage);
   let current = 0;
   let userPaused = Boolean(reduced?.matches);
   let hovered = false;
@@ -29,7 +32,7 @@
   let pointer = null;
   let suppressClickUntil = 0;
   function canPlay() {
-    return slides.length > 1 && !userPaused && !hovered && !focused && visible && !document.hidden;
+    return pageCount() > 1 && !userPaused && !hovered && !focused && visible && !document.hidden;
   }
   function paintProgress() {
     if (!progress) return;
@@ -69,32 +72,54 @@
   }
   function show(index, announce = true) {
     stopClock();
-    current = (index + slides.length) % slides.length;
+    const pages = pageCount();
+    const focusedCard = document.activeElement?.closest?.('[data-showcase-slide]');
+    const focusedIndex = slides.indexOf(focusedCard);
+    const focusedOffset = Math.max(0, focusedIndex - current * perPage);
+    current = (index + pages) % pages;
+    const start = current * perPage;
+    const end = Math.min(start + perPage, slides.length);
+    const nextStart = ((current + 1) % pages) * perPage;
+    const nextEnd = Math.min(nextStart + perPage, slides.length);
     slides.forEach((slide, slideIndex) => {
-      const active = slideIndex === current;
+      const active = slideIndex >= start && slideIndex < end;
+      const next = slideIndex >= nextStart && slideIndex < nextEnd;
       slide.hidden = !active;
       slide.setAttribute('aria-hidden', String(!active));
       slide.setAttribute('aria-label', (slideIndex + 1) + ' / ' + slides.length + ', ' + slide.dataset.title);
+      // Only the current and next groups are requested ahead of navigation.
+      const picture = slide.querySelector('img');
+      if (picture) {
+        picture.setAttribute('fetchpriority', slideIndex === start ? 'high' : active ? 'auto' : 'low');
+        picture.setAttribute('loading', active || next ? 'eager' : 'lazy');
+      }
     });
-    const slide = slides[current];
-    title.textContent = slide.dataset.title || '';
-    title.href = slide.querySelector('a').href;
-    scope.textContent = slide.dataset.scope || '';
-    counter.textContent = (current + 1) + ' / ' + slides.length;
-    root.dataset.current = slide.dataset.project;
-    // Warm only the next frame; previously viewed images stay in the browser cache.
-    const next = (current + 1) % slides.length;
-    slides.forEach((item, itemIndex) => {
-      const picture = item.querySelector('img');
-      if (!picture) return;
-      picture.setAttribute('loading', itemIndex === current || itemIndex === next ? 'eager' : 'lazy');
-      picture.setAttribute('fetchpriority', itemIndex === current ? 'high' : 'low');
-    });
+    counter.textContent = (current + 1) + ' / ' + pages;
+    counter.setAttribute('aria-label', '대표작 ' + (current + 1) + ' / ' + pages + ' 페이지');
+    root.dataset.current = slides[start].dataset.project;
+    root.dataset.page = String(current + 1);
+    root.dataset.pageSize = String(perPage);
+    controls.hidden = pages < 2;
+    if (announce && focusedIndex >= 0 && slides[focusedIndex].hidden) {
+      slides[Math.min(start + focusedOffset, end - 1)].querySelector('a')?.focus({ preventScroll: true });
+    }
     elapsed = 0;
     paintProgress();
-    if (announce && status) status.textContent = slide.dataset.title + ', ' + (current + 1) + ' / ' + slides.length;
+    if (announce && status) status.textContent = slides.slice(start, end).map(slide => slide.dataset.title).join(', ') + ', ' + (current + 1) + ' / ' + pages + ' 페이지';
     syncClock();
   }
+  function reflow() {
+    const nextSize = pageSize();
+    if (nextSize === perPage) return;
+    const focusedCard = document.activeElement?.closest?.('[data-showcase-slide]');
+    const focusedIndex = slides.indexOf(focusedCard);
+    const firstVisible = focusedIndex >= 0 ? focusedIndex : current * perPage;
+    perPage = nextSize;
+    show(Math.floor(firstVisible / perPage), false);
+  }
+  mobileQuery?.addEventListener?.('change', reflow);
+  tabletQuery?.addEventListener?.('change', reflow);
+  window.addEventListener('resize', reflow, { passive: true });
   slides.forEach(slide => {
     const picture = slide.querySelector('img');
     const fallback = slide.querySelector('[data-showcase-fallback]');
@@ -129,7 +154,7 @@
     if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
     if (event.key === 'Home') { event.preventDefault(); show(0); }
-    if (event.key === 'End') { event.preventDefault(); show(slides.length - 1); }
+    if (event.key === 'End') { event.preventDefault(); show(pageCount() - 1); }
   });
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
@@ -162,7 +187,6 @@
   }
   window.addEventListener('pagehide', stopClock);
   window.addEventListener('pageshow', syncClock);
-  controls.hidden = slides.length < 2;
   root.dataset.enhanced = 'true';
   syncToggle();
   show(0, false);
