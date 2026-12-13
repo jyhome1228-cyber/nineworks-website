@@ -47,3 +47,33 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:fo
 [data-gallery-hover] .nw-image .nw-image-alternate{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none;transform:none;transition:opacity .42s cubic-bezier(.22,.61,.36,1)}
 [data-gallery-hover] .nw-image.is-alternate .nw-image-alternate{opacity:1}
 @media(prefers-reduced-motion:reduce){[data-gallery-hover] .nw-image .nw-image-alternate{transition:none!important;opacity:0!important}}
+
+/* R03 — About editorial system. Keep homepage and detail page on the same grid. */
+.nw-about-editorial{padding:86px 0 92px}
+.nw-about-editorial .nw-about{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(36px,6vw,100px);align-items:start}
+.nw-about-lead{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.nw-about-lead h2{font-size:26px}
+.nw-about-mark{width:min(100%,440px);height:auto;display:block;margin:0 auto 0 0;color:#161616}
+.nw-about-editorial .nw-about-copy h3{font-size:clamp(25px,2.6vw,36px);line-height:1.22;letter-spacing:-.04em;margin:0 0 19px}
+.nw-about-editorial .nw-about-copy p{font-size:15px;line-height:1.85;margin:0 0 14px;color:#171717;max-width:650px}
+.nw-about-principles{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.nw-about-principles li{display:grid;grid-template-columns:minmax(116px,.7fr) minmax(0,1.3fr);gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.nw-about-principles strong{font-weight:550;font-size:14px}
+.nw-about-principles span{font-size:13px;line-height:1.65}
+.nw-about-editorial .nw-about-copy .nw-link{margin-top:22px}
+.nw-about-page .nw-page-intro{padding:72px 0 58px}
+.nw-about-page .nw-page-intro h1{font-size:clamp(27px,3vw,39px);font-weight:550;line-height:1.3;letter-spacing:-.04em;margin:0 0 12px}
+.nw-about-page .nw-page-intro h2{font-size:20px;font-weight:500;margin:0 0 20px}
+.nw-about-page .nw-page-intro p{max-width:760px;font-size:16px;line-height:1.9;margin:0}
+.nw-about-page .nw-editorial-layout{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(36px,6vw,95px)}
+.nw-about-page .nw-editorial-layout h2{font-size:26px}
+.nw-about-page .nw-editorial-layout .nw-about-principles{margin:0}
+.nw-about-page .nw-editorial-layout .nw-about-principles li{padding:20px 0}
+.nw-about-page .nw-editorial-layout .nw-about-principles strong{font-size:16px}
+.nw-about-page .nw-editorial-layout .nw-about-principles span{font-size:14px}
+.nw-about-page .nw-method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.nw-about-page .nw-method article{border-top:1px solid var(--line);padding:18px 0 0}
+.nw-about-page .nw-method h3{font-size:17px;font-weight:550;margin:0 0 8px}
+.nw-about-page .nw-method p{font-size:14px;line-height:1.75;margin:0}
+@media(max-width:760px){.nw-about-editorial{padding:48px 0 52px}.nw-about-editorial .nw-about,.nw-about-page .nw-editorial-layout{grid-template-columns:minmax(0,1fr);gap:24px}.nw-about-lead{gap:17px}.nw-about-lead h2,.nw-about-page .nw-editorial-layout h2{font-size:22px}.nw-about-mark{max-width:300px;margin:0 auto}.nw-about-editorial .nw-about-copy h3{font-size:27px}.nw-about-editorial .nw-about-copy p{font-size:14px}.nw-about-principles li{gap:12px;grid-template-columns:minmax(100px,.7fr) minmax(0,1.3fr)}.nw-about-page .nw-page-intro{padding:44px 0 40px}.nw-about-page .nw-page-intro h2{font-size:17px}.nw-about-page .nw-page-intro p{font-size:14px}.nw-about-page .nw-method{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.nw-about-page .nw-editorial-layout .nw-about-principles strong{font-size:14px}.nw-about-page .nw-editorial-layout .nw-about-principles span{font-size:13px}}
+@media(max-width:360px){.nw-about-principles li{grid-template-columns:1fr;gap:5px}.nw-about-page .nw-method{grid-template-columns:1fr}}
