@@ -1,10 +1,11 @@
 (() => {
   'use strict';
 
-  if (window.NW_PORTFOLIO_HUB?.version === '1.0.0') return;
+  if (window.NW_PORTFOLIO_HUB?.version === '1.1.0') return;
 
   const scriptUrl = document.currentScript?.src || new URL('./portfolio-data-hub.js', document.baseURI).href;
-  const legacyBase = new URL('../../../assets/js/', scriptUrl);
+  // The original data stays at the public assets path in both preview and live pages.
+  const legacyBase = new URL('/assets/js/', scriptUrl);
   const loadedScripts = new Map();
   const state = {
     status: 'loading',
@@ -64,6 +65,23 @@
   const ID_ALIASES = {
     '1616': '1616-brunch-coffee',
     coco: 'cocos-matcha'
+  };
+
+  const DEDICATED_CASE_IDS = new Set([
+    'relim-branding', 'west-bromwich-albion', 'aesost-branding',
+    'coventry-city-fc', 'laff', 'taepyung-branding', 'tythonic-industries',
+    'lorve', 'system-taepyung'
+  ]);
+
+  const SYSTEM_CASE_SOURCES = {
+    'system-relim': {
+      id: 'relim',
+      labels: ['FAQ & Customer Knowledge', 'Community & Admin', 'Build, Reservation & SEO']
+    },
+    'system-fineb': {
+      id: 'fineb',
+      labels: ['Quote System', 'Production Logic', 'Sample System', 'Admin & Operation', 'Build & Delivery']
+    }
   };
 
   const PROJECT_ALIASES = {
@@ -209,14 +227,33 @@
       script.src = new URL(path, legacyBase).href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
-      script.onload = () => {
+      let settled = false;
+      const finish = (error) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeout);
+        script.onload = script.onerror = null;
+        if (error) {
+          if (!state.errors.includes(path)) state.errors.push(path);
+          loadedScripts.delete(path);
+          script.remove();
+          reject(new Error('Unable to load ' + path));
+          return;
+        }
         state.loaded.push(path);
+        state.errors = state.errors.filter((item) => item !== path);
+        if (/^portfolio-list-[1-5]\.js$/.test(path)) {
+          (window.NW_PORTFOLIO || []).forEach((project) => {
+            if (project?.id && !projectSourceFiles.has(project.id)) {
+              projectSourceFiles.set(project.id, 'assets/js/' + path);
+            }
+          });
+        }
         resolve();
       };
-      script.onerror = () => {
-        state.errors.push(path);
-        reject(new Error('Unable to load ' + path));
-      };
+      const timeout = setTimeout(() => finish(new Error('Script timeout')), 20000);
+      script.onload = () => finish();
+      script.onerror = () => finish(new Error('Script load error'));
       document.head.appendChild(script);
     });
     loadedScripts.set(path, promise);
@@ -247,17 +284,24 @@
 
   const parseSearch = (value, options = {}) => {
     const cleaned = cleanQuery(value);
-    const normalized = normalize(cleaned);
-    const detected = CATEGORY_TERMS.filter((group) => group.terms.some((term) => normalized.includes(normalize(term))));
     let term = cleaned;
-    detected.forEach((group) => {
-      group.terms.slice().sort((a, b) => b.length - a.length).forEach((token) => {
-        term = term.replace(new RegExp(token, 'gi'), ' ');
-      });
+    const detected = new Set();
+    // Match longer phrases first and keep English category names on word boundaries:
+    // searching for a client such as "FIRST" must not become an IR-only search.
+    CATEGORY_TERMS.flatMap((group) => group.terms.map((token) => ({ key: group.key, token })))
+      .sort((a, b) => b.token.length - a.token.length)
+      .forEach(({ key, token }) => {
+      const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
+      const latin = /^[a-z\s]+$/i.test(token);
+      const pattern = new RegExp(latin ? '(^|[^a-z0-9])' + escaped + '(?=$|[^a-z0-9])' : escaped, 'gi');
+      if (!pattern.test(term)) return;
+      detected.add(key);
+      pattern.lastIndex = 0;
+      term = term.replace(pattern, latin ? '$1 ' : ' ');
     });
     const countMatch = String(value || '').match(/(\d+)\s*(?:개|건|종)/);
     const limit = Math.max(1, Number(options.limit) || (countMatch ? Number(countMatch[1]) : 100));
-    const categories = options.category ? [String(options.category).toLowerCase()] : detected.map((group) => group.key);
+    const categories = options.category ? [String(options.category).toLowerCase()] : [...detected];
     return { term: term.trim(), categories: [...new Set(categories)], limit };
   };
 
@@ -289,7 +333,7 @@
   };
 
   const resolveImageUrl = (value) => {
-    if (!value) return '';
+    if (typeof value !== 'string' || !value) return '';
     const archive = window.NW_IMAGE_ARCHIVE;
     if (value.startsWith('@B')) return (archive?.b || '') + value.slice(2);
     if (value.startsWith('@U')) return value.slice(2);
@@ -301,13 +345,18 @@
     const base = Array.isArray(window.NW_PORTFOLIO) ? window.NW_PORTFOLIO : [];
     const map = new Map();
     [...base, ...EXTRA_PROJECTS].forEach((source) => {
-      if (!source?.id) return;
+      if (!source?.id || source.id === 'nineworks-crm' || source.private || source.hidden || source.isPrivate) return;
       const id = canonicalId(source.id);
       const current = map.get(id);
+      const filters = new Set(source.filters || current?.filters || []);
+      // Some legacy list scripts removed Package from brand projects despite an
+      // explicit package scope. Restore that facet only in this derived index.
+      if (/\bpackag(?:e|ing)\b|패키지/.test(String(source.scope || '').toLowerCase())) filters.add('package');
       map.set(id, {
         ...(current || {}),
         ...source,
         id,
+        filters: [...filters],
         canonicalId: id,
         sourcePath: source.sourcePath || current?.sourcePath || projectSourceFiles.get(id) || 'NW_PORTFOLIO',
         detailSource: source.detailSource || current?.detailSource || DETAIL_FILES[id] || source.detailUrl || (window.NW_IMAGE_ARCHIVE?.w?.[id] ? 'NW_IMAGE_ARCHIVE + NW_SUMMARY_ARCHIVE' : null),
@@ -429,8 +478,32 @@
 
   const loadCase = (id) => {
     const key = canonicalId(id);
+    if (key === 'nineworks-crm') return Promise.resolve(null);
     const current = window.NW_WORKS?.[key];
     if (current) return Promise.resolve(current);
+    if (DEDICATED_CASE_IDS.has(key)) {
+      return loadScript(new URL('./portfolio-dedicated-cases.js', scriptUrl).href)
+        .then(() => window.NW_WORKS?.[key] || null);
+    }
+    const systemSource = SYSTEM_CASE_SOURCES[key];
+    if (systemSource) {
+      return loadCase(systemSource.id).then((source) => {
+        if (!source) return null;
+        const project = projectRecords.find((item) => item.id === key) || {};
+        const sections = (source.sections || []).filter((section) => systemSource.labels.includes(section.label));
+        window.NW_WORKS = window.NW_WORKS || {};
+        window.NW_WORKS[key] = {
+          ...source,
+          ...project,
+          id: key,
+          relatedProjectId: systemSource.id,
+          thumbnail: '',
+          category: '업무 시스템',
+          sections
+        };
+        return window.NW_WORKS[key];
+      });
+    }
     const file = DETAIL_FILES[key];
     if (!file) return Promise.resolve(null);
 
@@ -440,7 +513,7 @@
       try {
         try { delete window.NW_WORK; } catch (_) { window.NW_WORK = undefined; }
         await loadScript(file);
-        const work = window.NW_WORK;
+        const work = window.NW_WORKS?.[key] || window.NW_WORK;
         if (!work) return null;
         window.NW_WORKS = window.NW_WORKS || {};
         window.NW_WORKS[key] = { ...work, id: key, legacyId: work.id !== key ? work.id : undefined };
@@ -463,7 +536,7 @@
   };
 
   const api = {
-    version: '1.0.0',
+    version: '1.1.0',
     state,
     ready: null,
     getStats,
@@ -481,23 +554,10 @@
   window.NW_PORTFOLIO_HUB = api;
 
   api.ready = (async () => {
-    for (const file of CORE_FILES) {
-      try {
-        if (/^portfolio-list-[1-5]\.js$/.test(file)) {
-          const before = new Set((window.NW_PORTFOLIO || []).map((project) => project?.id).filter(Boolean));
-          await loadScript(file);
-          (window.NW_PORTFOLIO || []).forEach((project) => {
-            if (project?.id && !before.has(project.id) && !projectSourceFiles.has(project.id)) {
-              projectSourceFiles.set(project.id, 'assets/js/' + file);
-            }
-          });
-        } else {
-          await loadScript(file);
-        }
-      } catch (_) {
-        // Continue loading so the QA page can report partial data and failed sources.
-      }
-    }
+    // Dynamic classic scripts with async=false execute in insertion order while
+    // their requests can download concurrently. List concatenation and taxonomy
+    // dependencies retain the original ordering without 24 serial round trips.
+    await Promise.allSettled(CORE_FILES.map(loadScript));
     buildProjectRecords();
     state.status = state.errors.length ? 'partial' : 'ready';
     state.completedAt = new Date().toISOString();

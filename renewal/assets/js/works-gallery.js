@@ -1,84 +1,483 @@
+/* Public portfolio UI. Source records remain unchanged. */
 (() => {
-'use strict';
-const root=document.querySelector('[data-works-root]');
-const hub=window.NW_PORTFOLIO_HUB;
-if(!root)return;
-if(!hub){root.textContent='자료 연결에 실패했습니다. 기존 포트폴리오를 이용해 주세요.';const a=document.createElement('a');a.href='/portfolio.html';a.textContent='기존 포트폴리오 보기';a.className='nw-link';root.append(a);return}
-const labels={all:'전체 작업',major:'주요 프로젝트',branding:'브랜딩',package:'패키지 디자인',detailpage:'상세페이지 디자인',website:'웹사이트',system:'프로그램 및 시스템',editorial:'편집디자인',instagram:'인스타그램 콘텐츠',ir:'IR·PPT',event:'이벤트 디자인',localbranding:'로컬 브랜딩'};
-const allowed=p=>p&&p.id&&p.id!=='nineworks-crm'&&!p.private&&!p.hidden&&!p.isPrivate;
-const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null&&value!=='')n.textContent=String(value);return n};
-function url(value){try{if(typeof value!=='string'||!value.trim())return '';const u=new URL(value,location.origin+'/');return /^https?:$/.test(u.protocol)?u.href:''}catch(_){return ''}}
-const imageUrl=p=>url(p.thumbnail||p.image||p.images?.[0]);
-const detailHref=p=>{const current=new URLSearchParams(location.search),params=new URLSearchParams({work:p.id});for(const k of ['filter','q'])if(current.get(k))params.set(k,current.get(k));return '/renewal/work.html?'+params.toString()};
-function backHref(){const current=new URLSearchParams(location.search),params=new URLSearchParams();for(const k of ['filter','q'])if(current.get(k))params.set(k,current.get(k));return '/renewal/works.html'+(params.size?'?'+params.toString():'')}
-const originalHref=p=>url(p.detailUrl)||('/portfolio-detail.html?work='+encodeURIComponent(p.id));
-function link(text,href,cls='nw-link'){const a=el('a',cls,text);a.href=href;return a}
-function img(src,alt,loading='lazy'){const n=el('img');n.alt=alt;n.loading=loading;n.decoding='async';n.src=src;return n}
-function collection(){
- const c=hub.getCollections();
- const projects=hub.getProjects().filter(allowed).map(p=>({...p,kind:'project'}));
- const archive=[...(c.visual||[]).filter(p=>!(p.filters||[]).includes('instagram')),...(c.detailPages||[]),...(c.localBranding||[]),...(c.instagram||[])].filter(allowed).map(p=>({...p,kind:'archive'}));
- return [...new Map([...projects,...archive].map(p=>[p.id,p])).values()];
-}
-function card(p,i){
- const article=el('article','nw-card'),a=link('',detailHref(p),'nw-work-card-link'),media=el('div','nw-image'),src=imageUrl(p);
- function fallback(){media.classList.add('is-text');const text=el('div','nw-work-text');text.append(el('strong','',p.title));if(p.systemCard&&p.features?.length)text.append(el('p','',p.features.join(' · ')));media.replaceChildren(text)}
- if(src){const im=img(src,p.title,i<4?'eager':'lazy');im.addEventListener('error',fallback,{once:true});media.append(im)}else fallback();
- const meta=el('div','nw-card-meta');meta.append(el('h3','',p.title),el('p','',p.subtitle||p.scope||''));a.append(media,meta);article.append(a);return article;
-}
-const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
-function renderIndex(items){
- const tabs=root.querySelector('[data-work-filters]'),input=root.querySelector('[data-work-search]'),grid=root.querySelector('[data-work-grid]'),count=root.querySelector('[data-work-count]'),more=root.querySelector('[data-work-more]');
- const params=new URLSearchParams(location.search);
- let category=Object.prototype.hasOwnProperty.call(labels,params.get('filter'))?params.get('filter'):'all',limit=24;
- input.value=params.get('q')||'';
- function matches(p){const f=p.filters||[];return category==='all'||(category==='major'?p.kind==='project'&&!p.systemCard:f.includes(category))}
- function updateUrl(){const u=new URL(location.href);u.searchParams.set('filter',category);input.value.trim()?u.searchParams.set('q',input.value.trim()):u.searchParams.delete('q');history.replaceState(null,'',u.href)}
- function render(){
-  const q=norm(input.value),queryMatches=new Set();
-  if(q){const results=hub.search(input.value,{limit:1000});for(const name of ['projects','visualArchive','detailPageArchive','localBrandingArchive','instagramArchive'])for(const p of results[name]||[])queryMatches.add(p.id)}
-  const filtered=items.filter(p=>matches(p)&&(!q||queryMatches.has(p.id)||norm([p.title,p.client,p.subtitle,p.scope,...(p.aliases||[])].join(' ')).includes(q)));
-  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
-  count.textContent=labels[category]+' · '+filtered.length+'건';
-  const frag=document.createDocumentFragment();filtered.slice(0,limit).forEach((p,i)=>frag.append(card(p,i)));
-  if(!filtered.length)frag.append(el('p','nw-work-empty','검색 조건에 해당하는 프로젝트가 없습니다.'));
-  grid.replaceChildren(frag);more.hidden=filtered.length<=limit;
- }
- Object.entries(labels).forEach(([key,label])=>{const b=el('button','nw-work-filter',label);b.type='button';b.dataset.filter=key;b.addEventListener('click',()=>{category=key;limit=24;updateUrl();render()});tabs.append(b)});
- let debounce;
- input.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(()=>{limit=24;updateUrl();render()},180)});
- more.addEventListener('click',()=>{limit+=24;render()});
- render();
-}
-function appendCopy(parent,value,cls=''){if(typeof value==='string'&&value.trim())parent.append(el('p',cls,value))}
-function appendImages(parent,values,title,seen,layout){
- const images=el('div','nw-work-media'+(layout?' '+layout:''));
- for(const v of Array.isArray(values)?values:[]){const src=url(typeof v==='string'?v:v?.src||v?.url);if(!src||seen.has(src))continue;seen.add(src);const figure=el('figure','nw-work-figure'),a=link('',src,'nw-work-image-open');a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',title+' 원본 이미지 보기 (새 창)');const im=img(src,title);im.addEventListener('error',()=>{figure.remove();if(!images.childElementCount){const chapter=images.parentElement;images.remove();if(chapter?.classList.contains('nw-work-chapter')&&chapter.children.length===1&&chapter.firstElementChild?.tagName==='H2')chapter.remove()}},{once:true});a.append(im);figure.append(a);images.append(figure)}
- if(images.childElementCount)parent.append(images);
-}
-async function renderDetail(items){
- const key=hub.canonicalId(new URLSearchParams(location.search).get('work')||'');
- const p=items.find(item=>item.id===key);
- if(!p){root.replaceChildren(el('h1','','프로젝트를 찾을 수 없습니다.'),link('전체 작업 보기',backHref()));return}
- let bundle=null;
- if(p.kind==='project'){try{bundle=await hub.getProjectBundle(p.id)}catch(_){bundle=hub.getProject(p.id)}}
- const work=bundle?.caseData||{},data={...p,...work},seen=new Set();
- document.title=data.title+' | NINEWORKS Works';
- const intro=el('section','nw-work-intro');intro.append(link('작업 목록으로 돌아가기',backHref()),el('h1','',data.title));appendCopy(intro,data.subtitle,'nw-work-subtitle');appendCopy(intro,data.scope,'nw-work-scope');appendCopy(intro,work.lead||bundle?.summaryData?.[0],'nw-work-lead');appendCopy(intro,work.summary||bundle?.summaryData?.[1],'nw-work-summary');
- if(p.systemCard&&p.features?.length){const ul=el('ul','nw-work-features');p.features.forEach(x=>ul.append(el('li','',x)));intro.append(ul)}
- const live=url(data.liveUrl);if(live){const a=link('사이트 살펴보기',live);a.target='_blank';a.rel='noopener';intro.append(a)}
- const content=el('div','nw-work-story');const hero=url(work.thumbnail||p.thumbnail||p.image||bundle?.imageGroup?.thumbnail);if(hero&&p.kind==='project'){const fig=el('figure','nw-work-hero');const im=img(hero,data.title,'eager');im.addEventListener('error',()=>fig.remove(),{once:true});fig.append(im);content.append(fig);seen.add(hero)}
- const sections=Array.isArray(work.sections)?work.sections:[];
- sections.forEach(s=>{const block=el('section','nw-work-chapter');if(s.title||s.label)block.append(el('h2','',s.title||s.label));appendCopy(block,s.subtitle);for(const paragraph of Array.isArray(s.paragraphs)?s.paragraphs:[])appendCopy(block,paragraph);appendImages(block,s.images,data.title,seen);if(block.childElementCount)content.append(block)});
- (bundle?.imageGroup?.sections||[]).forEach(s=>{const block=el('section','nw-work-chapter');appendImages(block,s.images,data.title,seen);if(block.childElementCount){if(s.title)block.prepend(el('h2','',s.title));content.append(block)}});
- if(p.kind==='archive')appendImages(content,p.images?.length?p.images:[p.image||p.thumbnail],p.title,seen,(p.filters||[]).includes('instagram')?'is-feed':(p.filters||[]).includes('detailpage')?'is-long':'');
- // Keep the original detailed case reachable: custom system diagrams and standalone case layouts are not flattened into the gallery.
- if(p.kind==='project')content.append(link('기존 프로젝트 상세 자료 보기',originalHref(p),'nw-link nw-work-original'));
- if(!seen.size&&!p.systemCard&&p.kind==='archive')content.append(el('p','nw-work-empty','등록된 이미지가 없습니다.'));
- const related=el('section','nw-work-related');related.append(el('h2','','Related Works'));const grid=el('div','nw-grid nw-work-grid');
- items.filter(x=>x.id!==p.id&&x.kind===p.kind&&(x.filters||[]).some(f=>(p.filters||[]).includes(f))).slice(0,4).forEach((x,i)=>grid.append(card(x,i)));
- if(grid.childElementCount)related.append(grid);else related.hidden=true;
- root.replaceChildren(intro,content,related);
-}
-hub.ready.then(()=>{const items=collection();const status=root.querySelector('[data-work-status]');if(status){status.hidden=hub.state.status==='ready';if(!status.hidden)status.textContent='일부 자료를 불러오지 못했습니다. 기존 포트폴리오에서 전체 자료를 확인할 수 있습니다.'}if(root.dataset.worksRoot==='detail')return renderDetail(items);renderIndex(items)}).catch(()=>{root.replaceChildren(el('p','nw-work-empty','자료를 불러오지 못했습니다.'),link('기존 포트폴리오 보기','/portfolio.html'))});
+  'use strict';
+  const root = document.querySelector('[data-works-root]');
+  if (!root) return;
+  const hub = window.NW_PORTFOLIO_HUB;
+  const INDEX_PATH = '/portfolio.html';
+  const DETAIL_PATH = '/portfolio-detail.html';
+  const PAGE_SIZE = 24;
+  const labels = {
+    all: '전체 작업', major: '주요 프로젝트', branding: '브랜딩',
+    package: '패키지 디자인', detailpage: '상세페이지 디자인',
+    website: '웹사이트', system: '프로그램 및 시스템', editorial: '편집디자인',
+    instagram: '인스타그램 콘텐츠', ir: 'IR·PPT', event: '이벤트 디자인', localbranding: '로컬 브랜딩'
+  };
+  const featuredIds = ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore', 'ouga', 'cocos-matcha', 'somsomlike', '1616-brunch-coffee', 'chapter', 'the-petrichor', 'laff', 'kekomi', 'steapin', 'taepyung-branding', 'healthd', 'tne-epc'];
+  const featured = new Map(featuredIds.map((id, index) => [id, index]));
+  const allowed = p => p && p.id && p.id !== 'nineworks-crm' && !p.private && !p.hidden && !p.isPrivate;
+  const list = value => Array.isArray(value) ? value : [];
+  const text = value => typeof value === 'string' ? value.trim() : '';
+  const norm = value => String(value || '').normalize('NFKC').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9가-힣]/g, '');
+  function el(tag, cls, value) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (value != null && value !== '') node.textContent = String(value);
+    return node;
+  }
+  function safeUrl(value) {
+    try {
+      if (!text(value)) return '';
+      const address = new URL(value, location.origin + '/');
+      return /^https?:$/.test(address.protocol) ? address.href : '';
+    } catch (_) { return ''; }
+  }
+  function link(label, href, cls = 'nw-link') {
+    const anchor = el('a', cls, label);
+    anchor.href = href;
+    return anchor;
+  }
+  function button(label, cls, handler) {
+    const node = el('button', cls, label);
+    node.type = 'button';
+    if (handler) node.addEventListener('click', handler);
+    return node;
+  }
+  function image(src, alt, loading = 'lazy') {
+    const node = el('img');
+    node.alt = alt;
+    node.loading = loading;
+    node.decoding = 'async';
+    if (src) node.src = src;
+    return node;
+  }
+  const imageUrl = p => safeUrl(p.thumbnail || p.image || list(p.images)[0]);
+  const visibleFilters = p => list(p.filters).filter(key => labels[key] && key !== 'all' && key !== 'major');
+  const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
+  function contextParams() {
+    const current = new URLSearchParams(location.search), result = new URLSearchParams();
+    ['filter', 'q', 'page'].forEach(key => { if (current.get(key)) result.set(key, current.get(key)); });
+    return result;
+  }
+  function detailHref(p) {
+    const params = contextParams();
+    params.set('work', p.id);
+    return DETAIL_PATH + '?' + params.toString();
+  }
+  function backHref(id) {
+    const params = contextParams();
+    return INDEX_PATH + (params.toString() ? '?' + params.toString() : '') + (id ? '#work-' + encodeURIComponent(id) : '');
+  }
+  function externalLink(label, href, cls = 'nw-link') {
+    const anchor = link(label, href, cls);
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    anchor.setAttribute('aria-label', label + ' (새 창)');
+    return anchor;
+  }
+  function failure(message) {
+    root.replaceChildren(el('p', 'nw-work-empty', message), button('다시 불러오기', 'nw-work-more', () => location.reload()));
+    root.setAttribute('aria-busy', 'false');
+  }
+  if (!hub) { failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+  function collection() {
+    const collections = hub.getCollections();
+    const projects = hub.getProjects().filter(allowed).map(p => ({ ...p, kind: 'project' }));
+    const archives = [
+      ...list(collections.visual).filter(p => !list(p.filters).includes('instagram')),
+      ...list(collections.detailPages), ...list(collections.localBranding), ...list(collections.instagram)
+    ].filter(allowed).map(p => ({ ...p, kind: 'archive' }));
+    return [...new Map([...projects, ...archives].map(p => [p.id, p])).values()];
+  }
+  function orderItems(items) {
+    return items.map((p, index) => ({ p, index })).sort((a, b) => {
+      const ar = featured.has(a.p.id) ? featured.get(a.p.id) : 1000;
+      const br = featured.has(b.p.id) ? featured.get(b.p.id) : 1000;
+      return ar - br || (a.p.kind === b.p.kind ? 0 : a.p.kind === 'project' ? -1 : 1) || a.index - b.index;
+    }).map(entry => entry.p);
+  }
+  function card(p, index) {
+    const article = el('article', 'nw-card nw-work-card');
+    article.id = 'work-' + p.id;
+    const anchor = link('', detailHref(p), 'nw-work-card-link');
+    anchor.dataset.workId = p.id;
+    anchor.addEventListener('click', () => { anchor.href = detailHref(p); });
+    const media = el('div', 'nw-image nw-work-thumbnail');
+    const filters = visibleFilters(p), src = imageUrl(p);
+    if (filters.includes('detailpage')) media.classList.add('is-detail-preview');
+    else if (p.kind === 'archive' || filters.includes('website')) media.classList.add('is-contained');
+    if (filters.includes('instagram')) media.classList.add('is-social-preview');
+    function fallback() {
+      media.classList.add('is-text');
+      const copy = el('div', 'nw-work-text');
+      copy.append(el('span', 'nw-work-text-category', categoryText(p)), el('strong', '', p.title));
+      if (p.systemCard && list(p.features).length) {
+        const features = el('ul');
+        p.features.slice(0, 3).forEach(value => features.append(el('li', '', value)));
+        copy.append(features);
+      } else if (p.subtitle) copy.append(el('p', '', p.subtitle));
+      media.replaceChildren(copy);
+    }
+    if (src) {
+      const picture = image(src, p.title, index < 3 ? 'eager' : 'lazy');
+      picture.width = 800;
+      picture.height = 600;
+      picture.addEventListener('error', fallback, { once: true });
+      media.append(picture);
+    } else fallback();
+    const meta = el('div', 'nw-card-meta nw-work-card-meta');
+    meta.append(el('h3', '', p.title));
+    if (p.subtitle) meta.append(el('p', 'nw-work-card-description', p.subtitle));
+    if (categoryText(p)) meta.append(el('p', 'nw-work-card-category', categoryText(p)));
+    if (p.kind === 'archive' && list(p.images).length > 1) media.append(el('span', 'nw-work-image-count', p.images.length + '개 이미지'));
+    anchor.append(media, meta);
+    article.append(anchor);
+    return article;
+  }
+  function renderIndex(items) {
+    const tabs = root.querySelector('[data-work-filters]');
+    const input = root.querySelector('[data-work-search]');
+    const grid = root.querySelector('[data-work-grid]');
+    const count = root.querySelector('[data-work-count]');
+    const more = root.querySelector('[data-work-more]');
+    const reset = root.querySelector('[data-work-reset]');
+    const clear = root.querySelector('[data-work-clear]');
+    const shown = root.querySelector('[data-work-shown]');
+    let category = 'all', page = 1, filtered = [], debounce;
+    const records = orderItems(items);
+    const searchIndex = new Map(records.map(p => [p.id, norm([
+      p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
+      ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
+    ].filter(Boolean).join(' '))]));
+    function readState() {
+      const params = new URLSearchParams(location.search);
+      category = Object.prototype.hasOwnProperty.call(labels, params.get('filter')) ? params.get('filter') : 'all';
+      input.value = params.get('q') || '';
+      page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
+    }
+    function updateUrl(push = false) {
+      const address = new URL(location.href);
+      address.hash = '';
+      category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
+      input.value.trim() ? address.searchParams.set('q', input.value.trim()) : address.searchParams.delete('q');
+      page > 1 ? address.searchParams.set('page', String(page)) : address.searchParams.delete('page');
+      history[push ? 'pushState' : 'replaceState'](null, '', address.href);
+    }
+    function matchesCategory(p) {
+      return category === 'all' || (category === 'major' ? featured.has(p.id) : list(p.filters).includes(category));
+    }
+    function render(append = false, moveFocus = false) {
+      const previousCount = grid.children.length;
+      const query = input.value.trim(), wholeQuery = norm(query);
+      const words = query.split(/\s+/).map(norm).filter(Boolean);
+      filtered = records.filter(p => {
+        if (!matchesCategory(p)) return false;
+        if (!words.length) return true;
+        const haystack = searchIndex.get(p.id);
+        return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
+      });
+      const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      page = Math.min(page, maxPage);
+      const end = Math.min(page * PAGE_SIZE, filtered.length);
+      tabs.querySelectorAll('button').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === category)));
+      grid.dataset.category = category;
+      count.textContent = labels[category] + ' ' + filtered.length.toLocaleString('ko-KR') + '건' + (query ? ' · “' + query + '” 검색 결과' : '');
+      const fragment = document.createDocumentFragment();
+      const start = append ? previousCount : 0;
+      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index)));
+      if (!filtered.length) {
+        const empty = el('div', 'nw-work-empty');
+        empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
+        fragment.append(empty);
+      }
+      append ? grid.append(fragment) : grid.replaceChildren(fragment);
+      if (append) grid.querySelectorAll('[data-work-id]').forEach(anchor => { anchor.href = detailHref({ id: anchor.dataset.workId }); });
+      more.hidden = end >= filtered.length;
+      more.textContent = '프로젝트 더 보기';
+      if (shown) shown.textContent = filtered.length ? end + ' / ' + filtered.length + '개 작업' : '';
+      if (reset) reset.hidden = category === 'all' && !query;
+      if (clear) clear.hidden = !query;
+      root.setAttribute('aria-busy', 'false');
+      if (moveFocus && grid.children[previousCount]) grid.children[previousCount].querySelector('a')?.focus({ preventScroll: true });
+    }
+    function resetAll() {
+      clearTimeout(debounce);
+      category = 'all'; input.value = ''; page = 1;
+      updateUrl(); render(); input.focus({ preventScroll: true });
+    }
+    Object.entries(labels).forEach(([key, label]) => {
+      const tab = button(label, 'nw-work-filter', () => {
+        clearTimeout(debounce); category = key; page = 1; updateUrl(); render();
+      });
+      tab.dataset.filter = key;
+      tabs.append(tab);
+    });
+    input.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => { page = 1; updateUrl(); render(); }, 160);
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); clearTimeout(debounce); page = 1; updateUrl(); render(); }
+    });
+    clear?.addEventListener('click', () => { input.value = ''; page = 1; updateUrl(); render(); input.focus(); });
+    reset?.addEventListener('click', resetAll);
+    more.addEventListener('click', event => { page++; updateUrl(); render(true, event.detail === 0); });
+    window.addEventListener('popstate', () => { readState(); render(); restoreAnchor(); });
+    function restoreAnchor() {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+      if (!id.startsWith('work-')) return;
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+        target?.querySelector('a')?.focus({ preventScroll: true });
+      });
+    }
+    readState(); render(); restoreAnchor();
+  }
+  function appendCopy(parent, value, cls = '') {
+    if (!text(value)) return;
+    value.split(/\n\s*\n/).filter(text).forEach(paragraph => parent.append(el('p', cls, paragraph)));
+  }
+  function completeSummary(value) {
+    const copy = text(value);
+    if (!copy || /[.!?。][”’"']?$/.test(copy)) return copy;
+    const endings = [...copy.matchAll(/[.!?。](?:[”’"'])?(?=\s|$)/g)];
+    if (!endings.length) return copy.length < 100 ? copy : '';
+    const last = endings[endings.length - 1];
+    return copy.slice(0, last.index + last[0].length);
+  }
+  function viewer() {
+    const entries = [];
+    const dialog = el('dialog', 'nw-work-viewer');
+    dialog.setAttribute('aria-label', '프로젝트 이미지 확대 보기');
+    const toolbar = el('div', 'nw-work-viewer-toolbar');
+    const counter = el('p', 'nw-work-viewer-counter');
+    const open = externalLink('원본 보기', '#', 'nw-work-viewer-original');
+    const close = button('닫기', 'nw-work-viewer-close', () => dialog.close());
+    toolbar.append(counter, open, close);
+    const stage = el('div', 'nw-work-viewer-stage');
+    const picture = image('', ''); picture.removeAttribute('src');
+    const error = el('p', 'nw-work-viewer-error', '이미지를 불러오지 못했습니다. 원본 보기를 이용해 주세요.'); error.hidden = true;
+    stage.append(picture, error);
+    let current = 0;
+    function show(index) {
+      current = (index + entries.length) % entries.length;
+      const entry = entries[current];
+      error.hidden = true; picture.hidden = false;
+      picture.src = entry.src; picture.alt = entry.alt;
+      counter.textContent = (current + 1) + ' / ' + entries.length;
+      open.href = entry.src;
+      previous.hidden = next.hidden = entries.length < 2;
+    }
+    const previous = button('이전 이미지', 'nw-work-viewer-prev', () => show(current - 1));
+    const next = button('다음 이미지', 'nw-work-viewer-next', () => show(current + 1));
+    const controls = el('div', 'nw-work-viewer-controls'); controls.append(previous, next);
+    dialog.append(toolbar, stage, controls);
+    picture.addEventListener('error', () => { error.hidden = false; picture.hidden = true; });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+    });
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('nw-image-viewer-open'));
+    document.body.append(dialog);
+    return {
+      add(anchor, src, alt) {
+        const index = entries.push({ src, alt }) - 1;
+        anchor.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+          event.preventDefault(); show(index); dialog.showModal();
+          document.documentElement.classList.add('nw-image-viewer-open');
+        });
+      }
+    };
+  }
+  function appendImages(parent, values, title, seen, lightbox, layout = '') {
+    const images = el('div', 'nw-work-media' + (layout ? ' ' + layout : ''));
+    list(values).forEach(value => {
+      const src = safeUrl(typeof value === 'string' ? value : value?.src || value?.url);
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      const figure = el('figure', 'nw-work-figure');
+      const anchor = externalLink('', src, 'nw-work-image-open');
+      const alt = text(value?.alt) || title + ' 프로젝트 이미지';
+      anchor.setAttribute('aria-label', title + ' 이미지 확대 보기');
+      const picture = image(src, alt);
+      picture.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
+      picture.addEventListener('error', () => {
+        figure.classList.add('has-image-error');
+        anchor.replaceChildren(el('span', '', '이미지를 불러오지 못했습니다.'), el('span', 'nw-work-image-retry', '원본 이미지 확인'));
+      }, { once: true });
+      anchor.append(picture); lightbox.add(anchor, src, alt); figure.append(anchor); images.append(figure);
+    });
+    if (images.childElementCount) parent.append(images);
+  }
+  function setMeta(attribute, name, value) {
+    let node = document.head.querySelector('meta[' + attribute + '="' + name + '"]');
+    if (!node) { node = el('meta'); node.setAttribute(attribute, name); document.head.append(node); }
+    node.setAttribute('content', value || '');
+  }
+  function projectFacts(p, data) {
+    const facts = el('dl', 'nw-work-facts');
+    const rows = [['클라이언트', data.client], ['수행 분야', categoryText(p)], ['수행 범위', data.scope], ['진행 연도', String(data.year || '')]];
+    if (data.role && norm(data.role) !== norm(data.scope)) rows.push(['담당 업무', data.role]);
+    rows.forEach(([label, value]) => {
+      if (!text(value)) return;
+      const row = el('div', 'nw-work-fact');
+      if (label === '수행 범위' || label === '담당 업무') row.classList.add('is-wide');
+      row.append(el('dt', '', label), el('dd', '', value)); facts.append(row);
+    });
+    return facts;
+  }
+  function developContent(develop) {
+    if (!develop || typeof develop !== 'object') return null;
+    const section = el('section', 'nw-work-implementation');
+    section.id = 'project-implementation';
+    section.append(el('h2', '', '구현 내용'));
+    const summary = el('div', 'nw-work-implementation-summary');
+    list(develop.stats).forEach(item => {
+      const article = el('article', 'nw-work-spec');
+      article.append(el('h3', '', item.value || item.label)); appendCopy(article, item.copy); summary.append(article);
+    });
+    if (summary.childElementCount) section.append(summary);
+    const groups = [
+      ['planning', '기획과 사용자 경험'], ['architecture', '서비스 구조'],
+      ['dataFlow', '업무와 데이터 흐름'], ['sitemap', '메뉴와 기능 구성'],
+      ['stack', '사용 기술']
+    ];
+    groups.forEach(([key, label]) => {
+      const entries = list(develop[key]);
+      if (!entries.length) return;
+      const details = el('details', 'nw-work-implementation-group');
+      details.append(el('summary', '', label));
+      const body = el('div', 'nw-work-implementation-body');
+      appendCopy(body, develop[key + 'Copy'], 'nw-work-implementation-intro');
+      const rows = el('div', 'nw-work-implementation-rows');
+      entries.forEach(item => {
+        const row = el('article', 'nw-work-implementation-row');
+        row.append(el('h3', '', item.title || item.label)); appendCopy(row, item.copy || item.value);
+        if (list(item.items).length) { const items = el('ul'); item.items.forEach(value => items.append(el('li', '', value))); row.append(items); }
+        rows.append(row);
+      });
+      body.append(rows); details.append(body); section.append(details);
+    });
+    return section.childElementCount > 1 ? section : null;
+  }
+  async function renderDetail(items) {
+    const key = hub.canonicalId(new URLSearchParams(location.search).get('work') || '');
+    const p = items.find(item => item.id === key);
+    if (!p) {
+      setMeta('name', 'robots', 'noindex,follow');
+      root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('전체 작업 보기', INDEX_PATH));
+      root.setAttribute('aria-busy', 'false'); return;
+    }
+    let bundle = null;
+    if (p.kind === 'project') {
+      try { bundle = await hub.getProjectBundle(p.id); } catch (_) { bundle = hub.getProject(p.id); }
+    }
+    const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set(), lightbox = viewer();
+    document.title = data.title + ' | NINEWORKS';
+    const description = text(work.lead) || text(p.subtitle) || categoryText(p);
+    const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', document.title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', canonical);
+    setMeta('property', 'og:image', safeUrl(data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png');
+    setMeta('property', 'og:type', 'article');
+    setMeta('name', 'twitter:title', document.title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', safeUrl(data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png');
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    const top = el('nav', 'nw-work-back', null); top.setAttribute('aria-label', '포트폴리오 이동');
+    top.append(link('작업 목록', backHref(p.id)), link('프로젝트 문의', '/contact.html'));
+    const intro = el('header', 'nw-work-intro');
+    intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
+    appendCopy(intro, data.subtitle, 'nw-work-subtitle');
+    if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
+    intro.append(projectFacts(p, data));
+    const live = safeUrl(data.liveUrl);
+    if (live) intro.append(externalLink('사이트 살펴보기', live));
+    const story = el('div', 'nw-work-story');
+    const overview = el('section', 'nw-work-overview'); overview.id = 'project-overview';
+    const lead = text(work.lead) || text(bundle?.summaryData?.[0]);
+    const summary = completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
+    if (lead || summary || list(p.features).length) {
+      overview.append(el('h2', '', '프로젝트 개요'));
+      appendCopy(overview, lead, 'nw-work-lead');
+      if (summary && norm(summary) !== norm(lead)) appendCopy(overview, summary, 'nw-work-summary');
+      if (list(p.features).length) {
+        const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
+      }
+    }
+    const hero = safeUrl(work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    if (hero && p.kind === 'project' && !p.systemCard) {
+      const heroBlock = el('div', 'nw-work-hero');
+      appendImages(heroBlock, [hero], data.title, seen, lightbox);
+      heroBlock.querySelector('img')?.setAttribute('loading', 'eager');
+      story.append(heroBlock);
+    }
+    if (overview.childElementCount) story.append(overview);
+    const sections = list(work.sections);
+    const projectSections = el('div', 'nw-work-project-sections'); projectSections.id = 'project-content';
+    sections.forEach(source => {
+      const block = el('section', 'nw-work-chapter');
+      const copy = el('div', 'nw-work-chapter-copy');
+      if (source.label && source.label !== source.title) copy.append(el('p', 'nw-work-chapter-label', source.label));
+      if (source.title || source.label) copy.append(el('h2', '', source.title || source.label));
+      appendCopy(copy, source.subtitle, 'nw-work-chapter-subtitle');
+      list(source.paragraphs).forEach(value => appendCopy(copy, value));
+      if (copy.childElementCount) block.append(copy);
+      appendImages(block, source.images, data.title, seen, lightbox);
+      if (block.childElementCount) projectSections.append(block);
+    });
+    // A case can describe a different scope from the old image archive (e.g. web / branding).
+    // Use archived image groups only when a case has no authored images.
+    const hasCaseImages = sections.some(source => list(source.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
+    if (!hasCaseImages && !p.systemCard) list(bundle?.imageGroup?.sections).forEach(source => {
+      const block = el('section', 'nw-work-chapter');
+      appendImages(block, source.images, data.title, seen, lightbox);
+      if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
+    });
+    if (p.kind === 'archive') {
+      const block = el('section', 'nw-work-chapter nw-work-archive');
+      const mode = list(p.filters).includes('instagram') ? 'is-feed' : list(p.filters).includes('detailpage') ? 'is-long' : 'is-archive';
+      block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
+      appendImages(block, list(p.images).length ? p.images : [p.image || p.thumbnail], p.title, seen, lightbox, mode);
+      projectSections.append(block);
+    }
+    if (projectSections.childElementCount) story.append(projectSections);
+    const implementation = developContent(work.develop);
+    if (implementation) story.append(implementation);
+    const navigation = el('nav', 'nw-work-outline'); navigation.setAttribute('aria-label', '프로젝트 내용');
+    if (overview.childElementCount) navigation.append(link('프로젝트 개요', '#project-overview', ''));
+    if (projectSections.childElementCount) navigation.append(link('디자인과 수행 내용', '#project-content', ''));
+    if (implementation) navigation.append(link('구현 내용', '#project-implementation', ''));
+    const related = el('section', 'nw-work-related'); related.id = 'related-works';
+    const relatedHead = el('div', 'nw-work-related-heading');
+    relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', INDEX_PATH)); related.append(relatedHead);
+    const matching = items.filter(item => item.id !== p.id).map((item, index) => ({ item, index, score:
+      (norm(item.client || item.title) === norm(p.client || p.title) ? 10 : 0) +
+      list(item.filters).filter(filter => visibleFilters(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
+    })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
+    const grid = el('div', 'nw-grid nw-work-grid'); matching.forEach(({ item }, index) => grid.append(card(item, index)));
+    if (grid.childElementCount) { related.append(grid); navigation.append(link('관련 작업', '#related-works', '')); } else related.hidden = true;
+    const end = el('section', 'nw-work-next-step');
+    end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', '/contact.html'), link('작업 목록으로 돌아가기', backHref(p.id)));
+    const nodes = [top, intro];
+    if (navigation.childElementCount > 1) nodes.push(navigation);
+    nodes.push(story, related, end);
+    root.replaceChildren(...nodes); root.setAttribute('aria-busy', 'false');
+  }
+  root.setAttribute('aria-busy', 'true');
+  hub.ready.then(() => {
+    const items = collection();
+    const status = root.querySelector('[data-work-status]');
+    if (status) {
+      status.hidden = hub.state.status === 'ready';
+      if (!status.hidden) status.textContent = '일부 프로젝트 자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+    }
+    return root.dataset.worksRoot === 'detail' ? renderDetail(items) : renderIndex(items);
+  }).catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
 })();

@@ -1,32 +1,29 @@
-# NINEWORKS Website
+# NINEWORKS official website
 
-나인웍스 디자인 스튜디오 공식 웹사이트입니다.
+Official website: https://9works.kr/ — static HTML, CSS and JavaScript served by GitHub Pages.
 
-## Tech
+## Public pages
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GitHub Pages
+- `index.html`: homepage and selected projects
+- `portfolio.html`: 337 public project and archive records, categories and search
+- `portfolio-detail.html?work=ID`: project stories, design images and implementation details
+- `about.html`, `services.html`, `lab.html`: company, services and research
+- `contact.html`: inquiry form using the existing Firestore inquiries collection
+- `performance.html`: existing company information and performance data
+- `recruit.html`: current recruitment and application form
 
-## Pages
+## Assets and content
 
-- `index.html` — Home
-- `about.html` — About
-- `project.html` — Selected projects
-- `project-lorve.html` — Project case study sample
-- `portfolio.html` — Visual archive
-- `magazine.html` — Magazine
-- `contact.html` — Contact
+The public UI uses `assets/css/white-gallery.css`, `site-shell.css`, `responsive-gallery.css`, `works-gallery.css` and `site-pages.css`. Navigation behavior is in `assets/js/site-shell.js`.
 
-## Local preview
+Original portfolio records remain in `assets/js/portfolio-list-*.js`, archive files and `assets/js/works/`. The read-only `portfolio-data-hub.js` indexes these files. `portfolio-dedicated-cases.js` contains content extracted from the existing dedicated HTML cases and loads only when needed. `works-gallery.js` renders the list and detail pages.
 
-```bash
-python3 -m http.server 8000
-```
+Historical case HTML is retained as source and routes visitors to the corresponding current detail. The `/renewal/` entry pages redirect to official pages and preserve query parameters. The old preview is no longer the public entry point.
 
-브라우저에서 `http://localhost:8000`으로 확인합니다.
+## Local checks
 
-## Content update
+Serve the repository with `python3 -m http.server 8000`. Source JavaScript can be checked with `node --check`. Do not send test inquiries to the production database; use a mocked Firebase module for form verification.
 
-현재 프로젝트 이미지는 레이아웃 확인을 위한 그래픽 플레이스홀더입니다. 실제 이미지 파일은 추후 `assets/images/`에 추가하고 각 페이지의 `.project-media` 영역을 교체합니다.
+## Publication
+
+Publish a reviewed commit to `main`; GitHub Pages serves the root with the existing `CNAME` (9works.kr). Check the actual Pages deployment and public pages after a push. Git history preserves the prelaunch website for rollback. Do not change Firebase rules, DNS or hosting providers to publish a UI change.
