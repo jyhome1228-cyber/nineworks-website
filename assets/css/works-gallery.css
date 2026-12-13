@@ -91,6 +91,9 @@
 .nw-work-chapter-copy p:last-child{margin-bottom:0}
 .nw-work-chapter-copy .nw-work-chapter-label{font-size:12px;font-weight:500;margin-bottom:10px;line-height:1.6}
 .nw-work-chapter-copy .nw-work-chapter-subtitle{font-size:16px;line-height:1.75}
+.nw-work-chapter-copy .nw-work-chapter-subheading{font-size:17px;font-weight:600;line-height:1.65;margin:28px 0 10px}
+.nw-work-chapter-copy .nw-work-chapter-points{padding-left:20px;margin:0 0 20px;font-size:15px;line-height:1.95}
+.nw-work-chapter-points li+li{margin-top:6px}
 .nw-work-media{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .nw-work-media.is-feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .nw-work-media.is-long{max-width:840px;width:100%;margin:0 auto;gap:0}

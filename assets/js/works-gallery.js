@@ -425,10 +425,24 @@
     sections.forEach(source => {
       const block = el('section', 'nw-work-chapter');
       const copy = el('div', 'nw-work-chapter-copy');
-      if (source.label && source.label !== source.title) copy.append(el('p', 'nw-work-chapter-label', source.label));
+      if (source.label && norm(source.label) !== norm(source.title)) copy.append(el('p', 'nw-work-chapter-label', source.label));
       if (source.title || source.label) copy.append(el('h2', '', source.title || source.label));
       appendCopy(copy, source.subtitle, 'nw-work-chapter-subtitle');
-      list(source.paragraphs).forEach(value => appendCopy(copy, value));
+      if (list(source.blocks).length) {
+        source.blocks.forEach(item => {
+          if (item.type === 'heading') {
+            if (text(item.text)) copy.append(el('h3', 'nw-work-chapter-subheading', item.text));
+          } else if (item.type === 'list') {
+            const points = el('ul', 'nw-work-chapter-points');
+            list(item.items).forEach(value => { if (text(value)) points.append(el('li', '', value)); });
+            if (points.childElementCount) copy.append(points);
+          } else {
+            appendCopy(copy, item.text);
+          }
+        });
+      } else {
+        list(source.paragraphs).forEach(value => appendCopy(copy, value));
+      }
       if (copy.childElementCount) block.append(copy);
       appendImages(block, source.images, data.title, seen, lightbox);
       if (block.childElementCount) projectSections.append(block);

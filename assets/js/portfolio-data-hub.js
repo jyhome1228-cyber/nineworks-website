@@ -482,7 +482,7 @@
     const current = window.NW_WORKS?.[key];
     if (current) return Promise.resolve(current);
     if (DEDICATED_CASE_IDS.has(key)) {
-      return loadScript(new URL('./portfolio-dedicated-cases.js', scriptUrl).href)
+      return loadScript(new URL('./portfolio-dedicated-cases.js?v=20261214.1', scriptUrl).href)
         .then(() => window.NW_WORKS?.[key] || null);
     }
     const systemSource = SYSTEM_CASE_SOURCES[key];
