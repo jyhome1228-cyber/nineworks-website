@@ -5,7 +5,7 @@ if(!header)return;
 const toggle=header.querySelector('.nw-menu'),nav=header.querySelector('.nw-nav');
 if(!toggle||!nav)return;
 const groups=Array.from(nav.querySelectorAll('details.nw-nav-group'));
-const desktop=matchMedia('(min-width: 761px)');
+const desktop=matchMedia('(min-width: 901px)');
 const hover=matchMedia('(hover: hover) and (pointer: fine)');
 function closeGroups(except=null){groups.forEach(g=>{if(g!==except)g.open=false})}
 function closeNav(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','메뉴 열기');closeGroups()}
