@@ -4,7 +4,7 @@
   if (window.NW_PORTFOLIO_HUB?.version === '1.0.0') return;
 
   const scriptUrl = document.currentScript?.src || new URL('./portfolio-data-hub.js', document.baseURI).href;
-  const legacyBase = new URL('../../assets/js/', scriptUrl);
+  const legacyBase = new URL('../../../assets/js/', scriptUrl);
   const loadedScripts = new Map();
   const state = {
     status: 'loading',
