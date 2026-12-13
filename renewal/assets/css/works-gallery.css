@@ -1,0 +1,48 @@
+/* R09 — Public works gallery and project detail. Original data is read-only. */
+.nw-works-page main,.nw-work-page main{padding:60px 0 80px}
+.nw-works-page h1,.nw-work-page h1{font-size:clamp(28px,3vw,39px);line-height:1.25;letter-spacing:-.04em;font-weight:550;margin:0 0 14px}
+.nw-works-intro>p{font-size:15px;line-height:1.7;margin:0 0 30px}
+.nw-works-tools{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.nw-work-filters{display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nw-work-filter{border:0;background:transparent;padding:14px 0;font-size:14px;line-height:1.5;cursor:pointer;white-space:nowrap}
+.nw-work-filter[aria-pressed=true]{box-shadow:inset 0 -1px #171717;font-weight:650}
+.nw-work-filter:hover{text-decoration:underline;text-underline-offset:4px}
+.nw-work-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.nw-work-search{display:flex;align-items:center;gap:12px;border-bottom:1px solid #777;padding:0 0 4px}
+.nw-work-search label{font-size:13px;white-space:nowrap}
+.nw-work-search input{border:0;font:inherit;font-size:14px;min-width:0;width:220px;padding:7px 0;background:#fff;color:#171717}
+.nw-work-count{font-size:13px;margin:0}
+.nw-work-grid{gap:34px 16px}
+.nw-work-grid .nw-card h3{font-size:17px}
+.nw-work-grid .nw-card p{font-size:13px;line-height:1.6}
+.nw-work-text{padding:10px;max-width:90%;text-align:left}
+.nw-work-text strong{font-size:22px;font-weight:550}
+.nw-work-text p{font-size:13px;margin:10px 0 0}
+.nw-work-grid .nw-work-card-link:hover .nw-card-meta h3{text-decoration:underline;text-underline-offset:4px}
+.nw-work-more{display:block;margin:35px auto 0;background:#fff;border:1px solid #171717;padding:12px 25px;min-height:44px;font-size:14px;cursor:pointer}
+.nw-work-more[hidden]{display:none}
+.nw-work-more:hover{background:#171717;color:#fff}
+.nw-work-empty,.nw-work-status{grid-column:1/-1;font-size:14px;margin:15px 0}
+.nw-work-intro{max-width:900px;margin-bottom:32px}
+.nw-work-intro>.nw-link:first-child{margin-bottom:22px}
+.nw-work-subtitle{font-size:17px;line-height:1.6;margin:0 0 8px}
+.nw-work-scope{font-size:13px;line-height:1.65;margin:0 0 20px}
+.nw-work-lead{font-size:18px;line-height:1.8;margin:20px 0 10px}
+.nw-work-summary{font-size:15px;line-height:1.85;margin:12px 0 20px;white-space:pre-line}
+.nw-work-features{padding:0;list-style:none;margin:18px 0;border-top:1px solid var(--line)}
+.nw-work-features li{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.nw-work-hero,.nw-work-figure{margin:0;min-width:0}
+.nw-work-hero img,.nw-work-figure img{display:block;width:100%;height:auto;object-fit:contain}
+.nw-work-story{display:flex;flex-direction:column;gap:42px}
+.nw-work-chapter{min-width:0}
+.nw-work-chapter h2{font-size:24px;font-weight:550;line-height:1.45;margin:0 0 12px;max-width:860px}
+.nw-work-chapter p{max-width:850px;line-height:1.85;margin:0 0 14px;font-size:15px;white-space:pre-line}
+.nw-work-media{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.nw-work-chapter .nw-work-media{margin-top:20px}
+.nw-work-media.is-feed{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nw-work-media.is-long{max-width:850px;width:100%;margin:0 auto}
+.nw-work-original{align-self:flex-start}
+.nw-work-related{border-top:1px solid var(--line);margin-top:65px;padding-top:30px}
+.nw-work-related h2{font-size:24px;font-weight:550;margin:0 0 22px}
+@media(max-width:760px){.nw-works-page main,.nw-work-page main{padding:36px 0 52px}.nw-works-intro>p{font-size:14px;margin-bottom:20px}.nw-work-filters{gap:0 18px}.nw-work-filter{padding:12px 0;font-size:13px;min-height:44px}.nw-work-toolbar{flex-wrap:wrap;gap:12px}.nw-work-search{max-width:100%}.nw-work-search input{width:min(180px,55vw)}.nw-work-grid{gap:25px 12px}.nw-work-grid .nw-card h3{font-size:16px}.nw-work-intro{margin-bottom:24px}.nw-work-subtitle{font-size:15px}.nw-work-lead{font-size:16px}.nw-work-summary,.nw-work-chapter p{font-size:14px}.nw-work-story{gap:28px}.nw-work-chapter h2,.nw-work-related h2{font-size:21px}.nw-work-media{gap:10px}.nw-work-media.is-feed{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-work-related{margin-top:40px;padding-top:24px}}
+@media(max-width:560px){.nw-work-grid{grid-template-columns:minmax(0,1fr);gap:26px 0}}
