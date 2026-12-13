@@ -143,3 +143,29 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:fo
 @media(max-width:1024px){.nw-services-index{column-gap:28px}.nw-service-more{font-size:11px}}
 @media(max-width:760px){.nw-services-heading{margin-bottom:20px;align-items:baseline;gap:12px}.nw-services-heading p{font-size:13px}.nw-services-index{grid-template-columns:minmax(0,1fr)}.nw-services-item{min-height:0;padding:17px 0;row-gap:4px}.nw-services-item h3{font-size:17px}.nw-services-item p{font-size:13px}.nw-services-page .nw-services-intro{padding:44px 0 34px}.nw-services-page .nw-services-intro .nw-services-lead{font-size:18px}.nw-services-page .nw-services-intro p{font-size:14px}.nw-services-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin-top:25px}.nw-service-detail-grid{grid-template-columns:minmax(0,1fr);gap:18px}.nw-service-detail h2{font-size:22px}.nw-service-description{font-size:14px}.nw-service-deliverables li{font-size:13px}.nw-service-scope{font-size:13px}}
 @media(max-width:360px){.nw-service-deliverables{grid-template-columns:minmax(0,1fr)}}
+
+/* R06 — LAB: monochrome system studies. Visuals are diagrams, not product screenshots. */
+.nw-lab-exhibition{background:#101010;color:#fff;padding:78px 0 84px}
+.nw-lab-heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:28px}
+.nw-lab-heading .nw-intro{margin:10px 0 0}
+.nw-lab-exhibition .nw-link{border-color:#aaa}
+.nw-lab-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.nw-lab-project{min-width:0}
+.nw-lab-visual{aspect-ratio:600/340;position:relative;background:#181818;overflow:hidden}
+.nw-lab-visual svg{width:100%;height:100%;display:block;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.nw-lab-project:hover .nw-lab-visual svg{transform:scale(1.025)}
+.nw-lab-visual-note{position:absolute;bottom:12px;right:14px;color:#ddd;font-size:11px}
+.nw-lab-project-copy{padding-top:19px}
+.nw-lab-project-copy h3{font-size:23px;font-weight:550;line-height:1.35;margin:0 0 8px;letter-spacing:-.03em}
+.nw-lab-project-copy p{font-size:14px;line-height:1.8;max-width:530px;margin:0 0 14px;color:#e7e7e7}
+.nw-lab-project-copy .nw-lab-subtitle{font-size:15px;font-weight:500;color:#fff;margin-bottom:8px}
+.nw-lab-status{font-size:13px;display:inline-block;padding-bottom:3px}
+.nw-lab-page .nw-lab-intro{padding:70px 0 60px}
+.nw-lab-page .nw-lab-intro h1{font-size:clamp(28px,3vw,39px);font-weight:550;line-height:1.35;margin:0 0 18px}
+.nw-lab-page .nw-lab-intro p{max-width:760px;margin:8px 0;font-size:15px;line-height:1.85}
+.nw-lab-page .nw-lab-intro .nw-lab-lead{font-size:21px;font-weight:500}
+.nw-lab-research-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.nw-lab-research-list article{border-top:1px solid var(--line);padding:18px 0 0}
+.nw-lab-research-list h3{font-size:18px;font-weight:550;margin:0 0 10px}
+.nw-lab-research-list p{font-size:14px;line-height:1.8;margin:0}
+@media(max-width:760px){.nw-lab-exhibition{padding:45px 0 50px}.nw-lab-heading{margin-bottom:20px;gap:12px}.nw-lab-heading .nw-intro{font-size:13px}.nw-lab-projects{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:20px}.nw-lab-project-copy{padding-top:14px}.nw-lab-project-copy h3{font-size:20px}.nw-lab-project-copy .nw-lab-subtitle{font-size:14px}.nw-lab-project-copy p{font-size:13px}.nw-lab-page .nw-lab-intro{padding:44px 0 40px}.nw-lab-page .nw-lab-intro .nw-lab-lead{font-size:17px}.nw-lab-page .nw-lab-intro p{font-size:14px}.nw-lab-research-list{grid-template-columns:minmax(0,1fr);gap:20px}}
