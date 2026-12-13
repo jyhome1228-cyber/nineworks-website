@@ -1,0 +1,78 @@
+/* R08 — Device layout refinement, shared by the four white-gallery pages. */
+.nw-wrap{min-width:0}
+.nw-hero h1,.nw-about-copy h3,.nw-section h2,.nw-services-page h1,.nw-lab-page h1{text-wrap:balance}
+.nw-card-meta,.nw-about-copy,.nw-business-panel-copy,.nw-services-item,.nw-service-detail-grid>div,.nw-lab-project-copy,.nw-footer-main>div{min-width:0;overflow-wrap:break-word}
+.nw-section-head,.nw-services-heading,.nw-lab-heading{flex-wrap:wrap}
+.nw-footer-contact a{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1024px){
+ .nw-wrap{width:calc(100% - 64px)}
+ .nw-section{padding:60px 0}
+ .nw-section.projects{padding-top:0}
+ .nw-hero{padding:12px 0 52px}
+ .gallery-stage{height:clamp(315px,43vw,450px)}
+ .nw-hero-copy{padding-top:24px}
+ .nw-about-editorial .nw-about{column-gap:36px}
+ .nw-about-editorial .nw-about-copy h3{font-size:29px}
+ .nw-about-principles li{gap:12px;grid-template-columns:minmax(100px,.65fr) minmax(0,1.35fr)}
+ .nw-about-mark{max-width:350px}
+ .nw-business-explorer.is-enhanced{column-gap:34px}
+ .nw-business-tab strong{font-size:18px}
+ .nw-business-tab span{font-size:13px}
+ .nw-business-panel p{font-size:14px}
+ .nw-services-index{column-gap:24px}
+ .nw-services-item h3{font-size:18px}
+ .nw-services-item p{font-size:13px}
+ .nw-service-detail-grid{gap:36px}
+ .nw-service-deliverables{column-gap:16px}
+ .nw-lab-projects{gap:16px}
+ .nw-lab-project-copy h3{font-size:21px}
+ .nw-lab-project-copy p{font-size:13px}
+}
+@media(max-width:760px){
+ .nw-wrap{width:calc(100% - 40px)}
+ .nw-hero{padding:8px 0 48px}
+ .gallery-stage{height:clamp(240px,69vw,375px)}
+ .nw-hero-copy{padding:16px 0 0}
+ .nw-hero h1{font-size:clamp(21px,5.2vw,29px);line-height:1.25}
+ .nw-hero h2{font-size:16px;line-height:1.5;margin-top:10px}
+ .nw-hero p{max-width:360px;margin:10px auto 0;font-size:13px;line-height:1.7;text-wrap:pretty}
+ .nw-section{padding:48px 0}
+ .nw-section.projects{padding-top:0}
+ .nw-section-head{margin-bottom:16px}
+ .nw-grid{gap:26px 14px}
+ .nw-card-meta{padding-top:9px}
+ .nw-card h3{font-size:16px;line-height:1.4}
+ .nw-card p{font-size:13px;line-height:1.6;margin-top:3px}
+ .nw-about-editorial .nw-about{gap:26px}
+ .nw-about-mark{width:min(100%,300px);height:auto}
+ .nw-about-editorial .nw-about-copy h3{font-size:25px;margin-bottom:14px}
+ .nw-about-editorial .nw-about-copy p,.nw-service-description,.nw-business-panel p{line-height:1.8;text-wrap:pretty}
+ .nw-business-tab{min-height:54px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+ .nw-business-tab strong{font-size:16px}
+ .nw-business-tab span{font-size:13px;text-align:left}
+ .nw-business-explorer.is-enhanced{gap:20px}
+ .nw-business-explorer.is-enhanced .nw-business-study{max-height:195px}
+ .nw-services-heading,.nw-lab-heading{align-items:flex-start;gap:10px}
+ .nw-services-heading>div,.nw-lab-heading>div{min-width:0}
+ .nw-services-item{padding:18px 0;column-gap:10px}
+ .nw-service-more{font-size:12px}
+ .nw-services-directory a{min-height:44px;display:flex;align-items:center}
+ .nw-lab-exhibition{padding:48px 0}
+ .nw-lab-project-copy p{font-size:14px}
+ .nw-contact a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:560px){
+ .nw-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}
+ .nw-business-tab{align-items:flex-start;flex-direction:column;gap:3px}
+ .nw-business-tab[aria-selected="true"]{padding-left:10px}
+ .nw-service-deliverables{grid-template-columns:minmax(0,1fr)}
+ .nw-lab-projects{gap:30px}
+}
+@media(max-width:360px){
+ .nw-wrap{width:calc(100% - 32px)}
+ .nw-hero h1{font-size:20px}
+ .nw-hero h2{font-size:15px}
+ .nw-services-item{grid-template-columns:minmax(0,1fr)}
+ .nw-service-more{grid-row:3;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){.nw-lab-project:hover .nw-lab-visual svg{transform:none}}
