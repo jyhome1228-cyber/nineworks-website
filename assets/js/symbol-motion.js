@@ -1,55 +1,81 @@
-/* Build each symbol in place, once, with a safe static-image fallback. */
+/* NINEWORKS: independent, one-time symbol assembly with a static fallback. */
 (() => {
   'use strict';
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  if (reduced?.matches || typeof IntersectionObserver !== 'function' || typeof fetch !== 'function') return;
+  if (reduced?.matches || typeof IntersectionObserver !== 'function' ||
+      typeof fetch !== 'function' || typeof DOMParser !== 'function') return;
+
   const images = [...document.querySelectorAll('img.nw-field-symbol, img.pg-detail-symbol')];
   if (!images.length) return;
   const sourceCache = new Map();
+  const inflight = new Set();
+  const completed = new WeakSet();
+  let active = true;
+
+  const readSvg = url => {
+    if (!sourceCache.has(url)) {
+      sourceCache.set(url, fetch(url)
+        .then(response => {
+          if (!response.ok) throw Error('SVG unavailable');
+          return response.text();
+        })
+        .then(source => {
+          const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+          if (doc.documentElement.localName !== 'svg' || doc.querySelector('parsererror')) {
+            throw Error('Invalid SVG');
+          }
+          return doc.documentElement;
+        }));
+    }
+    return sourceCache.get(url);
+  };
+
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('nw-symbol-visible');
-      observer.unobserve(entry.target);
+      const image = entry.target;
+      observer.unobserve(image);
+      if (completed.has(image) || inflight.has(image)) continue;
+      inflight.add(image);
+      readSvg(image.src).then(source => {
+        if (!active || !image.isConnected) return;
+        const node = document.importNode(source, true);
+        node.setAttribute('class', image.className);
+        node.setAttribute('aria-hidden', 'true');
+        node.setAttribute('focusable', 'false');
+        node.removeAttribute('role');
+        node.removeAttribute('width');
+        node.removeAttribute('height');
+        const container = image.closest('.nw-field-card, .pg-detail-copy');
+        if (!container) return;
+        // Preserve the native opacity of each facet during and after the assembly.
+        node.querySelectorAll('g>path').forEach(path => {
+          path.style.setProperty('--nw-symbol-opacity', path.getAttribute('opacity') || '1');
+        });
+        container.classList.add('nw-symbol-assembling');
+        image.replaceWith(node);
+        // Two animation frames allow the initial composition pose to paint.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!active || !container.isConnected) {
+            container.classList.remove('nw-symbol-assembling');
+            return;
+          }
+          container.classList.add('nw-symbol-visible');
+        }));
+        completed.add(image);
+      }).catch(() => {
+        // Keep the untouched static SVG image when loading or parsing fails.
+      }).finally(() => inflight.delete(image));
     }
-  }, {threshold:.12, rootMargin:'0px 0px -24px 0px'});
-  function getSvg(url) {
-    if (!sourceCache.has(url)) sourceCache.set(url, fetch(url)
-      .then(response => { if (!response.ok) throw Error('Symbol unavailable'); return response.text(); })
-      .then(source => {
-        const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
-        const svg = doc.documentElement;
-        if (svg.localName !== 'svg' || doc.querySelector('parsererror')) throw Error('Invalid SVG');
-        return svg;
-      }));
-    return sourceCache.get(url);
-  }
-  let alive = true;
+  }, { threshold: 0.15, rootMargin: '0px 0px -18px 0px' });
+
+  images.forEach(image => observer.observe(image));
   reduced?.addEventListener?.('change', event => {
     if (!event.matches) return;
-    alive = false;
-    document.documentElement.classList.remove('nw-symbol-motion-ready');
+    active = false;
     observer.disconnect();
-  });
-  Promise.all(images.map(async image => {
-    try {
-      const source = await getSvg(image.src);
-      if (!alive || !image.isConnected) return;
-      const graphic = document.importNode(source, true);
-      graphic.setAttribute('class', image.className);
-      graphic.setAttribute('aria-hidden','true');
-      graphic.setAttribute('focusable','false');
-      graphic.removeAttribute('role');
-      graphic.removeAttribute('width');
-      graphic.removeAttribute('height');
-      image.replaceWith(graphic);
-      return graphic.closest('.nw-field-card, .pg-detail-copy');
-    } catch (_) { return null; } // Preserve original image when SVG fetch or parsing fails.
-  })).then(nodes => {
-    if (!alive) return;
-    const targets = [...new Set(nodes.filter(Boolean))];
-    if (!targets.length) return;
-    for (const node of targets) observer.observe(node);
-    document.documentElement.classList.add('nw-symbol-motion-ready');
+    document.querySelectorAll('.nw-symbol-assembling').forEach(container => {
+      container.classList.remove('nw-symbol-assembling', 'nw-symbol-visible');
+    });
   });
 })();
