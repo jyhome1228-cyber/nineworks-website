@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const text = value => typeof value === 'string' ? value.trim() : Array.isArray(value) ? value.filter(Boolean).join(' · ') : '';
+  // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
+  const isWebsiteWork = work => [work?.primaryCategory, ...(Array.isArray(work?.categories) ? work.categories : []), ...(Array.isArray(work?.filters) ? work.filters : [])].some(category => category === 'website' || category === 'develop');
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value || {}, key);
   const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '');
   const safeImage = value => {
@@ -67,7 +69,7 @@
       if (trusted) {
         try {
           base = api.getSnapshotWorks();
-          works = api.mergePublic(base, result.records).filter(work => work[flag] === true);
+          works = api.mergePublic(base, result.records).filter(work => work[flag] === true && !isWebsiteWork(work));
           const sourceOrder = new Map(works.map((work, index) => [work.id, index]));
           const number = value => Number.isFinite(Number(value)) && value !== '' && value != null ? Number(value) : 1000;
           works.sort((a, b) => number(a.sortOrder) - number(b.sortOrder)

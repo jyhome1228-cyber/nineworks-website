@@ -22,6 +22,8 @@
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   const featuredIds = catalog?.featuredIds || [];
   const featured = new Map(featuredIds.map((id, index) => [id, index]));
+  // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
+  const isWebsiteWork = work => [work?.primaryCategory, ...(Array.isArray(work?.categories) ? work.categories : []), ...(Array.isArray(work?.filters) ? work.filters : [])].some(category => category === 'website' || category === 'develop');
   const allowed = p => p && p.id && p.id !== 'nineworks-crm' && !p.private && !p.hidden && !p.isPrivate;
   const list = value => Array.isArray(value) ? value : [];
   const text = value => typeof value === 'string' ? value.trim() : '';
@@ -209,7 +211,7 @@
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], searchIndex = new Map();
     function indexRecords(next) {
-      records = orderItems(next);
+      records = orderItems(next.filter(p => !isWebsiteWork(p)));
       searchIndex = new Map(records.map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
         ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
@@ -683,7 +685,7 @@
     const related = el('section', 'nw-work-related'); related.id = 'related-works';
     const relatedHead = el('div', 'nw-work-related-heading');
     relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', INDEX_PATH)); related.append(relatedHead);
-    const matching = items.filter(item => item.id !== p.id).map((item, index) => ({ item, index, score:
+    const matching = items.filter(item => item.id !== p.id && !isWebsiteWork(item)).map((item, index) => ({ item, index, score:
       (norm(item.client || item.title) === norm(p.client || p.title) ? 10 : 0) +
       list(item.filters).filter(filter => visibleFilters(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
     })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
