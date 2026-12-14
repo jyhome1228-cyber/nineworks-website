@@ -37,8 +37,7 @@
   const originals = new Map(originalCards.map(card => [card.dataset.selectedProject, {
     template: card.cloneNode(true),
     title: card.querySelector('h2')?.textContent.trim() || '',
-    scope: card.querySelector('.nw-selected-scope dd')?.textContent.trim() || '',
-    lead: card.querySelector('.nw-selected-description')?.textContent.trim() || '',
+    scope: card.querySelector('.nw-selected-scope')?.textContent.trim() || '',
     thumbnail: card.querySelector('[data-selected-cover]')?.getAttribute('src') || '',
     imageAlt: card.querySelector('[data-selected-cover]')?.getAttribute('alt') || ''
   }]));
@@ -78,24 +77,21 @@
     const card = template ? template.cloneNode(true) : document.createElement('article');
     if (!template) {
       card.className = 'nw-selected-card';
-      card.innerHTML = '<a class="nw-selected-card-link"><div class="nw-selected-media"><img data-selected-cover decoding="async"><span class="nw-selected-fallback" hidden></span></div><div class="nw-selected-copy"><h2></h2><p class="nw-selected-description"></p><dl class="nw-selected-scope"><div><dt>수행 범위</dt><dd></dd></div></dl></div></a>';
+      card.innerHTML = '<a class="nw-selected-card-link"><div class="nw-selected-media"><img data-selected-cover decoding="async"><span class="nw-selected-fallback" hidden></span></div><div class="nw-selected-copy"><h2></h2><p class="nw-selected-scope"></p></div></a>';
     }
     card.id = 'work-' + view.id;
     card.dataset.selectedProject = view.id;
     const link = card.querySelector('.nw-selected-card-link');
     const title = card.querySelector('h2');
-    const description = card.querySelector('.nw-selected-description');
     const scope = card.querySelector('.nw-selected-scope');
     title.id = 'selected-title-' + view.id;
     title.textContent = view.title;
-    description.id = 'selected-copy-' + view.id;
-    description.textContent = view.lead;
-    description.hidden = !view.lead;
-    scope.querySelector('dd').textContent = view.scope;
+    scope.id = 'selected-scope-' + view.id;
+    scope.textContent = view.scope;
     scope.hidden = !view.scope;
     link.href = window.NW_FEATURED_SYNC.detailHref(view.id, 'selected');
     link.setAttribute('aria-labelledby', title.id);
-    if (view.lead) link.setAttribute('aria-describedby', description.id);
+    if (view.scope) link.setAttribute('aria-describedby', scope.id);
     else link.removeAttribute('aria-describedby');
     const media = card.querySelector('.nw-selected-media');
     media.classList.remove('is-unavailable');

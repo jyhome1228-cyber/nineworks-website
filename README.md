@@ -8,7 +8,7 @@ Official website: https://9works.kr/ — static HTML, CSS and JavaScript served 
 - `about.html`: company, capabilities and working process
 - `projects.html`: nine text-only work fields in a three-column, three-row desktop grid; two columns on tablet and one on mobile
 - `branding-projects.html`, `company-build-projects.html`, `service-creation-projects.html`, `package-projects.html`, `website-projects.html`, `system-projects.html`, `editorial-projects.html`, `content-projects.html`, `exhibition-projects.html`: independent guides with scope, deliverables and field-specific inquiry links. The older `ongoing-projects.html` guide stays available for existing links.
-- `selected-works.html`: Major Portfolio, ten curated project stories in a three-column desktop grid
+- `selected-works.html`: Major Portfolio, ten curated projects in a three-column image gallery with concise title and field captions; full stories live on the detail pages
 - `portfolio.html`: Sub Portfolio, individual works gallery, 337 public project and archive records with categories and search
 - `portfolio-detail.html?work=ID`: project stories, design images and implementation details
 - `lab.html`: BRAMER, NINEMARKETER and research areas
