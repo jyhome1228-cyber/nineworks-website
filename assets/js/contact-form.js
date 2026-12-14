@@ -37,10 +37,15 @@
 
   function applyProjectContext() {
     const presets = {
-      branding: { title: '브랜드 구축·리브랜딩', values: ['브랜딩'] },
+      branding: { title: '브랜딩', values: ['브랜딩'] },
+      company: { title: '컴퍼니 빌드', values: ['컴퍼니 빌드'] },
+      service: { title: '서비스 크리에이팅', values: ['서비스 크리에이팅'] },
       website: { title: '웹사이트·커머스', values: ['웹사이트 구축'] },
-      system: { title: '업무 시스템', values: ['프로그램 및 시스템'] },
-      package: { title: '패키지·제품 출시', values: ['패키지 디자인'] },
+      system: { title: '프로그램·시스템', values: ['프로그램 및 시스템'] },
+      package: { title: '패키지 디자인', values: ['패키지 디자인'] },
+      editorial: { title: '편집·IR 디자인', values: ['편집·IR 디자인'] },
+      content: { title: '콘텐츠 디자인', values: ['콘텐츠 디자인'] },
+      exhibition: { title: '엑시비션 디자인', values: ['엑시비션 디자인'] },
       operation: { title: '브랜드·디지털 지속 운영', values: ['운영 및 유지관리'] },
       detailpage: { title: '상세페이지 디자인', values: ['상세페이지 디자인'] },
       visual: { title: '제품·브랜드 비주얼', values: ['제품 이미징'] }

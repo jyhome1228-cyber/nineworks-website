@@ -22,6 +22,8 @@
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   const featuredIds = catalog?.featuredIds || [];
   const featured = new Map(featuredIds.map((id, index) => [id, index]));
+  // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
+  const isWebsiteWork = work => [work?.primaryCategory, ...(Array.isArray(work?.categories) ? work.categories : []), ...(Array.isArray(work?.filters) ? work.filters : [])].some(category => category === 'website' || category === 'develop');
   const allowed = p => p && p.id && p.id !== 'nineworks-crm' && !p.private && !p.hidden && !p.isPrivate;
   const list = value => Array.isArray(value) ? value : [];
   const text = value => typeof value === 'string' ? value.trim() : '';
@@ -89,8 +91,8 @@
     const source = params.get('from');
     const guide = source === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, params.get('type')) ? projectGuides[params.get('type')] : null;
     if (guide) return guide.title + (full ? ' 안내로 돌아가기' : ' 안내');
-    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['주요 포트폴리오', '주요 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
-    return (names[source] || ['작업 목록', '작업 목록으로 돌아가기'])[full ? 1 : 0];
+    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['메이저 포트폴리오', '메이저 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
+    return (names[source] || ['서브 포트폴리오', '서브 포트폴리오로 돌아가기'])[full ? 1 : 0];
   }
   function contactHref(project) {
     const params = new URLSearchParams();
@@ -209,7 +211,7 @@
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], searchIndex = new Map();
     function indexRecords(next) {
-      records = orderItems(next);
+      records = orderItems(next.filter(p => !isWebsiteWork(p)));
       searchIndex = new Map(records.map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
         ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
@@ -479,7 +481,7 @@
     node.setAttribute('content', value || '');
   }
   function resetDetailMeta() {
-    document.title = 'Portfolio | NINEWORKS';
+    document.title = '포트폴리오 상세 | NINEWORKS';
     const description = '나인웍스의 프로젝트와 디자인 결과물을 살펴보세요.';
     const canonical = location.origin + DETAIL_PATH;
     const preview = location.origin + '/assets/kakao-preview.png';
@@ -547,7 +549,7 @@
       let restoreFocus = root.contains(document.activeElement);
       restoreFocus = disposeViewer() || restoreFocus;
       resetDetailMeta();
-      root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('전체 작업 보기', INDEX_PATH));
+      root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('서브 포트폴리오 보기', INDEX_PATH));
       if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
       root.setAttribute('aria-busy', 'false'); return true;
     }
@@ -683,7 +685,7 @@
     const related = el('section', 'nw-work-related'); related.id = 'related-works';
     const relatedHead = el('div', 'nw-work-related-heading');
     relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', INDEX_PATH)); related.append(relatedHead);
-    const matching = items.filter(item => item.id !== p.id).map((item, index) => ({ item, index, score:
+    const matching = items.filter(item => item.id !== p.id && !isWebsiteWork(item)).map((item, index) => ({ item, index, score:
       (norm(item.client || item.title) === norm(p.client || p.title) ? 10 : 0) +
       list(item.filters).filter(filter => visibleFilters(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
     })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
