@@ -40,3 +40,35 @@
 - 예전 페이지 URL은 배포 후 404가 됩니다. 실제 검색 노출이 많은 주소는 추후 호스팅 가능한 리디렉션 정책을 별도 검토해야 합니다.
 - 파일 삭제만으로 외부 검색엔진의 캐시가 즉시 사라지지는 않습니다.
 - 검토용 브랜치에서 삭제한 것이므로 운영 `main` 배포 전에는 실제 사이트가 변하지 않습니다.
+
+
+## 2차 정리: 과거 홍보·서비스 소개 페이지 (2026-12-14)
+
+다음 22개 구형 공개 HTML은 현재 9개 업무 분야/Portfolio/News/Lab 구성을 우선하기 위해 검토용 브랜치에서 제거했습니다.
+
+- `/solutions.html`
+- `/oneplan-solution.html`
+- `/ai-model.html`
+- `/consulting-business.html`
+- `/consulting-designer.html`
+- `/signature-project.html`
+- `/project.html`
+- `/project-operation.html`
+- `/branding.html`
+- `/develop.html`
+- `/design-team.html`
+- `/design-academy.html`
+- `/membership.html`
+- `/global-references.html`
+- `/local-branding.html`
+- `/magazine.html`
+- `/package-production.html`
+- `/package-sample.html`
+- `/package-design.html`
+- `/with-us.html`
+- `/designer.html`
+- `/crm.html`
+
+원본은 삭제 직전 커밋 `66c8145b4fb223b7a6dd30a963f93bf962c59445`에서 복원할 수 있습니다. 새 9개 분야 안내, 고객사 제안·계약·견적 및 포트폴리오 콘텐츠 데이터는 보존했습니다.
+
+구형 리디렉션은 새 주소를 가리키도록 조정했습니다: `process.html` → 브랜딩 안내, `production.html` → 편집·IR 안내, `research.html` → Lab, `digital-build.html` → 웹사이트 안내, `services.html` → 9개 분야 프로젝트 안내. 검색엔진에서의 기존 URL 노출 해제는 배포 후 반영 시간이 필요합니다.
