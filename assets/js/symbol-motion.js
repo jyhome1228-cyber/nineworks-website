@@ -1,4 +1,4 @@
-/* NINEWORKS: independent, one-time symbol assembly with a static fallback. */
+/* NINEWORKS unified geometry: individual on-view assembly with static-image fallback. */
 (() => {
   'use strict';
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
