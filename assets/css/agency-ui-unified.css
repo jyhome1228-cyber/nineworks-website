@@ -1,0 +1,80 @@
+/* NINEWORKS — shared editorial UI for Home, About, Projects.
+   Keep all three pages aligned without changing content data or navigation. */
+:root{--nw-ui-text:#171717;--nw-ui-muted:#555;--nw-ui-line:#dedede;--nw-ui-rule:#171717}
+:is(.nw-home-page,.nw-company-page,.nw-projects-page) main{letter-spacing:-.03em;word-break:keep-all}
+:is(.nw-home-page,.nw-company-page,.nw-projects-page) main :is(h1,h2,h3){letter-spacing:-.03em;text-wrap:pretty}
+:is(.nw-home-page,.nw-company-page,.nw-projects-page) main a:focus-visible{outline:2px solid var(--nw-ui-text);outline-offset:4px}
+.nw-home-page .nw-hero-copy{padding-top:16px}
+.nw-home-page .nw-hero-copy h1{font-size:clamp(23px,2.3vw,29px);font-weight:550;line-height:1.42}
+.nw-home-page .nw-hero-copy h2{font-size:17px;font-weight:500;line-height:1.6;margin-top:7px}
+.nw-home-page .nw-hero-copy p{font-size:14px;line-height:1.85;max-width:720px;margin:12px auto 0}
+.nw-home-page :is(.nw-agency-head h2,.nw-home-practice-head h2,.nw-showcase-heading,.nw-home-inquiry h2){font-size:20px;line-height:1.5;font-weight:550;margin:0}
+.nw-home-page :is(.nw-agency-intro,.nw-home-practice){padding-top:36px;padding-bottom:42px}
+.nw-home-page .nw-agency-lead{max-width:730px;line-height:1.85;margin-top:12px;margin-bottom:24px}
+.nw-home-page .nw-agency-grid article{padding-top:20px;padding-bottom:18px}
+.nw-home-page .nw-agency-grid h3{font-size:15px}
+.nw-home-page .nw-agency-grid p{font-size:13px;line-height:1.8}
+.nw-home-page .nw-showcase{padding-top:10px;padding-bottom:42px}
+.nw-home-page .nw-showcase .nw-section-head{margin-bottom:20px}
+.nw-home-page .nw-home-practice>p{margin-top:12px;margin-bottom:24px;max-width:730px}
+.nw-home-page .nw-home-inquiry{padding-top:32px;padding-bottom:48px}
+.nw-company-page .nw-company-intro{padding-top:46px;padding-bottom:48px}
+.nw-company-page .nw-company-intro-grid{grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);align-items:center}
+.nw-company-page h1{font-size:26px;font-weight:550;line-height:1.5}
+.nw-company-page .nw-company-intro-copy .nw-company-lead{font-size:18px;line-height:1.7;margin-top:15px}
+.nw-company-page .nw-company-intro-copy p:not(.nw-company-lead){font-size:14px;line-height:1.9;max-width:730px;margin-top:14px}
+.nw-company-page .nw-company-identity{max-width:300px}
+.nw-company-page .nw-company-section{padding:40px 0}
+.nw-company-page .nw-company-section h2{font-size:20px;line-height:1.5;font-weight:550}
+.nw-company-page :is(.nw-company-copy p,.nw-company-section-head p,.nw-company-collaboration p,.nw-company-contact p){font-size:14px;line-height:1.85;color:var(--nw-ui-muted)}
+.nw-company-page .nw-company-section-head{margin-bottom:24px}
+.nw-company-page .nw-company-overview{gap:clamp(28px,5vw,72px)}
+.nw-company-page .nw-company-questions>div{padding:14px 0}
+.nw-company-page .nw-company-questions dd{font-size:14px;line-height:1.8}
+.nw-company-page .nw-company-collaboration{gap:24px}
+.nw-company-page .nw-company-collaboration h3{font-size:15px;line-height:1.6;margin-bottom:9px}
+.nw-company-page .nw-company-collaboration article{padding-top:16px}
+.nw-company-page .nw-company-contact{align-items:center}
+.nw-projects-page .pg-main{padding-top:44px;padding-bottom:62px}
+.nw-projects-page .pg-index-intro{max-width:780px;padding-bottom:32px}
+.nw-projects-page .pg-index-intro h1{font-size:26px;line-height:1.5;font-weight:550}
+.nw-projects-page .pg-index-intro .pg-lead{font-size:18px;line-height:1.65;margin-top:14px}
+.nw-projects-page .pg-index-intro .pg-description{font-size:14px;line-height:1.9;color:var(--nw-ui-muted);margin-top:12px}
+.nw-projects-page .nw-fields-grid{column-gap:26px}
+.nw-projects-page .nw-field-card>a{padding-top:22px;padding-bottom:26px}
+.nw-projects-page .nw-fields-grid .nw-field-title{font-size:17px;font-weight:550;line-height:1.5}
+.nw-projects-page .nw-fields-grid .nw-field-description{font-size:14px;line-height:1.8;margin-top:9px;color:#333}
+.nw-projects-page .nw-fields-grid .nw-field-scope{font-size:12px;line-height:1.75;margin-top:11px;color:#666}
+.nw-projects-page .pg-index-note{margin-top:34px;padding-top:30px;padding-bottom:25px}
+.nw-projects-page .pg-index-note h2{font-size:20px;font-weight:550}
+.nw-projects-page .pg-index-note p{font-size:14px;line-height:1.85}
+@media(max-width:900px){
+ .nw-company-page .nw-company-intro-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.5fr);gap:24px}
+ .nw-company-page .nw-company-identity{max-width:250px}
+ .nw-projects-page .nw-fields-grid{column-gap:22px}
+}
+@media(max-width:760px){
+ .nw-home-page .nw-hero-copy h1{font-size:24px}
+ .nw-home-page .nw-hero-copy h2{font-size:16px}
+ .nw-home-page .nw-hero-copy p{font-size:13px}
+ .nw-home-page :is(.nw-agency-head h2,.nw-home-practice-head h2,.nw-showcase-heading,.nw-home-inquiry h2){font-size:19px}
+ .nw-home-page :is(.nw-agency-intro,.nw-home-practice){padding-top:28px;padding-bottom:32px}
+ .nw-home-page .nw-showcase{padding-bottom:32px}
+ .nw-company-page .nw-company-intro-grid{grid-template-columns:1fr}
+ .nw-company-page .nw-company-intro{padding-top:32px;padding-bottom:34px}
+ .nw-company-page .nw-company-identity{width:min(250px,100%)}
+ .nw-company-page h1{font-size:23px}
+ .nw-company-page .nw-company-intro-copy .nw-company-lead{font-size:17px}
+ .nw-company-page .nw-company-section{padding:32px 0}
+ .nw-company-page .nw-company-section h2{font-size:19px}
+ .nw-projects-page .pg-main{padding-top:30px;padding-bottom:44px}
+ .nw-projects-page .pg-index-intro h1{font-size:23px}
+ .nw-projects-page .pg-index-intro .pg-lead{font-size:17px}
+ .nw-projects-page .pg-index-note{margin-top:24px}
+}
+@media(max-width:600px){
+ .nw-company-page .nw-company-identity{max-width:220px}
+ .nw-company-page .nw-company-collaboration{gap:18px}
+ .nw-projects-page .nw-field-card>a{padding-top:20px;padding-bottom:23px}
+ .nw-projects-page .nw-fields-grid .nw-field-title{font-size:17px}
+}
