@@ -565,8 +565,13 @@
     ['title', 'subtitle'].forEach(key => {
       if ((p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, key)) || text(p[key])) data[key] = p[key];
     });
+    const hasCMSField = key => p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, key);
+    const lead = hasCMSField('lead') ? text(p.cmsData.lead) : text(p.lead) || text(work.lead) || text(bundle?.summaryData?.[0]);
+    const summary = hasCMSField('summary') ? text(p.cmsData.summary) : text(p.summary) || completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
+    const concise = p.copyFormat === 'concise';
+    const showSectionCopy = !concise || hasCMSField('sections');
     document.title = data.title + ' | NINEWORKS';
-    const description = text(work.lead) || text(p.subtitle) || categoryText(p);
+    const description = (lead || text(p.subtitle) || categoryText(p)).replace(/\s+/g, ' ');
     const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
     const previewImage = imageUrl(data) || location.origin + '/assets/kakao-preview.png';
     setMeta('name', 'robots', 'index,follow');
@@ -590,14 +595,11 @@
     const live = safeUrl(data.liveUrl);
     if (live) intro.append(externalLink('사이트 살펴보기', live));
     const story = el('div', 'nw-work-story');
-    const overview = el('section', 'nw-work-overview'); overview.id = 'project-overview';
-    const lead = p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'lead') ? text(p.cmsData.lead) : text(work.lead) || text(bundle?.summaryData?.[0]);
-    const summary = p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'summary') ? text(p.cmsData.summary) : completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
-    if (lead || summary || list(p.features).length) {
+    const overview = el('section', 'nw-work-overview' + (concise ? ' is-concise' : '')); overview.id = 'project-overview';
+    if (lead || (!concise && list(p.features).length)) {
       overview.append(el('h2', '', '프로젝트 개요'));
       appendCopy(overview, lead, 'nw-work-lead');
-      if (summary && norm(summary) !== norm(lead)) appendCopy(overview, summary, 'nw-work-summary');
-      if (list(p.features).length) {
+      if (!concise && list(p.features).length) {
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
@@ -609,16 +611,23 @@
       story.append(heroBlock);
     }
     if (overview.childElementCount) story.append(overview);
-    const sections = list(work.sections);
+    const sections = hasCMSField('sections') ? list(p.cmsData.sections) : list(work.sections);
+    const legacyImageSections = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true ? list(work.sections) : [];
     const projectSections = el('div', 'nw-work-project-sections'); projectSections.id = 'project-content';
+    if (summary) {
+      const execution = el('section', 'nw-work-execution');
+      execution.append(el('h2', '', '디자인과 수행 내용'));
+      appendCopy(execution, summary, 'nw-work-summary');
+      projectSections.append(execution);
+    }
     sections.forEach(source => {
       if (!source || typeof source !== 'object') return;
       const block = el('section', 'nw-work-chapter');
       const copy = el('div', 'nw-work-chapter-copy');
-      if (source.label && norm(source.label) !== norm(source.title)) copy.append(el('p', 'nw-work-chapter-label', source.label));
-      if (source.title || source.label) copy.append(el('h2', '', source.title || source.label));
-      appendCopy(copy, source.subtitle, 'nw-work-chapter-subtitle');
-      if (list(source.blocks).length) {
+      if (showSectionCopy && source.label && norm(source.label) !== norm(source.title)) copy.append(el('p', 'nw-work-chapter-label', source.label));
+      if (showSectionCopy && (source.title || source.label)) copy.append(el('h2', '', source.title || source.label));
+      if (showSectionCopy) appendCopy(copy, source.subtitle, 'nw-work-chapter-subtitle');
+      if (showSectionCopy && list(source.blocks).length) {
         source.blocks.forEach(item => {
           if (!item || typeof item !== 'object') return;
           if (item.type === 'heading') {
@@ -631,30 +640,37 @@
             appendCopy(copy, item.text);
           }
         });
-      } else {
+      } else if (showSectionCopy) {
         list(source.paragraphs).forEach(value => appendCopy(copy, value));
       }
       if (copy.childElementCount) block.append(copy);
       appendImages(block, source.images, data.title, seen, lightbox);
       if (block.childElementCount) projectSections.append(block);
     });
+    // Explicit editor sections own their copy; preserved legacy sections supply images only.
+    legacyImageSections.forEach(source => {
+      const block = el('section', 'nw-work-chapter');
+      appendImages(block, source?.images, data.title, seen, lightbox);
+      if (block.childElementCount) projectSections.append(block);
+    });
     // A case can describe a different scope from the old image archive (e.g. web / branding).
     // Use archived image groups only when a case has no authored images.
-    const hasCaseImages = sections.some(source => list(source?.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
-    if (!hasCaseImages && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
+    const hasCaseImages = [...sections, ...legacyImageSections].some(source => list(source?.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
+    const preserveArchiveImages = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true && bundle?.hasAuthoredCaseImages === false;
+    if ((!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
       const block = el('section', 'nw-work-chapter');
       appendImages(block, source.images, data.title, seen, lightbox);
-      if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
+      if (block.childElementCount) { if (!concise && source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
     });
     if (p.kind === 'archive' || (p.cmsData && list(data.images).length)) {
       const block = el('section', 'nw-work-chapter nw-work-archive');
       const mode = list(p.filters).includes('instagram') ? 'is-feed' : list(p.filters).includes('detailpage') ? 'is-long' : 'is-archive';
-      block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
+      if (!summary) block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
       appendImages(block, list(data.images).length ? data.images : [data.image || data.thumbnail], data.title, seen, lightbox, mode);
       if (block.querySelector('.nw-work-media')) projectSections.append(block);
     }
     if (projectSections.childElementCount) story.append(projectSections);
-    const implementation = developContent(work.develop);
+    const implementation = concise ? null : developContent(work.develop);
     if (implementation) story.append(implementation);
     const navigation = el('nav', 'nw-work-outline'); navigation.setAttribute('aria-label', '프로젝트 내용');
     if (overview.childElementCount) navigation.append(link('프로젝트 개요', '#project-overview', ''));

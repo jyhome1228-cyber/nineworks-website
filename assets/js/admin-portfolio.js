@@ -154,7 +154,7 @@
     if (window.NW_PORTFOLIO_HUB) return Promise.resolve(window.NW_PORTFOLIO_HUB);
     if (legacyHubPromise) return legacyHubPromise;
     legacyHubPromise = bounded(new Promise((resolve, reject) => {
-      const script = document.createElement('script'); script.src = '/assets/js/portfolio-data-hub.js?v=20261214.4';
+      const script = document.createElement('script'); script.src = '/assets/js/portfolio-data-hub.js?v=20261214.11';
       script.onload = () => window.NW_PORTFOLIO_HUB ? resolve(window.NW_PORTFOLIO_HUB) : reject(new Error('기존 상세 자료를 불러오지 못했습니다.'));
       script.onerror = () => reject(new Error('기존 상세 자료를 불러오지 못했습니다.')); document.head.append(script);
     }), 10000).catch(error => { legacyHubPromise = null; throw error; });
@@ -193,11 +193,12 @@
         if (generation !== state.generation || state.editing !== editing) return;
         const authored = bundle?.caseData || {}, override = record.draftRecord || record.publishedRecord || {};
         ['lead', 'summary', 'notice', 'scope', 'liveUrl', 'year'].forEach(name => {
+          if (['lead', 'summary'].includes(name) && Object.prototype.hasOwnProperty.call(editing, name)) return;
           if (!Object.prototype.hasOwnProperty.call(override, name) && authored[name] != null) field(name).value = text(authored[name]);
         });
-        if (!field('lead').value && !Object.prototype.hasOwnProperty.call(override, 'lead')) field('lead').value = text(bundle?.summaryData?.[0]);
-        if (!field('summary').value && !Object.prototype.hasOwnProperty.call(override, 'summary')) field('summary').value = text(bundle?.summaryData?.[1]);
-        message('pa-save-message', '기존 상세 설명을 불러왔습니다. 원본 구성은 유지하면서 수정할 수 있습니다.');
+        if (!field('lead').value && !Object.prototype.hasOwnProperty.call(editing, 'lead') && !Object.prototype.hasOwnProperty.call(override, 'lead')) field('lead').value = text(bundle?.summaryData?.[0]);
+        if (!field('summary').value && !Object.prototype.hasOwnProperty.call(editing, 'summary') && !Object.prototype.hasOwnProperty.call(override, 'summary')) field('summary').value = text(bundle?.summaryData?.[1]);
+        message('pa-save-message', '공개 중인 소개와 수행 내용을 불러왔습니다. 기존 작업 이미지를 유지하면서 문장을 수정할 수 있습니다.');
       } catch (_) { if (generation === state.generation && state.editing === editing) message('pa-save-message', '기존 상세 내용 연결이 지연됩니다. 원본 상세 유지 옵션을 켜 두면 기존 구성은 유지됩니다.'); }
       finally { if (state.editing === editing) lock(false); }
     }
@@ -279,8 +280,8 @@
     if (work.subtitle) container.append(node('p', '', work.subtitle));
     const image = (src, alt) => { const url = safeURL(src); if (!url) return; const item = node('img'); item.src = url; item.alt = alt || work.title; item.loading = 'lazy'; container.append(item); };
     image(work.thumbnail, work.title);
-    if (work.lead) container.append(node('h4', '', '프로젝트 소개'), node('p', '', work.lead));
-    if (work.summary) container.append(node('h4', '', '수행 내용'), node('p', '', work.summary));
+    if (work.lead) container.append(node('h4', '', '프로젝트 개요'), node('p', '', work.lead));
+    if (work.summary) container.append(node('h4', '', '디자인과 수행 내용'), node('p', '', work.summary));
     if (work.notice) container.append(node('p', '', work.notice));
     work.images.forEach(item => image(item.src, item.alt));
     if (work.preserveLegacyContent) container.append(node('p', 'pa-help', '게시 시 기존 상세 설명과 이미지도 함께 표시됩니다.'));

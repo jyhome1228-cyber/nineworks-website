@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#ffffff">
 <title>포트폴리오 관리 | NINEWORKS</title>
 <link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/assets/css/admin-portfolio.css?v=20261214.4">
+<link rel="stylesheet" href="/assets/css/admin-portfolio.css?v=20261214.11">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <script defer src="/assets/js/portfolio-catalog.js?v=20261214.4"></script>
-<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261214.10"></script>
-<script defer src="/assets/js/admin-portfolio.js?v=20261214.4"></script>
+<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261214.11"></script>
+<script defer src="/assets/js/admin-portfolio.js?v=20261214.11"></script>
 </head>
 <body>
 <section class="pa-auth" id="pa-auth" aria-labelledby="pa-login-heading">
@@ -72,12 +72,12 @@
           <div class="pa-cover-editor"><div id="pa-cover-preview" class="pa-cover-preview"><span>대표 이미지</span></div><div><label>이미지 주소<input name="thumbnail" inputmode="url" placeholder="https://..."></label><label class="pa-upload-button">대표 이미지 업로드<input id="pa-cover-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><p class="pa-message" id="pa-upload-message" role="status"></p></div></div>
         </fieldset>
         <fieldset class="pa-fieldset"><legend>상세 내용</legend><div class="pa-fields">
-          <label class="pa-wide">프로젝트 소개<textarea name="lead" rows="3" maxlength="5000" placeholder="작업의 배경과 목표를 소개해 주세요."></textarea></label>
-          <label class="pa-wide">수행 내용<textarea name="summary" rows="6" maxlength="15000" placeholder="어떤 과제를 어떻게 해결했고, 무엇을 제작했는지 정리해 주세요."></textarea></label>
+          <label class="pa-wide">프로젝트 개요<textarea name="lead" rows="3" maxlength="5000" placeholder="어떤 브랜드나 제품을 위한 작업인지 2~3줄로 소개해 주세요."></textarea></label>
+          <label class="pa-wide">디자인과 수행 내용<textarea name="summary" rows="3" maxlength="15000" placeholder="실제로 디자인하고 제작한 내용을 2~3줄로 정리해 주세요."></textarea></label>
           <label class="pa-wide">참고 안내<textarea name="notice" rows="2" maxlength="2000" placeholder="개인 연구나 제안 작업인 경우 해당 내용을 표시해 주세요."></textarea></label>
           <label>프로젝트 사이트<input name="liveUrl" inputmode="url" placeholder="https://..."></label>
           <label>검색 키워드<input name="keywords" maxlength="600" placeholder="쉼표로 구분해 입력"></label>
-          <label class="pa-check pa-wide" id="pa-legacy-option" hidden><input type="checkbox" name="preserveLegacyContent" checked>기존 상세 설명과 이미지를 함께 유지</label>
+          <label class="pa-check pa-wide" id="pa-legacy-option" hidden><input type="checkbox" name="preserveLegacyContent" checked>기존 작업 구성과 이미지를 함께 유지</label>
         </div></fieldset>
         <fieldset class="pa-fieldset"><legend>상세 이미지</legend><p class="pa-help">여러 장을 올린 뒤 순서를 조정할 수 있습니다. 대표 이미지는 별도로 설정합니다.</p>
           <div class="pa-gallery-actions"><label class="pa-upload-button">이미지 추가<input id="pa-gallery-upload" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label><p id="pa-image-count"></p></div>

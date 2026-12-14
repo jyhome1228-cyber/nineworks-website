@@ -97,7 +97,9 @@
 .nw-work-figure.has-image-error a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;cursor:pointer}
 .nw-work-image-retry{text-decoration:underline;text-underline-offset:4px}
 .nw-work-overview{max-width:880px;width:100%;margin:0 auto}
-.nw-work-overview h2{font-size:15px;font-weight:600;margin:0 0 18px}
+.nw-work-overview h2,.nw-work-execution h2{font-size:15px;font-weight:600;margin:0 0 14px}
+.nw-work-execution{max-width:880px;width:100%;margin:0 auto}
+.nw-work-story .nw-work-overview.is-concise .nw-work-lead{font-size:15px;font-weight:400;line-height:1.95;margin:0;white-space:pre-line;overflow-wrap:break-word}
 .nw-work-lead{font-size:20px;font-weight:500;line-height:1.65;margin:0 0 20px}
 .nw-work-summary{font-size:15px;line-height:1.95;margin:0 0 14px;white-space:pre-line;overflow-wrap:break-word}
 .nw-work-summary:last-child{margin-bottom:0}
