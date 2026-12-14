@@ -234,7 +234,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', '20261214.6');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', '20261214.10');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
@@ -511,7 +511,7 @@
     const current = window.NW_WORKS?.[key];
     if (current) return Promise.resolve(current);
     if (DEDICATED_CASE_IDS.has(key)) {
-      return loadScript(new URL('./portfolio-dedicated-cases.js?v=20261214.6', scriptUrl).href)
+      return loadScript(new URL('./portfolio-dedicated-cases.js?v=20261214.10', scriptUrl).href)
         .then(() => window.NW_WORKS?.[key] || null);
     }
     const systemSource = SYSTEM_CASE_SOURCES[key];
@@ -614,7 +614,7 @@
 
   api.ready = (async () => {
     if (!catalog) {
-      await loadScript('portfolio-catalog.js?v=20261214.6');
+      await loadScript('portfolio-catalog.js?v=20261214.10');
       catalog = window.NW_PORTFOLIO_CATALOG;
     }
     if (!catalog) throw new Error('Portfolio catalog is unavailable');
@@ -629,7 +629,7 @@
       state.source = 'legacy';
       api.publicReady = Promise.resolve(api);
     } else {
-      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.6');
+      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.10');
       snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT;
       if (!snapshot || !Array.isArray(snapshot.projects)) throw new Error('Portfolio snapshot is unavailable');
       baseWorks = catalog.getSnapshotWorks();
