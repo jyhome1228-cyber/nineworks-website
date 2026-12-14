@@ -5,6 +5,11 @@
   const routes = Object.freeze({
     brand: '/branding-projects.html',
     branding: '/branding-projects.html',
+    company: '/company-build-projects.html',
+    service: '/service-creation-projects.html',
+    editorial: '/editorial-projects.html',
+    content: '/content-projects.html',
+    exhibition: '/exhibition-projects.html',
     website: '/website-projects.html',
     system: '/system-projects.html',
     product: '/package-projects.html',

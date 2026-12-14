@@ -39,6 +39,7 @@
 .pg-breadcrumb a{text-decoration:none;border-bottom:1px solid #aaa}
 .pg-breadcrumb span{border-left:1px solid #d5d5d5;margin-left:2px;padding-left:12px}
 .pg-detail-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:64px;padding-bottom:60px}
+.pg-detail-intro--text{grid-template-columns:minmax(0,1fr);max-width:820px;gap:0}
 .pg-detail-copy .pg-label{margin-bottom:12px}
 .pg-detail-copy .pg-lead{margin-top:24px}
 .pg-detail-copy .pg-description{margin-top:14px}
