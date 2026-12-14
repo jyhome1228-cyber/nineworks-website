@@ -137,3 +137,11 @@
  .pg-button{min-height:46px}
 }
 @media(prefers-reduced-motion:reduce){.pg-media img{transition:none!important;transform:none!important}}
+
+/* Per-field review and improvement criteria; compact without oversized headings. */
+.pg-qa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.pg-qa-grid article{border-top:1px solid #ddd;padding:17px 0 6px;min-width:0}
+.pg-qa-grid h3{font-size:15px;font-weight:550;line-height:1.55;margin:0}
+.pg-qa-grid p{font-size:14px;line-height:1.85;color:#555;margin:9px 0 0;word-break:keep-all}
+@media(max-width:900px){.pg-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pg-qa-grid{grid-template-columns:1fr;gap:16px}}
