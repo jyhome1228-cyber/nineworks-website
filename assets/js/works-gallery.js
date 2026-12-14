@@ -66,7 +66,7 @@
   function contextParams() {
     const current = new URLSearchParams(location.search), result = new URLSearchParams();
     ['filter', 'q', 'page'].forEach(key => { if (current.get(key)) result.set(key, current.get(key)); });
-    if (['home', 'selected', 'projects'].includes(current.get('from'))) result.set('from', current.get('from'));
+    if (['home', 'selected', 'projects', 'about', 'lab'].includes(current.get('from'))) result.set('from', current.get('from'));
     if (result.get('from') === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, current.get('type'))) result.set('type', current.get('type'));
     return result;
   }
@@ -78,6 +78,8 @@
   function backHref(id) {
     const params = contextParams();
     if (params.get('from') === 'home') return '/';
+    if (params.get('from') === 'about') return '/about.html';
+    if (params.get('from') === 'lab') return '/lab.html';
     if (params.get('from') === 'selected') return '/selected-works.html' + (id ? '#work-' + encodeURIComponent(id) : '');
     if (params.get('from') === 'projects') return projectGuides[params.get('type')]?.href || '/projects.html';
     return INDEX_PATH + (params.toString() ? '?' + params.toString() : '') + (id ? '#work-' + encodeURIComponent(id) : '');
@@ -87,7 +89,7 @@
     const source = params.get('from');
     const guide = source === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, params.get('type')) ? projectGuides[params.get('type')] : null;
     if (guide) return guide.title + (full ? ' 안내로 돌아가기' : ' 안내');
-    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['주요 포트폴리오', '주요 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기']};
+    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['주요 포트폴리오', '주요 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
     return (names[source] || ['작업 목록', '작업 목록으로 돌아가기'])[full ? 1 : 0];
   }
   function contactHref(project) {

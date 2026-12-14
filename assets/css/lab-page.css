@@ -1,0 +1,82 @@
+/* LAB has its own page styles; the public header, footer and notice stay shared. */
+.nw-lab-page .nw-research-intro{padding:52px 0 40px}
+.nw-lab-page .nw-research-intro h1{margin:0;font-size:28px;font-weight:550;line-height:1.4;letter-spacing:-.03em}
+.nw-lab-page .nw-research-intro p{max-width:760px;font-size:14px;line-height:1.9;margin:14px 0 0}
+.nw-lab-page .nw-research-intro .nw-research-lead{font-size:17px;font-weight:500;line-height:1.7;margin-top:18px}
+.nw-lab-page .nw-research-section{border-top:1px solid var(--line);padding:44px 0}
+.nw-lab-page .nw-research-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:28px}
+.nw-lab-page .nw-research-section h2{font-size:22px;font-weight:550;line-height:1.5;letter-spacing:-.03em;margin:0}
+.nw-lab-page .nw-research-section-head p{font-size:14px;line-height:1.85;margin:10px 0 0;max-width:750px}
+.nw-lab-page .nw-research-section-head>.nw-link{flex:none;margin-bottom:2px}
+.nw-lab-page .nw-research-project-list{display:grid;gap:38px}
+.nw-lab-page .nw-research-project{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,4vw,64px);align-items:start;scroll-margin-top:104px}
+.nw-lab-page .nw-research-project+.nw-research-project{border-top:1px solid var(--line);padding-top:36px}
+.nw-lab-page .nw-research-project-copy{min-width:0}
+.nw-lab-page .nw-research-project-copy p{font-size:14px;line-height:1.85;margin:0 0 14px;max-width:690px}
+.nw-lab-page .nw-research-project-copy .nw-research-status{display:inline-block;font-size:12px;font-weight:500;line-height:1.6;border:1px solid #d4d4d4;border-radius:4px;padding:3px 8px;margin:0 0 12px}
+.nw-lab-page .nw-research-project-copy h3{font-size:21px;font-weight:550;line-height:1.45;letter-spacing:-.03em;margin:0 0 8px;overflow-wrap:anywhere}
+.nw-lab-page .nw-research-project-copy .nw-research-subtitle{font-size:14px;font-weight:550;line-height:1.75;margin-bottom:14px}
+.nw-lab-page .nw-research-flow{padding:0;margin:19px 0 16px;border-top:1px solid var(--line)}
+.nw-lab-page .nw-research-flow>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;border-bottom:1px solid var(--line);padding:11px 0;font-size:13px;line-height:1.8}
+.nw-lab-page .nw-research-flow dt{font-weight:550;margin:0}
+.nw-lab-page .nw-research-flow dd{margin:0;overflow-wrap:anywhere}
+.nw-lab-page .nw-research-project-copy .nw-research-note{font-size:13px;line-height:1.8;color:#555;margin-bottom:14px}
+.nw-lab-page .nw-research-project-copy>.nw-link{font-size:13px;min-height:36px;padding:6px 0}
+.nw-lab-page .nw-research-visual{margin:0;min-width:0;background:#f7f7f7;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.nw-lab-page .nw-research-visual svg{display:block;width:100%;height:auto;aspect-ratio:600/340}
+.nw-lab-page .nw-research-visual figcaption{border-top:1px solid var(--line);background:#fff;font-size:12px;line-height:1.7;text-align:left;margin:0;padding:12px 16px;color:#555}
+.nw-lab-page .nw-research-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.nw-lab-page .nw-research-areas article{min-width:0;border-top:1px solid #171717;padding-top:17px}
+.nw-lab-page .nw-research-areas h3{font-size:17px;font-weight:550;line-height:1.5;margin:0 0 10px}
+.nw-lab-page .nw-research-areas p{font-size:13px;line-height:1.9;margin:0}
+.nw-lab-page .nw-research-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.nw-lab-page .nw-research-cases article{min-width:0}
+.nw-lab-page .nw-research-cases a{display:flex;flex-direction:column;align-items:flex-start;min-width:0;height:100%;border:1px solid var(--line);border-radius:8px;padding:21px}
+.nw-lab-page .nw-research-cases h3{font-size:17px;font-weight:550;line-height:1.5;margin:6px 0 10px;overflow-wrap:anywhere}
+.nw-lab-page .nw-research-cases p{font-size:13px;line-height:1.85;margin:0}
+.nw-lab-page .nw-research-cases .nw-research-case-field{font-size:12px;line-height:1.7;color:#555}
+.nw-lab-page .nw-research-cases span{font-size:12px;line-height:1.7;border-bottom:1px solid #aaa;padding-bottom:2px;margin-top:18px}
+.nw-lab-page .nw-research-cases a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.nw-lab-page .nw-research-cases a:focus-visible{outline-offset:5px}
+.nw-lab-page .nw-research-contact{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.nw-lab-page .nw-research-contact h2{font-size:21px}
+.nw-lab-page .nw-research-contact p{font-size:14px;line-height:1.85;margin:12px 0 0;max-width:760px}
+.nw-lab-page .nw-research-contact>a{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:10px 20px;border:1px solid #171717;border-radius:8px;font-size:13px;line-height:1.7}
+.nw-lab-page .nw-research-contact>a:hover{background:#171717;color:#fff}
+@media(max-width:1000px){
+ .nw-lab-page .nw-research-project{gap:30px}
+ .nw-lab-page .nw-research-areas{gap:22px}
+ .nw-lab-page .nw-research-cases{gap:18px}
+ .nw-lab-page .nw-research-cases a{padding:18px}
+}
+@media(max-width:900px){
+ .nw-lab-page .nw-research-project{grid-template-columns:minmax(0,1fr);gap:24px}
+ .nw-lab-page .nw-research-visual{width:min(100%,600px)}
+ .nw-lab-page .nw-research-contact{flex-direction:column;align-items:flex-start;gap:20px}
+}
+@media(max-width:760px){
+ .nw-lab-page .nw-research-intro{padding:36px 0 30px}
+ .nw-lab-page .nw-research-intro h1{font-size:26px}
+ .nw-lab-page .nw-research-intro p{font-size:13px;line-height:1.85;margin-top:12px}
+ .nw-lab-page .nw-research-intro .nw-research-lead{font-size:16px;margin-top:15px}
+ .nw-lab-page .nw-research-section{padding:32px 0}
+ .nw-lab-page .nw-research-section-head{flex-direction:column;align-items:flex-start;gap:13px;margin-bottom:23px}
+ .nw-lab-page .nw-research-section h2{font-size:21px}
+ .nw-lab-page .nw-research-section-head p{font-size:13px;line-height:1.8;margin-top:9px}
+ .nw-lab-page .nw-research-project-list{gap:30px}
+ .nw-lab-page .nw-research-project{gap:22px;scroll-margin-top:84px}
+ .nw-lab-page .nw-research-project+.nw-research-project{padding-top:28px}
+ .nw-lab-page .nw-research-project-copy h3{font-size:20px}
+ .nw-lab-page .nw-research-project-copy p{font-size:13px;line-height:1.85}
+ .nw-lab-page .nw-research-project-copy .nw-research-subtitle{font-size:14px}
+ .nw-lab-page .nw-research-flow{margin-top:17px}
+ .nw-lab-page .nw-research-flow>div{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:10px 0}
+ .nw-lab-page .nw-research-areas,.nw-lab-page .nw-research-cases{grid-template-columns:minmax(0,1fr);gap:22px}
+ .nw-lab-page .nw-research-areas article{padding-top:16px}
+ .nw-lab-page .nw-research-cases a{padding:18px}
+ .nw-lab-page .nw-research-contact h2{font-size:20px}
+ .nw-lab-page .nw-research-contact p{font-size:13px}
+}
+@media(max-width:360px){
+ .nw-lab-page .nw-research-flow>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}

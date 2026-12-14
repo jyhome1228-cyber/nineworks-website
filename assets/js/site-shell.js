@@ -47,8 +47,8 @@
   if (current === '/portfolio-detail.html') {
     const origin = new URLSearchParams(location.search).get('from');
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
-      : origin === 'projects' ? '/projects.html' : '/portfolio.html';
-  } else if (current.startsWith('/news-')) current = '/news.html';
+      : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/lab.html' : '/portfolio.html';
+  } else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/news.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/website-projects.html', '/system-projects.html', '/package-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {

@@ -56,17 +56,32 @@ const escapeHTML = (value = '') => String(value)
 
 const normalizeStatus = (status) => ['new', 'open', 'done'].includes(status) ? status : 'new';
 
+const inquirySourcePath = (source) => {
+  const value = String(source || '').trim();
+  if (!value) return '';
+  try {
+    const url = new URL(value, 'https://9works.kr/');
+    return /^https?:$/.test(url.protocol) ? url.pathname.toLowerCase() : '';
+  } catch (_) {
+    return '';
+  }
+};
+
 const isMemberSignupFallback = (item) => {
-  const source = String(item?.source || '').toLowerCase();
-  return source.includes('join.html') || source.includes('register.html');
+  if (String(item?.service || '').trim().toUpperCase() === 'CONTACT') return false;
+  const source = inquirySourcePath(item?.source);
+  return /(?:^|\/)(?:join|register)(?:\.html)?\/?$/.test(source);
 };
 
 const isTrashed = (item) => Boolean(item?.trashedAt);
 
 const isRecruit = (item) => {
-  const service = String(item?.service || '').toUpperCase();
-  const source = String(item?.source || '').toLowerCase();
-  return service.includes('RECRUIT') || source.includes('/recruit');
+  const service = String(item?.service || '').trim().toUpperCase();
+  if (service === 'CONTACT') return false;
+  const source = inquirySourcePath(item?.source);
+  return service.includes('RECRUIT')
+    || /(?:^|\/)recruit(?:\.html)?(?:\/|$)/.test(source)
+    || /(?:^|\/)recruit-[a-z0-9_-]+(?:\.html)?\/?$/.test(source);
 };
 
 const isPortfolioView = (item) => String(item?.service || '').trim().toUpperCase() === 'PORTFOLIO VIEW';
