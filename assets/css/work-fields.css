@@ -28,3 +28,19 @@
 @media(max-width:900px){.nw-field-card>a{min-height:228px}}
 @media(max-width:600px){.nw-field-symbol{width:62px;height:62px;margin-bottom:16px}.nw-field-card>a{min-height:0}.pg-detail-symbol{width:68px;height:68px;margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){.nw-field-symbol{transition:none}.nw-field-card>a:hover .nw-field-symbol{transform:none}}
+
+/* NINEWORKS Symbol Motion 01: progressive, once-only assembly. */
+.nw-field-symbol,.pg-detail-symbol{overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .nw-symbol-motion-ready .nw-field-symbol g>path,.nw-symbol-motion-ready .pg-detail-symbol g>path{
+  opacity:0;transform:translateY(8px) scale(.96);transform-box:fill-box;transform-origin:center;
+  transition:opacity .48s ease,transform .68s cubic-bezier(.19,1,.22,1)
+ }
+ .nw-symbol-motion-ready .nw-symbol-visible .nw-field-symbol g>path,
+ .nw-symbol-motion-ready .nw-symbol-visible .pg-detail-symbol g>path{opacity:1;transform:translateY(0) scale(1)}
+ .nw-symbol-motion-ready .nw-symbol-visible :is(.nw-field-symbol,.pg-detail-symbol) g>path:nth-child(2){transition-delay:.09s}
+ .nw-symbol-motion-ready .nw-symbol-visible :is(.nw-field-symbol,.pg-detail-symbol) g>path:nth-child(3){transition-delay:.18s}
+ .nw-symbol-motion-ready .nw-symbol-visible :is(.nw-field-symbol,.pg-detail-symbol) g>path:nth-child(4){transition-delay:.27s}
+ .nw-symbol-motion-ready .nw-symbol-visible :is(.nw-field-symbol,.pg-detail-symbol) g>path:nth-child(5){transition-delay:.36s}
+ .nw-symbol-motion-ready .nw-symbol-visible :is(.nw-field-symbol,.pg-detail-symbol) g>path:nth-child(6){transition-delay:.45s}
+}
