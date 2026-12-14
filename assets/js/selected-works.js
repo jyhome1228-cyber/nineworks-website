@@ -144,7 +144,7 @@
     sync.connect({
       root, target: grid, flag: 'featured',
       order: ['hollys', 'wooje-stay', 'recelleclore', 'fineb', 'centellian-24', 'ouga', 'relim', 'kekomi', 'gong-cha', 'myungwon-museum'],
-      emptyText: '주요 포트폴리오에 소개할 작업을 준비하고 있습니다.',
+      emptyText: '메이저 포트폴리오에 소개할 작업을 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
   } else {

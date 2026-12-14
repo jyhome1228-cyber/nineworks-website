@@ -89,8 +89,8 @@
     const source = params.get('from');
     const guide = source === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, params.get('type')) ? projectGuides[params.get('type')] : null;
     if (guide) return guide.title + (full ? ' 안내로 돌아가기' : ' 안내');
-    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['주요 포트폴리오', '주요 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
-    return (names[source] || ['작업 목록', '작업 목록으로 돌아가기'])[full ? 1 : 0];
+    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['메이저 포트폴리오', '메이저 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
+    return (names[source] || ['서브 포트폴리오', '서브 포트폴리오로 돌아가기'])[full ? 1 : 0];
   }
   function contactHref(project) {
     const params = new URLSearchParams();
@@ -479,7 +479,7 @@
     node.setAttribute('content', value || '');
   }
   function resetDetailMeta() {
-    document.title = 'Portfolio | NINEWORKS';
+    document.title = '포트폴리오 상세 | NINEWORKS';
     const description = '나인웍스의 프로젝트와 디자인 결과물을 살펴보세요.';
     const canonical = location.origin + DETAIL_PATH;
     const preview = location.origin + '/assets/kakao-preview.png';
@@ -547,7 +547,7 @@
       let restoreFocus = root.contains(document.activeElement);
       restoreFocus = disposeViewer() || restoreFocus;
       resetDetailMeta();
-      root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('전체 작업 보기', INDEX_PATH));
+      root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('서브 포트폴리오 보기', INDEX_PATH));
       if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
       root.setAttribute('aria-busy', 'false'); return true;
     }

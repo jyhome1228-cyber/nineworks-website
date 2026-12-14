@@ -129,7 +129,7 @@
       const categoryCell = node('td', 'pa-category-cell', categoriesOf(work).map(labelFor).join(' · '));
       const statusCell = node('td'); statusCell.append(node('span', 'pa-badge' + (isPublic(work) ? ' is-live' : ''), isPublic(work) ? '공개' : work.hidden ? '비공개' : '미게시'));
       if (work.hasDraft) statusCell.append(node('span', 'pa-badge is-draft', '초안'));
-      const featuredCell = node('td'); if (work.featured) featuredCell.append(node('span', 'pa-badge', '주요')); if (work.homeFeatured) featuredCell.append(node('span', 'pa-badge', '메인')); if (!featuredCell.childElementCount) featuredCell.textContent = '포트폴리오';
+      const featuredCell = node('td'); if (work.featured) featuredCell.append(node('span', 'pa-badge', '메이저')); if (work.homeFeatured) featuredCell.append(node('span', 'pa-badge', '메인')); if (!featuredCell.childElementCount) featuredCell.textContent = '서브';
       const action = node('td'); const edit = button('수정', () => openEditor(work), 'pa-text-button'); edit.setAttribute('aria-label', (work.title || '제목 없는 작업') + ' 수정'); action.append(edit);
       row.append(titleCell, categoryCell, statusCell, featuredCell, action); body.append(row);
     });
