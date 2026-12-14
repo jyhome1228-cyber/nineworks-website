@@ -50,7 +50,7 @@
       : origin === 'projects' ? '/projects.html' : '/portfolio.html';
   } else if (current.startsWith('/news-')) current = '/news.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
-  else if (current === '/services.html') current = '/projects.html';
+  else if (['/services.html', '/branding-projects.html', '/website-projects.html', '/system-projects.html', '/package-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {
     const active = new URL(anchor.href).pathname === current;
     anchor.classList.toggle('is-current', active);

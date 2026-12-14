@@ -19,6 +19,50 @@
     status: '현재 진행 상태', startDate: '작업 시작 희망일', endDate: '목표 완료일'
   };
 
+  function applyProjectContext() {
+    const presets = {
+      branding: { title: '브랜드 구축·리브랜딩', values: ['브랜딩'] },
+      website: { title: '웹사이트·커머스', values: ['웹사이트 구축'] },
+      system: { title: '업무 시스템', values: ['프로그램 및 시스템'] },
+      package: { title: '패키지·제품 출시', values: ['패키지 디자인'] },
+      operation: { title: '브랜드·디지털 지속 운영', values: ['운영 및 유지관리'] },
+      detailpage: { title: '상세페이지 디자인', values: ['상세페이지 디자인'] },
+      visual: { title: '제품·브랜드 비주얼', values: ['제품 이미징'] }
+    };
+    const params = new URLSearchParams(location.search);
+    const code = params.get('projectType');
+    const preset = Object.prototype.hasOwnProperty.call(presets, code) ? presets[code] : null;
+    const work = params.get('work') || '';
+    const validWork = /^[a-z0-9][a-z0-9_-]{0,159}$/i.test(work);
+    const box = form.querySelector('[data-contact-context]');
+    if (!box || (!preset && !validWork)) return;
+    const chosen = [];
+    if (preset && !choices.some(input => input.checked)) {
+      choices.forEach(input => {
+        if (preset.values.includes(input.value)) { input.checked = true; chosen.push(input); }
+      });
+    }
+    const reference = form.querySelector('[name="reference"]');
+    const workUrl = validWork ? 'https://9works.kr/portfolio-detail.html?work=' + encodeURIComponent(work) : '';
+    const referenceApplied = Boolean(workUrl && reference && !reference.value.trim());
+    if (referenceApplied) reference.value = workUrl;
+    if (!chosen.length && !referenceApplied) return;
+    box.querySelector('[data-contact-context-message]').textContent = (chosen.length ? preset.title + ' 분야를 미리 선택했습니다. ' : '') + (referenceApplied ? '살펴보신 포트폴리오를 참고 링크에 넣었습니다. ' : '') + '필요한 내용에 맞게 바꾸실 수 있습니다.';
+    box.hidden = false;
+    form.addEventListener('reset', () => { box.hidden = true; });
+    box.querySelector('[data-contact-context-clear]').addEventListener('click', () => {
+      chosen.forEach(input => { input.checked = false; });
+      if (referenceApplied && reference.value === workUrl) reference.value = '';
+      box.hidden = true;
+      const address = new URL(location.href);
+      address.searchParams.delete('projectType'); address.searchParams.delete('work');
+      history.replaceState(null, '', address.href);
+      syncChoiceValidity();
+      choices[0]?.focus({ preventScroll: true });
+    });
+    syncChoiceValidity();
+  }
+
   function feedback(message, state = '') {
     status.textContent = message;
     status.dataset.state = state;
@@ -143,5 +187,6 @@
     if (event.target === start || event.target === end) syncDateValidity();
   });
   form.noValidate = true;
+  applyProjectContext();
   button.disabled = false;
 })();

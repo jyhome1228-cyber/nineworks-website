@@ -19,7 +19,7 @@
   if (petrichor) Object.assign(petrichor, {
     title: 'THE PETRICHOR',
     client: 'THE PETRICHOR / 더 페트리셔',
-    subtitle: 'Skincare Brand Website, Membership & Content Experience',
+    subtitle: '스킨케어 브랜드의 제품 소개와 구매 경험을 연결한 커머스 구축',
     scope: 'Imweb · Custom Code · Photography · Product Detail · Review · Event · Membership',
     thumbnail: 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/c403d1292f536.png'
   });
@@ -32,7 +32,7 @@
     filters.delete('system');
 
     if (eventOnly.has(project.id)) {
-      project.filters = ['event'];
+      project.filters = ['kookmin-university', 'megagen'].includes(project.id) ? ['event', 'editorial'] : ['event'];
       return;
     }
     if (incoming.includes('develop') || website.has(project.id)) {

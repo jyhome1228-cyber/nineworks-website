@@ -20,6 +20,11 @@
 .nw-contact-page .nw-inquiry-guide>.nw-inquiry-guide-note{margin-top:26px;font-size:13px;line-height:1.8}
 .nw-contact-page .nw-inquiry-form{min-width:0;margin:0;padding:0;background:#fff}
 .nw-contact-page .nw-form-hint{font-size:13px;line-height:1.8;margin:0 0 28px}
+.nw-contact-page .nw-contact-context{padding:15px 0;margin:0 0 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nw-contact-page .nw-contact-context[hidden]{display:none}
+.nw-contact-page .nw-contact-context p{font-size:13px;line-height:1.8;margin:0 0 8px}
+.nw-contact-page .nw-contact-context button{border:0;border-bottom:1px solid currentColor;background:none;padding:3px 0;font:inherit;font-size:12px;line-height:1.8;cursor:pointer}
+.nw-contact-page .nw-contact-context button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .nw-contact-page .nw-form-group{padding:0;margin:0 0 34px;border:0;min-width:0}
 .nw-contact-page .nw-form-group>legend{display:block;padding:0;margin:0 0 18px;font-size:17px;line-height:1.5;font-weight:550}
 .nw-contact-page .nw-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}

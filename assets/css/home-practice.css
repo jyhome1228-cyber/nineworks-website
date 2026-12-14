@@ -1,0 +1,13 @@
+/* A short introduction linking the existing homepage to independent project guides. */
+.nw-home-practice{border-top:1px solid var(--line);padding-top:32px;padding-bottom:36px}
+.nw-home-practice-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.nw-home-practice h2{font-size:21px;font-weight:550;line-height:1.5;margin:0}
+.nw-home-practice-head>.nw-link{font-size:13px;flex:none}
+.nw-home-practice>p{font-size:14px;line-height:1.9;max-width:710px;margin:13px 0 22px}
+.nw-home-practice-links{display:flex;flex-wrap:wrap;gap:0 32px;list-style:none;margin:0;padding:0}
+.nw-home-practice-links li{margin:0;min-width:0}
+.nw-home-practice-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;line-height:1.6;border-bottom:1px solid var(--line);padding:8px 0}
+.nw-home-practice-links a:hover{border-color:var(--ink)}
+.nw-home-practice-links a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.nw-home-practice-more{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:24px;font-size:13px}
+@media(max-width:760px){.nw-home-practice{padding-top:26px;padding-bottom:29px}.nw-home-practice h2{font-size:19px}.nw-home-practice>p{font-size:13px;margin-bottom:16px}.nw-home-practice-links{gap:0 24px}.nw-home-practice-links a{font-size:14px}.nw-home-practice-more{margin-top:20px}}

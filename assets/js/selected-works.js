@@ -8,7 +8,6 @@
   const originals = new Map(originalCards.map(card => [card.dataset.selectedProject, {
     template: card.cloneNode(true),
     title: card.querySelector('h2')?.textContent.trim() || '',
-    field: card.querySelector('.nw-selected-field')?.textContent.trim() || '',
     scope: card.querySelector('.nw-selected-scope dd')?.textContent.trim() || '',
     lead: card.querySelector('.nw-selected-description')?.textContent.trim() || '',
     thumbnail: card.querySelector('[data-selected-cover]')?.getAttribute('src') || '',
@@ -50,22 +49,19 @@
     const card = template ? template.cloneNode(true) : document.createElement('article');
     if (!template) {
       card.className = 'nw-selected-card';
-      card.innerHTML = '<a class="nw-selected-card-link"><div class="nw-selected-media"><img data-selected-cover decoding="async"><span class="nw-selected-fallback" hidden></span></div><div class="nw-selected-copy"><p class="nw-selected-field"></p><h2></h2><p class="nw-selected-description"></p><dl class="nw-selected-scope"><div><dt>수행 범위</dt><dd></dd></div></dl><span class="nw-selected-more">프로젝트 보기</span></div></a>';
+      card.innerHTML = '<a class="nw-selected-card-link"><div class="nw-selected-media"><img data-selected-cover decoding="async"><span class="nw-selected-fallback" hidden></span></div><div class="nw-selected-copy"><h2></h2><p class="nw-selected-description"></p><dl class="nw-selected-scope"><div><dt>수행 범위</dt><dd></dd></div></dl></div></a>';
     }
     card.id = 'work-' + view.id;
     card.dataset.selectedProject = view.id;
     const link = card.querySelector('.nw-selected-card-link');
     const title = card.querySelector('h2');
     const description = card.querySelector('.nw-selected-description');
-    const field = card.querySelector('.nw-selected-field');
     const scope = card.querySelector('.nw-selected-scope');
     title.id = 'selected-title-' + view.id;
     title.textContent = view.title;
     description.id = 'selected-copy-' + view.id;
     description.textContent = view.lead;
     description.hidden = !view.lead;
-    field.textContent = view.field;
-    field.hidden = !view.field;
     scope.querySelector('dd').textContent = view.scope;
     scope.hidden = !view.scope;
     link.href = window.NW_FEATURED_SYNC.detailHref(view.id, 'selected');
@@ -80,7 +76,10 @@
     const image = media.querySelector('[data-selected-cover]');
     image.hidden = false;
     image.alt = view.imageAlt;
-    image.setAttribute('loading', index < 2 ? 'eager' : 'lazy');
+    image.dataset.coverFit = view.coverFit;
+    image.dataset.coverPosition = view.coverPosition;
+    const firstRow = window.innerWidth > 900 ? 3 : window.innerWidth > 560 ? 2 : 1;
+    image.setAttribute('loading', index < firstRow ? 'eager' : 'lazy');
     image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
     if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');

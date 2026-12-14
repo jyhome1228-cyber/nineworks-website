@@ -177,7 +177,16 @@
     slide.querySelectorAll('a').forEach(link => { link.href = href; });
     slide.querySelector('.nw-showcase-image-link').setAttribute('aria-label', view.title + ' 프로젝트 자세히 보기');
     slide.querySelector('.nw-showcase-caption h3 a').textContent = view.title;
-    slide.querySelector('.nw-showcase-caption p').textContent = view.scope;
+    const caption = slide.querySelector('.nw-showcase-caption');
+    const scope = caption.querySelector('p');
+    scope.className = 'nw-showcase-scope';
+    scope.textContent = view.scope;
+    scope.hidden = !view.scope;
+    const summary = document.createElement('p');
+    summary.className = 'nw-showcase-summary';
+    summary.textContent = view.lead;
+    summary.hidden = !view.lead;
+    caption.insertBefore(summary, scope);
     const fallback = slide.querySelector('[data-showcase-fallback]');
     fallback.hidden = true;
     fallback.querySelector('strong').textContent = view.title;
@@ -185,6 +194,8 @@
     const picture = slide.querySelector('img');
     picture.hidden = false;
     picture.alt = view.imageAlt;
+    picture.dataset.coverFit = view.coverFit;
+    picture.dataset.coverPosition = view.coverPosition;
     if (picture.getAttribute('src') !== view.thumbnail) {
       picture.removeAttribute('width');
       picture.removeAttribute('height');

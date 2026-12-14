@@ -118,9 +118,9 @@
   const EXTRA_PROJECTS = [
     {
       id: 'relim-branding',
-      title: 'RE:LIM',
+      title: 'RE:LIM 브랜드 아이덴티티',
       client: 'RE:LIM / 리림',
-      subtitle: 'Outdoor Leisure & Hospitality Brand Identity',
+      subtitle: '레저 공간의 경험을 로고와 그래픽, 공간 사인에 적용하는 아이덴티티로 정리했습니다.',
       scope: 'Brand Identity · Visual System · Experience Design',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1c2d0d8d3c1e6.png',
@@ -129,9 +129,9 @@
     },
     {
       id: 'west-bromwich-albion',
-      title: 'West Bromwich Albion',
+      title: 'West Bromwich Albion 콘셉트',
       client: 'West Bromwich Albion FC / Independent Concept',
-      subtitle: 'Heritage Rebranding Concept Proposal · Independent Design Study',
+      subtitle: '클럽의 기존 상징을 재해석한 독립 리브랜딩 콘셉트 연구입니다.',
       scope: 'Research · Strategy · Crest Renewal · Secondary Mark · Club Applications',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S202410251a294b3f442b0/6cfe41ee066de.jpg',
@@ -142,7 +142,7 @@
       id: 'the-petrichor',
       title: 'THE PETRICHOR',
       client: 'THE PETRICHOR / 더 페트리셔',
-      subtitle: 'Skincare Brand Commerce Website, Membership & Content Experience',
+      subtitle: '스킨케어 브랜드의 제품 탐색과 회원·콘텐츠 경험을 연결하는 커머스 웹사이트를 구축했습니다.',
       scope: 'Brand Experience · UX/UI · Commerce · Custom Code',
       filters: ['develop', 'website', 'branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/c403d1292f536.png',
@@ -151,9 +151,9 @@
     },
     {
       id: 'aesost-branding',
-      title: 'AESOST Brand Identity',
+      title: 'AESOST 브랜드 아이덴티티',
       client: 'AESOST / 에이소스트',
-      subtitle: 'Brand Identity & Visual System',
+      subtitle: '배움과 관점을 주제로 로고, 컬러와 다양한 매체에 적용할 시각 체계를 디자인했습니다.',
       scope: 'Brand Strategy · Identity · Visual System',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/4bbcadd1371fd.jpg',
@@ -162,9 +162,9 @@
     },
     {
       id: 'coventry-city-fc',
-      title: 'Coventry City FC',
+      title: 'Coventry City FC 콘셉트',
       client: 'Coventry City FC / Independent Concept',
-      subtitle: 'Heritage Identity Renewal Proposal',
+      subtitle: '도시와 클럽의 상징을 현대적으로 정리한 독립 아이덴티티 콘셉트 연구입니다.',
       scope: 'Football · Heritage · Club Identity',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/577938097e77b.jpg',
@@ -175,7 +175,7 @@
       id: 'laff',
       title: 'LAFF',
       client: 'LAFF Global Scale-Up Hub',
-      subtitle: 'Global Scale-Up Hub Brand Identity & Space System',
+      subtitle: '창업지원 공간의 브랜드 이야기를 네이밍과 아이덴티티, 공간 그래픽으로 연결했습니다.',
       scope: 'Brand Identity · Spatial System · Graphic Design',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/d662608497768.jpg',
@@ -184,9 +184,9 @@
     },
     {
       id: 'taepyung-branding',
-      title: 'TAEPYUNG PAPER',
+      title: 'TAEPYUNG PAPER 기업 브랜딩',
       client: 'TAEPYUNG PAPER / 태평제지',
-      subtitle: 'Corporate Brand Identity & Application System',
+      subtitle: '제지 기업의 역사와 제조 현장의 인상을 아이덴티티와 응용 디자인으로 정리했습니다.',
       scope: 'Corporate Identity · Brand System · Production',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/d462dbeb406c4.jpg',
@@ -195,9 +195,9 @@
     },
     {
       id: 'tythonic-industries',
-      title: 'TYTHONIC INDUSTRIES',
+      title: 'TYTHONIC INDUSTRIES 콘셉트',
       client: 'TYTHONIC INDUSTRIES / Independent Design Study',
-      subtitle: 'Corporate Identity Detail Development',
+      subtitle: 'PUBG 세계관의 가상 기업을 대상으로 기업 아이덴티티를 전개한 독립 콘셉트 연구입니다.',
       scope: 'Research · Verbal Identity · Corporate Identity',
       filters: ['branding'],
       thumbnail: 'https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1f033be0b5418.jpg',
@@ -208,7 +208,7 @@
       id: 'lorve',
       title: 'L’ORVÉ',
       client: 'L’ORVÉ',
-      subtitle: 'Brand Identity & Package Design',
+      subtitle: '뷰티 브랜드의 로고와 컬러 체계를 정리하고 패키지에 적용했습니다.',
       scope: 'Brand Identity · Package Design',
       filters: ['branding', 'package'],
       detailUrl: 'project-lorve.html',
@@ -233,7 +233,9 @@
     if (loadedScripts.has(path)) return loadedScripts.get(path);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL(path, legacyBase).href;
+      const sourceUrl = new URL(path, legacyBase);
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', '20261214.6');
+      script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
       let settled = false;
@@ -509,7 +511,7 @@
     const current = window.NW_WORKS?.[key];
     if (current) return Promise.resolve(current);
     if (DEDICATED_CASE_IDS.has(key)) {
-      return loadScript(new URL('./portfolio-dedicated-cases.js?v=20261214.1', scriptUrl).href)
+      return loadScript(new URL('./portfolio-dedicated-cases.js?v=20261214.6', scriptUrl).href)
         .then(() => window.NW_WORKS?.[key] || null);
     }
     const systemSource = SYSTEM_CASE_SOURCES[key];
@@ -612,7 +614,7 @@
 
   api.ready = (async () => {
     if (!catalog) {
-      await loadScript('portfolio-catalog.js?v=20261214.3');
+      await loadScript('portfolio-catalog.js?v=20261214.6');
       catalog = window.NW_PORTFOLIO_CATALOG;
     }
     if (!catalog) throw new Error('Portfolio catalog is unavailable');
@@ -627,7 +629,7 @@
       state.source = 'legacy';
       api.publicReady = Promise.resolve(api);
     } else {
-      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.3');
+      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.6');
       snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT;
       if (!snapshot || !Array.isArray(snapshot.projects)) throw new Error('Portfolio snapshot is unavailable');
       baseWorks = catalog.getSnapshotWorks();

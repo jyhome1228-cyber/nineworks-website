@@ -15,14 +15,14 @@
 
 window.NW_WORK={
   id:'fineb',
-  title:'FINE.B',
-  subtitle:'B2B Packaging Platform & Production Workflow System',
-  lead:'웹사이트를 디자인하는 데서 끝내지 않고, 복잡한 인쇄·패키지 제작 상담을 구조화해 실제 견적 데이터와 운영 업무로 연결되는 디지털 생산 시스템을 설계했습니다.',
-  summary:'FINE.B 프로젝트는 패키지·인쇄 제작사의 전문성을 온라인에서 설명하는 브랜드 웹사이트와, 복잡한 제작 사양을 단계별로 수집하는 견적 시스템, 소량 샘플 제작 흐름, 접수 데이터를 관리하는 관리자 환경을 하나의 서비스 구조로 구축한 DEVELOP 프로젝트입니다. NINEWORKS는 요구사항 정의와 메뉴 구조, UX/UI, 반응형 프론트엔드, JavaScript 견적 로직, Firebase 데이터 구조, 관리자 워크플로우, 검색 구조와 GitHub 기반 배포까지 기획·디자인·구축 전반을 통합했습니다.',
+  title:'FINE.B 웹사이트',
+  subtitle:'제작 품목과 가이드를 단계별 견적 접수, 샘플 요청과 관리자 업무로 연결했습니다.',
+  lead:'제작 정보를 읽고 필요한 요청 경로를 선택하는 웹사이트와 견적·관리 기능을 함께 구축했습니다.',
+  summary:'FINE.B는 인쇄·패키지 제작사의 웹사이트와 온라인 제작 상담 흐름을 구축한 프로젝트입니다. 제작 품목과 공정, 종이와 후가공 정보를 먼저 확인하고 견적, 샘플 또는 별도 제작문의로 이동하도록 정보 구조를 정리했습니다.\n\n박스 형태, 종이, 인쇄와 후가공 등 제작 사양을 단계별로 입력하고 요청 전에 확인하는 화면을 설계했습니다. 접수한 견적과 샘플·제작문의는 관리자에서 검색하고 상태를 관리할 수 있도록 연결했습니다. 기획과 UX/UI, 반응형 화면 구현, 요청 데이터와 관리자 기능을 함께 수행했습니다.',
   client:'FINE.B / 파인비',
-  scope:'Planning · IA · UX/UI · HTML/CSS/JavaScript · Quote Logic · Sample Flow · Firebase · Admin · SEO · Deployment',
+  scope:'기획 · UX/UI · 반응형 웹사이트 · 견적·샘플 접수 · 관리자',
   category:'Develop · B2B Production System · Branding',
-  role:'Service Planning · Design Direction · UX/UI · Front-end · Data Structure · Admin System / NINEWORKS',
+  role:'기획 · UX/UI · 화면 구현 · 견적·관리자 기능 / NINEWORKS',
   year:'2026',
   liveUrl:'https://finebpkg.com/',
   thumbnail:'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/545e2714325da.png',
@@ -104,7 +104,7 @@ window.NW_WORK={
   sections:[
     {
       label:'Project Strategy',
-      title:'A printing company, rebuilt as a digital production partner.',
+      title:'제작 상담으로 이어지는 웹사이트',
       paragraphs:[
         '파인비의 웹사이트는 단순한 회사소개 페이지가 아니라 실제 제작 상담이 시작되는 디지털 접점으로 설계했습니다. 고객이 가장 먼저 궁금해하는 제작 품목, 공정, 종이와 후가공, 샘플 제작, 견적 요청을 중심으로 정보 구조를 다시 정리하고 각 페이지가 자연스럽게 다음 행동으로 이어지도록 구성했습니다.',
         '브랜드 메시지는 ‘패키지 제작 파트너’라는 역할에 집중했습니다. 인쇄소가 가진 기술과 설비를 나열하는 방식보다 구조 상담부터 인쇄, 후가공, 양산과 납품까지 함께 해결하는 제작 파트너의 이미지를 만드는 데 초점을 맞췄습니다.'
@@ -113,7 +113,7 @@ window.NW_WORK={
     },
     {
       label:'The Challenge',
-      title:'Complex production specifications, unclear online inquiries.',
+      title:'복잡한 제작 사양을 온라인에서 확인하는 과제',
       paragraphs:[
         '패키지 제작 문의는 제품명과 수량만으로 견적을 산출하기 어렵습니다. 박스 구조, 완성 사이즈, 종이, 평량, 인쇄 방식, 색상, 인쇄면, 코팅과 후가공처럼 여러 제작 조건이 함께 확인되어야 하지만 기존의 일반 문의폼에서는 이 정보가 누락되거나 상담 과정에서 다시 확인해야 하는 일이 반복됩니다.',
         '그래서 파인비에서는 단순히 문의를 받는 화면이 아니라 고객의 제작 조건을 실제 상담 순서에 맞춰 구조화하고, 사용자가 잘 모르는 항목은 가이드와 제작품목 콘텐츠에서 먼저 이해한 뒤 적합한 요청 방식으로 이동할 수 있는 디지털 상담 구조가 필요했습니다.'
@@ -122,7 +122,7 @@ window.NW_WORK={
     },
     {
       label:'Service Architecture',
-      title:'One website, three production journeys.',
+      title:'견적·샘플·별도 문의로 나눈 요청 경로',
       paragraphs:[
         '모든 고객을 하나의 문의폼으로 보내지 않았습니다. 실제 제작 목적에 따라 양산을 준비하는 고객은 QUOTE, 결과물을 먼저 확인하려는 고객은 SAMPLE, 싸바리·특수구조·복합 패키지처럼 표준 흐름으로 정의하기 어려운 프로젝트는 INQUIRY로 분기했습니다.',
         'PRODUCTION과 GUIDE는 단순 정보 페이지가 아니라 세 가지 전환 경로 앞에 놓인 판단 도구로 설계했습니다. 사용자가 제작 방식과 용어를 이해한 뒤 자신의 상황에 맞는 경로를 선택하도록 만들어 문의의 양보다 상담에 필요한 정보의 질을 높이는 데 초점을 맞췄습니다.'
@@ -158,7 +158,7 @@ window.NW_WORK={
     },
     {
       label:'Sample System',
-      title:'From one-off samples to mass production.',
+      title:'샘플 제작과 양산 상담을 연결하는 흐름',
       paragraphs:[
         '양산 전에 실제 구조와 출력 결과를 확인하려는 디자이너와 브랜드를 위해 견적 시스템과 별도로 소량 샘플 제작 흐름을 구성했습니다. 종이박스·골판지박스·쇼핑백 등 샘플 제작에 적합한 범위를 먼저 선택하고 1·2·3·5·10·20개처럼 실제 운영 가능한 수량을 선택하도록 제한했습니다.',
         '양산 견적과 동일한 종이·평량 데이터를 공유하면서도 샘플에 맞는 인쇄 방식과 후가공 범위만 보여주도록 구성해 두 시스템의 기준은 공유하고 목적은 분리했습니다. 표준 샘플 흐름으로 처리하기 어려운 싸바리나 특수 제작은 별도 제작문의로 자연스럽게 전환됩니다.'

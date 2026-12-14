@@ -3,7 +3,7 @@
   window.NW_WORKS['the-petrichor'] = {
     id: 'the-petrichor',
     title: 'THE PETRICHOR',
-    subtitle: 'Skincare Brand Commerce Website, Membership & Content Experience',
+    subtitle: '스킨케어 브랜드의 제품 탐색과 회원·콘텐츠 경험을 연결하는 커머스 웹사이트를 구축했습니다.',
     lead: '아임웹 운영 기반 위에 브랜드 비주얼, 제품 콘텐츠, 리뷰·이벤트·멤버십과 구매 경험을 연결해 스킨케어 브랜드의 디지털 커머스 환경을 구축했습니다.',
     summary: 'THE PETRICHOR는 브랜드 아이덴티티를 웹 환경으로 확장하고, 촬영·이미지 제작·상품 상세·리뷰·이벤트·멤버십·구매 시스템을 하나의 사용자 경험으로 연결한 브랜드 커머스 구축 프로젝트입니다. 아임웹의 운영 편의성은 유지하면서 핵심 화면과 인터랙션을 커스텀 코드로 구현해 브랜드 콘텐츠가 실제 구매까지 자연스럽게 이어지도록 설계했습니다.',
     client: 'THE PETRICHOR / 더 페트리셔',

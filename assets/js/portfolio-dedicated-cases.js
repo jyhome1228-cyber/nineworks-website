@@ -1,10 +1,10 @@
-/* Case content migrated from the named existing HTML files. Original copy and image URLs retained. */
+/* Case content migrated from the named existing HTML files. Copy reviewed; original image URLs and section order retained. */
 (() => {
   const cases = {
   "relim-branding": {
     "id": "relim-branding",
     "sourcePath": "portfolio-relim-branding.html",
-    "title": "RE:LIM",
+    "title": "RE:LIM 브랜드 아이덴티티",
     "sections": [
       {
         "label": "Logo & Identity",
@@ -81,12 +81,13 @@
     "role": "Brand Direction · Identity · Visual Design / NINEWORKS",
     "year": "2026",
     "category": "Outdoor Leisure · Hospitality",
-    "thumbnail": "https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/e59fe4fd3e517.jpg"
+    "thumbnail": "https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/e59fe4fd3e517.jpg",
+    "subtitle": "레저 공간의 경험을 로고와 그래픽, 공간 사인에 적용하는 아이덴티티로 정리했습니다."
   },
   "west-bromwich-albion": {
     "id": "west-bromwich-albion",
     "sourcePath": "portfolio-west-bromwich-albion.html",
-    "title": "West Bromwich Albion",
+    "title": "West Bromwich Albion 콘셉트",
     "sections": [
       {
         "label": "프로젝트 개요 / 독립 제안",
@@ -570,14 +571,15 @@
     "role": "리서치 · 전략 · 아이덴티티 디자인 · 아트디렉션 / NINEWORKS",
     "year": "2026",
     "status": "자체 제안 / 비의뢰 프로젝트",
-    "projectType": "독립 리브랜딩 컨셉 제안",
-    "notice": "Independent Concept Notice. This is a self-initiated design study by NINEWORKS and was not commissioned, endorsed or approved by West Bromwich Albion Football Club. Club names, marks and related heritage references are used only as the subject of this non-commercial rebranding concept proposal.",
-    "thumbnail": "https://cdn.imweb.me/upload/S202410251a294b3f442b0/6cfe41ee066de.jpg"
+    "projectType": "독립 콘셉트 연구",
+    "notice": "독립 콘셉트 연구입니다. 나인웍스가 자발적으로 진행한 비상업적 디자인 연구로, West Bromwich Albion Football Club의 의뢰·승인·공식적 보증을 받은 프로젝트가 아닙니다. 클럽 이름과 상징, 관련 역사 자료는 이 리브랜딩 콘셉트 제안의 연구 대상으로 사용했습니다.",
+    "thumbnail": "https://cdn.imweb.me/upload/S202410251a294b3f442b0/6cfe41ee066de.jpg",
+    "subtitle": "클럽의 기존 상징을 재해석한 독립 리브랜딩 콘셉트 연구입니다."
   },
   "aesost-branding": {
     "id": "aesost-branding",
     "sourcePath": "portfolio-aesost-branding.html",
-    "title": "AESOST",
+    "title": "AESOST 브랜드 아이덴티티",
     "sections": [
       {
         "label": "Project Overview",
@@ -828,12 +830,13 @@
     "year": "2026",
     "category": "Education · Creative Brand",
     "projectType": "AESOST Brand Identity",
-    "thumbnail": "https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/4bbcadd1371fd.jpg"
+    "thumbnail": "https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/4bbcadd1371fd.jpg",
+    "subtitle": "배움과 관점을 주제로 로고, 컬러와 다양한 매체에 적용할 시각 체계를 디자인했습니다."
   },
   "coventry-city-fc": {
     "id": "coventry-city-fc",
     "sourcePath": "portfolio-coventry-city.html",
-    "title": "Coventry City FC",
+    "title": "Coventry City FC 콘셉트",
     "sections": [
       {
         "label": "Project Overview",
@@ -1189,9 +1192,10 @@
     "scope": "Research · Brand Strategy · Crest Renewal · Color System · Matchday · Kit · Merchandise · Stadium Application",
     "role": "Research · Strategy · Identity Design · Art Direction / NINEWORKS",
     "year": "2026",
-    "projectType": "Independent Identity Renewal Proposal",
-    "notice": "Independent concept project. This work is an independently developed brand identity proposal and is not an official commission, endorsement, or released identity of Coventry City Football Club. Historical references were informed by publicly available Coventry City Council and Coventry City FC materials.",
-    "thumbnail": "https://cdn.imweb.me/upload/S20260219b829e728b3f2e/577938097e77b.jpg"
+    "projectType": "독립 콘셉트 연구",
+    "notice": "독립 콘셉트 연구입니다. 나인웍스가 독자적으로 개발한 브랜드 아이덴티티 제안으로, Coventry City Football Club의 공식 의뢰·보증을 받은 작업이나 실제 발표된 아이덴티티가 아닙니다. 역사적 맥락은 Coventry City Council과 Coventry City FC의 공개 자료를 참고했습니다.",
+    "thumbnail": "https://cdn.imweb.me/upload/S20260219b829e728b3f2e/577938097e77b.jpg",
+    "subtitle": "도시와 클럽의 상징을 현대적으로 정리한 독립 아이덴티티 콘셉트 연구입니다."
   },
   "laff": {
     "id": "laff",
@@ -1419,12 +1423,13 @@
     "role": "Brand Strategy · Naming · Identity · Art Direction / NINEWORKS",
     "year": "2026",
     "category": "Global Scale-Up Hub · Creative Business Platform",
-    "thumbnail": "https://cdn.imweb.me/upload/S20260219b829e728b3f2e/d662608497768.jpg"
+    "thumbnail": "https://cdn.imweb.me/upload/S20260219b829e728b3f2e/d662608497768.jpg",
+    "subtitle": "창업지원 공간의 브랜드 이야기를 네이밍과 아이덴티티, 공간 그래픽으로 연결했습니다."
   },
   "taepyung-branding": {
     "id": "taepyung-branding",
     "sourcePath": "portfolio-taepyung.html",
-    "title": "TAEPYUNG PAPER",
+    "title": "TAEPYUNG PAPER 기업 브랜딩",
     "sections": [
       {
         "label": "Project Overview",
@@ -1621,12 +1626,13 @@
     "year": "2026",
     "category": "Industrial · Paper Manufacturing",
     "projectType": "Taepyung Paper Identity Renewal",
-    "thumbnail": "https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/d462dbeb406c4.jpg"
+    "thumbnail": "https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/d462dbeb406c4.jpg",
+    "subtitle": "제지 기업의 역사와 제조 현장의 인상을 아이덴티티와 응용 디자인으로 정리했습니다."
   },
   "tythonic-industries": {
     "id": "tythonic-industries",
     "sourcePath": "portfolio-tythonic-industries.html",
-    "title": "TYTHONIC INDUSTRIES",
+    "title": "TYTHONIC INDUSTRIES 콘셉트",
     "sections": [
       {
         "label": "Project Origin",
@@ -2356,9 +2362,10 @@
     "role": "Research · Strategy · Narrative · Identity Design · Art Direction",
     "year": "2026",
     "status": "Self-initiated / Uncommissioned / Unofficial",
-    "projectType": "Corporate Identity Detail Development",
-    "notice": "Independent Concept Notice. This is a self-initiated, non-commercial design study by NINEWORKS. TYTHONIC INDUSTRIES is a fictional entity appearing in the PUBG universe. Conceptual historical details developed here are narrative extensions for design study and are not presented as official canon.",
-    "thumbnail": "https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1f033be0b5418.jpg"
+    "projectType": "독립 콘셉트 연구",
+    "notice": "독립 콘셉트 연구입니다. 나인웍스가 자발적으로 진행한 비상업적 디자인 연구이며, TYTHONIC INDUSTRIES는 PUBG 세계관에 등장하는 가상의 기업입니다. 여기에 포함된 가상의 역사와 세부 설정은 디자인 연구를 위해 확장한 서사로, 공식 설정을 제시하는 것이 아닙니다.",
+    "thumbnail": "https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1f033be0b5418.jpg",
+    "subtitle": "PUBG 세계관의 가상 기업을 대상으로 기업 아이덴티티를 전개한 독립 콘셉트 연구입니다."
   },
   "lorve": {
     "id": "lorve",
@@ -2445,12 +2452,13 @@
     "summary": "나인웍스는 전통적인 장식에 기대지 않으면서도 브랜드의 배경과 섬세함이 느껴지도록 아이덴티티를 설계했습니다. 유연한 곡선, 절제된 타이포그래피, 다크 그린과 아이보리 컬러를 하나의 원칙으로 연결하고, 패키지와 인쇄물, 공간과 콘텐츠까지 확장 가능한 시각 체계를 구축했습니다.",
     "client": "L’ORVÉ",
     "role": "Brand Strategy & Identity Package Design, Art Direction",
-    "year": "2026"
+    "year": "2026",
+    "subtitle": "뷰티 브랜드의 로고와 컬러 체계를 정리하고 패키지에 적용했습니다."
   },
   "system-taepyung": {
     "id": "system-taepyung",
     "sourcePath": "portfolio-taepyung-system.html",
-    "title": "TAEPYUNG PAPER",
+    "title": "TAEPYUNG PAPER 운영 시스템",
     "sections": [
       {
         "label": "01 / OVERVIEW",
@@ -2527,7 +2535,8 @@
       }
     ],
     "lead": "제품 정보와 기업 문의, 방문 데이터를 한곳에서 관리할 수 있도록 기업 웹사이트와 운영 시스템을 함께 설계한 프로젝트입니다.",
-    "summary": ""
+    "summary": "",
+    "subtitle": "제품 정보와 기업 문의를 통합 관리하는 운영 시스템을 구축했습니다."
   }
 };
   window.NW_WORKS = Object.assign(window.NW_WORKS || {}, cases);

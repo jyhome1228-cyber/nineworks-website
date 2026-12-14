@@ -147,7 +147,7 @@ ir|12|KSY-012410|bc021c252540d.png
 ir|13|인공지능 기반의 학생들 진로적성 프로그램 기획|3f6e78b622ebf.png
 ir|14|GNE|d34f090be4f2e.png
 ir|15|KINGOINVEST|9f6da187a503b.png
-ir|16|QUEST SCHOOL|9e7e5c11f0a5b.png
+ir|16|QUEST SCHOOL IR·발표자료|9e7e5c11f0a5b.png
 ir|17|PRATER|f3bc5513dfb11.png
 ir|18|MAASFARM|9667918c6d1bf.png
 ir|19|dreamhanger (드림행어)|04350ec5ce21d.png
@@ -162,9 +162,9 @@ ir|27|NUDGE HEALTHCARE (넛지헬스케어)|ab1e5914cb607.png
 ir|28|(주)토마스톤 (THOMASTONE)|adcd4a36f7c25.png`;
 
   const categoryMeta = {
-    package: { label: 'PACKAGE DESIGN', scope: 'Single Visual Archive' },
-    editorial: { label: 'EDITORIAL DESIGN', scope: 'Single Visual Archive' },
-    ir: { label: 'IR / PPT DESIGN', scope: 'Presentation Archive' }
+    package: { label: '패키지 디자인', scope: '패키지 디자인' },
+    editorial: { label: '편집디자인', scope: '편집디자인' },
+    ir: { label: 'IR·PPT 디자인', scope: 'IR·프레젠테이션 디자인' }
   };
 
   window.NW_PORTFOLIO_ARCHIVE = raw.trim().split('\n').map((line) => {

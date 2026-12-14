@@ -1,7 +1,7 @@
 window.NW_WORK = {
   id: 'steapin',
   title: '스테아핀',
-  subtitle: 'Health Supplement · Package & Product Visual Design',
+  subtitle: '건강기능식품의 패키지와 제품 비주얼을 일관된 브랜드 인상으로 정리했습니다.',
   lead: '스테아핀의 제품 패키지와 브랜드 비주얼을 하나의 흐름으로 정리한 프로젝트입니다.',
   summary: '제품의 핵심 인상과 정보가 패키지 전반에서 일관되게 전달되도록 패키지 디자인과 제품 비주얼을 구성했습니다.',
   client: '스테아핀',

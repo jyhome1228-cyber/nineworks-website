@@ -16,16 +16,19 @@
     const edits = work.cmsData || {};
     const changed = (...fields) => fields.some(key => own(edits, key) && !same(work[key], base?.[key]));
     const labels = window.NW_PORTFOLIO_CATALOG?.labels || {};
-    const categories = (work.categories || work.filters || []).map(id => labels[id]).filter(Boolean).join(' · ');
+    const categoryIds = work.categories || work.filters || [];
+    const categories = categoryIds.map(id => labels[id]).filter(Boolean).join(' · ');
     const title = (!curated.title || changed('title')) ? text(work.title) || work.id : curated.title;
     const scope = (!curated.scope || changed('scope')) ? text(work.scope) || categories : curated.scope;
     const field = (!curated.field || changed('primaryCategory', 'categories', 'filters')) ? categories || text(work.subtitle) || scope : curated.field;
     // A published introduction is authoritative, including an intentionally empty one.
-    const lead = own(edits, 'lead') ? text(edits.lead) : curated.lead || text(work.lead) || text(work.summary) || text(work.subtitle);
+    const lead = own(edits, 'lead') ? text(edits.lead) : curated.lead || text(work.subtitle) || text(work.lead) || text(work.summary);
     const changedImage = changed('thumbnail', 'image', 'images');
     const image = (!curated.thumbnail || changedImage) ? thumbnail(work) : curated.thumbnail;
     const imageAlt = (!curated.imageAlt || changedImage || changed('title')) ? title + ' 프로젝트 이미지' : curated.imageAlt;
-    return { id: work.id, title, scope, field, lead, thumbnail: image, imageAlt };
+    const coverFit = work.kind === 'archive' || categoryIds.some(id => ['editorial', 'instagram'].includes(id)) ? 'contain' : 'cover';
+    const coverPosition = coverFit === 'cover' && categoryIds.some(id => ['website', 'detailpage'].includes(id)) ? 'top' : 'center';
+    return { id: work.id, title, scope, field, lead, thumbnail: image, imageAlt, coverFit, coverPosition };
   };
   function connect(options) {
     const { root, target, flag, order = [], render, suspend = () => {} } = options;
