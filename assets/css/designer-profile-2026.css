@@ -1,0 +1,44 @@
+/* NINEWORKS Designer — editorial profile, current site shell. */
+.nw-designer-page{background:#fff;color:#171717;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.03em}
+.nw-designer-page .nw-wrap{max-width:1440px}
+.nw-designer-page main{word-break:keep-all}
+.nw-designer-page main h1,.nw-designer-page main h2,.nw-designer-page main h3,.nw-designer-page main p{margin:0}
+.nw-designer-page main p{line-height:1.9}
+.nd-intro{padding:58px 0 64px}
+.nd-intro-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,.4fr);gap:clamp(40px,7vw,130px);align-items:end}
+.nd-eyebrow{font-size:11px;line-height:1.5;color:#777;margin-bottom:17px!important;font-weight:500}
+.nd-intro h1{font-size:27px;font-weight:550;line-height:1.4}
+.nd-intro h1 span{font-size:15px;font-weight:450;color:#666;margin-left:14px;white-space:nowrap}
+.nd-role{font-size:13px;color:#555;margin-top:9px!important}
+.nd-lead{font-size:19px;font-weight:500;line-height:1.7!important;margin-top:30px!important}
+.nd-description{font-size:14px;color:#444;max-width:740px;margin-top:18px!important}
+.nd-intro-links{display:flex;gap:25px;flex-wrap:wrap;margin-top:28px}
+.nd-intro-links a,.nd-more{display:inline-flex;align-items:center;min-height:36px;font-size:13px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nd-intro-aside{border-top:1px solid #171717;padding:18px 0 0}
+.nd-intro-aside span{display:block;font-size:11px;color:#777}
+.nd-intro-aside p{font-size:15px;line-height:1.85!important;margin:17px 0 27px!important;font-weight:500}
+.nd-section{border-top:1px solid #ddd;padding:42px 0}
+.nd-section-grid{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:clamp(28px,5vw,76px)}
+.nd-section-head h2{font-size:20px;font-weight:550;line-height:1.45}
+.nd-section-head p{font-size:12px;color:#777;margin-top:8px!important}
+.nd-section-body{max-width:900px}
+.nd-section-body>p{font-size:14px;color:#4d4d4d;margin-top:14px!important}
+.nd-section-body>p:first-child{margin-top:0!important}
+.nd-section-body .nd-statement{font-size:18px;font-weight:500;color:#171717;line-height:1.6!important;margin-bottom:21px}
+.nd-capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 30px}
+.nd-capabilities article{border-top:1px solid #ddd;padding-top:17px}
+.nd-capabilities h3,.nd-record h3{font-size:15px;line-height:1.5;font-weight:550}
+.nd-capabilities p,.nd-record p,.nd-projects p{font-size:13px;color:#555;margin-top:9px!important}
+.nd-record{display:grid;grid-template-columns:minmax(150px,.35fr) minmax(0,.65fr);gap:25px;padding:18px 0;border-top:1px solid #ddd}
+.nd-record>strong{font-size:13px;line-height:1.7;font-weight:550}
+.nd-record p{margin-top:6px!important}
+.nd-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+.nd-projects>div{padding:17px 0;border-top:1px solid #ddd}
+.nd-projects strong{font-size:14px;font-weight:550}
+.nd-projects p{margin-top:7px!important}
+.nd-more{margin-top:20px}
+.nd-contact{padding-bottom:65px}
+.nw-designer-page main a:focus-visible{outline:2px solid #171717;outline-offset:4px}
+@media(max-width:900px){.nd-intro-grid{grid-template-columns:minmax(0,1fr) minmax(170px,.4fr);gap:34px}.nd-section-grid{grid-template-columns:160px minmax(0,1fr);gap:28px}}
+@media(max-width:760px){.nd-intro{padding:35px 0 44px}.nd-intro-grid{grid-template-columns:1fr;gap:34px}.nd-intro h1{font-size:24px}.nd-intro h1 span{display:inline-block;font-size:14px;margin-left:9px}.nd-lead{font-size:17px;margin-top:23px!important}.nd-intro-aside{display:none}.nd-section{padding:30px 0}.nd-section-grid{grid-template-columns:1fr;gap:20px}.nd-section-head h2{font-size:19px}.nd-section-body .nd-statement{font-size:17px}.nd-contact{padding-bottom:48px}}
+@media(max-width:580px){.nd-capabilities,.nd-projects{grid-template-columns:1fr}.nd-record{grid-template-columns:1fr;gap:7px}.nd-record p{margin-top:4px!important}}

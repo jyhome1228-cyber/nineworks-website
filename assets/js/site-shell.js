@@ -6,6 +6,50 @@
   const toggle = header.querySelector('.nw-menu');
   const nav = header.querySelector('.nw-nav');
   if (!toggle || !nav) return;
+  // Restore the fuller company footer and make the founder profile discoverable.
+  if (!nav.querySelector('a[href="/designer.html"]')) {
+    const about = nav.querySelector('a[href="/about.html"]');
+    const designer = document.createElement('a');
+    designer.className = 'nw-nav-top';
+    designer.href = '/designer.html';
+    designer.textContent = 'Designer';
+    if (about) about.after(designer);
+    else nav.append(designer);
+  }
+  const footer = document.querySelector('.nw-footer[data-nw-shell]');
+  if (footer) {
+    const main = footer.querySelector('.nw-footer-main');
+    if (main) main.innerHTML = `
+      <div class="nw-footer-brand">
+        <a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="135"></a>
+        <p>BM DEVELOPER, NINEWORKS<br>비즈니스모델 고도화 전문 에이전시</p>
+        <div class="nw-footer-business">
+          <span>나인웍스 · 대표 박재영</span>
+          <span>사업자등록번호 728-35-00866</span>
+          <span>브랜드 전략 · 시각디자인 · 디지털 · 제작</span>
+        </div>
+      </div>
+      <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
+        <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
+        <a href="/projects.html">Projects</a><a href="/selected-works.html">Major Portfolio</a>
+        <a href="/portfolio.html">Sub Portfolio</a><a href="/lab.html">Lab</a>
+        <a href="/news.html">News</a><a href="/contact.html">Contact</a>
+      </nav></div>
+      <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
+        <a href="/performance.html">기업현황</a><a href="/recruit.html">채용 안내</a>
+        <a href="/designer.html">대표 디자이너</a><a href="/lab.html">연구와 개발</a>
+        <a href="https://www.behance.net/the9works" target="_blank" rel="noopener noreferrer">Behance</a>
+      </nav></div>
+      <div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact">
+        <a href="mailto:info@9works.kr">info@9works.kr</a>
+        <a href="tel:01054225650">010-5422-5650</a>
+        <a href="/contact.html">프로젝트 및 협업 문의</a>
+        <a href="https://parkjaeyoung.me" target="_blank" rel="noopener noreferrer">parkjaeyoung.me</a>
+      </div></div>`;
+    const bottom = footer.querySelector('.nw-footer-bottom');
+    if (bottom) bottom.innerHTML = `<span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav>`;
+  }
+
   const homeSections = {
     '#about': '/about.html', '#business': '/projects.html', '#services': '/projects.html',
     '#projects': '/selected-works.html', '#research': '/lab.html', '#contact': '/contact.html'
