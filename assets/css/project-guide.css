@@ -145,3 +145,61 @@
 .pg-qa-grid p{font-size:14px;line-height:1.85;color:#555;margin:9px 0 0;word-break:keep-all}
 @media(max-width:900px){.pg-qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pg-qa-grid{grid-template-columns:1fr;gap:16px}}
+
+/* NINEWORKS project documentation system — shared visual hierarchy, 2026-12-14.
+   Preserve existing page content while giving all nine disciplines one rhythm. */
+.nw-project-guide-page .pg-main{padding-top:42px;padding-bottom:64px}
+.nw-project-guide-page .pg-breadcrumb{margin-bottom:36px;font-size:12px;line-height:1.7}
+.nw-project-guide-page .pg-detail-intro{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,72px);align-items:center;padding-bottom:58px}
+.nw-project-guide-page .pg-detail-intro--text{display:block;max-width:860px}
+.nw-project-guide-page .pg-detail-copy{min-width:0}
+.nw-project-guide-page .pg-main h1{font-size:26px;font-weight:550;line-height:1.45;letter-spacing:-.03em}
+.nw-project-guide-page .pg-main h2{font-size:20px;font-weight:550;line-height:1.5;letter-spacing:-.03em;text-wrap:pretty}
+.nw-project-guide-page .pg-main h3{font-size:16px;font-weight:550;line-height:1.55;letter-spacing:-.03em}
+.nw-project-guide-page .pg-detail-copy .pg-lead{font-size:18px;line-height:1.65;font-weight:500;max-width:680px;margin-top:18px}
+.nw-project-guide-page .pg-detail-copy .pg-description{font-size:14px;line-height:1.95;max-width:730px;margin-top:16px;color:#505050;word-break:keep-all;text-wrap:pretty}
+.nw-project-guide-page .pg-detail-copy .pg-button{margin-top:26px}
+.nw-project-guide-page .pg-intro-figure{align-self:start}
+.nw-project-guide-page .pg-intro-figure .pg-media{aspect-ratio:3/2}
+.nw-project-guide-page .pg-intro-figure figcaption{font-size:12px;margin-top:10px}
+.nw-project-guide-page .pg-section{grid-template-columns:minmax(160px,210px) minmax(0,1fr);gap:clamp(28px,4vw,64px);padding:42px 0}
+.nw-project-guide-page .pg-section-heading{max-width:230px}
+.nw-project-guide-page .pg-section-heading>p{font-size:13px;line-height:1.85;color:#666;margin-top:10px;word-break:keep-all}
+.nw-project-guide-page .pg-fit-grid,.nw-project-guide-page .pg-qa-grid{gap:22px}
+.nw-project-guide-page .pg-scope-grid,.nw-project-guide-page .pg-process{gap:25px 30px}
+.nw-project-guide-page .pg-fit-grid article,.nw-project-guide-page .pg-scope-grid article,.nw-project-guide-page .pg-process li,.nw-project-guide-page .pg-qa-grid article{min-width:0;border-top:1px solid #dcdcdc;padding-top:17px}
+.nw-project-guide-page .pg-fit-grid p,.nw-project-guide-page .pg-scope-grid p,.nw-project-guide-page .pg-process p,.nw-project-guide-page .pg-qa-grid p{font-size:14px;line-height:1.85;margin-top:9px;color:#505050;word-break:keep-all;text-wrap:pretty}
+.nw-project-guide-page .pg-delivery dl>div{grid-template-columns:minmax(135px,170px) minmax(0,1fr);gap:22px;padding:16px 0}
+.nw-project-guide-page .pg-delivery dt{font-size:14px;line-height:1.8;font-weight:550}
+.nw-project-guide-page .pg-delivery dd{font-size:14px;line-height:1.85;color:#505050}
+.nw-project-guide-page .pg-main .pg-note{margin-top:18px;padding-top:15px;font-size:13px;line-height:1.9;color:#666}
+.nw-project-guide-page .pg-preparation ul{gap:0 28px}
+.nw-project-guide-page .pg-preparation li{padding:12px 0;font-size:14px}
+.nw-project-guide-page .pg-contact{padding:34px 0}
+.nw-project-guide-page .pg-contact p{font-size:14px;line-height:1.85}
+.nw-project-guide-page .pg-other-types{padding-top:22px}
+@media(max-width:1024px){
+ .nw-project-guide-page .pg-detail-intro{gap:30px}
+ .nw-project-guide-page .pg-section{grid-template-columns:1fr;gap:22px;padding:34px 0}
+ .nw-project-guide-page .pg-section-heading{max-width:720px}
+}
+@media(max-width:760px){
+ .nw-project-guide-page .pg-main{padding-top:28px;padding-bottom:46px}
+ .nw-project-guide-page .pg-breadcrumb{margin-bottom:26px}
+ .nw-project-guide-page .pg-detail-intro{grid-template-columns:1fr;gap:24px;padding-bottom:36px}
+ .nw-project-guide-page .pg-main h1{font-size:23px}
+ .nw-project-guide-page .pg-main h2{font-size:19px}
+ .nw-project-guide-page .pg-main h3{font-size:16px}
+ .nw-project-guide-page .pg-detail-copy .pg-lead{font-size:17px;margin-top:14px}
+ .nw-project-guide-page .pg-detail-copy .pg-description{font-size:14px;line-height:1.85;margin-top:12px}
+ .nw-project-guide-page .pg-detail-copy .pg-button{margin-top:22px}
+ .nw-project-guide-page .pg-section{padding:30px 0;gap:20px}
+ .nw-project-guide-page .pg-fit-grid,.nw-project-guide-page .pg-qa-grid{grid-template-columns:1fr;gap:16px}
+ .nw-project-guide-page .pg-scope-grid,.nw-project-guide-page .pg-process{gap:18px}
+ .nw-project-guide-page .pg-preparation ul{gap:0}
+}
+@media(max-width:640px){
+ .nw-project-guide-page .pg-scope-grid,.nw-project-guide-page .pg-process{grid-template-columns:1fr}
+ .nw-project-guide-page .pg-delivery dl>div{grid-template-columns:1fr;gap:4px;padding:15px 0}
+ .nw-project-guide-page .pg-contact{padding:28px 0}
+}
