@@ -165,9 +165,9 @@
     const grid = root.querySelector('[data-work-grid]');
     const count = root.querySelector('[data-work-count]');
     const more = root.querySelector('[data-work-more]');
+    const pagination = more?.closest('.nw-work-pagination');
     const reset = root.querySelector('[data-work-reset]');
     const clear = root.querySelector('[data-work-clear]');
-    const shown = root.querySelector('[data-work-shown]');
     const explanation = el('p', 'nw-work-category-description');
     explanation.setAttribute('aria-live', 'polite');
     tabs.after(explanation);
@@ -216,14 +216,14 @@
       const end = Math.min(page * PAGE_SIZE, filtered.length);
       tabs.querySelectorAll('button').forEach(tab => {
         const key = tab.dataset.filter;
-        const total = key === 'all' ? matchingQuery.length : matchingQuery.filter(p => list(p.filters).includes(key)).length;
         tab.setAttribute('aria-pressed', String(key === category));
-        tab.setAttribute('aria-label', labels[key] + ' ' + total + '개');
-        tab.querySelector('.nw-work-filter-count').textContent = total.toLocaleString('ko-KR');
+        tab.setAttribute('aria-label', labels[key]);
       });
       explanation.textContent = catalog?.categories.find(item => item.id === category)?.description || '분야를 선택하거나 브랜드명으로 필요한 작업을 찾아보세요.';
       grid.dataset.category = category;
-      count.textContent = labels[category] + ' ' + filtered.length.toLocaleString('ko-KR') + '건' + (query ? ' · “' + query + '” 검색 결과' : '');
+      count.textContent = query ? '“' + query + '” 검색 결과' : '';
+      count.hidden = !query;
+      count.parentElement.hidden = category === 'all' && !query;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
       filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index)));
@@ -235,8 +235,8 @@
       append ? grid.append(fragment) : grid.replaceChildren(fragment);
       if (append) grid.querySelectorAll('[data-work-id]').forEach(anchor => { anchor.href = detailHref({ id: anchor.dataset.workId }); });
       more.hidden = end >= filtered.length;
+      if (pagination) pagination.hidden = more.hidden;
       more.textContent = '프로젝트 더 보기';
-      if (shown) shown.textContent = filtered.length ? end + ' / ' + filtered.length + '개 작업' : '';
       if (reset) reset.hidden = category === 'all' && !query;
       if (clear) clear.hidden = !query;
       root.setAttribute('aria-busy', 'false');
@@ -252,7 +252,6 @@
         clearTimeout(debounce); category = key; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
-      const badge = el('span', 'nw-work-filter-count'); badge.setAttribute('aria-hidden', 'true'); tab.append(badge);
       tabs.append(tab);
     });
     input.addEventListener('input', () => {
