@@ -615,7 +615,7 @@
 
   api.ready = (async () => {
     if (!catalog) {
-      await loadScript('portfolio-catalog.js?v=20261214.11');
+      await loadScript('portfolio-catalog.js?v=20261214.12');
       catalog = window.NW_PORTFOLIO_CATALOG;
     }
     if (!catalog) throw new Error('Portfolio catalog is unavailable');
@@ -630,7 +630,7 @@
       state.source = 'legacy';
       api.publicReady = Promise.resolve(api);
     } else {
-      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.11');
+      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.12');
       snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT;
       if (!snapshot || !Array.isArray(snapshot.projects)) throw new Error('Portfolio snapshot is unavailable');
       baseWorks = catalog.getSnapshotWorks();

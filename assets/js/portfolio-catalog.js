@@ -21,7 +21,7 @@
   const homeIds = ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore'];
   const idAliases = { '1616': '1616-brunch-coffee', coco: 'cocos-matcha' };
   const categoryAliases = { develop: 'website', visual: 'content' };
-  const editableFields = ['title', 'client', 'year', 'subtitle', 'primaryCategory', 'categories', 'filters', 'scope', 'lead', 'summary', 'thumbnail', 'images', 'liveUrl', 'notice', 'keywords', 'featured', 'homeFeatured', 'sortOrder', 'sections', 'preserveLegacyContent'];
+  const editableFields = ['title', 'client', 'year', 'subtitle', 'primaryCategory', 'categories', 'filters', 'scope', 'sidebarOverview', 'sidebarExecution', 'lead', 'summary', 'thumbnail', 'images', 'liveUrl', 'notice', 'keywords', 'featured', 'homeFeatured', 'sortOrder', 'sections', 'preserveLegacyContent'];
   const array = value => Array.isArray(value) ? value : [];
   const string = value => typeof value === 'string' ? value.trim() : '';
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value || {}, key);

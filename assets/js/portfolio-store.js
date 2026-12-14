@@ -36,6 +36,7 @@ const IMAGE_TYPES = Object.freeze({
 });
 const TEXT_FIELDS = Object.freeze({
   title: 200, client: 200, year: 60, subtitle: 600, scope: 1500,
+  sidebarOverview: 2000, sidebarExecution: 2000,
   lead: 5000, summary: 18000, notice: 3000
 });
 

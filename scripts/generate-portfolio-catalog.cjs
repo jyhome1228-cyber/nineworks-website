@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Rebuild the public index and concise copy from local source records; no network or DB. */
+/* Rebuild the public index and sidebar summaries from local source records; no network or DB. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,7 +17,7 @@ const withCopy = work => {
     }
   }
   usedCopy.add(work.id);
-  return { ...work, lead: entry.overview.join('\n'), summary: entry.execution.join('\n'), copyFormat: 'concise' };
+  return { ...work, sidebarOverview: entry.overview.join('\n'), sidebarExecution: entry.execution.join('\n') };
 };
 const requested = [];
 const errors = [];

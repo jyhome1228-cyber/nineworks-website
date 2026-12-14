@@ -154,7 +154,7 @@
     if (window.NW_PORTFOLIO_HUB) return Promise.resolve(window.NW_PORTFOLIO_HUB);
     if (legacyHubPromise) return legacyHubPromise;
     legacyHubPromise = bounded(new Promise((resolve, reject) => {
-      const script = document.createElement('script'); script.src = '/assets/js/portfolio-data-hub.js?v=20261214.11';
+      const script = document.createElement('script'); script.src = '/assets/js/portfolio-data-hub.js?v=20261214.12';
       script.onload = () => window.NW_PORTFOLIO_HUB ? resolve(window.NW_PORTFOLIO_HUB) : reject(new Error('기존 상세 자료를 불러오지 못했습니다.'));
       script.onerror = () => reject(new Error('기존 상세 자료를 불러오지 못했습니다.')); document.head.append(script);
     }), 10000).catch(error => { legacyHubPromise = null; throw error; });
@@ -169,7 +169,7 @@
     $('pa-editor-title').textContent = record ? '포트폴리오 수정' : '새 포트폴리오';
     $('pa-editor-state').textContent = record ? (isPublic(record) ? '현재 공개 중' : record.hidden ? '현재 비공개' : '아직 게시하지 않은 작업') + (record.hasDraft ? ' · 저장한 초안 불러옴' : '') : '미게시 작업';
     message('pa-save-message', ''); message('pa-upload-message', '');
-    const values = ['title', 'client', 'year', 'subtitle', 'primaryCategory', 'scope', 'thumbnail', 'lead', 'summary', 'notice', 'liveUrl'];
+    const values = ['title', 'client', 'year', 'subtitle', 'primaryCategory', 'scope', 'thumbnail', 'sidebarOverview', 'sidebarExecution', 'lead', 'summary', 'notice', 'liveUrl'];
     values.forEach(name => { field(name).value = text(editing[name]); });
     field('keywords').value = array(editing.keywords).join(', ');
     field('sortOrder').value = Number.isFinite(Number(editing.sortOrder)) ? Number(editing.sortOrder) : 1000;
@@ -191,23 +191,24 @@
         const hub = await loadLegacyHub(); await bounded(hub.ready, 10000);
         const bundle = await bounded(hub.getProjectBundle(record.id), 12000);
         if (generation !== state.generation || state.editing !== editing) return;
-        const authored = bundle?.caseData || {}, override = record.draftRecord || record.publishedRecord || {};
+        const authored = bundle?.caseData || {};
+        const hasOverride = name => [record.draftRecord, record.publishedRecord].some(source => Object.prototype.hasOwnProperty.call(source || {}, name));
         ['lead', 'summary', 'notice', 'scope', 'liveUrl', 'year'].forEach(name => {
           if (['lead', 'summary'].includes(name) && Object.prototype.hasOwnProperty.call(editing, name)) return;
-          if (!Object.prototype.hasOwnProperty.call(override, name) && authored[name] != null) field(name).value = text(authored[name]);
+          if (!hasOverride(name) && authored[name] != null) field(name).value = text(authored[name]);
         });
-        if (!field('lead').value && !Object.prototype.hasOwnProperty.call(editing, 'lead') && !Object.prototype.hasOwnProperty.call(override, 'lead')) field('lead').value = text(bundle?.summaryData?.[0]);
-        if (!field('summary').value && !Object.prototype.hasOwnProperty.call(editing, 'summary') && !Object.prototype.hasOwnProperty.call(override, 'summary')) field('summary').value = text(bundle?.summaryData?.[1]);
-        message('pa-save-message', '공개 중인 소개와 수행 내용을 불러왔습니다. 기존 작업 이미지를 유지하면서 문장을 수정할 수 있습니다.');
+        if (!field('lead').value && !Object.prototype.hasOwnProperty.call(editing, 'lead') && !hasOverride('lead')) field('lead').value = text(bundle?.summaryData?.[0]);
+        if (!field('summary').value && !Object.prototype.hasOwnProperty.call(editing, 'summary') && !hasOverride('summary')) field('summary').value = text(bundle?.summaryData?.[1]);
+        message('pa-save-message', '기존 상세 내용을 불러왔습니다. 왼쪽 요약과 오른쪽 본문을 각각 수정할 수 있습니다.');
       } catch (_) { if (generation === state.generation && state.editing === editing) message('pa-save-message', '기존 상세 내용 연결이 지연됩니다. 원본 상세 유지 옵션을 켜 두면 기존 구성은 유지됩니다.'); }
-      finally { if (state.editing === editing) lock(false); }
+      finally { if (generation === state.generation && state.editing === editing) lock(false); }
     }
   }
   function collect() {
     const primary = field('primaryCategory').value;
     const filters = [...new Set([primary, ...[...$('pa-extra-categories').querySelectorAll('input:checked')].map(input => input.value)].filter(Boolean))];
     const result = { ...state.editing, filters, categories: filters, primaryCategory: primary, images: state.images.map(item => ({ ...item })) };
-    ['title', 'client', 'year', 'subtitle', 'scope', 'thumbnail', 'lead', 'summary', 'notice', 'liveUrl'].forEach(name => { result[name] = field(name).value.trim(); });
+    ['title', 'client', 'year', 'subtitle', 'scope', 'thumbnail', 'sidebarOverview', 'sidebarExecution', 'lead', 'summary', 'notice', 'liveUrl'].forEach(name => { result[name] = field(name).value.trim(); });
     result.keywords = field('keywords').value.split(',').map(clean).filter(Boolean);
     result.featured = field('featured').checked; result.homeFeatured = field('homeFeatured').checked;
     result.sortOrder = Number(field('sortOrder').value) || 0;
@@ -278,13 +279,19 @@
     const work = collect(), container = $('pa-preview-content'); container.replaceChildren();
     container.append(node('p', '', work.filters.map(labelFor).join(' · ')), node('h3', '', work.title || '제목 없는 작업'));
     if (work.subtitle) container.append(node('p', '', work.subtitle));
-    const image = (src, alt) => { const url = safeURL(src); if (!url) return; const item = node('img'); item.src = url; item.alt = alt || work.title; item.loading = 'lazy'; container.append(item); };
+    const columns = node('div', 'pa-fields'), sidebar = node('section'), detail = node('section');
+    sidebar.setAttribute('aria-label', '왼쪽 요약'); detail.setAttribute('aria-label', '오른쪽 상세 내용');
+    sidebar.append(node('p', 'pa-help', '왼쪽 요약')); detail.append(node('p', 'pa-help', '오른쪽 상세 내용'));
+    if (work.sidebarOverview) sidebar.append(node('h4', '', '프로젝트 개요'), node('p', '', work.sidebarOverview));
+    if (work.sidebarExecution) sidebar.append(node('h4', '', '디자인과 수행 내용'), node('p', '', work.sidebarExecution));
+    columns.append(sidebar, detail); container.append(columns);
+    const image = (src, alt) => { const url = safeURL(src); if (!url) return; const item = node('img'); item.src = url; item.alt = alt || work.title; item.loading = 'lazy'; detail.append(item); };
     image(work.thumbnail, work.title);
-    if (work.lead) container.append(node('h4', '', '프로젝트 개요'), node('p', '', work.lead));
-    if (work.summary) container.append(node('h4', '', '디자인과 수행 내용'), node('p', '', work.summary));
-    if (work.notice) container.append(node('p', '', work.notice));
+    if (work.lead) detail.append(node('h4', '', '프로젝트 소개'), node('p', '', work.lead));
+    if (work.summary) detail.append(node('h4', '', '수행 내용'), node('p', '', work.summary));
+    if (work.notice) detail.append(node('p', '', work.notice));
     work.images.forEach(item => image(item.src, item.alt));
-    if (work.preserveLegacyContent) container.append(node('p', 'pa-help', '게시 시 기존 상세 설명과 이미지도 함께 표시됩니다.'));
+    if (work.preserveLegacyContent) detail.append(node('p', 'pa-help', '게시 시 기존 상세 설명과 이미지도 함께 표시됩니다.'));
     $('pa-preview-dialog').showModal();
   }
   async function boot() {
@@ -293,7 +300,7 @@
       state.catalog = window.NW_PORTFOLIO_CATALOG;
       if (!state.catalog || !window.NW_PORTFOLIO_CATALOG_SNAPSHOT) throw new Error('포트폴리오 분류 자료를 불러오지 못했습니다.');
       state.base = state.catalog.getSnapshotWorks(); hydrateTaxonomy();
-      state.store = await bounded(import('/assets/js/portfolio-store.js?v=20261214.4'), 15000);
+      state.store = await bounded(import('/assets/js/portfolio-store.js?v=20261214.12'), 15000);
       $('pa-login').disabled = false; message('pa-auth-message', '');
       state.store.watchAuth((user, authError) => {
         state.generation++;
