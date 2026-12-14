@@ -1,0 +1,16 @@
+/* Public update notice; isolated from legacy banners and portfolio image viewers. */
+.nw-pu-notice{position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 36px));max-width:none;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);padding:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;border:1px solid #dededb;border-radius:10px;background:#fff;color:#171717;box-shadow:0 18px 60px #0000001f;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;letter-spacing:-.03em;word-break:keep-all}
+.nw-pu-notice:not([open]){display:none}
+.nw-pu-notice::backdrop{background:rgba(0,0,0,.38);touch-action:none}
+.nw-pu-notice__content{padding:30px 30px 27px}
+.nw-pu-notice .nw-pu-notice__title{margin:0;font-size:22px;font-weight:600;line-height:1.45;letter-spacing:-.03em}
+.nw-pu-notice .nw-pu-notice__period{margin:12px 0 0;font-size:14px;font-weight:500;line-height:1.7;font-variant-numeric:tabular-nums}
+.nw-pu-notice .nw-pu-notice__copy{margin:20px 0 0;font-size:15px;font-weight:400;line-height:1.85}
+.nw-pu-notice__actions{display:flex;align-items:stretch;gap:10px;padding:18px 30px 24px;border-top:1px solid #e3e3e0}
+.nw-pu-notice__actions button{box-sizing:border-box;min-height:44px;border:1px solid #cececa;border-radius:4px;padding:11px 12px;font:inherit;font-size:13px;font-weight:500;line-height:1.5;letter-spacing:-.03em;cursor:pointer}
+.nw-pu-notice__day{flex:1;background:#fff;color:#171717}
+.nw-pu-notice__actions .nw-pu-notice__close{flex:none;min-width:86px;border-color:#171717;background:#171717;color:#fff}
+.nw-pu-notice__day:hover{border-color:#171717}
+.nw-pu-notice__close:hover{background:#343434}
+.nw-pu-notice__actions button:focus-visible{outline:2px solid #171717;outline-offset:3px}
+@media(max-width:560px){.nw-pu-notice{width:calc(100vw - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:8px}.nw-pu-notice__content{padding:25px 22px 23px}.nw-pu-notice .nw-pu-notice__title{font-size:20px}.nw-pu-notice .nw-pu-notice__period{font-size:13px;margin-top:10px}.nw-pu-notice .nw-pu-notice__copy{font-size:14px;line-height:1.85;margin-top:17px}.nw-pu-notice__actions{padding:16px 22px 20px}.nw-pu-notice__actions .nw-pu-notice__close{min-width:76px}}
