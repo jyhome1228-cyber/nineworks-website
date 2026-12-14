@@ -4,6 +4,35 @@
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
+  let anchorPending = Boolean(location.hash), anchorFrame = 0, waitingModal = null;
+  function afterModalClose() { waitingModal = null; restoreAnchor(); }
+  function restoreAnchor() {
+    if (!anchorPending || grid.hidden) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+    if (!id.startsWith('work-')) { anchorPending = false; return; }
+    const target = document.getElementById(id), hash = location.hash;
+    if (!target || !grid.contains(target)) return;
+    cancelAnimationFrame(anchorFrame);
+    anchorFrame = requestAnimationFrame(() => {
+      if (grid.hidden || !target.isConnected || location.hash !== hash) return;
+      const modal = document.querySelector('dialog[open]');
+      if (modal) {
+        if (waitingModal !== modal) {
+          waitingModal?.removeEventListener('close', afterModalClose);
+          waitingModal = modal;
+          modal.addEventListener('close', afterModalClose, { once: true });
+        }
+        return;
+      }
+      waitingModal?.removeEventListener('close', afterModalClose);
+      waitingModal = null;
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      target.querySelector('.nw-selected-card-link')?.focus({ preventScroll: true });
+      anchorPending = false;
+    });
+  }
+  window.addEventListener('hashchange', () => { anchorPending = true; restoreAnchor(); });
   const originalCards = [...grid.querySelectorAll('[data-selected-project]')];
   const originals = new Map(originalCards.map(card => [card.dataset.selectedProject, {
     template: card.cloneNode(true),
@@ -101,8 +130,10 @@
       const destination = cards.find(card => card.dataset.selectedProject === focusedId) || cards[Math.min(previousIndex, cards.length - 1)];
       destination.querySelector('.nw-selected-card-link')?.focus({ preventScroll: true });
     }
+    restoreAnchor();
   }
   function suspendWorks() {
+    cancelAnimationFrame(anchorFrame);
     grid.replaceChildren();
     updateMetadata([]);
   }

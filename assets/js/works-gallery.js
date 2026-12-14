@@ -108,8 +108,19 @@
     anchor.setAttribute('aria-label', label + ' (새 창)');
     return anchor;
   }
-  let indexController = null, started = false, painting = false;
+  let indexController = null, detailViewer = null, started = false, painting = false, paintAgain = false, hubRevision = 0;
+  function disposeViewer() {
+    if (!detailViewer) return false;
+    const hadFocus = detailViewer.destroy();
+    detailViewer = null;
+    return hadFocus;
+  }
   function failure(message) {
+    let restoreFocus = root.contains(document.activeElement);
+    restoreFocus = disposeViewer() || restoreFocus;
+    indexController?.destroy();
+    indexController = null;
+    if (root.dataset.worksRoot === 'detail') resetDetailMeta();
     const box = el('div', 'nw-work-connection-error');
     box.setAttribute('role', 'alert');
     const retry = button('다시 불러오기', 'nw-work-more', async () => {
@@ -123,6 +134,7 @@
     box.append(el('h2', '', '작업 목록에 연결하지 못했습니다.'), el('p', '', message), retry);
     root.replaceChildren(box);
     root.setAttribute('aria-busy', 'false');
+    if (restoreFocus) retry.focus({ preventScroll: true });
   }
   if (!hub) { failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
   function collection() {
@@ -176,7 +188,6 @@
     meta.append(el('h3', '', p.title));
     if (p.subtitle) meta.append(el('p', 'nw-work-card-description', p.subtitle));
     if (categoryText(p)) meta.append(el('p', 'nw-work-card-category', categoryText(p)));
-    if (p.kind === 'archive' && list(p.images).length > 1) media.append(el('span', 'nw-work-image-count', p.images.length + '개 이미지'));
     anchor.append(media, meta);
     article.append(anchor);
     return article;
@@ -195,7 +206,7 @@
     tabs.after(explanation);
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', '수행 분야');
-    let category = 'all', page = 1, filtered = [], debounce;
+    let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], searchIndex = new Map();
     function indexRecords(next) {
       records = orderItems(next);
@@ -224,7 +235,11 @@
       return category === 'all' || list(p.filters).includes(category);
     }
     function render(append = false, moveFocus = false) {
+      if (disposed) return;
       const previousCount = grid.children.length;
+      const focusedCard = document.activeElement?.closest?.('[data-work-id]');
+      const focusedId = focusedCard && grid.contains(focusedCard) ? focusedCard.dataset.workId : '';
+      const focusedIndex = focusedId ? [...grid.querySelectorAll('[data-work-id]')].indexOf(focusedCard) : -1;
       const query = input.value.trim(), wholeQuery = norm(query);
       const words = query.split(/\s+/).map(norm).filter(Boolean);
       const matchingQuery = records.filter(p => {
@@ -251,6 +266,7 @@
       filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index)));
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
+        empty.setAttribute('role', 'status');
         empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
         fragment.append(empty);
       }
@@ -262,7 +278,13 @@
       if (reset) reset.hidden = category === 'all' && !query;
       if (clear) clear.hidden = !query;
       root.setAttribute('aria-busy', 'false');
-      if (moveFocus && grid.children[previousCount]) grid.children[previousCount].querySelector('a')?.focus({ preventScroll: true });
+      if ((moveFocus || (more.hidden && document.activeElement === more)) && grid.children[previousCount]) {
+        grid.children[previousCount].querySelector('a')?.focus({ preventScroll: true });
+      } else if (!append && focusedId) {
+        const anchors = [...grid.querySelectorAll('[data-work-id]')];
+        const target = anchors.find(anchor => anchor.dataset.workId === focusedId) || anchors[Math.min(focusedIndex, anchors.length - 1)] || grid.querySelector('button');
+        target?.focus({ preventScroll: true });
+      }
     }
     function resetAll() {
       clearTimeout(debounce);
@@ -276,29 +298,53 @@
       tab.dataset.filter = key;
       tabs.append(tab);
     });
-    input.addEventListener('input', () => {
+    function scheduleSearch() {
       clearTimeout(debounce);
       debounce = setTimeout(() => { page = 1; updateUrl(); render(); }, 160);
+    }
+    input.addEventListener('compositionstart', () => { composing = true; clearTimeout(debounce); });
+    input.addEventListener('compositionend', () => { composing = false; scheduleSearch(); });
+    input.addEventListener('input', event => {
+      if (composing || event.isComposing) return;
+      scheduleSearch();
     });
     input.addEventListener('keydown', event => {
-      if (event.key === 'Enter') { event.preventDefault(); clearTimeout(debounce); page = 1; updateUrl(); render(); }
+      if (event.key === 'Enter' && !composing && !event.isComposing && event.keyCode !== 229) { event.preventDefault(); clearTimeout(debounce); page = 1; updateUrl(); render(); }
     });
-    clear?.addEventListener('click', () => { input.value = ''; page = 1; updateUrl(); render(); input.focus(); });
+    clear?.addEventListener('click', () => { clearTimeout(debounce); input.value = ''; page = 1; updateUrl(); render(); input.focus(); });
     reset?.addEventListener('click', resetAll);
     more.addEventListener('click', event => { page++; updateUrl(); render(true, event.detail === 0); });
-    window.addEventListener('popstate', () => { readState(); render(); restoreAnchor(); });
+    const onPopState = () => { clearTimeout(debounce); readState(); render(); restoreAnchor(); };
+    window.addEventListener('popstate', onPopState);
+    function afterModalClose() { waitingModal = null; restoreAnchor(); }
     function restoreAnchor() {
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
       if (!id.startsWith('work-')) return;
-      requestAnimationFrame(() => {
+      cancelAnimationFrame(anchorFrame);
+      anchorFrame = requestAnimationFrame(() => {
+        if (disposed) return;
+        const modal = document.querySelector('dialog[open]');
+        if (modal) {
+          if (waitingModal !== modal) {
+            waitingModal?.removeEventListener('close', afterModalClose);
+            waitingModal = modal;
+            modal.addEventListener('close', afterModalClose, { once: true });
+          }
+          return;
+        }
+        waitingModal?.removeEventListener('close', afterModalClose);
+        waitingModal = null;
         const target = document.getElementById(id);
         target?.scrollIntoView({ block: 'center', behavior: 'instant' });
         target?.querySelector('a')?.focus({ preventScroll: true });
       });
     }
     readState(); render(); restoreAnchor();
-    return { update(next) { indexRecords(next); render(); } };
+    return {
+      update(next) { indexRecords(next); if (!composing) render(); },
+      destroy() { disposed = true; clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
+    };
   }
   function appendCopy(parent, value, cls = '') {
     if (!text(value)) return;
@@ -317,44 +363,89 @@
     const dialog = el('dialog', 'nw-work-viewer');
     dialog.setAttribute('aria-label', '프로젝트 이미지 확대 보기');
     const toolbar = el('div', 'nw-work-viewer-toolbar');
-    const counter = el('p', 'nw-work-viewer-counter');
+    const caption = el('p', 'nw-work-viewer-caption', '이미지 확대');
     const open = externalLink('원본 보기', '#', 'nw-work-viewer-original');
-    const close = button('닫기', 'nw-work-viewer-close', () => dialog.close());
-    toolbar.append(counter, open, close);
+    const close = button('닫기', 'nw-work-viewer-close', () => { if (dialog.open) dialog.close(); });
+    toolbar.append(caption, open, close);
     const stage = el('div', 'nw-work-viewer-stage');
-    const picture = image('', ''); picture.removeAttribute('src');
+    stage.tabIndex = 0;
+    stage.setAttribute('role', 'region');
+    stage.setAttribute('aria-label', '확대 이미지');
+    const loading = el('p', 'nw-work-viewer-loading', '이미지를 불러오는 중입니다.'); loading.hidden = true;
+    loading.setAttribute('role', 'status');
     const error = el('p', 'nw-work-viewer-error', '이미지를 불러오지 못했습니다. 원본 보기를 이용해 주세요.'); error.hidden = true;
-    stage.append(picture, error);
-    let current = 0;
+    error.setAttribute('role', 'status');
+    stage.append(loading, error);
+    let current = 0, picture = null, opener = null, disposed = false;
     function show(index) {
+      if (!entries.length || disposed) return;
       current = (index + entries.length) % entries.length;
       const entry = entries[current];
-      error.hidden = true; picture.hidden = false;
-      picture.src = entry.src; picture.alt = entry.alt;
-      counter.textContent = (current + 1) + ' / ' + entries.length;
+      const nextPicture = image(entry.src, entry.alt, 'eager');
+      nextPicture.hidden = true;
+      const settle = failed => {
+        if (picture !== nextPicture || disposed) return;
+        loading.hidden = true;
+        error.hidden = !failed;
+        picture.hidden = failed;
+        stage.setAttribute('aria-busy', 'false');
+      };
+      nextPicture.addEventListener('load', () => settle(false), { once: true });
+      nextPicture.addEventListener('error', () => settle(true), { once: true });
+      picture?.remove();
+      picture = nextPicture;
+      error.hidden = true; loading.hidden = false;
+      stage.setAttribute('aria-busy', 'true');
+      stage.prepend(picture);
+      stage.scrollTop = 0; stage.scrollLeft = 0;
+      caption.textContent = entry.alt || '이미지 확대';
       open.href = entry.src;
-      previous.hidden = next.hidden = entries.length < 2;
+      controls.hidden = entries.length < 2;
+      if (picture.complete && picture.naturalWidth > 0) settle(false);
     }
     const previous = button('이전 이미지', 'nw-work-viewer-prev', () => show(current - 1));
     const next = button('다음 이미지', 'nw-work-viewer-next', () => show(current + 1));
     const controls = el('div', 'nw-work-viewer-controls'); controls.append(previous, next);
     dialog.append(toolbar, stage, controls);
-    picture.addEventListener('error', () => { error.hidden = false; picture.hidden = true; });
     dialog.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+      if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(node => !node.closest('[hidden]'));
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
     });
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => document.documentElement.classList.remove('nw-image-viewer-open'));
+    dialog.addEventListener('cancel', event => { event.preventDefault(); if (dialog.open) dialog.close(); });
+    const releaseScroll = () => {
+      if (!document.querySelector('.nw-work-viewer[open]')) document.documentElement.classList.remove('nw-image-viewer-open');
+    };
+    dialog.addEventListener('close', () => {
+      releaseScroll();
+      if (!disposed && opener?.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    });
     document.body.append(dialog);
     return {
       add(anchor, src, alt) {
         const index = entries.push({ src, alt }) - 1;
         anchor.addEventListener('click', event => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
-          event.preventDefault(); show(index); dialog.showModal();
+          if (disposed || anchor.dataset.imageUnavailable || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+          try { if (!dialog.open) dialog.showModal(); } catch (_) { return; }
+          event.preventDefault(); opener = anchor; show(index);
           document.documentElement.classList.add('nw-image-viewer-open');
+          close.focus({ preventScroll: true });
         });
+      },
+      destroy() {
+        const hadFocus = dialog.contains(document.activeElement);
+        disposed = true; opener = null;
+        if (dialog.open) dialog.close();
+        dialog.remove(); releaseScroll();
+        return hadFocus;
       }
     };
   }
@@ -365,13 +456,17 @@
       if (!src || seen.has(src)) return;
       seen.add(src);
       const figure = el('figure', 'nw-work-figure');
+      figure.setAttribute('aria-busy', 'true');
       const anchor = externalLink('', src, 'nw-work-image-open');
       const alt = text(value?.alt) || title + ' 프로젝트 이미지';
       anchor.setAttribute('aria-label', title + ' 이미지 확대 보기');
       const picture = image(src, alt);
-      picture.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
+      picture.addEventListener('load', () => { figure.classList.add('is-loaded'); figure.setAttribute('aria-busy', 'false'); }, { once: true });
       picture.addEventListener('error', () => {
         figure.classList.add('has-image-error');
+        figure.setAttribute('aria-busy', 'false');
+        anchor.dataset.imageUnavailable = 'true';
+        anchor.setAttribute('aria-label', title + ' 원본 이미지 보기 (새 창)');
         anchor.replaceChildren(el('span', '', '이미지를 불러오지 못했습니다.'), el('span', 'nw-work-image-retry', '원본 이미지 확인'));
       }, { once: true });
       anchor.append(picture); lightbox.add(anchor, src, alt); figure.append(anchor); images.append(figure);
@@ -382,6 +477,22 @@
     let node = document.head.querySelector('meta[' + attribute + '="' + name + '"]');
     if (!node) { node = el('meta'); node.setAttribute(attribute, name); document.head.append(node); }
     node.setAttribute('content', value || '');
+  }
+  function resetDetailMeta() {
+    document.title = 'Portfolio | NINEWORKS';
+    const description = '나인웍스의 프로젝트와 디자인 결과물을 살펴보세요.';
+    const canonical = location.origin + DETAIL_PATH;
+    const preview = location.origin + '/assets/kakao-preview.png';
+    setMeta('name', 'robots', 'noindex,follow');
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', document.title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:url', canonical);
+    setMeta('property', 'og:image', preview);
+    setMeta('name', 'twitter:title', document.title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', preview);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
   }
   function projectFacts(p, data) {
     const facts = el('dl', 'nw-work-facts');
@@ -429,20 +540,27 @@
     });
     return section.childElementCount > 1 ? section : null;
   }
-  async function renderDetail(items) {
+  async function renderDetail(items, revision) {
     const key = hub.canonicalId(new URLSearchParams(location.search).get('work') || '');
     const p = items.find(item => item.id === key);
     if (!p) {
-      setMeta('name', 'robots', 'noindex,follow');
+      let restoreFocus = root.contains(document.activeElement);
+      restoreFocus = disposeViewer() || restoreFocus;
+      resetDetailMeta();
       root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('전체 작업 보기', INDEX_PATH));
-      root.setAttribute('aria-busy', 'false'); return;
+      if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      root.setAttribute('aria-busy', 'false'); return true;
     }
     let bundle = null;
     if (p.kind === 'project' || p.cmsData) {
       try { bundle = await hub.getProjectBundle(p.id); } catch (_) { bundle = hub.getProject(p.id); }
     }
-    document.querySelectorAll('.nw-work-viewer').forEach(node => node.remove());
+    // A visibility or content refresh can finish while the case images load.
+    // Re-read the current public collection before committing an older case.
+    if (revision !== hubRevision || hub.state.remoteStatus === 'unavailable') return false;
+    const restoreFocus = disposeViewer();
     const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set(), lightbox = viewer();
+    detailViewer = lightbox;
     // The catalog owns the concise public title and description; CMS edits keep priority.
     ['title', 'subtitle'].forEach(key => {
       if ((p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, key)) || text(p[key])) data[key] = p[key];
@@ -451,6 +569,7 @@
     const description = text(work.lead) || text(p.subtitle) || categoryText(p);
     const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
     const previewImage = imageUrl(data) || location.origin + '/assets/kakao-preview.png';
+    setMeta('name', 'robots', 'index,follow');
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', document.title);
     setMeta('property', 'og:description', description);
@@ -550,12 +669,15 @@
     })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
     const grid = el('div', 'nw-grid nw-work-grid'); matching.forEach(({ item }, index) => grid.append(card(item, index)));
     if (grid.childElementCount) { related.append(grid); navigation.append(link('관련 작업', '#related-works', '')); } else related.hidden = true;
+    [overview, projectSections, implementation, related].filter(Boolean).forEach(section => { section.tabIndex = -1; });
     const end = el('section', 'nw-work-next-step');
     end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', contactHref(p)), link(backLabel(true), backHref(p.id)));
     const nodes = [top, intro];
     if (navigation.childElementCount > 1) nodes.push(navigation);
     nodes.push(story, related, end);
     root.replaceChildren(...nodes); root.setAttribute('aria-busy', 'false');
+    if (restoreFocus) { const heading = intro.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    return true;
   }
   function updateStatus() {
     let status = root.querySelector('[data-work-status]');
@@ -567,36 +689,56 @@
     status.hidden = !syncing && !cached && !partial;
     if (status.hidden) return;
     status.append(el('span', '', syncing ? '최근 확인한 작업을 표시하고 있습니다. 최신 목록을 확인 중입니다.' : cached ? '최근 확인한 작업을 표시하고 있습니다. 최신 목록에 연결하지 못했습니다.' : '일부 상세 자료를 불러오지 못했습니다. 다시 확인해 주세요.'));
-    if (cached && !syncing) status.append(button('다시 확인', 'nw-work-reset', async event => {
-      event.currentTarget.disabled = true;
-      await hub.retryPublic();
-      await showCurrent();
+    if (!syncing && (cached || partial)) status.append(button('다시 확인', 'nw-work-reset', async event => {
+      const retry = event.currentTarget;
+      retry.disabled = true;
+      try {
+        // Failed legacy script loads are memoized by the hub, so a page reload
+        // is the available recovery path for missing case material.
+        if (partial && !cached) { location.reload(); return; }
+        await hub.retryPublic();
+        await showCurrent();
+      } catch (_) {
+        status.replaceChildren(el('span', '', '연결을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.'), retry);
+      } finally { retry.disabled = false; }
     }));
   }
   async function showCurrent() {
+    paintAgain = true;
     if (painting) return;
     painting = true;
+    started = true;
     try {
-      catalog = window.NW_PORTFOLIO_CATALOG;
-      if (catalog) Object.assign(labels, catalog.labels);
-      if (root.dataset.worksRoot === 'detail') await hub.publicReady;
-      if (hub.state.remoteStatus === 'unavailable') {
-        failure('공개된 작업 목록을 확인할 수 없습니다. 연결을 확인한 뒤 다시 불러와 주세요.');
-        return;
-      }
-      const items = collection();
-      if (root.dataset.worksRoot === 'detail') await renderDetail(items);
-      else if (indexController) indexController.update(items);
-      else {
-        if (!root.querySelector('[data-work-filters]')) root.replaceChildren(...Array.from(initialView.childNodes).map(node => node.cloneNode(true)));
-        indexController = renderIndex(items);
-      }
-      updateStatus();
-      started = true;
+      do {
+        const restoreFocus = root.contains(document.activeElement);
+        catalog = window.NW_PORTFOLIO_CATALOG;
+        if (catalog) Object.assign(labels, catalog.labels);
+        if (root.dataset.worksRoot === 'detail') await hub.publicReady;
+        paintAgain = false;
+        if (hub.state.remoteStatus === 'unavailable') {
+          failure('공개된 작업 목록을 확인할 수 없습니다. 연결을 확인한 뒤 다시 불러와 주세요.');
+          continue;
+        }
+        const revision = hubRevision, items = collection();
+        if (root.dataset.worksRoot === 'detail') {
+          if (!await renderDetail(items, revision)) { paintAgain = true; continue; }
+        } else if (indexController) indexController.update(items);
+        else {
+          if (!root.querySelector('[data-work-filters]')) root.replaceChildren(...Array.from(initialView.childNodes).map(node => node.cloneNode(true)));
+          indexController = renderIndex(items);
+        }
+        updateStatus();
+        if (restoreFocus && [document.body, document.documentElement].includes(document.activeElement)) {
+          const destination = root.querySelector('h1, [data-work-search]');
+          if (destination?.tagName === 'H1') destination.tabIndex = -1;
+          destination?.focus({ preventScroll: true });
+        }
+      } while (paintAgain);
     } finally { painting = false; }
   }
   root.setAttribute('aria-busy', 'true');
   window.addEventListener('nw:portfolio-hub-updated', () => {
+    hubRevision++;
     if (started) showCurrent().catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
   });
   hub.ready.then(showCurrent).catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));

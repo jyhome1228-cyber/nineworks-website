@@ -1,0 +1,62 @@
+/* Contact-only interaction states; shared gallery layout remains in site-pages.css. */
+.nw-contact-page .nw-page-heading h1{font-size:28px}
+.nw-contact-page [data-contact-editor][hidden],
+.nw-contact-page [data-contact-success][hidden],
+.nw-contact-page [data-contact-errors][hidden],
+.nw-contact-page .nw-field-error[hidden]{display:none!important}
+.nw-contact-page .nw-form-intro{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.nw-contact-page .nw-form-intro h2{margin:0 0 10px;font-size:20px;line-height:1.5;font-weight:550;letter-spacing:-.03em}
+.nw-contact-page .nw-form-intro .nw-form-hint{margin:0;max-width:620px}
+.nw-contact-page .nw-form-group{margin-bottom:38px}
+.nw-contact-page .nw-form-group>legend{margin-bottom:20px}
+.nw-contact-page .nw-field-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;font-size:12px;line-height:1.7;color:#555}
+.nw-contact-page [data-contact-character-count]{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.nw-contact-page .nw-field-hint{margin:0;color:#555;font-size:12px;line-height:1.7}
+.nw-contact-page .nw-field-error{margin:0;font-size:13px;font-weight:500;line-height:1.75;overflow-wrap:anywhere}
+.nw-contact-page .nw-project-types>.nw-field-error{margin:10px 0 0;font-size:13px}
+.nw-contact-page .nw-consent+.nw-field-error{margin:7px 0 0 27px}
+.nw-contact-page :is(.nw-field input,.nw-field select,.nw-field textarea)[aria-invalid="true"]{border-color:#171717;box-shadow:inset 0 0 0 1px #171717}
+.nw-contact-page .nw-project-types[aria-invalid="true"] .nw-choice-grid{border-left:2px solid #171717;padding-left:12px}
+.nw-contact-page .nw-form-errors{margin:0 0 30px;padding:20px;border:1px solid #171717;border-radius:5px;scroll-margin-top:16px}
+.nw-contact-page .nw-form-errors h3{margin:0 0 7px;font-size:16px;font-weight:550;line-height:1.5}
+.nw-contact-page .nw-form-errors>p{margin:0;font-size:13px;line-height:1.8}
+.nw-contact-page .nw-form-errors ul{display:grid;gap:3px;margin:12px 0 0;padding-left:18px;font-size:13px;line-height:1.8}
+.nw-contact-page .nw-form-errors a{display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.nw-contact-page :is(.nw-field input,.nw-field select,.nw-field textarea,.nw-project-types,.nw-consent,.nw-form-status,.nw-contact-success){scroll-margin-top:16px}
+.nw-contact-page :is(.nw-form-errors,.nw-contact-success,.nw-form-status):focus{outline:2px solid #171717;outline-offset:5px}
+.nw-contact-page :is(.nw-form-errors a,.nw-success-actions a,.nw-success-actions button):focus-visible{outline:2px solid #171717;outline-offset:4px}
+.nw-contact-page [aria-busy="true"] [data-contact-editor]{cursor:progress}
+.nw-contact-page [aria-busy="true"] :is(input,select,textarea){cursor:progress;background:#fafafa;color:#555;-webkit-text-fill-color:#555;opacity:1}
+.nw-contact-page [aria-busy="true"] .nw-choice-grid label{cursor:progress}
+.nw-contact-page [aria-busy="true"] .nw-choice-grid input:checked+span{background:#444;border-color:#444}
+.nw-contact-page [aria-busy="true"] .nw-consent{cursor:progress}
+.nw-contact-page .nw-form-status[data-state="loading"]{border-left:2px solid #171717;padding-left:12px}
+.nw-contact-page .nw-submit{font:inherit;font-size:14px;font-weight:500;letter-spacing:-.03em}
+.nw-contact-page .nw-contact-success{padding:28px 0;border-top:1px solid #171717;border-bottom:1px solid var(--line)}
+.nw-contact-page .nw-success-label{margin:0 0 12px;font-size:13px;line-height:1.7}
+.nw-contact-page .nw-contact-success h2{margin:0 0 16px;font-size:26px;line-height:1.45;font-weight:550;letter-spacing:-.03em}
+.nw-contact-page .nw-contact-success>p:not(.nw-success-label){margin:0;font-size:14px;line-height:1.9}
+.nw-contact-page .nw-contact-success dl{margin:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nw-contact-page .nw-contact-success dl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;font-size:14px;line-height:1.8}
+.nw-contact-page .nw-contact-success dl>div+div{border-top:1px solid var(--line)}
+.nw-contact-page .nw-contact-success :is(dt,dd){margin:0;overflow-wrap:anywhere}
+.nw-contact-page .nw-contact-success dt{font-size:13px;color:#555}
+.nw-contact-page .nw-success-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
+.nw-contact-page .nw-success-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+ .nw-contact-page .nw-page-heading h1{font-size:26px}
+ .nw-contact-page .nw-form-intro{margin-bottom:26px;padding-bottom:20px}
+ .nw-contact-page .nw-form-intro h2{font-size:19px}
+ .nw-contact-page .nw-form-group{margin-bottom:30px}
+ .nw-contact-page .nw-field-meta{gap:8px 12px}
+ .nw-contact-page .nw-form-errors{padding:18px 16px;margin-bottom:26px}
+ .nw-contact-page .nw-form-errors a{padding:7px 0}
+ .nw-contact-page .nw-contact-success h2{font-size:23px}
+ .nw-contact-page .nw-contact-success dl>div{grid-template-columns:92px minmax(0,1fr);gap:12px}
+ .nw-contact-page .nw-success-actions{flex-direction:column;align-items:stretch;gap:10px}
+ .nw-contact-page .nw-success-actions a{justify-content:center}
+}
+@media(max-width:360px){
+ .nw-contact-page .nw-field-meta{flex-wrap:wrap}
+ .nw-contact-page .nw-contact-success dl>div{grid-template-columns:1fr;gap:4px}
+}

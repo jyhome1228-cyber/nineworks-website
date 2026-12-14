@@ -8,9 +8,25 @@
   const choices = Array.from(form.querySelectorAll('[name="projectType"]'));
   const start = form.querySelector('[name="startDate"]');
   const end = form.querySelector('[name="endDate"]');
+  const editor = form.querySelector('[data-contact-editor]');
+  const success = form.querySelector('[data-contact-success]');
+  const errorSummary = form.querySelector('[data-contact-errors]');
+  const errorList = form.querySelector('[data-contact-error-list]');
+  const requirements = form.querySelector('[name="requirements"]');
+  const counter = form.querySelector('[data-contact-character-count]');
+  const validationTargets = Array.from(form.querySelectorAll('input[name], select[name], textarea[name]'))
+    .filter(input => input.name !== 'projectType' || input === choices[0]);
+  const draftFields = Array.from(form.querySelectorAll('input[name], select[name], textarea[name]'))
+    .filter(input => input.name !== 'privacy');
+  const fieldErrors = new Map();
+  const originalDescriptions = new WeakMap();
   let pending = false;
   let submitted = false;
   let firebasePromise = null;
+  let validationAttempted = false;
+  let draftBaseline = '';
+  let dirty = false;
+  let lockedControls = [];
 
   const labels = {
     company: '회사·브랜드명', name: '담당자명', email: '이메일', phone: '연락처',
@@ -47,17 +63,21 @@
     const referenceApplied = Boolean(workUrl && reference && !reference.value.trim());
     if (referenceApplied) reference.value = workUrl;
     if (!chosen.length && !referenceApplied) return;
+    const adjustedChoices = new Set();
+    chosen.forEach(input => input.addEventListener('change', () => adjustedChoices.add(input), { once: true }));
     box.querySelector('[data-contact-context-message]').textContent = (chosen.length ? preset.title + ' 분야를 미리 선택했습니다. ' : '') + (referenceApplied ? '살펴보신 포트폴리오를 참고 링크에 넣었습니다. ' : '') + '필요한 내용에 맞게 바꾸실 수 있습니다.';
     box.hidden = false;
     form.addEventListener('reset', () => { box.hidden = true; });
     box.querySelector('[data-contact-context-clear]').addEventListener('click', () => {
-      chosen.forEach(input => { input.checked = false; });
+      chosen.forEach(input => { if (!adjustedChoices.has(input)) input.checked = false; });
       if (referenceApplied && reference.value === workUrl) reference.value = '';
       box.hidden = true;
       const address = new URL(location.href);
       address.searchParams.delete('projectType'); address.searchParams.delete('work');
       history.replaceState(null, '', address.href);
       syncChoiceValidity();
+      updateDraftProtection();
+      if (validationAttempted) validateForm();
       choices[0]?.focus({ preventScroll: true });
     });
     syncChoiceValidity();
@@ -75,8 +95,138 @@
   }
 
   function syncDateValidity() {
+    if (start.value) end.min = start.value;
+    else end.removeAttribute('min');
     end.setCustomValidity(start.value && end.value && end.value < start.value
       ? '목표 완료일을 작업 시작 희망일 이후로 선택해 주세요.' : '');
+  }
+
+  function focusElement(element) {
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView?.({ block: 'center' });
+  }
+
+  function draftSignature() {
+    return JSON.stringify(draftFields.map(input => input.type === 'checkbox'
+      ? (input.checked ? input.value : '') : input.value));
+  }
+
+  function preventDraftLoss(event) {
+    if (!dirty || submitted) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  function setDirty(value) {
+    if (dirty === value) return;
+    dirty = value;
+    if (dirty) window.addEventListener('beforeunload', preventDraftLoss);
+    else window.removeEventListener('beforeunload', preventDraftLoss);
+  }
+
+  function updateDraftProtection() {
+    const hasContent = draftFields.some(input => {
+      if (input.type === 'checkbox') return input.checked;
+      if (input.tagName === 'SELECT') return input.selectedIndex > 0;
+      return Boolean(input.value.trim());
+    });
+    setDirty(!submitted && hasContent && draftSignature() !== draftBaseline);
+  }
+
+  function updateCounter() {
+    if (counter) counter.textContent = requirements.value.length.toLocaleString('ko-KR')
+      + ' / ' + requirements.maxLength.toLocaleString('ko-KR');
+  }
+
+  function validationMessage(input) {
+    if (input.name === 'projectType') return choices.some(choice => choice.checked)
+      ? '' : '필요한 작업을 한 개 이상 선택해 주세요.';
+    if (input.name === 'privacy') return input.checked ? '' : '개인정보 수집·이용 동의 여부를 확인해 주세요.';
+    if (input.required && !input.value.trim()) return (labels[input.name] || '필수 항목') + '을 입력해 주세요.';
+    if (input.type === 'email' && input.validity.typeMismatch) return '회신받으실 이메일 주소를 정확하게 입력해 주세요.';
+    if (input === end && start.value && end.value && end.value < start.value) return '목표 완료일은 작업 시작 희망일 이후로 선택해 주세요.';
+    if (input.maxLength > 0 && input.value.length > input.maxLength) return (labels[input.name] || '입력 내용') + '은 ' + input.maxLength.toLocaleString('ko-KR') + '자 이내로 작성해 주세요.';
+    if (!input.validity.valid) return (labels[input.name] || '입력 내용') + '의 형식을 확인해 주세요.';
+    return '';
+  }
+
+  function showFieldError(input, message) {
+    let error = fieldErrors.get(input);
+    if (!error && message) {
+      error = document.createElement('p');
+      error.className = 'nw-field-error';
+      error.id = input.id + '-error';
+      if (input.name === 'projectType') input.closest('fieldset').append(error);
+      else if (input.name === 'privacy') input.closest('label').insertAdjacentElement('afterend', error);
+      else input.insertAdjacentElement('afterend', error);
+      fieldErrors.set(input, error);
+    }
+    if (!error) return;
+    error.textContent = message;
+    error.hidden = !message;
+    const targets = input.name === 'projectType' ? [input.closest('fieldset'), ...choices] : [input];
+    targets.forEach(target => {
+      if (!originalDescriptions.has(target)) originalDescriptions.set(target, target.getAttribute('aria-describedby') || '');
+      const original = originalDescriptions.get(target);
+      const describedBy = [original, message ? error.id : ''].filter(Boolean).join(' ');
+      if (describedBy) target.setAttribute('aria-describedby', describedBy);
+      else target.removeAttribute('aria-describedby');
+      if (message) target.setAttribute('aria-invalid', 'true');
+      else target.removeAttribute('aria-invalid');
+    });
+  }
+
+  function clearValidation() {
+    validationAttempted = false;
+    validationTargets.forEach(input => {
+      input.setCustomValidity('');
+      showFieldError(input, '');
+    });
+    errorSummary.hidden = true;
+    errorList.replaceChildren();
+  }
+
+  function validateForm() {
+    validationTargets.forEach(input => input.setCustomValidity(''));
+    syncChoiceValidity();
+    syncDateValidity();
+    const errors = validationTargets.map(input => ({ input, message: validationMessage(input) }))
+      .filter(error => error.message);
+    const byInput = new Map(errors.map(error => [error.input, error.message]));
+    validationTargets.forEach(input => showFieldError(input, byInput.get(input) || ''));
+    errorList.replaceChildren();
+    errors.forEach(({ input, message }) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + input.id;
+      link.textContent = message;
+      item.append(link);
+      errorList.append(item);
+    });
+    errorSummary.hidden = errors.length === 0;
+    return errors.length === 0;
+  }
+
+  function setBusy(value) {
+    if (value) {
+      lockedControls = Array.from(editor.querySelectorAll('input, select, textarea, button'))
+        .map(control => ({ control, disabled: control.disabled }));
+      lockedControls.forEach(({ control }) => { control.disabled = true; });
+      form.setAttribute('aria-busy', 'true');
+    } else {
+      lockedControls.forEach(({ control, disabled }) => { control.disabled = disabled; });
+      lockedControls = [];
+      form.removeAttribute('aria-busy');
+    }
+  }
+
+  function showSuccess(fd) {
+    success.querySelector('[data-contact-success-company]').textContent = String(fd.get('company') || '').trim();
+    success.querySelector('[data-contact-success-types]').textContent = fd.getAll('projectType').join(', ');
+    success.querySelector('[data-contact-success-email]').textContent = String(fd.get('email') || '').trim();
+    editor.hidden = true;
+    success.hidden = false;
+    focusElement(success);
   }
 
   function getFirebase() {
@@ -130,63 +280,97 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || submitted) return;
-    for (const input of form.querySelectorAll('input[required]:not([type="checkbox"]), textarea[required]')) {
-      input.setCustomValidity(input.value.trim() ? '' : '필수 항목을 작성해 주세요.');
-    }
-    syncChoiceValidity();
-    syncDateValidity();
-    if (!form.reportValidity()) {
-      feedback('필수 항목과 입력 형식을 확인해 주세요.', 'error');
+    validationAttempted = true;
+    if (!validateForm()) {
+      feedback('');
+      focusElement(errorSummary);
       return;
     }
     if (navigator.onLine === false) {
       feedback('인터넷 연결을 확인한 후 다시 접수해 주세요. 입력 내용은 그대로 유지됩니다.', 'error');
+      focusElement(status);
       return;
     }
     const fd = new FormData(form);
     pending = true;
-    form.setAttribute('aria-busy', 'true');
-    button.disabled = true;
+    setBusy(true);
     button.textContent = '접수 중…';
     feedback('문의 내용을 접수하고 있습니다. 잠시 기다려 주세요.', 'loading');
     const slowNotice = window.setTimeout(() => {
-      if (pending) feedback('연결이 지연되고 있습니다. 페이지를 닫지 말고 잠시 기다려 주세요.', 'loading');
+      if (pending) feedback('접수 결과를 확인하는 데 시간이 걸리고 있습니다. 중복 접수를 피하려면 이 화면에서 결과를 기다려 주세요.', 'loading');
     }, 12000);
     try {
       const { db, collection, addDoc, serverTimestamp } = await getFirebase();
       await addDoc(collection(db, 'inquiries'), makePayload(fd, serverTimestamp));
       submitted = true;
+      setDirty(false);
       form.reset();
       button.textContent = '접수 완료';
-      feedback('문의가 접수되었습니다. 확인 후 영업일 기준 2–3일 이내 연락드리겠습니다.', 'success');
+      feedback('');
+      showSuccess(fd);
     } catch (error) {
       console.error('[NINEWORKS] inquiry submission failed', error?.code || error?.message || 'unknown');
       button.textContent = '다시 접수하기';
       feedback('접수하지 못했습니다. 입력 내용은 유지되어 있으니 다시 접수하거나 info@9works.kr로 문의해 주세요.', 'error');
+      focusElement(status);
     } finally {
       window.clearTimeout(slowNotice);
       pending = false;
-      form.removeAttribute('aria-busy');
+      setBusy(false);
       button.disabled = submitted;
     }
   });
 
-  form.addEventListener('input', event => {
+  function handleEdit(event) {
+    if (pending || submitted) return;
     if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
     if (event.target.name === 'projectType') syncChoiceValidity();
     if (event.target === start || event.target === end) syncDateValidity();
-    if (submitted) {
-      submitted = false;
-      button.disabled = false;
-      button.textContent = '문의 접수하기';
-      feedback('');
+    updateCounter();
+    updateDraftProtection();
+    if (validationAttempted) validateForm();
+  }
+  form.addEventListener('input', handleEdit);
+  form.addEventListener('change', handleEdit);
+  form.addEventListener('reset', () => {
+    setDirty(false);
+    clearValidation();
+    queueMicrotask(() => {
+      syncChoiceValidity();
+      syncDateValidity();
+      updateCounter();
+      draftBaseline = draftSignature();
+    });
+  });
+  errorList.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const input = document.getElementById(link.getAttribute('href').slice(1));
+    if (input && form.contains(input)) {
+      event.preventDefault();
+      focusElement(input);
     }
   });
-  form.addEventListener('change', event => {
-    if (event.target.name === 'projectType') syncChoiceValidity();
-    if (event.target === start || event.target === end) syncDateValidity();
+  form.querySelector('[data-contact-new]').addEventListener('click', () => {
+    if (pending) return;
+    submitted = false;
+    form.reset();
+    success.hidden = true;
+    editor.hidden = false;
+    button.disabled = false;
+    button.textContent = '문의 접수하기';
+    feedback('');
+    const address = new URL(location.href);
+    address.searchParams.delete('projectType');
+    address.searchParams.delete('work');
+    history.replaceState(null, '', address.href);
+    focusElement(form.querySelector('[name="company"]'));
   });
   form.noValidate = true;
   applyProjectContext();
+  syncChoiceValidity();
+  syncDateValidity();
+  updateCounter();
+  draftBaseline = draftSignature();
   button.disabled = false;
 })();

@@ -10,7 +10,7 @@
 .nw-selected-page .nw-featured-retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #171717;border-radius:4px;background:#fff;color:#171717;padding:8px 17px;margin-top:14px;font:inherit;font-size:13px;cursor:pointer}
 .nw-selected-page .nw-featured-retry:focus-visible{outline:2px solid #171717;outline-offset:4px}
 .nw-selected-page .nw-featured-retry:disabled{cursor:wait;opacity:.6}
-.nw-selected-page .nw-selected-card{min-width:0;scroll-margin-top:108px}
+.nw-selected-page .nw-selected-card{min-width:0;scroll-margin-top:16px}
 .nw-selected-page .nw-selected-card-link{display:block;min-width:0}
 .nw-selected-page .nw-selected-card-link:focus-visible{outline:2px solid #171717;outline-offset:7px}
 .nw-selected-page .nw-selected-media{position:relative;display:grid;place-items:center;aspect-ratio:3/2;overflow:hidden;background:#f5f5f3;border-radius:8px}
@@ -43,11 +43,10 @@
 }
 @media(max-width:760px){
  .nw-selected-page .nw-selected-intro{padding:34px 0 27px}
- .nw-selected-page .nw-selected-intro h1{font-size:25px}
+ .nw-selected-page .nw-selected-intro h1{font-size:26px}
  .nw-selected-page .nw-selected-intro p{font-size:13px;line-height:1.85;margin-top:12px}
  .nw-selected-page .nw-selected-collection{padding-bottom:38px}
  .nw-selected-page .nw-selected-grid{gap:30px 16px}
- .nw-selected-page .nw-selected-card{scroll-margin-top:86px}
  .nw-selected-page .nw-selected-copy{padding-top:12px}
  .nw-selected-page .nw-selected-copy h2{font-size:16px}
  .nw-selected-page .nw-selected-description{font-size:12px;line-height:1.8}

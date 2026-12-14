@@ -295,7 +295,10 @@
       order: ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore'],
       buttonClass: 'nw-showcase-control',
       emptyText: '메인에 소개할 포트폴리오를 준비하고 있습니다.',
-      render: renderWorks, suspend: suspendWorks, onState: syncClock
+      render: renderWorks, suspend: suspendWorks, onState: state => {
+        root.classList.toggle('is-loading-empty', state.checking && !(state.available && state.works.length));
+        syncClock();
+      }
     });
   } else {
     suspendWorks();

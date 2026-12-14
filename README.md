@@ -15,9 +15,12 @@ Official website: https://9works.kr/ — static HTML, CSS and JavaScript served 
 - `news.html`, `news/site-opening/`, `news/lab-development/`: studio and research updates with complete static article bodies and metadata
 - `news-detail.html?article=ID`: compatibility entry for existing news links
 - `contact.html`: inquiry form using the existing Firestore inquiries collection
-- `services.html`, `performance.html`, `recruit.html`: retained supporting pages, accessible within the relevant independent pages
+- `services.html`, `performance.html`, `recruit.html`, `privacy.html`: supporting pages using the same navigation, restrained typography and white layout
+- `404.html`: Korean missing-page guidance with root-relative assets, public navigation and portfolio search
 
 The eight main navigation items link directly to independent URLs. The homepage is not a collection of anchor destinations. Bookmarks to its previous About, Business, Projects, Services, Research and Contact sections are forwarded to the relevant pages.
+
+The common footer includes the privacy policy and a return-to-top link. The mobile menu dismisses with its backdrop, Escape, navigation or focus leaving the header, and restores scrolling when it closes or the page leaves. An update notice closes an already-open menu before taking its own scroll lock. Static company and project-guide images retain a readable linked fallback when an image fails.
 
 ## Assets and content
 
@@ -32,6 +35,8 @@ Original portfolio records remain in `assets/js/portfolio-list-*.js`, archive fi
 Detail links may include `from=home`, `from=selected`, `from=projects`, `from=about` or `from=lab` to preserve the return destination. Project guide links add `type=branding|website|system|package|operation` so a case can return to its guide. `project-guide.js` also forwards previous Projects section hashes to the appropriate independent page. Gallery filters, search and pagination remain in the URL. Canonical detail URLs contain only the work ID.
 
 Contact links accept an allowlisted `projectType` and an optional work ID. They select the related inquiry field and reference URL only when the visitor has not already supplied those values; the visitor can clear or edit them. Consent is never preselected and navigation never submits the form.
+
+The inquiry form gives field-specific errors and a keyboard-accessible error summary, locks input during an active request, and shows the completion summary only after the existing database call succeeds. A failed request retains the entered values. Draft-loss protection is in memory and only responds to changes beyond automatic reference prefills; form data is not saved to browser storage. The recruitment form keeps its existing application module and blocks native submission until that module is ready, with email as a fallback.
 
 Contact inquiries are managed in `admin.html`. Its member and recruitment exclusions classify the source pathname and preserve explicit `CONTACT` records, so unrelated query text cannot remove a project inquiry from the list. The existing mail function sends a new-inquiry notification to the administrator; the customer's email is a reply-to address, not an automatic customer receipt.
 

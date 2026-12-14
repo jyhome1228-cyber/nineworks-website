@@ -86,6 +86,13 @@
     actions.append(today, close);
     dialog.append(content, actions);
 
+    // A deferred notice can arrive after a visitor has opened the mobile menu.
+    // Release that menu's scroll lock before saving the dialog's prior styles.
+    const openMenu = header.querySelector('.nw-menu[aria-expanded="true"]');
+    if (openMenu) {
+      openMenu.click();
+      openMenu.focus({ preventScroll: true });
+    }
     const previousFocus = document.activeElement;
     let restoreScroll = () => {};
     let closed = false;
