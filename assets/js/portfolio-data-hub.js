@@ -1,18 +1,27 @@
 (() => {
   'use strict';
 
-  if (window.NW_PORTFOLIO_HUB?.version === '1.1.0') return;
+  if (window.NW_PORTFOLIO_HUB?.version === '2.0.0') return;
 
-  const scriptUrl = document.currentScript?.src || new URL('./portfolio-data-hub.js', document.baseURI).href;
+  const scriptUrl = document.currentScript?.src || new URL('/assets/js/portfolio-data-hub.js', document.baseURI).href;
   // The original data stays at the public assets path in both preview and live pages.
   const legacyBase = new URL('/assets/js/', scriptUrl);
   const loadedScripts = new Map();
+  const buildingSnapshot = window.NW_PORTFOLIO_HUB_BUILD_SNAPSHOT === true;
+  let catalog = window.NW_PORTFOLIO_CATALOG;
+  let snapshot = null;
+  let baseWorks = [];
+  let publicWorks = null;
+  let detailsPromise = null;
   const state = {
     status: 'loading',
     loaded: [],
     errors: [],
     startedAt: new Date().toISOString(),
-    completedAt: null
+    completedAt: null,
+    remoteStatus: 'loading',
+    remoteError: null,
+    source: null
   };
 
   const CORE_FILES = [
@@ -251,7 +260,7 @@
         }
         resolve();
       };
-      const timeout = setTimeout(() => finish(new Error('Script timeout')), 20000);
+      const timeout = setTimeout(() => finish(new Error('Script timeout')), 8000);
       script.onload = () => finish();
       script.onerror = () => finish(new Error('Script load error'));
       document.head.appendChild(script);
@@ -366,15 +375,22 @@
     projectRecords = [...map.values()];
   };
 
-  const getArchiveCollections = () => ({
-    visual: Array.isArray(window.NW_PORTFOLIO_ARCHIVE) ? window.NW_PORTFOLIO_ARCHIVE : [],
-    detailPages: Array.isArray(window.NW_DETAILPAGE_ARCHIVE) ? window.NW_DETAILPAGE_ARCHIVE : [],
-    localBranding: Array.isArray(window.NW_LOCAL_BRANDING_ARCHIVE) ? window.NW_LOCAL_BRANDING_ARCHIVE : [],
-    instagram: Array.isArray(window.NW_INSTAGRAM_ARCHIVE) ? window.NW_INSTAGRAM_ARCHIVE : [],
+  const getArchiveCollections = () => {
+    const stored = snapshot?.collections || {};
+    const visible = publicWorks === null ? null : new Map(publicWorks.map(work => [work.id, work]));
+    const selected = items => (Array.isArray(items) ? items : []).map(item => visible ? visible.get(item.id) : item).filter(Boolean);
+    return {
+    visual: selected(stored.visual || window.NW_PORTFOLIO_ARCHIVE),
+    detailPages: selected(stored.detailPages || window.NW_DETAILPAGE_ARCHIVE),
+    localBranding: selected(stored.localBranding || window.NW_LOCAL_BRANDING_ARCHIVE),
+    instagram: selected(stored.instagram || window.NW_INSTAGRAM_ARCHIVE),
     imageGroups: window.NW_IMAGE_ARCHIVE?.w || {},
     summaries: window.NW_SUMMARY_ARCHIVE || {},
     cases: window.NW_WORKS || {}
-  });
+    };
+  };
+  const getWorks = () => publicWorks || [];
+  const getProjects = () => publicWorks === null ? projectRecords : publicWorks.filter(work => work.kind === 'project');
 
   const getStats = () => {
     const collections = getArchiveCollections();
@@ -384,16 +400,18 @@
       const sections = Array.isArray(group?.[1]) ? group[1] : [];
       return total + sections.reduce((sum, section) => sum + (Array.isArray(section?.[1]) ? section[1].length : 0), 0);
     }, 0);
-    const missingThumbnails = projectRecords.filter((project) => !project.thumbnail && !project.image).map((project) => project.id);
+    const projects = getProjects();
+    const missingThumbnails = projects.filter((project) => !project.thumbnail && !project.image).map((project) => project.id);
     const duplicateNames = new Map();
-    projectRecords.forEach((project) => {
+    projects.forEach((project) => {
       const key = normalize((project.client || '') + '|' + (project.title || ''));
       if (!duplicateNames.has(key)) duplicateNames.set(key, []);
       duplicateNames.get(key).push(project.id);
     });
     return {
       mainProjects: Array.isArray(window.NW_PORTFOLIO) ? window.NW_PORTFOLIO.length : 0,
-      indexedProjects: projectRecords.length,
+      indexedProjects: projects.length,
+      publicWorks: getWorks().length,
       visualArchive: collections.visual.filter((item) => !(item.filters || []).includes('instagram')).length,
       detailPageArchive: collections.detailPages.length,
       localBrandingArchive: collections.localBranding.length,
@@ -416,7 +434,7 @@
     const categories = parsed.categories;
     const limit = parsed.limit;
     const filterCategory = (item) => !categories.length || (Array.isArray(item.filters) && categories.some((category) => item.filters.includes(category)));
-    const projects = projectRecords.filter((project) => projectMatches(project, q) && filterCategory(project)).slice(0, limit);
+    const projects = getProjects().filter((project) => projectMatches(project, q) && filterCategory(project)).slice(0, limit);
     const collections = getArchiveCollections();
     const matches = (items) => items.filter((item) => archiveMatches(item, q) && filterCategory(item)).slice(0, limit);
     return {
@@ -432,6 +450,7 @@
   };
 
   const getClient = async (query) => {
+    await ensureLegacyDetails();
     const result = search(query);
     await Promise.all(result.projects.map((project) => loadCase(project.id)));
     const projectIds = new Set(result.projects.map((project) => project.id));
@@ -456,13 +475,21 @@
 
   const getProject = (id) => {
     const key = canonicalId(id);
-    const project = projectRecords.find((item) => item.id === key);
+    const project = getWorks().find((item) => item.id === key) || (buildingSnapshot ? projectRecords.find((item) => item.id === key) : null);
     if (!project) return null;
     const collections = getArchiveCollections();
-    const imageGroup = collections.imageGroups[key];
+    const keepLegacy = !project.cmsData || project.cmsData.preserveLegacyContent === true;
+    const imageGroup = keepLegacy ? collections.imageGroups[key] : null;
+    const originalCase = collections.cases[key] || null;
+    let caseData = originalCase;
+    if (project.cmsData) {
+      caseData = { ...(keepLegacy ? originalCase : {}), ...project, ...project.cmsData, id: key };
+      if (keepLegacy && Array.isArray(originalCase?.sections) && originalCase.sections.length) caseData.sections = originalCase.sections;
+      else caseData.sections = Array.isArray(project.cmsData.sections) ? project.cmsData.sections : [];
+    }
     return {
       ...project,
-      summaryData: collections.summaries[key] || null,
+      summaryData: keepLegacy ? collections.summaries[key] || null : null,
       imageGroup: imageGroup ? {
         thumbnail: resolveImageUrl(imageGroup[0]),
         sections: (imageGroup[1] || []).map((section) => ({
@@ -470,13 +497,13 @@
           images: (section[1] || []).map(resolveImageUrl)
         }))
       } : null,
-      caseData: collections.cases[key] || null,
+      caseData,
       relatedVisualArchive: collections.visual.filter((item) => !(item.filters || []).includes('instagram') && relatedMatches(item, project)),
       relatedDetailPages: collections.detailPages.filter((item) => relatedMatches(item, project))
     };
   };
 
-  const loadCase = (id) => {
+  const loadLegacyCase = (id) => {
     const key = canonicalId(id);
     if (key === 'nineworks-crm') return Promise.resolve(null);
     const current = window.NW_WORKS?.[key];
@@ -489,7 +516,7 @@
     if (systemSource) {
       return loadCase(systemSource.id).then((source) => {
         if (!source) return null;
-        const project = projectRecords.find((item) => item.id === key) || {};
+        const project = getProjects().find((item) => item.id === key) || {};
         const sections = (source.sections || []).filter((section) => systemSource.labels.includes(section.label));
         window.NW_WORKS = window.NW_WORKS || {};
         window.NW_WORKS[key] = {
@@ -530,18 +557,48 @@
     return task;
   };
 
+  const ensureLegacyDetails = () => {
+    if (!detailsPromise) detailsPromise = Promise.allSettled(CORE_FILES.slice(15).map(loadScript));
+    return detailsPromise;
+  };
+  const loadCase = async (id) => {
+    await ensureLegacyDetails();
+    return loadLegacyCase(id);
+  };
+
   const getProjectBundle = async (id) => {
-    await loadCase(id);
+    await api.publicReady;
+    const project = getWorks().find(work => work.id === canonicalId(id));
+    if (!project) return null;
+    if (project.kind === 'project' && (!project.cmsData || project.cmsData.preserveLegacyContent === true)) await loadCase(id);
     return getProject(id);
   };
 
+  const applyPublic = result => {
+    publicWorks = result.status === 'unavailable' ? [] : catalog.mergePublic(baseWorks, result.records);
+    state.remoteStatus = result.status;
+    state.remoteError = result.error || null;
+    state.status = result.status === 'unavailable' ? 'unavailable' : result.status === 'cached' || state.errors.length ? 'partial' : 'ready';
+    state.completedAt = new Date().toISOString();
+    window.dispatchEvent(new CustomEvent('nw:portfolio-hub-updated', { detail: { ...result, count: publicWorks.length } }));
+    return api;
+  };
+  const refreshPublic = options => {
+    state.remoteStatus = 'loading';
+    api.publicReady = catalog.loadPublicRecords(options).then(applyPublic);
+    return api.publicReady;
+  };
+
   const api = {
-    version: '1.1.0',
+    version: '2.0.0',
     state,
     ready: null,
+    publicReady: null,
     getStats,
     getCollections: getArchiveCollections,
-    getProjects: () => projectRecords,
+    getProjects,
+    getWorks,
+    retryPublic: () => refreshPublic({ retry: true }),
     search,
     getClient,
     getProject,
@@ -554,12 +611,35 @@
   window.NW_PORTFOLIO_HUB = api;
 
   api.ready = (async () => {
-    // Dynamic classic scripts with async=false execute in insertion order while
-    // their requests can download concurrently. List concatenation and taxonomy
-    // dependencies retain the original ordering without 24 serial round trips.
-    await Promise.allSettled(CORE_FILES.map(loadScript));
-    buildProjectRecords();
-    state.status = state.errors.length ? 'partial' : 'ready';
+    if (!catalog) {
+      await loadScript('portfolio-catalog.js?v=20261214.3');
+      catalog = window.NW_PORTFOLIO_CATALOG;
+    }
+    if (!catalog) throw new Error('Portfolio catalog is unavailable');
+    if (buildingSnapshot) {
+      await Promise.allSettled(CORE_FILES.map(loadScript));
+      buildProjectRecords();
+      // The build adapter excludes the live getWorks shortcut before the base exists.
+      baseWorks = catalog.fromHub({ getProjects: () => projectRecords, getCollections: getArchiveCollections });
+      publicWorks = baseWorks;
+      state.status = state.errors.length ? 'partial' : 'ready';
+      state.remoteStatus = 'build';
+      state.source = 'legacy';
+      api.publicReady = Promise.resolve(api);
+    } else {
+      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.3');
+      snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT;
+      if (!snapshot || !Array.isArray(snapshot.projects)) throw new Error('Portfolio snapshot is unavailable');
+      baseWorks = catalog.getSnapshotWorks();
+      projectRecords = baseWorks.filter(work => work.kind === 'project');
+      state.source = 'snapshot';
+      const cached = catalog.getCachedPublicRecords();
+      if (cached) applyPublic({ ...cached, status: 'cached', error: null });
+      const reading = refreshPublic();
+      // A verified public cache can paint immediately. First visits must confirm
+      // the visibility overlay before displaying any previously published work.
+      if (!cached) await reading;
+    }
     state.completedAt = new Date().toISOString();
     window.dispatchEvent(new CustomEvent('nw:portfolio-hub-ready', { detail: getStats() }));
     return api;

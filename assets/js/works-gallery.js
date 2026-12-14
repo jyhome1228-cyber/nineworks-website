@@ -3,20 +3,17 @@
   'use strict';
   const root = document.querySelector('[data-works-root]');
   if (!root) return;
+  const initialView = root.cloneNode(true);
   const hub = window.NW_PORTFOLIO_HUB;
+  let catalog = window.NW_PORTFOLIO_CATALOG;
   const INDEX_PATH = '/portfolio.html';
   const DETAIL_PATH = '/portfolio-detail.html';
   const PAGE_SIZE = 24;
   const presentationCovers = {
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png'
   };
-  const labels = {
-    all: '전체 작업', major: '주요 프로젝트', branding: '브랜딩',
-    package: '패키지 디자인', detailpage: '상세페이지 디자인',
-    website: '웹사이트', system: '프로그램 및 시스템', editorial: '편집디자인',
-    instagram: '인스타그램 콘텐츠', ir: 'IR·PPT', event: '이벤트 디자인', localbranding: '로컬 브랜딩'
-  };
-  const featuredIds = ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore', 'ouga', 'cocos-matcha', 'somsomlike', '1616-brunch-coffee', 'chapter', 'the-petrichor', 'laff', 'kekomi', 'steapin', 'taepyung-branding', 'healthd', 'tne-epc'];
+  const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
+  const featuredIds = catalog?.featuredIds || [];
   const featured = new Map(featuredIds.map((id, index) => [id, index]));
   const allowed = p => p && p.id && p.id !== 'nineworks-crm' && !p.private && !p.hidden && !p.isPrivate;
   const list = value => Array.isArray(value) ? value : [];
@@ -54,8 +51,10 @@
     if (src) node.src = src;
     return node;
   }
-  const imageUrl = p => safeUrl(presentationCovers[p.id] || p.thumbnail || p.image || list(p.images)[0]);
-  const visibleFilters = p => list(p.filters).filter(key => labels[key] && key !== 'all' && key !== 'major');
+  const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
+  const coverSource = p => p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]);
+  const imageUrl = p => safeUrl(coverSource(p));
+  const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
   function contextParams() {
     const current = new URLSearchParams(location.search), result = new URLSearchParams();
@@ -87,12 +86,25 @@
     anchor.setAttribute('aria-label', label + ' (새 창)');
     return anchor;
   }
+  let indexController = null, started = false, painting = false;
   function failure(message) {
-    root.replaceChildren(el('p', 'nw-work-empty', message), button('다시 불러오기', 'nw-work-more', () => location.reload()));
+    const box = el('div', 'nw-work-connection-error');
+    box.setAttribute('role', 'alert');
+    const retry = button('다시 불러오기', 'nw-work-more', async () => {
+      retry.disabled = true; retry.textContent = '연결 확인 중';
+      try {
+        if (hub?.retryPublic && hub.state.source === 'snapshot') { await hub.retryPublic(); await showCurrent(); }
+        else location.reload();
+      } catch (_) { failure('작업 목록에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
+      finally { retry.disabled = false; retry.textContent = '다시 불러오기'; }
+    });
+    box.append(el('h2', '', '작업 목록에 연결하지 못했습니다.'), el('p', '', message), retry);
+    root.replaceChildren(box);
     root.setAttribute('aria-busy', 'false');
   }
   if (!hub) { failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
   function collection() {
+    if (typeof hub.getWorks === 'function') return hub.getWorks().filter(allowed);
     const collections = hub.getCollections();
     const projects = hub.getProjects().filter(allowed).map(p => ({ ...p, kind: 'project' }));
     const archives = [
@@ -103,9 +115,9 @@
   }
   function orderItems(items) {
     return items.map((p, index) => ({ p, index })).sort((a, b) => {
-      const ar = featured.has(a.p.id) ? featured.get(a.p.id) : 1000;
-      const br = featured.has(b.p.id) ? featured.get(b.p.id) : 1000;
-      return ar - br || (a.p.kind === b.p.kind ? 0 : a.p.kind === 'project' ? -1 : 1) || a.index - b.index;
+      const ar = a.p.featured ? (featured.get(a.p.id) ?? 1000) : 2000;
+      const br = b.p.featured ? (featured.get(b.p.id) ?? 1000) : 2000;
+      return (a.p.sortOrder || 0) - (b.p.sortOrder || 0) || ar - br || (a.p.kind === b.p.kind ? 0 : a.p.kind === 'project' ? -1 : 1) || a.index - b.index;
     }).map(entry => entry.p);
   }
   function card(p, index) {
@@ -156,15 +168,24 @@
     const reset = root.querySelector('[data-work-reset]');
     const clear = root.querySelector('[data-work-clear]');
     const shown = root.querySelector('[data-work-shown]');
+    const explanation = el('p', 'nw-work-category-description');
+    explanation.setAttribute('aria-live', 'polite');
+    tabs.after(explanation);
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '수행 분야');
     let category = 'all', page = 1, filtered = [], debounce;
-    const records = orderItems(items);
-    const searchIndex = new Map(records.map(p => [p.id, norm([
-      p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
-      ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
-    ].filter(Boolean).join(' '))]));
+    let records = [], searchIndex = new Map();
+    function indexRecords(next) {
+      records = orderItems(next);
+      searchIndex = new Map(records.map(p => [p.id, norm([
+        p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
+        ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
+      ].filter(Boolean).join(' '))]));
+    }
+    indexRecords(items);
     function readState() {
       const params = new URLSearchParams(location.search);
-      const requested = params.get('filter') === 'develop' ? 'website' : params.get('filter');
+      const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
       category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'all';
       input.value = params.get('q') || '';
       page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
@@ -178,22 +199,29 @@
       history[push ? 'pushState' : 'replaceState'](null, '', address.href);
     }
     function matchesCategory(p) {
-      return category === 'all' || (category === 'major' ? featured.has(p.id) : list(p.filters).includes(category));
+      return category === 'all' || list(p.filters).includes(category);
     }
     function render(append = false, moveFocus = false) {
       const previousCount = grid.children.length;
       const query = input.value.trim(), wholeQuery = norm(query);
       const words = query.split(/\s+/).map(norm).filter(Boolean);
-      filtered = records.filter(p => {
-        if (!matchesCategory(p)) return false;
+      const matchingQuery = records.filter(p => {
         if (!words.length) return true;
         const haystack = searchIndex.get(p.id);
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
+      filtered = matchingQuery.filter(matchesCategory);
       const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       page = Math.min(page, maxPage);
       const end = Math.min(page * PAGE_SIZE, filtered.length);
-      tabs.querySelectorAll('button').forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === category)));
+      tabs.querySelectorAll('button').forEach(tab => {
+        const key = tab.dataset.filter;
+        const total = key === 'all' ? matchingQuery.length : matchingQuery.filter(p => list(p.filters).includes(key)).length;
+        tab.setAttribute('aria-pressed', String(key === category));
+        tab.setAttribute('aria-label', labels[key] + ' ' + total + '개');
+        tab.querySelector('.nw-work-filter-count').textContent = total.toLocaleString('ko-KR');
+      });
+      explanation.textContent = catalog?.categories.find(item => item.id === category)?.description || '분야를 선택하거나 브랜드명으로 필요한 작업을 찾아보세요.';
       grid.dataset.category = category;
       count.textContent = labels[category] + ' ' + filtered.length.toLocaleString('ko-KR') + '건' + (query ? ' · “' + query + '” 검색 결과' : '');
       const fragment = document.createDocumentFragment();
@@ -224,6 +252,7 @@
         clearTimeout(debounce); category = key; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
+      const badge = el('span', 'nw-work-filter-count'); badge.setAttribute('aria-hidden', 'true'); tab.append(badge);
       tabs.append(tab);
     });
     input.addEventListener('input', () => {
@@ -248,6 +277,7 @@
       });
     }
     readState(); render(); restoreAnchor();
+    return { update(next) { indexRecords(next); render(); } };
   }
   function appendCopy(parent, value, cls = '') {
     if (!text(value)) return;
@@ -387,14 +417,15 @@
       root.setAttribute('aria-busy', 'false'); return;
     }
     let bundle = null;
-    if (p.kind === 'project') {
+    if (p.kind === 'project' || p.cmsData) {
       try { bundle = await hub.getProjectBundle(p.id); } catch (_) { bundle = hub.getProject(p.id); }
     }
+    document.querySelectorAll('.nw-work-viewer').forEach(node => node.remove());
     const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set(), lightbox = viewer();
     document.title = data.title + ' | NINEWORKS';
     const description = text(work.lead) || text(p.subtitle) || categoryText(p);
     const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
-    const previewImage = safeUrl(presentationCovers[p.id] || data.thumbnail || p.image || list(p.images)[0]) || location.origin + '/assets/kakao-preview.png';
+    const previewImage = imageUrl(data) || location.origin + '/assets/kakao-preview.png';
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', document.title);
     setMeta('property', 'og:description', description);
@@ -416,8 +447,8 @@
     if (live) intro.append(externalLink('사이트 살펴보기', live));
     const story = el('div', 'nw-work-story');
     const overview = el('section', 'nw-work-overview'); overview.id = 'project-overview';
-    const lead = text(work.lead) || text(bundle?.summaryData?.[0]);
-    const summary = completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
+    const lead = p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'lead') ? text(p.cmsData.lead) : text(work.lead) || text(bundle?.summaryData?.[0]);
+    const summary = p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'summary') ? text(p.cmsData.summary) : completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
     if (lead || summary || list(p.features).length) {
       overview.append(el('h2', '', '프로젝트 개요'));
       appendCopy(overview, lead, 'nw-work-lead');
@@ -426,8 +457,8 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = safeUrl(presentationCovers[p.id] || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
-    if (hero && p.kind === 'project' && !p.systemCard) {
+    const hero = p.cmsData ? imageUrl(data) : safeUrl(presentationCovers[p.id] || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
       heroBlock.querySelector('img')?.setAttribute('loading', 'eager');
@@ -437,6 +468,7 @@
     const sections = list(work.sections);
     const projectSections = el('div', 'nw-work-project-sections'); projectSections.id = 'project-content';
     sections.forEach(source => {
+      if (!source || typeof source !== 'object') return;
       const block = el('section', 'nw-work-chapter');
       const copy = el('div', 'nw-work-chapter-copy');
       if (source.label && norm(source.label) !== norm(source.title)) copy.append(el('p', 'nw-work-chapter-label', source.label));
@@ -444,6 +476,7 @@
       appendCopy(copy, source.subtitle, 'nw-work-chapter-subtitle');
       if (list(source.blocks).length) {
         source.blocks.forEach(item => {
+          if (!item || typeof item !== 'object') return;
           if (item.type === 'heading') {
             if (text(item.text)) copy.append(el('h3', 'nw-work-chapter-subheading', item.text));
           } else if (item.type === 'list') {
@@ -463,18 +496,18 @@
     });
     // A case can describe a different scope from the old image archive (e.g. web / branding).
     // Use archived image groups only when a case has no authored images.
-    const hasCaseImages = sections.some(source => list(source.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
-    if (!hasCaseImages && !p.systemCard) list(bundle?.imageGroup?.sections).forEach(source => {
+    const hasCaseImages = sections.some(source => list(source?.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
+    if (!hasCaseImages && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
       const block = el('section', 'nw-work-chapter');
       appendImages(block, source.images, data.title, seen, lightbox);
       if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
     });
-    if (p.kind === 'archive') {
+    if (p.kind === 'archive' || (p.cmsData && list(data.images).length)) {
       const block = el('section', 'nw-work-chapter nw-work-archive');
       const mode = list(p.filters).includes('instagram') ? 'is-feed' : list(p.filters).includes('detailpage') ? 'is-long' : 'is-archive';
       block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
-      appendImages(block, list(p.images).length ? p.images : [p.image || p.thumbnail], p.title, seen, lightbox, mode);
-      projectSections.append(block);
+      appendImages(block, list(data.images).length ? data.images : [data.image || data.thumbnail], data.title, seen, lightbox, mode);
+      if (block.querySelector('.nw-work-media')) projectSections.append(block);
     }
     if (projectSections.childElementCount) story.append(projectSections);
     const implementation = developContent(work.develop);
@@ -499,14 +532,47 @@
     nodes.push(story, related, end);
     root.replaceChildren(...nodes); root.setAttribute('aria-busy', 'false');
   }
+  function updateStatus() {
+    let status = root.querySelector('[data-work-status]');
+    if (!status) { status = el('div', 'nw-work-status'); status.dataset.workStatus = ''; status.setAttribute('role', 'status'); root.prepend(status); }
+    status.replaceChildren();
+    const syncing = hub.state.remoteStatus === 'loading';
+    const cached = hub.state.remoteStatus === 'cached';
+    const partial = hub.state.errors?.length > 0;
+    status.hidden = !syncing && !cached && !partial;
+    if (status.hidden) return;
+    status.append(el('span', '', syncing ? '최근 확인한 작업을 표시하고 있습니다. 최신 목록을 확인 중입니다.' : cached ? '최근 확인한 작업을 표시하고 있습니다. 최신 목록에 연결하지 못했습니다.' : '일부 상세 자료를 불러오지 못했습니다. 다시 확인해 주세요.'));
+    if (cached && !syncing) status.append(button('다시 확인', 'nw-work-reset', async event => {
+      event.currentTarget.disabled = true;
+      await hub.retryPublic();
+      await showCurrent();
+    }));
+  }
+  async function showCurrent() {
+    if (painting) return;
+    painting = true;
+    try {
+      catalog = window.NW_PORTFOLIO_CATALOG;
+      if (catalog) Object.assign(labels, catalog.labels);
+      if (root.dataset.worksRoot === 'detail') await hub.publicReady;
+      if (hub.state.remoteStatus === 'unavailable') {
+        failure('공개된 작업 목록을 확인할 수 없습니다. 연결을 확인한 뒤 다시 불러와 주세요.');
+        return;
+      }
+      const items = collection();
+      if (root.dataset.worksRoot === 'detail') await renderDetail(items);
+      else if (indexController) indexController.update(items);
+      else {
+        if (!root.querySelector('[data-work-filters]')) root.replaceChildren(...Array.from(initialView.childNodes).map(node => node.cloneNode(true)));
+        indexController = renderIndex(items);
+      }
+      updateStatus();
+      started = true;
+    } finally { painting = false; }
+  }
   root.setAttribute('aria-busy', 'true');
-  hub.ready.then(() => {
-    const items = collection();
-    const status = root.querySelector('[data-work-status]');
-    if (status) {
-      status.hidden = hub.state.status === 'ready';
-      if (!status.hidden) status.textContent = '일부 프로젝트 자료를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
-    }
-    return root.dataset.worksRoot === 'detail' ? renderDetail(items) : renderIndex(items);
-  }).catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+  window.addEventListener('nw:portfolio-hub-updated', () => {
+    if (started) showCurrent().catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+  });
+  hub.ready.then(showCurrent).catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
 })();

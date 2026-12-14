@@ -1,9 +1,15 @@
-/* Curated case studies are static, independent of the full portfolio data hub. */
+/* Curated case-study layout, shared by existing and newly published work. */
 .nw-selected-page .nw-selected-intro{padding:60px 0 36px}
 .nw-selected-page .nw-selected-intro h1{font-size:32px;font-weight:550;line-height:1.4;letter-spacing:-.03em;margin:0}
 .nw-selected-page .nw-selected-intro p{max-width:740px;font-size:15px;line-height:1.9;margin:18px 0 0}
 .nw-selected-page .nw-selected-collection{padding:0 0 60px}
 .nw-selected-page .nw-selected-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px;align-items:start}
+.nw-selected-page .nw-selected-grid[hidden],.nw-selected-page .nw-featured-notice[hidden],.nw-selected-page .nw-featured-notice button[hidden]{display:none!important}
+.nw-selected-page .nw-featured-notice{padding:24px 0 30px}
+.nw-selected-page .nw-featured-notice p{font-size:14px;line-height:1.85;margin:0}
+.nw-selected-page .nw-featured-retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #171717;border-radius:4px;background:#fff;color:#171717;padding:8px 17px;margin-top:14px;font:inherit;font-size:13px;cursor:pointer}
+.nw-selected-page .nw-featured-retry:focus-visible{outline:2px solid #171717;outline-offset:4px}
+.nw-selected-page .nw-featured-retry:disabled{cursor:wait;opacity:.6}
 .nw-selected-page .nw-selected-card{min-width:0;scroll-margin-top:108px}
 .nw-selected-page .nw-selected-card-link{display:block;min-width:0}
 .nw-selected-page .nw-selected-card-link:focus-visible{outline:2px solid #171717;outline-offset:7px}

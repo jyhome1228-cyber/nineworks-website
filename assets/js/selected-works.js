@@ -1,7 +1,39 @@
-/* Image failures must not remove the link to an otherwise readable case study. */
+/* Keep the curated presentation while applying published CMS content and visibility. */
 (() => {
   'use strict';
-  document.querySelectorAll('[data-selected-cover]').forEach(image => {
+  const grid = document.querySelector('.nw-selected-grid');
+  const root = grid?.closest('.nw-selected-collection');
+  if (!grid || !root) return;
+  const originalCards = [...grid.querySelectorAll('[data-selected-project]')];
+  const originals = new Map(originalCards.map(card => [card.dataset.selectedProject, {
+    template: card.cloneNode(true),
+    title: card.querySelector('h2')?.textContent.trim() || '',
+    field: card.querySelector('.nw-selected-field')?.textContent.trim() || '',
+    scope: card.querySelector('.nw-selected-scope dd')?.textContent.trim() || '',
+    lead: card.querySelector('.nw-selected-description')?.textContent.trim() || '',
+    thumbnail: card.querySelector('[data-selected-cover]')?.getAttribute('src') || '',
+    imageAlt: card.querySelector('[data-selected-cover]')?.getAttribute('alt') || ''
+  }]));
+  const metadata = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(node => {
+    try {
+      const data = JSON.parse(node.textContent);
+      return data['@type'] === 'CollectionPage' ? [{ node, data }] : [];
+    } catch (_) { return []; }
+  });
+  function updateMetadata(views) {
+    metadata.forEach(({ node, data }) => {
+      data.mainEntity = {
+        '@type': 'ItemList', numberOfItems: views.length,
+        itemListElement: views.map((view, index) => {
+          const item = { '@type': 'CreativeWork', name: view.title, url: new URL('/portfolio-detail.html?work=' + encodeURIComponent(view.id), document.baseURI).href };
+          if (view.thumbnail) item.image = new URL(view.thumbnail, document.baseURI).href;
+          return { '@type': 'ListItem', position: index + 1, item };
+        })
+      };
+      node.textContent = JSON.stringify(data);
+    });
+  }
+  function attachImageFallback(image) {
     const showTitle = () => {
       const media = image.closest('.nw-selected-media');
       if (!media) return;
@@ -11,6 +43,93 @@
       if (title) title.hidden = false;
     };
     image.addEventListener('error', showTitle, { once: true });
-    if (image.complete && image.naturalWidth === 0) showTitle();
-  });
+    if (!image.getAttribute('src') || (image.complete && image.currentSrc && image.naturalWidth === 0)) showTitle();
+  }
+  function createCard(view, index) {
+    const template = originals.get(view.id)?.template || originalCards[0];
+    const card = template ? template.cloneNode(true) : document.createElement('article');
+    if (!template) {
+      card.className = 'nw-selected-card';
+      card.innerHTML = '<a class="nw-selected-card-link"><div class="nw-selected-media"><img data-selected-cover decoding="async"><span class="nw-selected-fallback" hidden></span></div><div class="nw-selected-copy"><p class="nw-selected-field"></p><h2></h2><p class="nw-selected-description"></p><dl class="nw-selected-scope"><div><dt>수행 범위</dt><dd></dd></div></dl><span class="nw-selected-more">프로젝트 보기</span></div></a>';
+    }
+    card.id = 'work-' + view.id;
+    card.dataset.selectedProject = view.id;
+    const link = card.querySelector('.nw-selected-card-link');
+    const title = card.querySelector('h2');
+    const description = card.querySelector('.nw-selected-description');
+    const field = card.querySelector('.nw-selected-field');
+    const scope = card.querySelector('.nw-selected-scope');
+    title.id = 'selected-title-' + view.id;
+    title.textContent = view.title;
+    description.id = 'selected-copy-' + view.id;
+    description.textContent = view.lead;
+    description.hidden = !view.lead;
+    field.textContent = view.field;
+    field.hidden = !view.field;
+    scope.querySelector('dd').textContent = view.scope;
+    scope.hidden = !view.scope;
+    link.href = window.NW_FEATURED_SYNC.detailHref(view.id, 'selected');
+    link.setAttribute('aria-labelledby', title.id);
+    if (view.lead) link.setAttribute('aria-describedby', description.id);
+    else link.removeAttribute('aria-describedby');
+    const media = card.querySelector('.nw-selected-media');
+    media.classList.remove('is-unavailable');
+    const fallback = media.querySelector('.nw-selected-fallback');
+    fallback.textContent = view.title;
+    fallback.hidden = true;
+    const image = media.querySelector('[data-selected-cover]');
+    image.hidden = false;
+    image.alt = view.imageAlt;
+    image.setAttribute('loading', index < 2 ? 'eager' : 'lazy');
+    image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
+    if (view.thumbnail) image.src = view.thumbnail;
+    else image.removeAttribute('src');
+    attachImageFallback(image);
+    return card;
+  }
+  function renderWorks(works, context) {
+    const focusedCard = document.activeElement?.closest?.('[data-selected-project]');
+    const hadFocus = focusedCard && grid.contains(focusedCard);
+    const previousCards = [...grid.querySelectorAll('[data-selected-project]')];
+    const previousIndex = Math.max(0, previousCards.indexOf(focusedCard));
+    const focusedId = focusedCard?.dataset.selectedProject;
+    const base = new Map(context.base.map(work => [work.id, work]));
+    const views = works.map(work => window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)));
+    const cards = views.map(createCard);
+    grid.replaceChildren(...cards);
+    updateMetadata(views);
+    if (hadFocus && cards.length) {
+      const destination = cards.find(card => card.dataset.selectedProject === focusedId) || cards[Math.min(previousIndex, cards.length - 1)];
+      destination.querySelector('.nw-selected-card-link')?.focus({ preventScroll: true });
+    }
+  }
+  function suspendWorks() {
+    grid.replaceChildren();
+    updateMetadata([]);
+  }
+  grid.hidden = true;
+  updateMetadata([]);
+  const sync = window.NW_FEATURED_SYNC;
+  if (sync?.connect) {
+    sync.connect({
+      root, target: grid, flag: 'featured',
+      order: ['hollys', 'wooje-stay', 'recelleclore', 'fineb', 'centellian-24', 'ouga', 'relim', 'kekomi', 'gong-cha', 'myungwon-museum'],
+      emptyText: '주요 포트폴리오에 소개할 작업을 준비하고 있습니다.',
+      render: renderWorks, suspend: suspendWorks
+    });
+  } else {
+    suspendWorks();
+    const notice = document.createElement('div');
+    notice.className = 'nw-featured-notice';
+    const message = document.createElement('p');
+    message.setAttribute('role', 'status');
+    message.textContent = '포트폴리오 연결을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'nw-featured-retry';
+    retry.textContent = '다시 불러오기';
+    retry.addEventListener('click', () => window.location.reload());
+    notice.append(message, retry);
+    grid.before(notice);
+  }
 })();

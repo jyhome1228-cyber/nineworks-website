@@ -1,16 +1,28 @@
-/* Responsive project grid: three, two or one cards per carousel page. */
+/* Published featured work, with three, two or one cards per carousel page. */
 (() => {
   'use strict';
   const root = document.querySelector('[data-home-showcase]');
   if (!root) return;
-  const slides = [...root.querySelectorAll('[data-showcase-slide]')];
+  const originalSlides = [...root.querySelectorAll('[data-showcase-slide]')];
+  let slides = [];
   const viewport = root.querySelector('[data-showcase-viewport]');
   const controls = root.querySelector('[data-showcase-controls]');
   const counter = root.querySelector('[data-showcase-counter]');
   const toggle = root.querySelector('[data-showcase-toggle]');
   const progress = root.querySelector('[data-showcase-progress]');
   const status = root.querySelector('[data-showcase-status]');
-  if (!slides.length || !viewport || !controls || !counter || !toggle) return;
+  if (!viewport || !controls || !counter || !toggle) return;
+  const progressTrack = progress?.closest('.nw-showcase-progress-track');
+  const originals = new Map(originalSlides.map(slide => [slide.dataset.project, {
+    template: slide.cloneNode(true),
+    title: slide.dataset.title,
+    scope: slide.dataset.scope,
+    thumbnail: slide.querySelector('img')?.getAttribute('src') || '',
+    imageAlt: slide.querySelector('img')?.getAttribute('alt') || ''
+  }]));
+  viewport.hidden = true;
+  controls.hidden = true;
+  if (progressTrack) progressTrack.hidden = true;
   const duration = 5500;
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const hoverQuery = window.matchMedia?.('(hover: hover) and (pointer: fine)');
@@ -32,7 +44,7 @@
   let pointer = null;
   let suppressClickUntil = 0;
   function canPlay() {
-    return pageCount() > 1 && !userPaused && !hovered && !focused && visible && !document.hidden;
+    return !viewport.hidden && pageCount() > 1 && !userPaused && !hovered && !focused && visible && !document.hidden;
   }
   function paintProgress() {
     if (!progress) return;
@@ -73,10 +85,24 @@
   function show(index, announce = true) {
     stopClock();
     const pages = pageCount();
+    if (!pages) {
+      current = 0;
+      elapsed = 0;
+      counter.textContent = '0 / 0';
+      counter.setAttribute('aria-label', '표시할 대표작이 없습니다');
+      root.dataset.current = '';
+      root.dataset.page = '0';
+      root.dataset.pageSize = String(perPage);
+      controls.hidden = true;
+      if (progressTrack) progressTrack.hidden = true;
+      if (status) status.textContent = '';
+      paintProgress();
+      return;
+    }
     const focusedCard = document.activeElement?.closest?.('[data-showcase-slide]');
     const focusedIndex = slides.indexOf(focusedCard);
     const focusedOffset = Math.max(0, focusedIndex - current * perPage);
-    current = (index + pages) % pages;
+    current = ((index % pages) + pages) % pages;
     const start = current * perPage;
     const end = Math.min(start + perPage, slides.length);
     const nextStart = ((current + 1) % pages) * perPage;
@@ -100,6 +126,7 @@
     root.dataset.page = String(current + 1);
     root.dataset.pageSize = String(perPage);
     controls.hidden = pages < 2;
+    if (progressTrack) progressTrack.hidden = pages < 2;
     if (announce && focusedIndex >= 0 && slides[focusedIndex].hidden) {
       slides[Math.min(start + focusedOffset, end - 1)].querySelector('a')?.focus({ preventScroll: true });
     }
@@ -120,7 +147,7 @@
   mobileQuery?.addEventListener?.('change', reflow);
   tabletQuery?.addEventListener?.('change', reflow);
   window.addEventListener('resize', reflow, { passive: true });
-  slides.forEach(slide => {
+  function attachImageFallback(slide) {
     const picture = slide.querySelector('img');
     const fallback = slide.querySelector('[data-showcase-fallback]');
     if (!picture || !fallback) return;
@@ -130,8 +157,68 @@
       slide.classList.add('has-image-error');
     }
     picture.addEventListener('error', imageError, { once: true });
-    if (picture.complete && picture.currentSrc && !picture.naturalWidth) imageError();
-  });
+    if (!picture.getAttribute('src') || (picture.complete && picture.currentSrc && !picture.naturalWidth)) imageError();
+  }
+  function createSlide(view) {
+    const template = originals.get(view.id)?.template || originalSlides[0];
+    const slide = template ? template.cloneNode(true) : document.createElement('article');
+    if (!template) {
+      slide.className = 'nw-showcase-slide';
+      slide.dataset.showcaseSlide = '';
+      slide.setAttribute('role', 'group');
+      slide.setAttribute('aria-roledescription', '슬라이드');
+      slide.innerHTML = '<a class="nw-showcase-image-link"><img decoding="async"><span class="nw-showcase-fallback" data-showcase-fallback hidden><strong></strong><span></span></span></a><div class="nw-showcase-caption"><h3><a></a></h3><p></p></div>';
+    }
+    slide.classList.remove('has-image-error');
+    slide.dataset.project = view.id;
+    slide.dataset.title = view.title;
+    slide.dataset.scope = view.scope;
+    const href = window.NW_FEATURED_SYNC.detailHref(view.id, 'home');
+    slide.querySelectorAll('a').forEach(link => { link.href = href; });
+    slide.querySelector('.nw-showcase-image-link').setAttribute('aria-label', view.title + ' 프로젝트 자세히 보기');
+    slide.querySelector('.nw-showcase-caption h3 a').textContent = view.title;
+    slide.querySelector('.nw-showcase-caption p').textContent = view.scope;
+    const fallback = slide.querySelector('[data-showcase-fallback]');
+    fallback.hidden = true;
+    fallback.querySelector('strong').textContent = view.title;
+    fallback.querySelector('span').textContent = view.scope;
+    const picture = slide.querySelector('img');
+    picture.hidden = false;
+    picture.alt = view.imageAlt;
+    if (picture.getAttribute('src') !== view.thumbnail) {
+      picture.removeAttribute('width');
+      picture.removeAttribute('height');
+    }
+    if (view.thumbnail) picture.src = view.thumbnail;
+    else picture.removeAttribute('src');
+    attachImageFallback(slide);
+    return slide;
+  }
+  function renderWorks(works, context) {
+    stopClock();
+    const active = document.activeElement;
+    const focusedCard = active?.closest?.('[data-showcase-slide]');
+    const wasCardFocused = !!focusedCard && viewport.contains(focusedCard);
+    const wasCaptionFocused = !!active?.closest?.('.nw-showcase-caption');
+    const previousStart = current * perPage;
+    const previousId = wasCardFocused ? focusedCard.dataset.project : slides[previousStart]?.dataset.project;
+    const base = new Map(context.base.map(work => [work.id, work]));
+    slides = works.map(work => createSlide(window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id))));
+    viewport.replaceChildren(...slides);
+    const preserved = slides.findIndex(slide => slide.dataset.project === previousId);
+    const anchorIndex = preserved >= 0 ? preserved : Math.min(previousStart, Math.max(0, slides.length - 1));
+    focused = root.contains(document.activeElement);
+    show(Math.floor(anchorIndex / perPage), false);
+    if (wasCardFocused && slides.length) {
+      slides[anchorIndex].querySelector(wasCaptionFocused ? '.nw-showcase-caption a' : '.nw-showcase-image-link')?.focus({ preventScroll: true });
+    }
+  }
+  function suspendWorks() {
+    stopClock();
+    slides = [];
+    viewport.replaceChildren();
+    show(0, false);
+  }
   root.querySelector('[data-showcase-prev]')?.addEventListener('click', () => show(current - 1));
   root.querySelector('[data-showcase-next]')?.addEventListener('click', () => show(current + 1));
   toggle.addEventListener('click', () => {
@@ -151,6 +238,7 @@
   });
   root.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (viewport.hidden || !pageCount()) return;
     if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
     if (event.key === 'Home') { event.preventDefault(); show(0); }
@@ -189,5 +277,27 @@
   window.addEventListener('pageshow', syncClock);
   root.dataset.enhanced = 'true';
   syncToggle();
-  show(0, false);
+  const sync = window.NW_FEATURED_SYNC;
+  if (sync?.connect) {
+    sync.connect({
+      root, target: viewport, flag: 'homeFeatured',
+      order: ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore'],
+      buttonClass: 'nw-showcase-control',
+      emptyText: '메인에 소개할 포트폴리오를 준비하고 있습니다.',
+      render: renderWorks, suspend: suspendWorks, onState: syncClock
+    });
+  } else {
+    suspendWorks();
+    const notice = document.createElement('div');
+    const message = document.createElement('p');
+    message.setAttribute('role', 'status');
+    message.textContent = '포트폴리오 연결을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'nw-showcase-control';
+    retry.textContent = '다시 불러오기';
+    retry.addEventListener('click', () => window.location.reload());
+    notice.append(message, retry);
+    viewport.before(notice);
+  }
 })();
