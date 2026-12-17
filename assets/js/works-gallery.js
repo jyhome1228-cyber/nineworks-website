@@ -22,10 +22,30 @@
   const packageProjects = [
   {
     "id": "hollys",
-    "title": "HOLLYS Vanilla Delight",
+    "title": "할리스 바닐라 딜라이트 스틱",
     "photos": [
-      "20261217-145412-0c667113-fff5-4ae2-bfc2-46101cba24a0-edb58f88.webp",
+      "20261217-145412-0c667113-fff5-4ae2-bfc2-46101cba24a0-edb58f88.webp"
+    ],
+    "notionPage": "22b9f7193b9d83de852881e90e073e27",
+    "keywords": [
+      "HOLLYS",
+      "Vanilla Delight",
+      "Stick Coffee",
+      "할리스"
+    ]
+  },
+  {
+    "id": "package-hollys-vanilla-tumbler",
+    "title": "할리스 바닐라 딜라이트 텀블러 기프트",
+    "photos": [
       "20261217-145416-f2a1b395-2f3f-45a1-9416-af1516e5542c-c3144df6.webp"
+    ],
+    "notionPage": "be99f7193b9d83c2aaff815250157f3b",
+    "keywords": [
+      "HOLLYS",
+      "Vanilla Delight",
+      "Tumbler Gift",
+      "할리스"
     ]
   },
   {
@@ -44,37 +64,68 @@
   },
   {
     "id": "package-drink-20261217",
-    "title": "음료 패키지",
+    "title": "헬씨드 캔위드 균형영양식",
     "photos": [
       "20261217-145414-9a1603ba-5040-4cd6-9949-9a2b30ce197f-2a0ac75b.webp"
+    ],
+    "notionPage": "aef9f7193b9d837183ed0130870497ec",
+    "keywords": [
+      "HEALTHD",
+      "헬씨드",
+      "캔위드"
     ]
   },
   {
     "id": "gong-cha",
-    "title": "GONG CHA Bread",
+    "title": "공차 우유 앙빵",
     "photos": [
       "20261217-145415-image-ec5eafed.webp"
+    ],
+    "notionPage": "6dd9f7193b9d83abb1bb01d908e63e1c",
+    "keywords": [
+      "GONG CHA",
+      "Bread",
+      "공차"
     ]
   },
   {
     "id": "package-cold-brew-20261217",
-    "title": "Cold Brew Coffee",
+    "title": "할리스 콜드브루 & 디카페인",
     "photos": [
       "20261217-145415-acd1300d-afc1-453a-b94b-1bc7c4d72fc3-fcb5d95e.webp"
+    ],
+    "notionPage": "03d9f7193b9d8295aa28814451eca00d",
+    "keywords": [
+      "HOLLYS",
+      "Cold Brew",
+      "Decaf",
+      "할리스"
     ]
   },
   {
     "id": "hollys-coffee-home",
-    "title": "HOLLYS Home Café Edition",
+    "title": "할리스 커피 홈카페",
     "photos": [
       "20261217-145416-e60e2892-4403-43ea-9193-f393f96ec3bf-1ceae240.webp"
+    ],
+    "notionPage": "9629f7193b9d82c2b55801ae2dbf7dc9",
+    "keywords": [
+      "HOLLYS",
+      "Home Café Edition",
+      "할리스"
     ]
   },
   {
     "id": "package-shortbread-20261217",
-    "title": "Shortbread Cookies",
+    "title": "제때 쇼트 브레드 쿠키",
     "photos": [
       "20261217-145417-f88f0dd1-96b4-4a34-b1f2-3dc4a2d27691-af900511.webp"
+    ],
+    "notionPage": "72f9f7193b9d8325bf1381f72afc8b07",
+    "keywords": [
+      "ZETTE",
+      "Shortbread Cookies",
+      "제때"
     ]
   },
   {
@@ -91,6 +142,7 @@
       const original = base.get(project.id);
       const photos = project.photos.map(file => packageCDN + file);
       return { ...original, id: project.id, title: project.title, client: original?.client || '',
+        keywords: [...new Set([...list(original?.keywords),...list(project.keywords)])],
         primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
         categories: [...new Set([...list(original?.categories),'package'])], kind: 'project',
         subtitle: '', scope: '패키지 디자인', thumbnail: photos[0], packageGallery: photos,
@@ -347,7 +399,7 @@
       const words = query.split(/\s+/).map(norm).filter(Boolean);
       const matchingQuery = (category === 'all' || category === 'package' ? renewalRecords : records).filter(p => {
         if (!words.length) return true;
-        const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope].filter(Boolean).join(' '));
+        const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope, ...list(p.keywords)].filter(Boolean).join(' '));
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
       filtered = matchingQuery.filter(matchesCategory);
