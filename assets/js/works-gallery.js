@@ -32,7 +32,20 @@
       "Vanilla Delight",
       "Stick Coffee",
       "할리스"
-    ]
+    ],
+    "details": {
+      "brand": "HOLLYS | 할리스",
+      "product": "바닐라 딜라이트 스틱",
+      "material": "종이 단상자 · 스틱 필름 파우치",
+      "finish": "무광 질감 · 무광 라미네이팅 여부 미확인",
+      "form": "접이식 단상자 / 개별 스틱 포장",
+      "description": [
+        "바닐라의 부드러운 풍미를 따뜻한 골드 컬러로 표현했습니다.",
+        "브랜드 로고와 제품명을 중심으로 간결한 전면 정보 위계를 구성했습니다.",
+        "단상자와 개별 스틱에 동일한 컬러 체계를 적용해 일관성을 높였습니다.",
+        "절제된 그래픽으로 커피 제품의 일상적이면서 정제된 인상을 전달합니다."
+      ]
+    }
   },
   {
     "id": "package-hollys-vanilla-tumbler",
@@ -46,21 +59,60 @@
       "Vanilla Delight",
       "Tumbler Gift",
       "할리스"
-    ]
+    ],
+    "details": {
+      "brand": "HOLLYS | 할리스",
+      "product": "바닐라 딜라이트 텀블러 기프트",
+      "material": "종이 계열 기프트 박스",
+      "finish": "무광 질감 · 무광 라미네이팅 여부 미확인",
+      "form": "직사각 접이식 기프트 박스",
+      "description": [
+        "바닐라 딜라이트의 골드 컬러를 선물 세트까지 확장한 디자인입니다.",
+        "전면을 제품 정보와 텀블러 이미지의 두 영역으로 나누어 구성했습니다.",
+        "대표 제품명과 증정품 정보를 구분해 구매 시 구성을 쉽게 파악하도록 했습니다.",
+        "따뜻한 컬러와 스테인리스 텀블러의 대비로 실용적이며 정돈된 선물 이미지를 표현했습니다."
+      ]
+    }
   },
   {
     "id": "package-pump-care-20261217",
     "title": "펌프형 케어 제품",
     "photos": [
       "20261217-145413-04bcad16-6bcd-4dcd-b032-036d4ace2aa2-22184cdf.webp"
-    ]
+    ],
+    "details": {
+      "brand": "확인 중",
+      "product": "펌프형 케어 제품",
+      "material": "펌프 용기 · 표면 그래픽",
+      "finish": "무광·새틴 질감 표현 / 실제 마감 확인 필요",
+      "form": "펌프 디스펜서형 보틀",
+      "description": [
+        "차콜 계열 컬러를 중심으로 정제된 제품 인상을 구성했습니다.",
+        "용기의 세로 비례에 맞춰 로고와 제품 정보를 중앙에 정렬했습니다.",
+        "밝은 타이포그래피와 어두운 용기의 대비를 통해 정보 가독성을 확보했습니다.",
+        "같은 디자인 체계를 적용해 제품군이 하나의 라인으로 인식되도록 구성했습니다."
+      ]
+    }
   },
   {
     "id": "package-stick-20261217",
     "title": "스틱 제품 패키지",
     "photos": [
       "20261217-145414-8fb504d9-622f-4efe-ba22-06aff73039b5-7bc52395.webp"
-    ]
+    ],
+    "details": {
+      "brand": "확인 중",
+      "product": "스틱 제품",
+      "material": "종이 단상자 · 개별 스틱 필름 포장",
+      "finish": "인쇄 그래픽 / 코팅 및 라미네이팅 여부 미확인",
+      "form": "접이식 단상자 / 스틱 파우치",
+      "description": [
+        "다채로운 컬러와 유기적인 그래픽으로 제품의 개성을 강조했습니다.",
+        "복합적인 형태와 패턴을 활용해 진열 환경에서 시선을 끄는 구성을 구현했습니다.",
+        "제품명과 핵심 정보가 그래픽 속에서도 구별될 수 있도록 영역을 나누었습니다.",
+        "단상자와 스틱 포장에 공통 그래픽을 적용해 전체적인 시각적 연결성을 높였습니다."
+      ]
+    }
   },
   {
     "id": "package-drink-20261217",
@@ -73,7 +125,20 @@
       "HEALTHD",
       "헬씨드",
       "캔위드"
-    ]
+    ],
+    "details": {
+      "brand": "헬씨드",
+      "product": "캔위드 균형영양식",
+      "material": "종이 기반 복합 음료팩 (추정)",
+      "finish": "인쇄 그래픽 / 표면 코팅 확인 필요",
+      "form": "스크루 캡 카톤팩",
+      "description": [
+        "블루와 화이트 컬러의 대비로 균형영양식의 명료하고 신뢰감 있는 인상을 구성했습니다.",
+        "제품명을 전면에서 가장 잘 인지할 수 있도록 정보 위계를 설정했습니다.",
+        "그래픽 요소를 활용해 기능성과 시각적인 차별성을 함께 표현했습니다.",
+        "동일한 디자인 체계를 적용해 제품군의 일관된 인상을 유지했습니다."
+      ]
+    }
   },
   {
     "id": "gong-cha",
@@ -86,7 +151,20 @@
       "GONG CHA",
       "Bread",
       "공차"
-    ]
+    ],
+    "details": {
+      "brand": "GONG CHA | 공차",
+      "product": "우유 앙빵",
+      "material": "종이 계열 단상자",
+      "finish": "무광 질감 · 무광 라미네이팅 여부 미확인",
+      "form": "제품별 접이식 단상자",
+      "description": [
+        "아이보리 컬러를 중심으로 제품의 부드럽고 달콤한 인상을 표현했습니다.",
+        "제품별 컬러 포인트와 실제 제품 이미지를 활용해 맛을 직관적으로 구분했습니다.",
+        "공차의 브랜드 로고와 제품명에 일관된 정보 위계를 적용했습니다.",
+        "여러 제품을 함께 진열했을 때 통일된 브랜드 라인업으로 인식되도록 구성했습니다."
+      ]
+    }
   },
   {
     "id": "package-cold-brew-20261217",
@@ -100,7 +178,20 @@
       "Cold Brew",
       "Decaf",
       "할리스"
-    ]
+    ],
+    "details": {
+      "brand": "HOLLYS | 할리스",
+      "product": "콜드브루 & 디카페인",
+      "material": "앰버 컬러 보틀 · 라벨 (용기 재질 미확인)",
+      "finish": "인쇄 라벨 / 코팅 및 마감 확인 필요",
+      "form": "스크루 캡 보틀 / 랩어라운드 라벨",
+      "description": [
+        "앰버 컬러 용기와 네이비 라벨을 조합해 차분하고 깊이 있는 커피의 인상을 표현했습니다.",
+        "브랜드 로고와 제품명을 중심으로 라벨의 전면 정보를 구성했습니다.",
+        "용기와 라벨의 명도 대비로 제품의 정돈된 인상을 강조했습니다.",
+        "제품별 변형이 가능하도록 공통 레이아웃과 시각 체계를 유지했습니다."
+      ]
+    }
   },
   {
     "id": "hollys-coffee-home",
@@ -113,7 +204,20 @@
       "HOLLYS",
       "Home Café Edition",
       "할리스"
-    ]
+    ],
+    "details": {
+      "brand": "HOLLYS | 할리스",
+      "product": "커피 홈카페",
+      "material": "종이 계열 기프트 박스",
+      "finish": "무광 질감 · 후가공 사양 미확인",
+      "form": "직사각형 기프트 박스 / 내부 구성 형태 미확인",
+      "description": [
+        "블랙과 밝은 뉴트럴 컬러를 대비시켜 차분한 홈카페 선물 이미지를 구현했습니다.",
+        "기하학적 그래픽을 활용해 선물 패키지의 시각적인 개성을 강조했습니다.",
+        "전면의 브랜드 정보는 절제된 크기로 배치해 전체 그래픽과 균형을 맞췄습니다.",
+        "일상에서 즐기는 커피 경험을 정제된 선물 패키지의 이미지로 연결했습니다."
+      ]
+    }
   },
   {
     "id": "package-shortbread-20261217",
@@ -126,14 +230,40 @@
       "ZETTE",
       "Shortbread Cookies",
       "제때"
-    ]
+    ],
+    "details": {
+      "brand": "제때 | ZETTE",
+      "product": "쇼트 브레드 쿠키",
+      "material": "종이 계열 단상자",
+      "finish": "무광 질감 · 무광 라미네이팅 여부 미확인",
+      "form": "접이식 단상자",
+      "description": [
+        "크림색 바탕과 따뜻한 오렌지 컬러로 구운 쿠키의 풍미를 시각화했습니다.",
+        "제품명에 명확한 글자 위계를 적용해 진열 환경에서도 쉽게 인식되도록 구성했습니다.",
+        "제품 정보와 그래픽을 간결하게 배치해 담백한 베이커리 이미지를 전달했습니다.",
+        "공통 레이아웃을 기반으로 제품군의 확장과 구분이 가능한 패키지 체계를 구성했습니다."
+      ]
+    }
   },
   {
     "id": "package-purple-20261217",
     "title": "뷰티 패키지",
     "photos": [
       "20261217-145417-fbcdb85a-4eba-47ff-9124-50a3fdb15c38-1-b8f97b85.webp"
-    ]
+    ],
+    "details": {
+      "brand": "확인 중",
+      "product": "뷰티 제품",
+      "material": "종이 계열 단상자",
+      "finish": "무광 질감 · 무광 라미네이팅 여부 미확인",
+      "form": "세로형 접이식 단상자",
+      "description": [
+        "퍼플 컬러를 메인으로 사용해 차분하면서도 감각적인 뷰티 제품 이미지를 구성했습니다.",
+        "유려한 곡선 그래픽을 적용해 단상자의 세로형 비례를 강조했습니다.",
+        "밝은 컬러의 타이포그래피를 사용해 패키지의 정제된 정보 위계를 유지했습니다.",
+        "큰 제품과 작은 제품에 공통 디자인 체계를 적용해 라인업의 시각적 통일성을 높였습니다."
+      ]
+    }
   }
 ];
   function packagePortfolio(records) {
@@ -145,7 +275,7 @@
         keywords: [...new Set([...list(original?.keywords),...list(project.keywords)])],
         primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
         categories: [...new Set([...list(original?.categories),'package'])], kind: 'project',
-        subtitle: '', scope: '패키지 디자인', thumbnail: photos[0], packageGallery: photos,
+        subtitle: '', scope: '패키지 디자인', thumbnail: photos[0], packageGallery: photos, packageDetails: project.details || null,
         packageOnly: !original, sortOrder: -100 + index };
     });
     const curatedIds = new Set(curated.map(p => p.id));
@@ -371,7 +501,7 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries);
+      return packageLightbox.openSet(anchor, entries, p.packageDetails);
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p)));
@@ -578,9 +708,31 @@
     const controls = el('div', 'nw-work-viewer-controls'); controls.append(previous, next);
     const thumbs = el('div', 'nw-package-thumbs');
     thumbs.hidden = true; thumbs.setAttribute('aria-label','프로젝트 이미지 선택');
-    dialog.append(toolbar, stage);
-    if (packageMode) dialog.append(thumbs);
-    dialog.append(controls);
+    const info = el('section','nw-package-info');
+    if (packageMode) {
+      const content = el('div','nw-package-content');
+      const mediaColumn = el('div','nw-package-media-column');
+      mediaColumn.append(stage, thumbs, controls);
+      content.append(mediaColumn, info);
+      dialog.append(toolbar, content);
+    } else dialog.append(toolbar, stage, controls);
+    function renderPackageInfo(details) {
+      info.replaceChildren();
+      if (!details) { info.hidden = true; return; }
+      info.hidden = false;
+      info.append(el('p','nw-package-brand',details.brand),el('h2','nw-package-product',details.product));
+      const facts = el('dl','nw-package-facts');
+      [['패키지 소재',details.material],['후가공',details.finish],['패키지 형태',details.form]].forEach(([label,value]) => {
+        const row = el('div','nw-package-fact');
+        row.append(el('dt','',label),el('dd','',value || '확인 중'));
+        facts.append(row);
+      });
+      info.append(facts,el('p','nw-package-spec-note','소재·형태·후가공은 연출 이미지 기준이며 실제 제작 사양은 확인이 필요합니다.'));
+      const story = el('section','nw-package-story');
+      story.append(el('h3','','디자인 설명'));
+      list(details.description).forEach(line => story.append(el('p','',line)));
+      info.append(story);
+    }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
@@ -604,10 +756,11 @@
     });
     document.body.append(dialog);
     return {
-      openSet(anchor, items) {
+      openSet(anchor, items, details) {
         if (disposed || !items.length || typeof dialog.showModal !== 'function') return false;
         try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
         entries.splice(0, entries.length, ...items);
+        if (packageMode) renderPackageInfo(details);
         thumbs.replaceChildren();
         if (packageMode && entries.length > 1) entries.forEach((entry, index) => {
           const control = button('', 'nw-package-thumb', () => show(index));
