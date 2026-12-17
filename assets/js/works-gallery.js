@@ -16,6 +16,89 @@
     operation: { href: '/ongoing-projects.html', title: '브랜드·디지털 지속 운영' }
   };
   const PAGE_SIZE = 24;
+  // Package portfolio renewal: one cover per project; append alternate visuals to photos.
+  // Descriptive names are provisional where an exact brand name is not yet supplied.
+  const packageCDN = 'https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/';
+  const packageProjects = [
+  {
+    "id": "hollys",
+    "title": "HOLLYS Vanilla Delight",
+    "photos": [
+      "20261217-145412-0c667113-fff5-4ae2-bfc2-46101cba24a0-edb58f88.webp",
+      "20261217-145416-f2a1b395-2f3f-45a1-9416-af1516e5542c-c3144df6.webp"
+    ]
+  },
+  {
+    "id": "package-pump-care-20261217",
+    "title": "펌프형 케어 제품",
+    "photos": [
+      "20261217-145413-04bcad16-6bcd-4dcd-b032-036d4ace2aa2-22184cdf.webp"
+    ]
+  },
+  {
+    "id": "package-stick-20261217",
+    "title": "스틱 제품 패키지",
+    "photos": [
+      "20261217-145414-8fb504d9-622f-4efe-ba22-06aff73039b5-7bc52395.webp"
+    ]
+  },
+  {
+    "id": "package-drink-20261217",
+    "title": "음료 패키지",
+    "photos": [
+      "20261217-145414-9a1603ba-5040-4cd6-9949-9a2b30ce197f-2a0ac75b.webp"
+    ]
+  },
+  {
+    "id": "gong-cha",
+    "title": "GONG CHA Bread",
+    "photos": [
+      "20261217-145415-image-ec5eafed.webp"
+    ]
+  },
+  {
+    "id": "package-cold-brew-20261217",
+    "title": "Cold Brew Coffee",
+    "photos": [
+      "20261217-145415-acd1300d-afc1-453a-b94b-1bc7c4d72fc3-fcb5d95e.webp"
+    ]
+  },
+  {
+    "id": "hollys-coffee-home",
+    "title": "HOLLYS Home Café Edition",
+    "photos": [
+      "20261217-145416-e60e2892-4403-43ea-9193-f393f96ec3bf-1ceae240.webp"
+    ]
+  },
+  {
+    "id": "package-shortbread-20261217",
+    "title": "Shortbread Cookies",
+    "photos": [
+      "20261217-145417-f88f0dd1-96b4-4a34-b1f2-3dc4a2d27691-af900511.webp"
+    ]
+  },
+  {
+    "id": "package-purple-20261217",
+    "title": "뷰티 패키지",
+    "photos": [
+      "20261217-145417-fbcdb85a-4eba-47ff-9124-50a3fdb15c38-1-b8f97b85.webp"
+    ]
+  }
+];
+  function packagePortfolio(records) {
+    const base = new Map(records.map(p => [p.id,p]));
+    const curated = packageProjects.map((project, index) => {
+      const original = base.get(project.id);
+      const photos = project.photos.map(file => packageCDN + file);
+      return { ...original, id: project.id, title: project.title, client: original?.client || '',
+        primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
+        categories: [...new Set([...list(original?.categories),'package'])], kind: 'project',
+        subtitle: '', scope: '패키지 디자인', thumbnail: photos[0], packageGallery: photos,
+        packageOnly: !original, sortOrder: -100 + index };
+    });
+    const curatedIds = new Set(curated.map(p => p.id));
+    return [...curated, ...records.filter(p => !curatedIds.has(p.id))];
+  }
   const presentationCovers = {
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png'
   };
@@ -61,7 +144,7 @@
     return node;
   }
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
-  const coverSource = p => p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]);
+  const coverSource = p => list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
@@ -156,12 +239,21 @@
       return (a.p.sortOrder || 0) - (b.p.sortOrder || 0) || ar - br || (a.p.kind === b.p.kind ? 0 : a.p.kind === 'project' ? -1 : 1) || a.index - b.index;
     }).map(entry => entry.p);
   }
-  function card(p, index) {
+  function card(p, index, openPackage) {
     const article = el('article', 'nw-card nw-work-card');
     article.id = 'work-' + p.id;
-    const anchor = link('', detailHref(p), 'nw-work-card-link');
+    const packageMode = Boolean(openPackage && (p.packageGallery || visibleFilters(p).includes('package')));
+    const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
-    anchor.addEventListener('click', () => { anchor.href = detailHref(p); });
+    if (packageMode) {
+      article.classList.add('nw-package-card');
+      anchor.setAttribute('aria-haspopup','dialog');
+      anchor.setAttribute('aria-label', p.title + ' 이미지 확대 보기');
+      anchor.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (openPackage(p, anchor)) event.preventDefault();
+      });
+    } else anchor.addEventListener('click', () => { anchor.href = detailHref(p); });
     const media = el('div', 'nw-image nw-work-thumbnail');
     const filters = visibleFilters(p), src = imageUrl(p);
     if (filters.includes('detailpage')) media.classList.add('is-detail-preview');
@@ -188,8 +280,9 @@
     } else fallback();
     const meta = el('div', 'nw-card-meta nw-work-card-meta');
     meta.append(el('h3', '', p.title));
-    if (p.subtitle) meta.append(el('p', 'nw-work-card-description', p.subtitle));
-    if (categoryText(p)) meta.append(el('p', 'nw-work-card-category', categoryText(p)));
+    if (p.subtitle && !packageMode) meta.append(el('p', 'nw-work-card-description', p.subtitle));
+    if (packageMode) meta.append(el('p', 'nw-work-card-category', '패키지 디자인'));
+    else if (categoryText(p)) meta.append(el('p', 'nw-work-card-category', categoryText(p)));
     anchor.append(media, meta);
     article.append(anchor);
     return article;
@@ -209,10 +302,18 @@
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', '수행 분야');
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
-    let records = [], searchIndex = new Map();
+    let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null;
+    function openPackage(p, anchor) {
+      const urls = list(p.packageGallery).length ? p.packageGallery : [imageUrl(p)];
+      const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
+      if (!entries.length) return false;
+      packageLightbox ||= viewer(true);
+      return packageLightbox.openSet(anchor, entries);
+    }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p)));
-      searchIndex = new Map(records.map(p => [p.id, norm([
+      renewalRecords = orderItems(packagePortfolio(records));
+      searchIndex = new Map([...records,...renewalRecords].map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
         ...list(p.aliases), ...list(p.keywords), ...list(p.filters)
       ].filter(Boolean).join(' '))]));
@@ -244,9 +345,9 @@
       const focusedIndex = focusedId ? [...grid.querySelectorAll('[data-work-id]')].indexOf(focusedCard) : -1;
       const query = input.value.trim(), wholeQuery = norm(query);
       const words = query.split(/\s+/).map(norm).filter(Boolean);
-      const matchingQuery = records.filter(p => {
+      const matchingQuery = (category === 'all' || category === 'package' ? renewalRecords : records).filter(p => {
         if (!words.length) return true;
-        const haystack = searchIndex.get(p.id);
+        const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope].filter(Boolean).join(' '));
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
       filtered = matchingQuery.filter(matchesCategory);
@@ -265,7 +366,7 @@
       count.parentElement.hidden = category === 'all' && !query;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
-      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index)));
+      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || p.packageGallery ? openPackage : null)));
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
@@ -273,7 +374,7 @@
         fragment.append(empty);
       }
       append ? grid.append(fragment) : grid.replaceChildren(fragment);
-      if (append) grid.querySelectorAll('[data-work-id]').forEach(anchor => { anchor.href = detailHref({ id: anchor.dataset.workId }); });
+      if (append) grid.querySelectorAll('[data-work-id]:not([aria-haspopup])').forEach(anchor => { anchor.href = detailHref({ id: anchor.dataset.workId }); });
       more.hidden = end >= filtered.length;
       if (pagination) pagination.hidden = more.hidden;
       more.textContent = '프로젝트 더 보기';
@@ -345,7 +446,7 @@
     readState(); render(); restoreAnchor();
     return {
       update(next) { indexRecords(next); if (!composing) render(); },
-      destroy() { disposed = true; clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
+      destroy() { disposed = true; packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
   function appendCopy(parent, value, cls = '') {
@@ -360,10 +461,11 @@
     const last = endings[endings.length - 1];
     return copy.slice(0, last.index + last[0].length);
   }
-  function viewer() {
+  function viewer(packageMode = false) {
     const entries = [];
     const dialog = el('dialog', 'nw-work-viewer');
     dialog.setAttribute('aria-label', '프로젝트 이미지 확대 보기');
+    if (packageMode) dialog.classList.add('nw-package-viewer');
     const toolbar = el('div', 'nw-work-viewer-toolbar');
     const caption = el('p', 'nw-work-viewer-caption', '이미지 확대');
     const open = externalLink('원본 보기', '#', 'nw-work-viewer-original');
@@ -403,12 +505,18 @@
       caption.textContent = entry.alt || '이미지 확대';
       open.href = entry.src;
       controls.hidden = entries.length < 2;
+      thumbs.hidden = entries.length < 2 || !packageMode;
+      if (packageMode) [...thumbs.children].forEach((node,i) => node.setAttribute('aria-pressed',String(i === current)));
       if (picture.complete && picture.naturalWidth > 0) settle(false);
     }
     const previous = button('이전 이미지', 'nw-work-viewer-prev', () => show(current - 1));
     const next = button('다음 이미지', 'nw-work-viewer-next', () => show(current + 1));
     const controls = el('div', 'nw-work-viewer-controls'); controls.append(previous, next);
-    dialog.append(toolbar, stage, controls);
+    const thumbs = el('div', 'nw-package-thumbs');
+    thumbs.hidden = true; thumbs.setAttribute('aria-label','프로젝트 이미지 선택');
+    dialog.append(toolbar, stage);
+    if (packageMode) dialog.append(thumbs);
+    dialog.append(controls);
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
@@ -432,6 +540,22 @@
     });
     document.body.append(dialog);
     return {
+      openSet(anchor, items) {
+        if (disposed || !items.length || typeof dialog.showModal !== 'function') return false;
+        try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
+        entries.splice(0, entries.length, ...items);
+        thumbs.replaceChildren();
+        if (packageMode && entries.length > 1) entries.forEach((entry, index) => {
+          const control = button('', 'nw-package-thumb', () => show(index));
+          control.setAttribute('aria-label', entry.alt);
+          control.append(image(entry.src, '', 'lazy'));
+          thumbs.append(control);
+        });
+        opener = anchor; show(0);
+        document.documentElement.classList.add('nw-image-viewer-open');
+        close.focus({ preventScroll:true });
+        return true;
+      },
       add(anchor, src, alt) {
         const index = entries.push({ src, alt }) - 1;
         anchor.addEventListener('click', event => {
