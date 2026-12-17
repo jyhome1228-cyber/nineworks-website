@@ -675,6 +675,13 @@
     error.setAttribute('role', 'status');
     stage.append(loading, error);
     let current = 0, picture = null, opener = null, disposed = false;
+    let rollingTimer = 0, rollingPaused = false;
+    function stopRolling() { if (rollingTimer) clearInterval(rollingTimer); rollingTimer = 0; }
+    function startRolling() {
+      stopRolling();
+      if (!packageMode || rollingPaused || !dialog.open || entries.length < 2) return;
+      rollingTimer = setInterval(() => { if (dialog.open && !document.hidden) show(current + 1); }, 5000);
+    }
     function show(index) {
       if (!entries.length || disposed) return;
       current = (index + entries.length) % entries.length;
@@ -699,20 +706,28 @@
       caption.textContent = entry.alt || '이미지 확대';
       open.href = entry.src;
       controls.hidden = entries.length < 2;
-      thumbs.hidden = entries.length < 2 || !packageMode;
-      if (packageMode) [...thumbs.children].forEach((node,i) => node.setAttribute('aria-pressed',String(i === current)));
+      if (packageMode) counter.textContent = (current + 1) + ' / ' + entries.length;
       if (picture.complete && picture.naturalWidth > 0) settle(false);
     }
-    const previous = button('이전 이미지', 'nw-work-viewer-prev', () => show(current - 1));
-    const next = button('다음 이미지', 'nw-work-viewer-next', () => show(current + 1));
-    const controls = el('div', 'nw-work-viewer-controls'); controls.append(previous, next);
-    const thumbs = el('div', 'nw-package-thumbs');
-    thumbs.hidden = true; thumbs.setAttribute('aria-label','프로젝트 이미지 선택');
+    const previous = button(packageMode ? '‹' : '이전 이미지', 'nw-work-viewer-prev', () => { show(current - 1); startRolling(); });
+    const next = button(packageMode ? '›' : '다음 이미지', 'nw-work-viewer-next', () => { show(current + 1); startRolling(); });
+    previous.setAttribute('aria-label','이전 이미지'); next.setAttribute('aria-label','다음 이미지');
+    const controls = el('div', 'nw-work-viewer-controls');
+    const counter = el('span','nw-package-slide-counter');
+    counter.setAttribute('aria-live','off');
+    const toggleRolling = button('정지','nw-package-slide-toggle',() => {
+      rollingPaused = !rollingPaused;
+      toggleRolling.textContent = rollingPaused ? '재생' : '정지';
+      toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
+      startRolling();
+    });
+    if (packageMode) controls.append(previous,counter,next,toggleRolling);
+    else controls.append(previous,next);
     const info = el('section','nw-package-info');
     if (packageMode) {
       const content = el('div','nw-package-content');
       const mediaColumn = el('div','nw-package-media-column');
-      mediaColumn.append(stage, thumbs, controls);
+      mediaColumn.append(stage, controls);
       content.append(mediaColumn, info);
       dialog.append(toolbar, content);
     } else dialog.append(toolbar, stage, controls);
@@ -727,16 +742,18 @@
         row.append(el('dt','',label),el('dd','',value || '확인 중'));
         facts.append(row);
       });
-      info.append(facts,el('p','nw-package-spec-note','소재·형태·후가공은 연출 이미지 기준이며 실제 제작 사양은 확인이 필요합니다.'));
+      const specs = el('div','nw-package-specs');
+      specs.append(facts,el('p','nw-package-spec-note','제작 사양은 연출 이미지 기준이며 실제 사양 확인 필요.'));
       const story = el('section','nw-package-story');
       story.append(el('h3','','디자인 설명'));
-      list(details.description).forEach(line => story.append(el('p','',line)));
-      info.append(story);
+      story.append(el('p','',list(details.description).join(' ')));
+      const detailsGrid = el('div','nw-package-detail-grid');
+      detailsGrid.append(specs,story); info.append(detailsGrid);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+      if (entries.length > 1 && event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); startRolling(); }
+      if (entries.length > 1 && event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); startRolling(); }
       if (event.key === 'Tab') {
         const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(node => !node.closest('[hidden]'));
         const first = focusable[0], last = focusable[focusable.length - 1];
@@ -750,7 +767,7 @@
       if (!document.querySelector('.nw-work-viewer[open]')) document.documentElement.classList.remove('nw-image-viewer-open');
     };
     dialog.addEventListener('close', () => {
-      releaseScroll();
+      stopRolling(); releaseScroll();
       if (!disposed && opener?.isConnected) opener.focus({ preventScroll: true });
       opener = null;
     });
@@ -761,14 +778,10 @@
         try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
         entries.splice(0, entries.length, ...items);
         if (packageMode) renderPackageInfo(details);
-        thumbs.replaceChildren();
-        if (packageMode && entries.length > 1) entries.forEach((entry, index) => {
-          const control = button('', 'nw-package-thumb', () => show(index));
-          control.setAttribute('aria-label', entry.alt);
-          control.append(image(entry.src, '', 'lazy'));
-          thumbs.append(control);
-        });
-        opener = anchor; show(0);
+        rollingPaused = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        toggleRolling.textContent = rollingPaused ? '재생' : '정지';
+        toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
+        opener = anchor; show(0); startRolling();
         document.documentElement.classList.add('nw-image-viewer-open');
         close.focus({ preventScroll:true });
         return true;
@@ -785,7 +798,7 @@
       },
       destroy() {
         const hadFocus = dialog.contains(document.activeElement);
-        disposed = true; opener = null;
+        disposed = true; opener = null; stopRolling();
         if (dialog.open) dialog.close();
         dialog.remove(); releaseScroll();
         return hadFocus;
