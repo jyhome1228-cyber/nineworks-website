@@ -14,7 +14,7 @@
 .nw-work-count-group{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;min-width:0}
 .nw-work-count{font-size:14px;line-height:1.6;margin:0;overflow-wrap:anywhere}
 .nw-work-reset{border:0;border-bottom:1px solid currentColor;background:none;font-size:13px;padding:4px 0;cursor:pointer;white-space:nowrap}
-.nw-work-search{display:flex;align-items:center;gap:10px;border:1px solid #c7c7c7;padding:0 13px;min-width:0;flex:0 1 330px;border-radius:4px;margin-left:auto}
+.nw-work-search{display:flex;align-items:center;gap:10px;border:1px solid #c7c7c7;padding:0 13px;min-width:0;flex:0 1 330px;border-radius:0;margin-left:auto}
 .nw-work-search:focus-within{border-color:var(--ink);outline:1px solid var(--ink)}
 .nw-work-search label{font-size:13px;white-space:nowrap}
 .nw-work-search input{border:0;outline:0;font:inherit;font-size:14px;min-width:0;width:100%;height:44px;padding:8px 0;background:#fff;color:var(--ink)}
@@ -24,7 +24,7 @@
 .nw-work-card{scroll-margin-top:16px}
 .nw-work-card-link{height:100%;outline-offset:6px}
 .nw-work-card-link:focus-visible,.nw-work-image-open:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-.nw-work-thumbnail{position:relative;aspect-ratio:3/2;background:#f5f5f3;border-radius:8px;isolation:isolate;overflow:hidden}
+.nw-work-thumbnail{position:relative;aspect-ratio:3/2;background:#f5f5f3;border-radius:0;isolation:isolate;overflow:hidden}
 .nw-work-thumbnail img{width:100%;height:100%;object-fit:cover;object-position:center;transform:none}
 .nw-work-thumbnail.is-contained img{object-fit:contain}
 .nw-work-thumbnail.is-web-preview img{object-fit:cover;object-position:center top}
@@ -48,7 +48,7 @@
 .nw-work-grid[data-category=instagram] .nw-work-thumbnail{aspect-ratio:1}
 .nw-work-grid[data-category=detailpage] .nw-work-thumbnail{aspect-ratio:3/2}
 .nw-work-pagination{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:42px}
-.nw-work-more{display:block;background:#fff;border:1px solid var(--ink);border-radius:4px;padding:11px 30px;min-height:46px;min-width:190px;font-size:14px;cursor:pointer}
+.nw-work-more{display:block;background:#fff;border:1px solid var(--ink);border-radius:0;padding:11px 30px;min-height:46px;min-width:190px;font-size:14px;cursor:pointer}
 .nw-work-more:hover{background:var(--ink);color:#fff}
 .nw-work-status{font-size:14px;line-height:1.7;margin:16px 0 28px}
 .nw-work-status .nw-work-reset{margin-left:14px;white-space:nowrap}
@@ -92,7 +92,7 @@
 .nw-work-story{display:flex;flex-direction:column;gap:42px;min-width:0}
 .nw-work-story section[id],.nw-work-project-sections,.nw-work-related{scroll-margin-top:16px}
 .nw-work-hero,.nw-work-figure{margin:0;min-width:0}
-.nw-work-hero{background:#f7f7f5;border-radius:8px;overflow:hidden}
+.nw-work-hero{background:#f7f7f5;border-radius:0;overflow:hidden}
 .nw-work-hero img{max-height:720px;object-fit:contain}
 .nw-work-image-open{display:block;cursor:zoom-in}
 .nw-work-figure[aria-busy=true] .nw-work-image-open{min-height:180px;background:#f5f5f3}
@@ -151,7 +151,7 @@
 .nw-work-next-step p{font-size:14px;margin:0 0 20px}
 .nw-work-next-step a{margin-right:26px;font-size:14px}
 .nw-image-viewer-open{overflow:hidden}
-.nw-work-viewer{position:fixed;inset:0;width:calc(100% - 48px);max-width:1600px;height:calc(100% - 48px);max-height:none;padding:0;border:0;border-radius:8px;background:#fff;color:#171717;overflow:hidden}
+.nw-work-viewer{position:fixed;inset:0;width:calc(100% - 48px);max-width:1600px;height:calc(100% - 48px);max-height:none;padding:0;border:0;border-radius:0;background:#fff;color:#171717;overflow:hidden}
 .nw-work-viewer::backdrop{background:#000b}
 .nw-work-viewer[open]{display:flex;flex-direction:column}
 .nw-work-viewer-toolbar{display:flex;align-items:center;gap:24px;padding:8px 20px;border-bottom:1px solid #ddd;flex:none;font-size:13px;min-height:58px}
@@ -198,3 +198,6 @@
  .nw-work-related .nw-work-card:last-child{grid-column:auto;width:auto}.nw-work-implementation-summary{grid-template-columns:minmax(0,1fr);gap:0}.nw-work-spec{padding:18px 0}.nw-work-next-step a{margin-bottom:12px}.nw-work-hero img{max-height:75vh}
 }
 @media(prefers-reduced-motion:reduce){.nw-work-thumbnail img{transition:none}.nw-work-card-link:hover .nw-work-thumbnail img{transform:none}}
+
+/* NINEWORKS portfolio: square image edges and controls across every category. */
+.nw-works-page .nw-work-card,.nw-works-page .nw-work-card-link,.nw-works-page .nw-work-thumbnail,.nw-works-page .nw-work-thumbnail img,.nw-works-page .nw-work-search,.nw-works-page .nw-work-more,.nw-works-page .nw-work-viewer,.nw-works-page .nw-work-viewer-stage,.nw-works-page .nw-work-viewer-stage img,.nw-works-page .nw-work-viewer-toolbar a,.nw-works-page .nw-work-viewer-toolbar button,.nw-works-page .nw-work-viewer-controls,.nw-works-page .nw-work-viewer-controls button{border-radius:0!important}
