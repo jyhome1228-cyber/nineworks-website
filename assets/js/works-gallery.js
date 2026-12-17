@@ -659,7 +659,11 @@
     const entries = [];
     const dialog = el('dialog', 'nw-work-viewer');
     dialog.setAttribute('aria-label', '프로젝트 이미지 확대 보기');
-    if (packageMode) dialog.classList.add('nw-package-viewer');
+    if (packageMode) {
+      dialog.classList.add('nw-package-viewer');
+      dialog.tabIndex = -1;
+      dialog.setAttribute('aria-description','팝업 바깥을 누르거나 ESC 키를 눌러 닫을 수 있습니다.');
+    }
     const toolbar = el('div', 'nw-work-viewer-toolbar');
     const caption = el('p', 'nw-work-viewer-caption', '이미지 확대');
     const open = externalLink('원본 보기', '#', 'nw-work-viewer-original');
@@ -671,7 +675,7 @@
     stage.setAttribute('aria-label', '확대 이미지');
     const loading = el('p', 'nw-work-viewer-loading', '이미지를 불러오는 중입니다.'); loading.hidden = true;
     loading.setAttribute('role', 'status');
-    const error = el('p', 'nw-work-viewer-error', '이미지를 불러오지 못했습니다. 원본 보기를 이용해 주세요.'); error.hidden = true;
+    const error = el('p', 'nw-work-viewer-error', packageMode ? '이미지를 불러오지 못했습니다. 팝업을 닫고 다시 열어 주세요.' : '이미지를 불러오지 못했습니다. 원본 보기를 이용해 주세요.'); error.hidden = true;
     error.setAttribute('role', 'status');
     stage.append(loading, error);
     let current = 0, picture = null, opener = null, disposed = false;
@@ -729,7 +733,7 @@
       const mediaColumn = el('div','nw-package-media-column');
       mediaColumn.append(stage, controls);
       content.append(mediaColumn, info);
-      dialog.append(toolbar, content);
+      dialog.append(content);
     } else dialog.append(toolbar, stage, controls);
     function renderPackageInfo(details) {
       info.replaceChildren();
@@ -761,7 +765,14 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
       }
     });
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      if (packageMode) {
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom) return;
+      }
+      dialog.close();
+    });
     dialog.addEventListener('cancel', event => { event.preventDefault(); if (dialog.open) dialog.close(); });
     const releaseScroll = () => {
       if (!document.querySelector('.nw-work-viewer[open]')) document.documentElement.classList.remove('nw-image-viewer-open');
@@ -783,7 +794,7 @@
         toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
         opener = anchor; show(0); startRolling();
         document.documentElement.classList.add('nw-image-viewer-open');
-        close.focus({ preventScroll:true });
+        (packageMode ? dialog : close).focus({ preventScroll:true });
         return true;
       },
       add(anchor, src, alt) {
