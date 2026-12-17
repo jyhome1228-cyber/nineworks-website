@@ -149,7 +149,18 @@
         packageOnly: !original, sortOrder: -100 + index };
     });
     const curatedIds = new Set(curated.map(p => p.id));
-    return [...curated, ...records.filter(p => !curatedIds.has(p.id))];
+    // The rebuilt package selection is authoritative on the public index.
+    // Preserve legacy multi-category projects under their other fields, without
+    // exposing their retired package classification in the All view.
+    const remaining = records.filter(p => !curatedIds.has(p.id)).flatMap(p => {
+      const tags = [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)].filter(Boolean))];
+      if (!tags.includes('package')) return [p];
+      const activeTags = tags.filter(tag => tag !== 'package');
+      if (!activeTags.length) return [];
+      return [{ ...p, primaryCategory: p.primaryCategory === 'package' ? activeTags[0] : p.primaryCategory,
+        filters: list(p.filters).filter(tag => tag !== 'package'), categories: list(p.categories).filter(tag => tag !== 'package') }];
+    });
+    return [...curated, ...remaining];
   }
   const presentationCovers = {
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png'
@@ -387,6 +398,7 @@
       history[push ? 'pushState' : 'replaceState'](null, '', address.href);
     }
     function matchesCategory(p) {
+      if (category === 'package') return list(p.packageGallery).length > 0;
       return category === 'all' || list(p.filters).includes(category);
     }
     function render(append = false, moveFocus = false) {
