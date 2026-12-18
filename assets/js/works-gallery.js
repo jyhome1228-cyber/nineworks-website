@@ -3328,37 +3328,9 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(woo){
-      copy('Overview','수안보의 밤, 온천에서 보내는 하루의 끝','충북 충주 수안보에 자리한 온천 호텔, 우제스테이. 낮 동안 낯선 도시를 걷던 여행자는 저녁이 되면 따뜻한 물에 몸을 담그고 방으로 돌아옵니다. 우리는 그 짧은 여운을 호텔의 첫인상으로 만들고 싶었습니다.\n\n거리에서 마주치는 사인부터 객실 안의 작은 물건까지, 우제스테이에 머무는 동안 같은 인상이 이어지도록 심벌과 색, 여백의 기준을 정했습니다.');
-      const figures=Array.from(projectSections.querySelectorAll('figure'));
-      gallery(figures.splice(0,1));
-      copy('Brand Values','','수안보의 밤에서 고요함을, 물 위로 오르는 김에서 온기를, 잔잔해지는 물결에서 휴식을 떠올렸습니다. 세 가지 감각이 만나는 지점에 우제스테이가 있습니다.');
-      const diagram=el('figure','bc-values');
-      diagram.innerHTML=`<svg viewBox="0 0 800 690" role="img" aria-label="고요함, 온기, 휴식이 만나는 우제스테이"><defs>
-        <radialGradient id="bc-halo"><stop stop-color="#30231f"/><stop offset=".45" stop-color="#594037"/><stop offset=".72" stop-color="#ae8971"/><stop offset="1" stop-color="#f8f6f2" stop-opacity="0"/></radialGradient>
-        <filter id="bc-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
-        </defs><g fill="url(#bc-halo)"><circle cx="400" cy="226" r="305"/><circle cx="268" cy="445" r="292"/><circle cx="532" cy="445" r="292"/></g>
-        <rect width="800" height="690" opacity=".12" filter="url(#bc-grain)"/>
-        <g fill="none" stroke="#fff" stroke-opacity=".7"><circle cx="400" cy="233" r="188"/><circle cx="273" cy="448" r="188"/><circle cx="527" cy="448" r="188"/></g>
-        <g text-anchor="middle" fill="white"><text x="400" y="185">Stillness</text><text x="230" y="470">Warmth</text><text x="570" y="470">Rest</text>
-        <g class="bc-sub"><text x="400" y="216">수안보의 밤</text><text x="230" y="501">온천의 온기</text><text x="570" y="501">느린 휴식</text></g>
-        <text x="400" y="370" class="bc-mark">WOOJE</text></g></svg>`;
-      article.append(diagram);
-      copy('Visual Identity','달이 온천을 감싸는 모양','온천을 알리는 기호와 하룻밤을 상징하는 달을 하나의 표식으로 포갰습니다. 멀리서는 달의 윤곽이 보이고, 가까이 다가가면 그 안에서 물결과 수증기의 선을 발견할 수 있습니다.');
-      gallery(figures.splice(0,2));
-      copy('Color System','','해가 진 뒤의 짙은 갈색부터 객실 조명을 받은 침구의 밝은 빛까지, 공간에서 느껴지는 온기를 명도의 변화로 풀었습니다.');
-      const color=el('figure','bc-color');
-      const tones=['#30231F','#594037','#8A6956','#B89980','#D9C9B8','#F4EFE8'];
-      color.innerHTML=`<svg viewBox="0 0 620 500" role="img" aria-label="어두운 갈색에서 따뜻한 아이보리로 이어지는 색의 흐름">
-      <g transform="translate(310 250)"><circle fill="none" stroke="#c6bdb4" stroke-dasharray="12 4" r="199"/>
-      ${Array.from({length:36},(_,i)=>`<g transform="rotate(${i*10})"><path d="M0 -45 V-199" fill="none" stroke="#c5bcb4" stroke-dasharray="2 4"/><circle cy="-199" r="${i%6?5:12}" fill="${tones[Math.floor(i/6)]}" stroke="#c6bdb4" stroke-width=".6"/></g>`).join('')}
-      <circle r="35" fill="#594037"/><circle cx="10" cy="-8" r="30" fill="#faf9f7"/></g></svg>
-      <div class="bc-tones">${tones.map((tone,i)=>`<div style="background:${tone};color:${i<3?'white':'#271d18'}">${['Night','Umber','Clay','Sand','Linen','Ivory'][i]}</div>`).join('')}</div>`;
-      article.append(color);
-      gallery(figures.splice(0,5));
-      copy('Brand Applications','로비에서 객실까지','체크인할 때 마주하는 직원의 유니폼에는 심벌을 작게 수놓고, 객실에서는 머그와 인쇄물에 같은 표식을 남겼습니다. 도어행어는 투숙객의 요청이 먼저 읽히도록 문구에 더 넓은 자리를 내주었습니다.');
-      gallery(figures.splice(0,3));
-      gallery(figures);
+    if(woo && window.nwWoojeContent){
+      article.classList.add('bc-wooje');
+      window.nwWoojeContent(article,Array.from(projectSections.querySelectorAll('figure')));
     } else {
       const words=copy('Overview','',summary||lead||sidebarOverview||text(data.subtitle));
       if(!summary && sidebarExecution && sidebarExecution!==sidebarOverview)appendCopy(words,sidebarExecution);
