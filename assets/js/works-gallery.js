@@ -72,8 +72,7 @@
     "id": "package-pump-care-20261217",
     "title": "쥬드 무츄얼릭 핸드 클렌저",
     "photos": [
-      "31.webp",
-      "32.webp"
+      "31.webp"
     ],
     "keywords": [
       "쥬드 무츄얼릭 핸드 클렌저",
@@ -940,7 +939,7 @@
     const base = new Map(records.map(p => [p.id,p]));
     const curated = packageProjects.map((project, index) => {
       const original = base.get(project.id);
-      const photos = project.photos.map(file => packageCDN + file);
+      const photos = [...new Set(project.photos)].map(file => packageCDN + file);
       return { ...original, id: project.id, title: project.title, client: original?.client || '',
         keywords: [...new Set([...list(original?.keywords),...list(project.keywords)])],
         primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
