@@ -4351,7 +4351,8 @@
       if(value) facts.append(el('dt','',key),el('dd','',value));
     }
     if(live) facts.append(el('dt','','Website'),externalLink('Visit Website',live));
-    meta.append(facts);article.append(meta);window.nwShelf?.mount(meta.firstElementChild.parentElement,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
+    meta.append(facts);article.append(meta);
+    if(!woo)window.nwShelf?.mount(meta,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
     function copy(label,heading,body){
       const block=el('section','bc-copy');
       block.append(el('h2','',label));
