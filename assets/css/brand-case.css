@@ -63,3 +63,18 @@ body.nw-work-page #main.bc-main:has(.bc-wooje){padding:0 0 52px;max-width:1440px
 .bc.bc-wooje .bc-values figcaption{padding:22px}
 }
 .bc-main .bc.bc-wooje .bc-gallery>figure.nw-work-figure{grid-column:auto}
+
+.bc-main .bc.bc-wooje{font-size:14px;line-height:1.75;--space:clamp(24px,2.8vw,40px)}
+.bc.bc-wooje>.bc-gallery:first-child{margin:clamp(16px,2vw,28px) 0 0}
+.bc.bc-wooje .bc-meta h1{font-size:22px}
+.bc.bc-wooje .bc-facts{font-size:13px;line-height:1.65}
+.bc.bc-wooje .bc-copy :is(h2,h3),.bc.bc-wooje .bc-principles h3{font-size:15px;font-weight:650}
+.bc.bc-wooje .bc-text{max-width:58em}
+.bc.bc-wooje .bc-text p:not(:first-child){margin-top:12px}
+.bc.bc-wooje :is(.bc-values,.bc-journey,.bc-journey li){background:transparent;color:#171717}
+.bc.bc-wooje :is(.bc-journey li,.bc-values figcaption,.bc-palette span,.bc-end){font-size:14px;line-height:1.75}
+.bc.bc-wooje .bc-journey{border-top:1px solid #dedede}
+.bc.bc-wooje .bc-journey li{padding:16px 0;border-color:#dedede}
+.bc.bc-wooje .bc-values figcaption{padding-right:0}
+.bc.bc-wooje .bc-palette small{font-size:12px}
+@media(max-width:760px){.bc.bc-wooje .bc-meta h1{font-size:20px}.bc.bc-wooje .bc-values figcaption{padding:16px 0 0}}
