@@ -41,7 +41,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "2도 (골드·브라운)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#E5A747",
+        "#74421F",
+        "#B3232A"
+      ]
     },
     "feature": "한 잔씩 타서 즐기는 바닐라 커피 30포"
   },
@@ -66,7 +71,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#F5EDDF",
+        "#956138",
+        "#B32232"
+      ]
     },
     "feature": "세 가지 앙금을 골라 즐기는 우유 앙빵"
   },
@@ -91,7 +101,12 @@
       ],
       "material": "음료팩용 복합 원지",
       "print": "4도 (CMYK)",
-      "finish": "외면 보호 코팅"
+      "finish": "외면 보호 코팅",
+      "palette": [
+        "#244982",
+        "#ECF2FA",
+        "#162B54"
+      ]
     },
     "feature": "한 팩씩 마시는 균형영양식"
   },
@@ -116,7 +131,12 @@
       ],
       "material": "백판지 · 투명 PET 창",
       "print": "4도 (CMYK)",
-      "finish": "창 접착 · 무광 코팅"
+      "finish": "창 접착 · 무광 코팅",
+      "palette": [
+        "#C69C70",
+        "#F3E8D8",
+        "#A8272F"
+      ]
     },
     "feature": "바닐라 커피와 전용 텀블러를 담은 선물세트"
   },
@@ -141,6 +161,11 @@
         "우유를 떠올리는 흰색을 제품명 뒤에 남겼습니다.",
         "파란 테두리로 밀크 제품을 구분했습니다.",
         "아이에게 익숙한 캐릭터를 상자 아래에 모았습니다."
+      ],
+      "palette": [
+        "#A9CCE9",
+        "#FAFEFF",
+        "#365C86"
       ]
     },
     "feature": "어린이를 위한 키즈텐 밀크 음료"
@@ -166,7 +191,12 @@
       ],
       "material": "백색 PP 라벨",
       "print": "2도 (네이비·레드)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#1C293C",
+        "#B52A39",
+        "#E8E5DD"
+      ]
     },
     "feature": "차갑게 추출해 취향껏 희석하는 커피 원액"
   },
@@ -191,6 +221,11 @@
         "밀크 제품과 같은 캐릭터로 시리즈를 연결했습니다.",
         "연두색 풀밭이 비타민 제품을 구분하는 표식입니다.",
         "보호자가 성분을 읽기 쉽도록 이름 주변을 비웠습니다."
+      ],
+      "palette": [
+        "#B3D347",
+        "#FFFFF5",
+        "#254581"
       ]
     },
     "feature": "비타민과 미네랄을 함께 담은 어린이 영양제"
@@ -216,6 +251,11 @@
         "바닐라의 부드러운 풍미를 따뜻한 골드로 표현했습니다.",
         "세로 띠에 커피 잔을 담아 음료의 인상을 살렸습니다.",
         "넓은 상자에서도 잔과 로고가 먼저 눈에 들어옵니다."
+      ],
+      "palette": [
+        "#DF9640",
+        "#FFF2DA",
+        "#A9252B"
       ]
     },
     "feature": "바닐라의 부드러운 풍미를 담은 홈카페 에디션"
@@ -241,7 +281,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "4도 (CMYK)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#405B9A",
+        "#EFF3FF",
+        "#F5D345"
+      ]
     },
     "feature": "루테인과 비타민 A를 한 포에 담은 어린이 제품"
   },
@@ -266,7 +311,12 @@
       ],
       "material": "합지용 인쇄지 · 골판지",
       "print": "2도 (블루·네이비)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#AEBFDB",
+        "#253D70",
+        "#EDD2A2"
+      ]
     },
     "feature": "집에서 즐기는 할리스 커피 선물세트"
   },
@@ -291,6 +341,11 @@
         "잘 구운 연어의 결이 보이는 사진을 골랐습니다.",
         "검은 접시 위로 연어의 주황빛이 선명해집니다.",
         "제품명 아래에 완성된 한 접시를 함께 보여 줍니다."
+      ],
+      "palette": [
+        "#3D1E18",
+        "#BF5127",
+        "#F0D6A4"
       ]
     },
     "feature": "후추로 풍미를 더한 100g 훈제연어 스테이크"
@@ -316,7 +371,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#F9FAF5",
+        "#F2AF2F",
+        "#533827"
+      ]
     },
     "feature": "초임계 추출 방식의 알티지 오메가3 캡슐"
   },
@@ -341,7 +401,12 @@
       ],
       "material": "백색 PP 라벨",
       "print": "2도 (딥그린·레드)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#193C32",
+        "#A62732",
+        "#E6DED1"
+      ]
     },
     "feature": "카페인을 줄인 디카페인 콜드브루 원액"
   },
@@ -366,6 +431,11 @@
         "두 원료의 이름을 앞면에서 함께 읽도록 나눴습니다.",
         "푸른 캡슐 그림으로 내용물의 형태를 보여 줍니다.",
         "같은 시리즈의 주황색 오메가3와 색으로 구분합니다."
+      ],
+      "palette": [
+        "#FAFBFD",
+        "#3979B9",
+        "#223859"
       ]
     },
     "feature": "루테인과 아스타잔틴을 한 캡슐에"
@@ -391,7 +461,12 @@
       ],
       "material": "합지용 인쇄지 · 골판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#252424",
+        "#D6BCA8",
+        "#933533"
+      ]
     },
     "feature": "한 잔씩 나눠 즐기는 아메리카노 선물세트"
   },
@@ -416,6 +491,11 @@
         "리포좀을 감싸는 막을 겹겹의 원으로 표현했습니다.",
         "긴 원료명은 두 줄로 나눠 한눈에 읽히게 했습니다.",
         "한 포에도 상자와 같은 연한 청색을 적용했습니다."
+      ],
+      "palette": [
+        "#F8FAFF",
+        "#9DC5E7",
+        "#47648A"
       ]
     },
     "feature": "한 포씩 챙기는 리포좀 글루타치온"
@@ -441,7 +521,12 @@
       ],
       "material": "백판지 · PP 라벨",
       "print": "4도 (CMYK)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#192C48",
+        "#F7F5F3",
+        "#AA303D"
+      ]
     },
     "feature": "MSM을 담은 관절 건강용 영양제"
   },
@@ -467,6 +552,11 @@
         "둥근 만주 곁에 잣을 그려 재료를 소개했습니다.",
         "짙은 색의 받침과 흰 뚜껑으로 선물 상자를 구성했습니다.",
         "쇼핑백에도 그림을 이어 받아 지역 이름을 알립니다."
+      ],
+      "palette": [
+        "#E9E2D6",
+        "#47382E",
+        "#97734A"
       ]
     }
   },
@@ -492,6 +582,11 @@
         "먹이 번지듯 그린 산수로 흑삼의 짙은 빛을 담았습니다.",
         "흰 붓글씨 곁에는 붉은 인장을 찍었습니다.",
         "병과 파우치에도 같은 산세가 이어집니다."
+      ],
+      "palette": [
+        "#21201E",
+        "#9E322F",
+        "#C4A375"
       ]
     }
   },
@@ -517,6 +612,11 @@
         "분홍색 하늘 아래 눈이 쌓인 언덕을 그렸습니다.",
         "흰 눈 위의 빨간 딸기로 과일과 보관 방식을 알립니다.",
         "상단에는 다시 닫을 수 있는 지퍼를 적용했습니다."
+      ],
+      "palette": [
+        "#ED8288",
+        "#FFF5ED",
+        "#386336"
       ]
     }
   },
@@ -542,6 +642,11 @@
         "작은 면이 모여 하나의 고리를 이루도록 그렸습니다.",
         "파랑과 주황으로 두 제품을 멀리서도 구분했습니다.",
         "아래쪽 아이콘에는 제품별 주요 정보를 모았습니다."
+      ],
+      "palette": [
+        "#F6F7F9",
+        "#3679AC",
+        "#DF7928"
       ]
     }
   },
@@ -567,6 +672,11 @@
         "끈에 매달아 말리는 메주의 모습을 선으로 그렸습니다.",
         "콩을 닮은 담갈색을 상자 옆면까지 둘렀습니다.",
         "정면의 세로 글씨와 그림 사이에 여백을 남겼습니다."
+      ],
+      "palette": [
+        "#EEE5D7",
+        "#896948",
+        "#302A23"
       ]
     }
   },
@@ -592,6 +702,11 @@
         "투명한 병 자체가 다섯 가지 맛을 구분합니다.",
         "흰 라벨 가운데에는 원재료를 가는 선으로 그렸습니다.",
         "색이 비슷한 주스도 그림을 보고 고를 수 있습니다."
+      ],
+      "palette": [
+        "#BC3531",
+        "#AEB853",
+        "#FBF5EB"
       ]
     }
   },
@@ -617,6 +732,11 @@
         "상자 아래에 꽃이 피어나는 풍경을 그렸습니다.",
         "짙은 녹색 바탕 위에 가는 꽃잎 윤곽이 드러납니다.",
         "차 한 봉에도 같은 풍경을 작게 담았습니다."
+      ],
+      "palette": [
+        "#315653",
+        "#E1EBE6",
+        "#819F92"
       ]
     }
   },
@@ -642,6 +762,11 @@
         "보틀과 파우치에는 풍경을 가는 사각 틀 안에 담았습니다.",
         "투명한 병에서는 선 사이로 내용물이 비칩니다.",
         "작은 컵에는 야자수 한 그루만 남겨 곡면에서도 그림이 한눈에 들어옵니다."
+      ],
+      "palette": [
+        "#F5F4EF",
+        "#33322D",
+        "#A4A49B"
       ]
     }
   },
@@ -667,6 +792,11 @@
         "왼쪽 가장자리에 제품명을 세로로 세웠습니다.",
         "중앙에는 휴대폰과 필름을 겹쳐 부착 위치를 보여줍니다.",
         "하늘색과 흰색, 보라색 배경으로 제품을 구분했습니다."
+      ],
+      "palette": [
+        "#B4CDEB",
+        "#8C69AC",
+        "#F8F7FA"
       ]
     }
   },
@@ -692,6 +822,11 @@
         "뚜껑 바로 아래에 버거 그림과 제품명을 모았습니다.",
         "컵을 돌려도 재료 그림이 이어지도록 옆면까지 활용했습니다.",
         "브라운과 옐로로 맛을 구분해 주문한 메뉴를 찾기 쉽게 했습니다."
+      ],
+      "palette": [
+        "#D99447",
+        "#703823",
+        "#FFF4DE"
       ]
     }
   },
@@ -717,6 +852,11 @@
         "파운드케이크는 낮은 트레이에 담아 윗면의 아이싱을 드러냈습니다.",
         "여러 개를 담는 상자는 윗면을 접어 손잡이로 연결했습니다.",
         "갈색 바탕에 흰 글자를 남겨 컵과 상자를 한 세트로 묶었습니다."
+      ],
+      "palette": [
+        "#645247",
+        "#E4DACB",
+        "#39291E"
       ]
     }
   },
@@ -742,6 +882,11 @@
         "투명 컵에는 음료 자체가 배경색이 됩니다.",
         "종이컵에는 작은 잎 모양을 반복해 어느 방향에서도 무늬가 보입니다.",
         "파우치에는 잎을 크게 확대해 제품명 주위를 감쌌습니다."
+      ],
+      "palette": [
+        "#EEABBA",
+        "#297D52",
+        "#FFF5EF"
       ]
     }
   },
@@ -767,6 +912,11 @@
         "중앙의 가는 선 그림이 원료에 시선을 모읍니다.",
         "병의 둥근 면을 따라 배경 무늬가 이어집니다.",
         "짙은 하단 띠에 제품 정보를 모아 그림과 구분했습니다."
+      ],
+      "palette": [
+        "#BD956E",
+        "#33251B",
+        "#E9CFAC"
       ]
     }
   },
@@ -793,6 +943,11 @@
         "두 상자는 올리브와 아이보리로 바탕을 달리했습니다.",
         "상자 아랫단을 따라 영문 이름을 넓게 배치했습니다.",
         "펌프 용기는 나란히 두었을 때 제품명이 같은 높이에서 읽힙니다."
+      ],
+      "palette": [
+        "#85884B",
+        "#F1EAD7",
+        "#433F27"
       ]
     }
   },
@@ -818,6 +973,11 @@
         "튜브 중앙에 흰 라벨을 둘러 반사광 속에서도 이름이 읽힙니다.",
         "상자에는 같은 폭의 글줄로 향에 관한 설명을 담았습니다.",
         "작은 동봉 카드에는 이름만 남겨 여백을 넓혔습니다."
+      ],
+      "palette": [
+        "#D4D2CA",
+        "#FAF9F5",
+        "#232425"
       ]
     }
   },
@@ -843,6 +1003,11 @@
         "둥근 테두리 안에 이름과 원두 정보를 모았습니다.",
         "병에서는 투명한 면을 넓게 남겨 볶은 원두의 색이 보입니다.",
         "서로 다른 용량을 비교할 때도 같은 모양의 표지가 기준이 됩니다."
+      ],
+      "palette": [
+        "#1E201F",
+        "#355860",
+        "#AC693C"
       ]
     }
   },
@@ -868,6 +1033,11 @@
         "긴 상자에는 가는 곡선을 겹쳐 뚜껑 가장자리로 흐르게 했습니다.",
         "어두운 바탕 위에 밝은 글자를 올려 이름이 먼저 읽힙니다.",
         "원형 케이스는 여닫는 방향에 맞춰 이름을 가운데 놓았습니다."
+      ],
+      "palette": [
+        "#312C28",
+        "#926951",
+        "#E4E0D7"
       ]
     }
   },
@@ -893,6 +1063,11 @@
         "세로로 쓴 굵은 이름이 좁은 상자 측면까지 이어집니다.",
         "낱개 포장은 바의 단면과 제품 정보를 양쪽으로 나눴습니다.",
         "상자에서 한 개만 꺼내도 어떤 맛인지 확인할 수 있습니다."
+      ],
+      "palette": [
+        "#FAF9F3",
+        "#211C19",
+        "#85533C"
       ]
     }
   },
@@ -918,6 +1093,11 @@
         "가운데 남은 공간에 파란 띠를 두어 이름을 표시했습니다.",
         "상자에서는 같은 파란색을 영문 이름에만 사용했습니다.",
         "복용 전 살펴볼 정보는 가로선으로 구분해 차례로 읽히게 했습니다."
+      ],
+      "palette": [
+        "#F9FAFA",
+        "#356293",
+        "#222831"
       ]
     }
   },
@@ -943,6 +1123,11 @@
         "필터 상자는 부품별 크기에 맞춰 분리했습니다.",
         "흰색 제품 옆에 놓이는 종이는 한 톤 따뜻하게 골랐습니다.",
         "짧은 영문 이름을 여러 줄로 쌓아 작은 포장에도 같은 형태로 담았습니다."
+      ],
+      "palette": [
+        "#EEE8DD",
+        "#4C443B",
+        "#FDFCF9"
       ]
     }
   },
@@ -968,6 +1153,11 @@
         "상자 아래쪽에 풍경을 모아 위쪽의 이름과 거리를 뒀습니다.",
         "폭이 좁은 스틱에서는 한글 이름을 세로로 돌렸습니다.",
         "낱개를 나란히 놓으면 포장 아래로 물가 풍경이 이어집니다."
+      ],
+      "palette": [
+        "#56604C",
+        "#A6B39B",
+        "#263524"
       ]
     }
   },
@@ -993,6 +1183,11 @@
         "제품명 뒤에는 밝은 금색 띠를 놓아 작은 글씨의 대비를 높였습니다.",
         "스틱에도 같은 띠를 둘러 낱개로 꺼냈을 때 이름이 보입니다.",
         "상단의 문장과 하단의 뿌리 그림이 긴 포장의 중심을 잡습니다."
+      ],
+      "palette": [
+        "#212020",
+        "#B59860",
+        "#F0DAB1"
       ]
     }
   },
@@ -1018,6 +1213,11 @@
         "크기가 다른 두 병에는 몸통 너비에 맞춰 라벨 폭을 조절했습니다.",
         "검은 글자 위아래로 두 브랜드의 표식을 배치했습니다.",
         "컵에서는 흰 뚜껑과 바닥 사이에 노란 띠를 남겨 병과 짝을 이룹니다."
+      ],
+      "palette": [
+        "#F8C735",
+        "#281A13",
+        "#FFFFEE"
       ]
     }
   },
@@ -1043,6 +1243,11 @@
         "원두의 둥근 윤곽을 크게 확대해 옆면까지 둘렀습니다.",
         "밝은 띠에는 작은 원두 심벌과 이름만 남겼습니다.",
         "상자를 포개면 갈색 무늬와 띠가 반복됩니다."
+      ],
+      "palette": [
+        "#A78C74",
+        "#553D2D",
+        "#D9CBB8"
       ]
     }
   },
@@ -1068,6 +1273,11 @@
         "위에서 본 커피 잔을 세 가지 포장에 담았습니다.",
         "컵에는 그림을 넓게 펼치고 스틱에는 일부를 확대했습니다.",
         "한 포만 꺼내도 남색 바탕과 잔이 눈에 들어옵니다."
+      ],
+      "palette": [
+        "#1B2A3C",
+        "#C6B18F",
+        "#8F5330"
       ]
     }
   },
@@ -1093,6 +1303,11 @@
         "짙은 녹색과 흰색을 짝지어 두 제품을 구분했습니다.",
         "상단에서 뻗어 나온 가는 선이 옆면까지 이어집니다.",
         "하단의 금빛 글씨로 콜드브루임을 알렸습니다."
+      ],
+      "palette": [
+        "#1D302C",
+        "#ECE7DE",
+        "#9A8966"
       ]
     }
   },
@@ -1119,6 +1334,11 @@
         "원두 이름 아래에 각 커피의 향미를 적었습니다.",
         "같은 도형도 조합과 색에 따라 다른 무늬가 됩니다.",
         "세 상자를 나란히 두면 무늬로 종류를 고를 수 있습니다."
+      ],
+      "palette": [
+        "#E5AD7E",
+        "#D6BAAF",
+        "#26252B"
       ]
     }
   },
@@ -1145,6 +1365,11 @@
         "상자의 기하학 무늬를 긴 봉투에 맞춰 재구성했습니다.",
         "접히는 윗부분을 피해 그 아래에 원두명을 놓았습니다.",
         "옆면에도 무늬가 보여 좁은 선반에서 구분하기 쉽습니다."
+      ],
+      "palette": [
+        "#F8F6F4",
+        "#DBC1AD",
+        "#29282B"
       ]
     }
   },
@@ -1170,6 +1395,11 @@
         "꿀과 버터를 연상시키는 노란색을 봉투에 입혔습니다.",
         "길쭉한 과자의 모습을 제품명 바로 아래에 보여 줍니다.",
         "한 개씩 꺼낼 때마다 하단의 캐릭터가 보입니다."
+      ],
+      "palette": [
+        "#F5D33C",
+        "#784E30",
+        "#F4ECD1"
       ]
     }
   },
@@ -1195,6 +1425,11 @@
         "그릇을 위에서 본 사진에 곡물의 모양과 색을 담았습니다.",
         "숫자 12를 강조해 몇 가지 곡물이 들었는지 알립니다.",
         "좁은 스틱에도 그릇을 크게 넣어 내용물을 보여 줍니다."
+      ],
+      "palette": [
+        "#F6F6F0",
+        "#425C44",
+        "#C9B68E"
       ]
     }
   },
@@ -1220,6 +1455,11 @@
         "검은 상자에 붉은 영문 이름을 세로로 길게 넣었습니다.",
         "한글 이름과 한 포의 정보는 오른쪽에 모았습니다.",
         "스틱을 나란히 두면 양 끝의 붉은 띠가 이어집니다."
+      ],
+      "palette": [
+        "#202020",
+        "#AE2930",
+        "#E8E3DB"
       ]
     }
   },
@@ -1245,6 +1485,11 @@
         "커피와 아몬드처럼 맛을 떠올릴 소재를 무늬로 그렸습니다.",
         "중앙의 검은 띠에는 맛 이름을 세로로 적었습니다.",
         "여러 개를 나란히 놓으면 무늬와 색으로 구분됩니다."
+      ],
+      "palette": [
+        "#231F20",
+        "#BD5862",
+        "#589596"
       ]
     }
   },
@@ -1269,6 +1514,11 @@
         "산과 물이 이어지는 풍경에 발자국을 더했습니다.",
         "파우치에는 반려동물 실루엣으로 급여 대상을 표시했습니다.",
         "상자를 열어도 개별 식사의 정보를 확인할 수 있습니다."
+      ],
+      "palette": [
+        "#C5AF92",
+        "#292A29",
+        "#DCCB9C"
       ]
     },
     "feature": "한 끼씩 나눠 담은 반려동물용 식사"
@@ -1294,6 +1544,11 @@
         "장미수와 호두껍질 등 원료를 앞면에 소개합니다.",
         "장미를 닮은 꽃잎으로 향을 먼저 떠올리게 했습니다.",
         "욕실에 두는 튜브에도 같은 꽃잎을 남겼습니다."
+      ],
+      "palette": [
+        "#F9F2EA",
+        "#966D57",
+        "#CFB3A2"
       ]
     },
     "feature": "장미수와 호두껍질을 담은 보디 스크럽"
@@ -1319,6 +1574,11 @@
         "커피 산지의 풍경을 여러 겹의 능선으로 그렸습니다.",
         "갈색의 농담으로 블랙커피의 깊이를 표현했습니다.",
         "산지 이야기 아래에 제품명과 캡슐 정보를 모았습니다."
+      ],
+      "palette": [
+        "#F6F2EA",
+        "#B28567",
+        "#4B3932"
       ]
     },
     "feature": "공정무역 원두로 즐기는 블랙 캡슐커피"
@@ -1344,6 +1604,11 @@
         "포장을 열기 전에 모양과 색을 볼 수 있게 했습니다.",
         "펼친 마스크 사진에 주름과 귀걸이가 드러납니다.",
         "뒷면에는 착용 순서를 세 컷으로 나눠 담았습니다."
+      ],
+      "palette": [
+        "#E7F4FF",
+        "#76A4CB",
+        "#354A65"
       ]
     },
     "feature": "귀에 걸어 쓰는 주름형 마스크"
@@ -1369,6 +1634,11 @@
         "짙은 갈색 바탕은 커피의 색에서 가져왔습니다.",
         "금빛 선으로 전통 문양을 그려 인삼의 이미지를 더했습니다.",
         "낱개 스틱에도 두 재료를 떠올릴 색을 이어 썼습니다."
+      ],
+      "palette": [
+        "#44251C",
+        "#B99757",
+        "#E5D8BF"
       ]
     },
     "feature": "인삼과 커피를 한 포에 담은 스틱커피"
@@ -1394,6 +1664,11 @@
         "덮개를 열면 세 상자가 한눈에 들어옵니다.",
         "개별 상자를 하나씩 꺼내기 좋게 칸을 나눴습니다.",
         "따로 두어도 로즈 톤의 옆면으로 한 세트임을 알 수 있습니다."
+      ],
+      "palette": [
+        "#BA8F83",
+        "#744F40",
+        "#F4E5DC"
       ]
     },
     "feature": "소포장 세 상자로 구성한 다이어트 세트"
@@ -1422,6 +1697,11 @@
         "콩알이 보이는 얇은 칩을 포개 바삭한 식감을 살렸습니다.",
         "칩 사진 둘레에는 원료와 영양 정보를 짚어 주었습니다.",
         "뒷면에는 템페 소개와 영양성분표를 나란히 담았습니다."
+      ],
+      "palette": [
+        "#E2C399",
+        "#422118",
+        "#F8EBDC"
       ]
     },
     "feature": "발효 대두로 만든 바삭한 비건 템페칩"
@@ -1448,6 +1728,11 @@
         "얼룩 부위에 소량씩 덜어 쓰는 긴 노즐이 특징입니다.",
         "앞면에는 어떤 얼룩에 쓰는지 그림으로 안내했습니다.",
         "사용 순서와 주의 사항은 뒷면에서 따로 찾을 수 있습니다."
+      ],
+      "palette": [
+        "#FAFBFD",
+        "#223756",
+        "#85A1BC"
       ]
     },
     "feature": "긴 노즐로 얼룩에 직접 바르는 세탁 보조제"
@@ -1473,6 +1758,11 @@
         "얇은 시트가 겹쳐지는 모습을 원형으로 표현했습니다.",
         "가장자리에 빛을 더해 막의 두께를 짐작하게 했습니다.",
         "녹색 바탕에 흰 시트가 떠오르듯 보입니다."
+      ],
+      "palette": [
+        "#89A789",
+        "#DDE8D7",
+        "#45654B"
       ]
     },
     "feature": "한 장씩 꺼내 쓰는 얇은 멜팅 시트"
@@ -1498,6 +1788,11 @@
         "소금 한 알의 각진 윤곽을 산 모양 심벌로 옮겼습니다.",
         "흰 바탕에는 소금 결정의 맑은 인상을 담았습니다.",
         "심벌 아래에 플레이크 소금임을 영문으로 밝혔습니다."
+      ],
+      "palette": [
+        "#F2F3F4",
+        "#27282A",
+        "#A1A5A6"
       ]
     },
     "feature": "피라미드 모양으로 얇게 맺힌 소금 결정"
@@ -1523,6 +1818,11 @@
         "봉투에는 원두를 고를 때 필요한 정보를 모았습니다.",
         "손에 쥐는 컵에는 커피를 닮은 갈색 면을 둘렀습니다.",
         "원두를 살 때와 커피를 마실 때 같은 색을 만납니다."
+      ],
+      "palette": [
+        "#B49570",
+        "#62462D",
+        "#F7F0E1"
       ]
     },
     "feature": "원두 한 봉지부터 테이크아웃 한 잔까지"
@@ -1549,6 +1849,11 @@
         "사슴과 산을 그려 뉴질랜드의 자연을 담았습니다.",
         "하단의 개 아이콘으로 급여 대상을 분명히 했습니다.",
         "관절용 제품이라는 문구를 아이콘 옆에 붙였습니다."
+      ],
+      "palette": [
+        "#F9F8F2",
+        "#6C8C52",
+        "#49362A"
       ]
     },
     "feature": "반려견을 위한 관절 영양제"
@@ -1574,6 +1879,11 @@
         "짙은 병을 나란히 놓아도 색 띠로 종류를 구분합니다.",
         "위아래에 같은 색을 둘러 옆에서도 알아보기 쉽습니다.",
         "가운데는 흰 로고를 남겨 한 브랜드로 묶었습니다."
+      ],
+      "palette": [
+        "#202020",
+        "#D4AB32",
+        "#C33134"
       ]
     },
     "feature": "다섯 가지 꿀을 색으로 구분한 시리즈"
@@ -1599,6 +1909,11 @@
         "병 너머로 보이는 꿀의 색을 상자까지 이어 썼습니다.",
         "옅은 바탕에 WHITE HONEY를 넓게 펼쳤습니다.",
         "상자만 보아도 일반 꿀과 다른 색을 떠올릴 수 있습니다."
+      ],
+      "palette": [
+        "#F5F2E8",
+        "#22201C",
+        "#C5A55F"
       ]
     },
     "feature": "크림빛이 특징인 화이트 허니"
@@ -1624,6 +1939,11 @@
         "밝은 포대 아래에 논이 이어지는 풍경을 그렸습니다.",
         "세로로 쓴 품종명이 긴 포대의 중심을 잡습니다.",
         "중량은 품종명 아래에 숫자로 따로 표시했습니다."
+      ],
+      "palette": [
+        "#F6EFE2",
+        "#634F40",
+        "#BAA98C"
       ]
     },
     "feature": "10kg 한 포대에 담은 골든퀸 쌀"
@@ -1649,6 +1969,11 @@
         "뚝배기에 담긴 찌개로 한 끼의 모습을 보여 줍니다.",
         "매장에서 익숙한 메뉴명을 사진 가까이에 두었습니다.",
         "조리할 때는 왼편에서 필요한 정보를 찾을 수 있습니다."
+      ],
+      "palette": [
+        "#FFFCF4",
+        "#21201B",
+        "#C66A36"
       ]
     },
     "feature": "통돼지고기와 김치를 함께 끓인 간편식"
@@ -1674,6 +1999,11 @@
         "반으로 자른 간식의 겉과 속을 함께 그렸습니다.",
         "초코는 갈색, 플레인은 노란색으로 구분합니다.",
         "봉투를 접어도 아래쪽 띠에서 맛을 알아볼 수 있습니다."
+      ],
+      "palette": [
+        "#FAF8F1",
+        "#5C3331",
+        "#EEB83E"
       ]
     },
     "feature": "다크초코와 플레인 두 가지 맛의 한입 간식"
@@ -1699,6 +2029,11 @@
         "시카 라인을 상징하는 녹색을 상자에 넓게 썼습니다.",
         "튜브에는 같은 색을 뚜껑과 윗부분에 남겼습니다.",
         "세면대에 세워 두면 흰 면에서 이름이 또렷이 보입니다."
+      ],
+      "palette": [
+        "#82B6A5",
+        "#F7F9F6",
+        "#315F57"
       ]
     },
     "feature": "매일 양치할 때 쓰는 튜브형 시카 치약"
@@ -1724,6 +2059,11 @@
         "잘 익은 감의 주황빛을 뚜껑 전체에 입혔습니다.",
         "작은 곶감 그림으로 안에 든 선물을 귀띔합니다.",
         "뚜껑 아래 짙은 받침은 말린 감의 색을 닮았습니다."
+      ],
+      "palette": [
+        "#CE572C",
+        "#683023",
+        "#FAE1BD"
       ]
     },
     "feature": "잘 익은 감을 말려 담은 곶감 선물세트"
@@ -1749,6 +2089,11 @@
         "노란색 라벨에 급여 대상을 그림으로 표시했습니다.",
         "짙은 띠에 영양제라는 품목을 분명히 밝혔습니다.",
         "병을 돌리면 급여할 때 참고할 정보가 이어집니다."
+      ],
+      "palette": [
+        "#D0A34C",
+        "#583623",
+        "#F0D497"
       ]
     },
     "feature": "반려동물의 식사에 곁들이는 영양제"
@@ -1774,6 +2119,11 @@
         "사과 껍질의 붉은색을 상자 전체에 입혔습니다.",
         "둥근 글자로 말랑한 젤리의 질감을 표현했습니다.",
         "하단의 작은 사과가 원료와 맛을 알려 줍니다."
+      ],
+      "palette": [
+        "#BF3024",
+        "#F4CC54",
+        "#FFF5E5"
       ]
     },
     "feature": "사과초모식초를 젤리로 즐기는 간식"
@@ -1799,6 +2149,11 @@
         "한옥 지붕과 먼 산으로 한국의 풍경을 담았습니다.",
         "부드러운 배의 이미지를 미색 여백에 살렸습니다.",
         "세로로 쓴 이름에서 두 원료를 함께 읽을 수 있습니다."
+      ],
+      "palette": [
+        "#F3E8D8",
+        "#B49372",
+        "#5D3D2E"
       ]
     },
     "feature": "유기농 홍삼과 배농축액을 담은 선물세트"
@@ -1824,6 +2179,11 @@
         "꽃이 피는 산비탈을 푸른 곡선으로 그렸습니다.",
         "능선 사이에 흩어진 꽃으로 밀원을 표현했습니다.",
         "세로로 긴 상자에서 스틱의 형태가 연상됩니다."
+      ],
+      "palette": [
+        "#98CAE9",
+        "#F7FAFC",
+        "#3B6495"
       ]
     },
     "feature": "지리산 야생화 꿀을 한 포씩 즐기는 스틱형 꿀"
@@ -1849,6 +2209,11 @@
         "주황색 손잡이 아래로 호박밭을 펼쳤습니다.",
         "모양이 다른 호박을 그려 주원료를 소개했습니다.",
         "한 포만 꺼내도 같은 그림으로 맛을 알아볼 수 있습니다."
+      ],
+      "palette": [
+        "#E67833",
+        "#F9EDCA",
+        "#D8452C"
       ]
     },
     "feature": "빨간 약호박을 한 포씩 담은 호박즙"
@@ -1874,6 +2239,11 @@
         "손잡이 상자에 큼직한 빨간 사과를 그렸습니다.",
         "마시는 입구 아래에도 같은 사과를 담았습니다.",
         "여러 주스가 섞여 있어도 그림으로 사과를 찾을 수 있습니다."
+      ],
+      "palette": [
+        "#EEDDB6",
+        "#B33228",
+        "#466136"
       ]
     },
     "feature": "뚜껑을 돌려 바로 마시는 파우치형 사과주스"
@@ -1900,7 +2270,12 @@
       ],
       "material": "차콜색 PET 용기",
       "print": "1도 (백색)",
-      "finish": "무광 표면 처리"
+      "finish": "무광 표면 처리",
+      "palette": [
+        "#34322F",
+        "#EBEBE7",
+        "#88847F"
+      ]
     },
     "feature": "한 손으로 눌러 쓰는 펌프형 핸드 워시"
   },
@@ -1925,7 +2300,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "4도 (CMYK)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#35232A",
+        "#CB4942",
+        "#727BB4"
+      ]
     },
     "feature": "한 잔 분량씩 나눈 블랙 스틱커피"
   },
@@ -1951,7 +2331,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#F8F3EA",
+        "#DC8D46",
+        "#493426"
+      ]
     },
     "feature": "도톰하게 구워낸 쇼트브레드 쿠키"
   },
@@ -1976,7 +2361,12 @@
       ],
       "material": "백판지",
       "print": "1도 (퍼플)",
-      "finish": "무광 코팅 · 부분 UV"
+      "finish": "무광 코팅 · 부분 UV",
+      "palette": [
+        "#8C6DA7",
+        "#4D306C",
+        "#D2B8DC"
+      ]
     },
     "feature": "두 가지 용량으로 만나는 두피 케어 앰플"
   },
@@ -2001,7 +2391,12 @@
       ],
       "material": "백색 PP 라벨",
       "print": "2도 (남색·회색)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#F6F7FA",
+        "#293349",
+        "#9BA4AD"
+      ]
     },
     "feature": "필요한 만큼 덜어 먹는 산양유 단백질 파우더"
   },
@@ -2026,7 +2421,12 @@
       ],
       "material": "백판지",
       "print": "2도 (브라운·아이보리)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#786B60",
+        "#B8A995",
+        "#EEE1CB"
+      ]
     },
     "feature": "카카오와 차전자를 담은 분말 30포"
   },
@@ -2051,7 +2451,12 @@
       ],
       "material": "백판지 · PE 튜브 · PP 용기",
       "print": "2도 (민트·검정)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#84BFB9",
+        "#F7FAF8",
+        "#293F41"
+      ]
     },
     "feature": "진정과 보습을 위한 크림과 토너 패드"
   },
@@ -2076,7 +2481,12 @@
       ],
       "material": "복합 필름",
       "print": "2도 (검정·회색)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#F7F6F3",
+        "#333231",
+        "#909090"
+      ]
     },
     "feature": "브라질 세라도 지역에서 재배한 커피 원두"
   },
@@ -2101,7 +2511,12 @@
       ],
       "material": "백판지",
       "print": "1도 (검정)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#FDFBF7",
+        "#232121",
+        "#C9C2B9"
+      ]
     },
     "feature": "의류 세탁을 위한 프리미엄 세제"
   },
@@ -2126,7 +2541,12 @@
       ],
       "material": "백판지 · PP 라벨",
       "print": "4도 (CMYK)",
-      "finish": "라벨 무광 라미네이팅"
+      "finish": "라벨 무광 라미네이팅",
+      "palette": [
+        "#F8F3E8",
+        "#C8732E",
+        "#563428"
+      ]
     },
     "feature": "함께 사용하는 세탁세제와 섬유유연제"
   },
@@ -2151,7 +2571,12 @@
       ],
       "material": "백판지",
       "print": "2도 (베이지·검정)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#EDE5D8",
+        "#8B725C",
+        "#44362D"
+      ]
     },
     "feature": "향을 더하지 않은 pH 5.5 젤 120ml"
   },
@@ -2176,7 +2601,12 @@
       ],
       "material": "식품용 코팅 원지",
       "print": "4도 (CMYK)",
-      "finish": "외면 수성 코팅"
+      "finish": "외면 수성 코팅",
+      "palette": [
+        "#CC3764",
+        "#54A6CA",
+        "#EB9046"
+      ]
     },
     "feature": "테이크아웃으로 즐기는 푸어앤베이크 커피"
   },
@@ -2201,7 +2631,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#CE9E54",
+        "#733823",
+        "#F8EBD1"
+      ]
     },
     "feature": "부드러운 모카를 한 잔씩 즐기는 스틱커피"
   },
@@ -2226,7 +2661,12 @@
       ],
       "material": "PP 컵 · 실링 필름",
       "print": "4도 (CMYK)",
-      "finish": "열접착 실링"
+      "finish": "열접착 실링",
+      "palette": [
+        "#DD5B31",
+        "#263F7A",
+        "#A5BE33"
+      ]
     },
     "feature": "일곱 가지 맛으로 즐기는 컵 그릭요거트"
   },
@@ -2251,7 +2691,12 @@
       ],
       "material": "인쇄지 · 골판지",
       "print": "1도 (네이비)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#F0EFEB",
+        "#202F49",
+        "#ABBAC8"
+      ]
     },
     "feature": "손잡이 상자에 담은 광천 맛김 선물세트"
   },
@@ -2276,7 +2721,12 @@
       ],
       "material": "백색 PP 라벨",
       "print": "4도 (CMYK)",
-      "finish": "유광 라미네이팅"
+      "finish": "유광 라미네이팅",
+      "palette": [
+        "#638150",
+        "#B87442",
+        "#963B42"
+      ]
     },
     "feature": "종류별로 골라 먹는 병 젓갈 3종"
   },
@@ -2301,7 +2751,12 @@
       ],
       "material": "백판지 · PP 라벨",
       "print": "2도 (브라운·검정)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#F4E9D9",
+        "#5D4635",
+        "#B4977A"
+      ]
     },
     "feature": "새우를 소금에 절여 담근 오젓"
   },
@@ -2326,7 +2781,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#F2E5D1",
+        "#913930",
+        "#462D23"
+      ]
     },
     "feature": "대추와 노루궁뎅이버섯을 함께 담은 건강즙"
   },
@@ -2351,7 +2811,12 @@
       ],
       "material": "합지용 인쇄지 · 골판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 라미네이팅"
+      "finish": "무광 라미네이팅",
+      "palette": [
+        "#ACC55D",
+        "#355630",
+        "#F0EBD6"
+      ]
     },
     "feature": "우리 식탁을 위한 먹거리 선물세트"
   },
@@ -2376,7 +2841,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#A9CC87",
+        "#F3F5E9",
+        "#487736"
+      ]
     },
     "feature": "병풀과 콜라겐을 함께 담은 제품"
   },
@@ -2401,7 +2871,12 @@
       ],
       "material": "백판지",
       "print": "1도 (네이비)",
-      "finish": "금박 · 무광 코팅"
+      "finish": "금박 · 무광 코팅",
+      "palette": [
+        "#18263E",
+        "#B69860",
+        "#7285A1"
+      ]
     },
     "feature": "홍삼을 얇게 썰어 한 조각씩 즐기는 간식"
   },
@@ -2426,7 +2901,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "2도 (레드·검정)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#882024",
+        "#231B1D",
+        "#CCAA71"
+      ]
     },
     "feature": "한 포씩 휴대하는 스틱형 홍삼 농축액"
   },
@@ -2451,7 +2931,12 @@
       ],
       "material": "싸개지 · 보드지 · 유리병",
       "print": "2도 (오렌지·검정)",
-      "finish": "무광 코팅 · 합지"
+      "finish": "무광 코팅 · 합지",
+      "palette": [
+        "#EA732A",
+        "#312521",
+        "#F3EBDD"
+      ]
     },
     "feature": "지리산 아카시아 꿀 세 병을 담은 선물세트"
   },
@@ -2476,7 +2961,12 @@
       ],
       "material": "인쇄지 · 골판지",
       "print": "2도 (황토색·검정)",
-      "finish": "무광 코팅 · 칸막이 조립"
+      "finish": "무광 코팅 · 칸막이 조립",
+      "palette": [
+        "#DCAB4C",
+        "#74431D",
+        "#FCE4A4"
+      ]
     },
     "feature": "진천의 호랑이 문양을 새긴 지역 기념 과자"
   },
@@ -2501,7 +2991,12 @@
       ],
       "material": "백판지",
       "print": "4도 (CMYK)",
-      "finish": "무광 코팅"
+      "finish": "무광 코팅",
+      "palette": [
+        "#88372E",
+        "#3D2622",
+        "#D98641"
+      ]
     },
     "feature": "호박과 팥을 함께 우려 마시는 차"
   },
@@ -2526,7 +3021,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "2도 (퍼플·딥퍼플)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#73529B",
+        "#BBA4D4",
+        "#452F67"
+      ]
     },
     "feature": "푸룬농축액과 히알루론산을 담은 젤리"
   },
@@ -2551,7 +3051,12 @@
       ],
       "material": "백판지 · 복합 필름",
       "print": "4도 (CMYK)",
-      "finish": "단상자 무광 코팅"
+      "finish": "단상자 무광 코팅",
+      "palette": [
+        "#B7D95C",
+        "#EF9899",
+        "#263D26"
+      ]
     },
     "feature": "한 포씩 즐기는 스틱형 단백질 젤리"
   }
@@ -3229,6 +3734,7 @@
     const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
     if (packageMode) {
+      if(p.packageDetails)anchor.href=packageUrl(p.id);
       article.classList.add('nw-package-card');
       anchor.setAttribute('aria-haspopup','dialog');
       anchor.setAttribute('aria-label', p.title + ' 이미지 확대 보기');
@@ -3270,6 +3776,56 @@
     article.append(anchor);
     return article;
   }
+  const savedKey='nw.package.favorites.v1';
+  const packageIds=new Set(packageProjects.map(p=>p.id));
+  function favorites(){
+    try{return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]').filter(id=>packageIds.has(id)))}catch{return new Set()}
+  }
+  function packageUrl(id){
+    const link=new URL('/portfolio.html',location.href);
+    link.searchParams.set('filter','package');
+    link.searchParams.set('package',id);
+    return link.href;
+  }
+  function packageTools(info,details){
+    const chart=el('section','nw-colors');
+    chart.append(el('h3','','주요 색상'));
+    const strip=el('div','nw-swatches');
+    for(const color of details.palette){
+      const sample=el('div'),chip=el('span');
+      chip.style.backgroundColor=color;
+      sample.append(chip,el('code','',color));strip.append(sample);
+    }
+    chart.append(strip,el('p','nw-package-spec-note','목업 기준의 화면용 HEX 참고값으로 실제 인쇄색과 다를 수 있습니다.'));
+    const actions=el('div','nw-collect'),status=el('div','nw-save-status');
+    status.setAttribute('role','status');
+    const share=button('공유하기','',async()=>{
+      const url=packageUrl(details.id);
+      status.replaceChildren();
+      if(navigator.share){
+        try{await navigator.share({title:details.title,url});return}
+        catch(e){if(e.name==='AbortError')return}
+      }
+      try{await navigator.clipboard.writeText(url);status.textContent='공유 링크를 복사했습니다.'}
+      catch{
+        const field=el('input');field.readOnly=true;field.value=url;field.setAttribute('aria-label','공유 링크');
+        status.append('링크를 복사해 주세요.',field);field.focus();field.select();
+      }
+    });
+    function sync(active){
+      save.textContent=active?'저장 취소':'포트폴리오 저장하기';
+      save.setAttribute('aria-pressed',String(active));
+    }
+    const save=button('','',()=>{
+      const ids=favorites(),active=!ids.has(details.id);
+      if(active)ids.add(details.id);else ids.delete(details.id);
+      try{localStorage.setItem(savedKey,JSON.stringify([...ids]))}
+      catch{status.textContent='저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.';return}
+      sync(active);status.textContent=active?'이 브라우저의 저장한 포트폴리오에 추가했습니다.':'저장을 취소했습니다.';
+      details.refresh();
+    });
+    sync(favorites().has(details.id));actions.append(share,save);info.append(chart,actions,status);
+  }
   function renderIndex(items) {
     const tabs = root.querySelector('[data-work-filters]');
     const input = root.querySelector('[data-work-search]');
@@ -3286,12 +3842,25 @@
     tabs.setAttribute('aria-label', '수행 분야');
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null;
+    let savedOnly=false;
+    const savedButton=button('저장한 포트폴리오','nw-saved-filter',()=>{
+      savedOnly=!savedOnly;category='package';page=1;input.value='';updateUrl();render();
+    });
+    reset.after(savedButton);
+    function syncSaved(){
+      savedButton.textContent='저장한 포트폴리오 ('+favorites().size+')';
+      savedButton.hidden=category!=='package';
+      savedButton.setAttribute('aria-pressed',String(savedOnly));
+    }
+    function refresh(){syncSaved();if(savedOnly)render()}
+    function onStorage(e){if(!e.key||e.key===savedKey)refresh()}
+    window.addEventListener('storage',onStorage);
     function openPackage(p, anchor) {
       const urls = p.detailGallery || (list(p.packageGallery).length ? p.packageGallery : [imageUrl(p)]);
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo || p.packageDetails);
+      return packageLightbox.openSet(anchor, entries, p.detailInfo || (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview));
@@ -3306,12 +3875,15 @@
       const params = new URLSearchParams(location.search);
       const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
       category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'all';
+      savedOnly=category==='package'&&params.get('saved')==='1';
       input.value = params.get('q') || '';
       page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
     }
     function updateUrl(push = false) {
       const address = new URL(location.href);
       address.hash = '';
+      address.searchParams.delete('package');
+      if(savedOnly)address.searchParams.set('saved','1');else address.searchParams.delete('saved');
       category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
       input.value.trim() ? address.searchParams.set('q', input.value.trim()) : address.searchParams.delete('q');
       page > 1 ? address.searchParams.set('page', String(page)) : address.searchParams.delete('page');
@@ -3335,7 +3907,9 @@
         const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope, ...list(p.keywords)].filter(Boolean).join(' '));
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
-      filtered = matchingQuery.filter(matchesCategory);
+      syncSaved();
+      const ids=favorites();
+      filtered = matchingQuery.filter(p=>matchesCategory(p)&&(!savedOnly||ids.has(p.id)));
       const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       page = Math.min(page, maxPage);
       const end = Math.min(page * PAGE_SIZE, filtered.length);
@@ -3355,7 +3929,8 @@
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
-        empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
+        if(savedOnly&&!ids.size)empty.append(el('h2','','저장한 포트폴리오가 없습니다.'),el('p','','패키지 상세 화면에서 마음에 드는 작업을 저장해 보세요.'),button('패키지 전체 보기','nw-work-reset',()=>savedButton.click()));
+        else empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
         fragment.append(empty);
       }
       append ? grid.append(fragment) : grid.replaceChildren(fragment);
@@ -3376,12 +3951,12 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      category = 'all'; input.value = ''; page = 1;
+      savedOnly=false; category = 'all'; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
       const tab = button(label, 'nw-work-filter', () => {
-        clearTimeout(debounce); category = key; page = 1; updateUrl(); render();
+        clearTimeout(debounce); savedOnly=false; category = key; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
       tabs.append(tab);
@@ -3429,9 +4004,24 @@
       });
     }
     readState(); render(); restoreAnchor();
+    function sharedProject(){
+      if(disposed)return;
+      const id=new URLSearchParams(location.search).get('package');
+      if(!id||!packageIds.has(id))return;
+      const notice=document.querySelector('dialog[open]');
+      if(notice){notice.addEventListener('close',sharedProject,{once:true});return}
+      const item=renewalRecords.find(p=>p.id===id);
+      if(!item)return;
+      const pos=filtered.indexOf(item);
+      if(pos>=page*PAGE_SIZE){page=Math.floor(pos/PAGE_SIZE)+1;render()}
+      const link=document.getElementById('work-'+id)?.querySelector('a');
+      link?.scrollIntoView({block:'center'});
+      if(openPackage(item,link))updateUrl();
+    }
+    requestAnimationFrame(sharedProject);
     return {
       update(next) { indexRecords(next); if (!composing) render(); },
-      destroy() { disposed = true; packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
+      destroy() { disposed = true; savedButton.remove();window.removeEventListener("storage",onStorage); packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
   function appendCopy(parent, value, cls = '') {
@@ -3546,6 +4136,7 @@
       for (const line of list(details.description)) story.append(el('p','',line));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
+      if(details.id&&details.palette)packageTools(info,details);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
