@@ -18,267 +18,693 @@
   const PAGE_SIZE = 24;
   // Package portfolio renewal: one cover per project; append alternate visuals to photos.
   // Descriptive names are provisional where an exact brand name is not yet supplied.
-  const packageCDN = 'https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/';
+  const packageCDN = '/assets/images/package/261218/';
   const packageProjects = [
   {
     "id": "hollys",
     "title": "할리스 바닐라 딜라이트 스틱",
     "photos": [
-      "20261217-145412-0c667113-fff5-4ae2-bfc2-46101cba24a0-edb58f88.webp"
+      "09.webp"
     ],
-    "notionPage": "22b9f7193b9d83de852881e90e073e27",
     "keywords": [
-      "HOLLYS",
-      "Vanilla Delight",
-      "Stick Coffee",
-      "할리스"
+      "HOLLYS 바닐라 딜라이트"
     ],
     "details": {
-      "brand": "HOLLYS | 할리스",
+      "brand": "할리스",
       "product": "바닐라 딜라이트 스틱",
-      "material": "종이 판지 · 스틱 필름",
-      "finish": "무광 라미네이팅",
-      "form": "B형 단상자 · 삼면접착",
+      "form": "단상자 · 스틱",
       "description": [
-        "바닐라의 부드러운 풍미를 따뜻한 골드 컬러로 표현했습니다.",
-        "브랜드 로고와 제품명을 중심으로 간결한 전면 정보 위계를 구성했습니다.",
-        "단상자와 개별 스틱에 동일한 컬러 체계를 적용해 일관성을 높였습니다.",
-        "절제된 그래픽으로 커피 제품의 일상적이면서 정제된 인상을 전달합니다."
-      ],
-      "print": "4도 (CMYK)"
+        "상자와 개별 스틱에 부드러운 골드 톤을 적용했습니다."
+      ]
     }
   },
   {
     "id": "package-hollys-vanilla-tumbler",
     "title": "할리스 바닐라 딜라이트 텀블러 기프트",
     "photos": [
-      "20261217-145416-f2a1b395-2f3f-45a1-9416-af1516e5542c-c3144df6.webp"
+      "07.webp"
     ],
-    "notionPage": "be99f7193b9d83c2aaff815250157f3b",
     "keywords": [
-      "HOLLYS",
-      "Vanilla Delight",
-      "Tumbler Gift",
-      "할리스"
+      "HOLLYS VANILLA DELIGHT"
     ],
     "details": {
-      "brand": "HOLLYS | 할리스",
+      "brand": "할리스",
       "product": "바닐라 딜라이트 텀블러 기프트",
-      "material": "종이 판지",
-      "finish": "무광 라미네이팅",
-      "form": "B형 기프트 단상자 · 삼면접착",
+      "form": "선물 상자",
       "description": [
-        "바닐라 딜라이트의 골드 컬러를 선물 세트까지 확장한 디자인입니다.",
-        "전면을 제품 정보와 텀블러 이미지의 두 영역으로 나누어 구성했습니다.",
-        "대표 제품명과 증정품 정보를 구분해 구매 시 구성을 쉽게 파악하도록 했습니다.",
-        "따뜻한 컬러와 스테인리스 텀블러의 대비로 실용적이며 정돈된 선물 이미지를 표현했습니다."
-      ],
-      "print": "4도 (CMYK)"
+        "전면 창으로 텀블러가 보이도록 하고 옆면에 음료 이미지를 배치했습니다."
+      ]
     }
   },
   {
     "id": "package-pump-care-20261217",
-    "title": "JEWOOD 핸드 클렌저",
+    "title": "쥬드 무츄얼릭 핸드 클렌저",
     "photos": [
-      "20261217-145413-04bcad16-6bcd-4dcd-b032-036d4ace2aa2-22184cdf.webp"
+      "31.webp",
+      "32.webp"
+    ],
+    "keywords": [
+      "쥬드 무츄얼릭 핸드 클렌저",
+      "JEWOOD"
     ],
     "details": {
-      "brand": "JEWOOD",
-      "product": "핸드 클렌저",
-      "material": "펌프형 용기",
-      "finish": "무광 표면 표현",
-      "form": "펌프 디스펜서형 보틀",
+      "brand": "쥬드",
+      "product": "무츄얼릭 핸드 클렌저",
+      "form": "펌프형 보틀",
       "description": [
-        "차콜 계열 컬러를 중심으로 정제된 제품 인상을 구성했습니다.",
-        "용기의 세로 비례에 맞춰 로고와 제품 정보를 중앙에 정렬했습니다.",
-        "밝은 타이포그래피와 어두운 용기의 대비를 통해 정보 가독성을 확보했습니다.",
-        "같은 디자인 체계를 적용해 제품군이 하나의 라인으로 인식되도록 구성했습니다."
-      ],
-      "print": "1도 (밝은 별색 기준)"
-    },
-    "notionPage": "7fb9f7193b9d82babd8f01acbd0ff087",
-    "keywords": [
-      "JEWOOD",
-      "Hand Cleanser",
-      "제우드"
-    ]
+        "짙은 회색 용기에 밝은 글자로 제품 정보를 중앙 정렬했습니다."
+      ]
+    }
   },
   {
     "id": "package-stick-20261217",
-    "title": "아메리카노 스틱 커피",
+    "title": "Pour&Bake 아메리카노",
     "photos": [
-      "20261217-145414-8fb504d9-622f-4efe-ba22-06aff73039b5-7bc52395.webp"
+      "17.webp"
+    ],
+    "keywords": [
+      "Pour&Bake 아메리카노"
     ],
     "details": {
-      "brand": "확인 중",
-      "product": "아메리카노 스틱 커피",
-      "material": "종이 판지 · 스틱 필름",
-      "finish": "무광 라미네이팅",
-      "form": "B형 단상자 · 삼면접착",
+      "brand": "Pour&Bake",
+      "product": "아메리카노",
+      "form": "단상자 · 스틱",
       "description": [
-        "다채로운 컬러와 유기적인 그래픽으로 제품의 개성을 강조했습니다.",
-        "복합적인 형태와 패턴을 활용해 진열 환경에서 시선을 끄는 구성을 구현했습니다.",
-        "제품명과 핵심 정보가 그래픽 속에서도 구별될 수 있도록 영역을 나누었습니다.",
-        "단상자와 스틱 포장에 공통 그래픽을 적용해 전체적인 시각적 연결성을 높였습니다."
-      ],
-      "print": "4도 (CMYK)"
+        "어두운 바탕에 선명한 색면을 배치하고 개별 스틱에도 같은 패턴을 적용했습니다."
+      ]
     }
   },
   {
     "id": "package-drink-20261217",
-    "title": "헬씨드 캔위드 균형영양식",
+    "title": "연세대학교 연세생활건강 헬씨드 캔위드",
     "photos": [
-      "20261217-145414-9a1603ba-5040-4cd6-9949-9a2b30ce197f-2a0ac75b.webp"
+      "25.webp"
     ],
-    "notionPage": "aef9f7193b9d837183ed0130870497ec",
     "keywords": [
-      "HEALTHD",
-      "헬씨드",
-      "캔위드"
+      "연세대학교 연세생활건강 헬씨드 캔위드"
     ],
     "details": {
-      "brand": "헬씨드",
-      "product": "캔위드 균형영양식",
-      "material": "종이 기반 복합 카톤 원단",
-      "finish": "인쇄 표면 처리",
-      "form": "스크루 캡 카톤팩",
+      "brand": "연세대학교 연세생활건강",
+      "product": "헬씨드 캔위드",
+      "form": "캡형 음료팩",
       "description": [
-        "블루와 화이트 컬러의 대비로 균형영양식의 명료하고 신뢰감 있는 인상을 구성했습니다.",
-        "제품명을 전면에서 가장 잘 인지할 수 있도록 정보 위계를 설정했습니다.",
-        "그래픽 요소를 활용해 기능성과 시각적인 차별성을 함께 표현했습니다.",
-        "동일한 디자인 체계를 적용해 제품군의 일관된 인상을 유지했습니다."
-      ],
-      "print": "2도 (블루·블랙 계열 기준)"
+        "청색과 흰색을 사용하고 전면 중앙에 제품명을 크게 배치했습니다."
+      ]
     }
   },
   {
     "id": "gong-cha",
-    "title": "공차 우유 앙빵",
+    "title": "Gongcha 공차 우유 앙빵",
     "photos": [
-      "20261217-145415-image-ec5eafed.webp"
+      "03.webp"
     ],
-    "notionPage": "6dd9f7193b9d83abb1bb01d908e63e1c",
     "keywords": [
-      "GONG CHA",
-      "Bread",
-      "공차"
+      "Gongcha 공차우유앙빵"
     ],
     "details": {
-      "brand": "GONG CHA | 공차",
+      "brand": "Gongcha 공차",
       "product": "우유 앙빵",
-      "material": "종이 판지",
-      "finish": "무광 라미네이팅",
-      "form": "B형 단상자 · 삼면접착",
+      "form": "단상자",
       "description": [
-        "아이보리 컬러를 중심으로 제품의 부드럽고 달콤한 인상을 표현했습니다.",
-        "제품별 컬러 포인트와 실제 제품 이미지를 활용해 맛을 직관적으로 구분했습니다.",
-        "공차의 브랜드 로고와 제품명에 일관된 정보 위계를 적용했습니다.",
-        "여러 제품을 함께 진열했을 때 통일된 브랜드 라인업으로 인식되도록 구성했습니다."
-      ],
-      "print": "4도 (CMYK)"
+        "빵의 단면과 제품별 색상을 함께 보여 주어 속재료를 구분했습니다."
+      ]
     }
   },
   {
     "id": "package-cold-brew-20261217",
-    "title": "할리스 콜드브루 & 디카페인",
+    "title": "할리스 콜드브루",
     "photos": [
-      "20261217-145415-acd1300d-afc1-453a-b94b-1bc7c4d72fc3-fcb5d95e.webp"
+      "05.webp"
     ],
-    "notionPage": "03d9f7193b9d8295aa28814451eca00d",
     "keywords": [
-      "HOLLYS",
-      "Cold Brew",
-      "Decaf",
-      "할리스"
+      "HOLLYS COLD BREW"
     ],
     "details": {
-      "brand": "HOLLYS | 할리스",
-      "product": "콜드브루 & 디카페인",
-      "material": "앰버 컬러 보틀 · 라벨 원단",
-      "finish": "무광 라벨 표현",
-      "form": "스크루 캡 보틀 · 랩어라운드 라벨",
+      "brand": "할리스",
+      "product": "콜드브루",
+      "form": "보틀 라벨",
       "description": [
-        "앰버 컬러 용기와 네이비 라벨을 조합해 차분하고 깊이 있는 커피의 인상을 표현했습니다.",
-        "브랜드 로고와 제품명을 중심으로 라벨의 전면 정보를 구성했습니다.",
-        "용기와 라벨의 명도 대비로 제품의 정돈된 인상을 강조했습니다.",
-        "제품별 변형이 가능하도록 공통 레이아웃과 시각 체계를 유지했습니다."
-      ],
-      "print": "4도 (CMYK)"
+        "짙은 파란색 라벨 위로 흰 글자와 붉은 로고가 선명하게 드러납니다."
+      ]
     }
   },
   {
     "id": "hollys-coffee-home",
-    "title": "할리스 커피 홈카페",
+    "title": "할리스 마이 홈 카페 에디션",
     "photos": [
-      "20261217-145416-e60e2892-4403-43ea-9193-f393f96ec3bf-1ceae240.webp"
+      "06.webp"
     ],
-    "notionPage": "9629f7193b9d82c2b55801ae2dbf7dc9",
     "keywords": [
-      "HOLLYS",
-      "Home Café Edition",
-      "할리스"
+      "HOLLYS MY HOME CAFE EDITION"
     ],
     "details": {
-      "brand": "HOLLYS | 할리스",
-      "product": "커피 홈카페",
-      "material": "종이 판지",
-      "finish": "무광 라미네이팅",
-      "form": "가로형 기프트 단상자 · 삼면접착",
+      "brand": "할리스",
+      "product": "마이 홈 카페 에디션",
+      "form": "손잡이형 선물 상자",
       "description": [
-        "블랙과 밝은 뉴트럴 컬러를 대비시켜 차분한 홈카페 선물 이미지를 구현했습니다.",
-        "기하학적 그래픽을 활용해 선물 패키지의 시각적인 개성을 강조했습니다.",
-        "전면의 브랜드 정보는 절제된 크기로 배치해 전체 그래픽과 균형을 맞췄습니다.",
-        "일상에서 즐기는 커피 경험을 정제된 선물 패키지의 이미지로 연결했습니다."
-      ],
-      "print": "4도 (CMYK)"
+        "푸른색 기하학 패턴을 상자 한쪽에 모아 넓은 여백과 대비시켰습니다."
+      ]
     }
   },
   {
     "id": "package-shortbread-20261217",
-    "title": "제때 쇼트 브레드 쿠키",
+    "title": "modicus ZETTE SHORT BREAD COOKIES",
     "photos": [
-      "20261217-145417-f88f0dd1-96b4-4a34-b1f2-3dc4a2d27691-af900511.webp"
+      "13.webp"
     ],
-    "notionPage": "72f9f7193b9d8325bf1381f72afc8b07",
     "keywords": [
-      "ZETTE",
-      "Shortbread Cookies",
-      "제때"
+      "modicus ZETTE SHORT BREAD COOKIES",
+      "제때 쇼트 브레드 쿠키"
     ],
     "details": {
-      "brand": "제때 | ZETTE",
-      "product": "쇼트 브레드 쿠키",
-      "material": "종이 판지",
-      "finish": "무광 라미네이팅",
-      "form": "B형 단상자 · 삼면접착",
+      "brand": "modicus",
+      "product": "ZETTE SHORT BREAD COOKIES",
+      "form": "단상자",
       "description": [
-        "크림색 바탕과 따뜻한 오렌지 컬러로 구운 쿠키의 풍미를 시각화했습니다.",
-        "제품명에 명확한 글자 위계를 적용해 진열 환경에서도 쉽게 인식되도록 구성했습니다.",
-        "제품 정보와 그래픽을 간결하게 배치해 담백한 베이커리 이미지를 전달했습니다.",
-        "공통 레이아웃을 기반으로 제품군의 확장과 구분이 가능한 패키지 체계를 구성했습니다."
-      ],
-      "print": "2도 (오렌지·다크 컬러 기준)"
+        "따뜻한 오렌지색 테두리 안에 제품명과 쿠키 이미지를 담았습니다."
+      ]
     }
   },
   {
     "id": "package-purple-20261217",
-    "title": "뷰티 패키지",
+    "title": "밸류드 케어시스 바이오랩로지 스칼프 앰플",
     "photos": [
-      "20261217-145417-fbcdb85a-4eba-47ff-9124-50a3fdb15c38-1-b8f97b85.webp"
+      "24.webp"
+    ],
+    "keywords": [
+      "밸류드 케어시스 바이오랩로지 스칼프 앰플"
     ],
     "details": {
-      "brand": "확인 중",
-      "product": "뷰티 제품",
-      "material": "종이 판지",
-      "finish": "무광 라미네이팅",
-      "form": "B형 세로 단상자 · 삼면접착",
+      "brand": "밸류드 케어시스",
+      "product": "바이오랩로지 스칼프 앰플",
+      "form": "단상자",
       "description": [
-        "퍼플 컬러를 메인으로 사용해 차분하면서도 감각적인 뷰티 제품 이미지를 구성했습니다.",
-        "유려한 곡선 그래픽을 적용해 단상자의 세로형 비례를 강조했습니다.",
-        "밝은 컬러의 타이포그래피를 사용해 패키지의 정제된 정보 위계를 유지했습니다.",
-        "큰 제품과 작은 제품에 공통 디자인 체계를 적용해 라인업의 시각적 통일성을 높였습니다."
-      ],
-      "print": "1도 (퍼플 별색 기준)"
+        "보라색 바탕에 가는 곡선을 겹쳐 두 가지 크기의 상자를 연결했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-0",
+    "title": "1plan 산양유 단백질분말",
+    "photos": [
+      "00.webp"
+    ],
+    "keywords": [
+      "1plan 산양유 단백질분말"
+    ],
+    "details": {
+      "brand": "1plan",
+      "product": "산양유 단백질분말",
+      "form": "원통형 용기",
+      "description": [
+        "흰 용기 아래쪽에 산의 능선을 짙은 남색으로 그려 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-1",
+    "title": "BEAUNESS 데일비 데일리로 비우다",
+    "photos": [
+      "01.webp"
+    ],
+    "keywords": [
+      "BEAUNESS 데일비 데일리로 비우다"
+    ],
+    "details": {
+      "brand": "BEAUNESS",
+      "product": "데일비 데일리로 비우다",
+      "form": "단상자",
+      "description": [
+        "차분한 갈색 바탕에 가는 선으로 그린 식물과 제품명을 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-2",
+    "title": "DOCTOR TIPS AC Calming & Moisture",
+    "photos": [
+      "02.webp"
+    ],
+    "keywords": [
+      "DOCTOR TIPS ACCalming & Moisture"
+    ],
+    "details": {
+      "brand": "DOCTOR TIPS",
+      "product": "AC Calming & Moisture",
+      "form": "단상자 · 튜브 · 크림 용기",
+      "description": [
+        "민트색 면의 높이를 맞춰 형태가 다른 용기에 통일감을 주었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-4",
+    "title": "HELIBEAN Brazil Cerrado",
+    "photos": [
+      "04.webp"
+    ],
+    "keywords": [
+      "HELIBEAN Brazil Cerrado"
+    ],
+    "details": {
+      "brand": "HELIBEAN",
+      "product": "Brazil Cerrado",
+      "form": "스탠드 파우치",
+      "description": [
+        "앞면에는 산지 풍경을, 뒷면에는 원두 정보를 흑백으로 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-8",
+    "title": "할리스 디카페인 커피원액",
+    "photos": [
+      "08.webp"
+    ],
+    "keywords": [
+      "HOLLYS 디카페인 커피원액"
+    ],
+    "details": {
+      "brand": "할리스",
+      "product": "디카페인 커피원액",
+      "form": "보틀 라벨",
+      "description": [
+        "콜드브루와 로고 위치를 맞추고 녹색 라벨로 디카페인을 구분했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-10",
+    "title": "할리스 아메리카노 선물세트",
+    "photos": [
+      "10.webp"
+    ],
+    "keywords": [
+      "HOLLYS 아메리카노 선물세트"
+    ],
+    "details": {
+      "brand": "할리스",
+      "product": "아메리카노 선물세트",
+      "form": "선물 상자",
+      "description": [
+        "검은 상자 오른편에 커피색 패턴을 세로로 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-11",
+    "title": "Le Behitz",
+    "photos": [
+      "11.webp"
+    ],
+    "keywords": [
+      "Le Behitz"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "Le Behitz",
+      "form": "단상자",
+      "description": [
+        "흰 바탕에 섬세한 선화와 짙은 이니셜을 겹쳐 표현했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-12",
+    "title": "Mayer 마에르 레이어링 세탁세제 & 섬유유연제",
+    "photos": [
+      "12.webp"
+    ],
+    "keywords": [
+      "Mayer 마에르 레이어링 세탁세제&섬유유연제"
+    ],
+    "details": {
+      "brand": "Mayer 마에르",
+      "product": "레이어링 세탁세제 & 섬유유연제",
+      "form": "단상자 · 보틀",
+      "description": [
+        "브라운과 오렌지로 제품을 구분하고 용기와 상자의 색을 맞췄습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-14",
+    "title": "orts moonlight mood gel",
+    "photos": [
+      "14.webp"
+    ],
+    "keywords": [
+      "orts moonlight mood gel"
+    ],
+    "details": {
+      "brand": "orts",
+      "product": "moonlight mood gel",
+      "form": "단상자",
+      "description": [
+        "긴 상자의 세로 방향을 따라 로고를 크게 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-15",
+    "title": "Pour&Bake coffee",
+    "photos": [
+      "15.webp"
+    ],
+    "keywords": [
+      "Pour&Bake coffee"
+    ],
+    "details": {
+      "brand": "Pour&Bake",
+      "product": "coffee",
+      "form": "테이크아웃 컵",
+      "description": [
+        "추상적인 색면이 컵 둘레를 따라 이어지도록 구성했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-16",
+    "title": "Pour&Bake 모카골드",
+    "photos": [
+      "16.webp"
+    ],
+    "keywords": [
+      "Pour&Bake 모카골드"
+    ],
+    "details": {
+      "brand": "Pour&Bake",
+      "product": "모카골드",
+      "form": "단상자",
+      "description": [
+        "크림색과 갈색의 유기적인 곡선으로 모카의 부드러운 인상을 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-18",
+    "title": "YORIKO 요리코 치즈케이크 그릭요거트",
+    "photos": [
+      "18.webp"
+    ],
+    "keywords": [
+      "YORIKO 요리코 치즈케이크 그릭요거트"
+    ],
+    "details": {
+      "brand": "YORIKO 요리코",
+      "product": "치즈케이크 그릭요거트",
+      "form": "컵 · 뚜껑",
+      "description": [
+        "원형 뚜껑 중앙에 로고를 고정하고 맛에 따라 바탕색을 달리했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-19",
+    "title": "광천골드맛김",
+    "photos": [
+      "19.webp"
+    ],
+    "keywords": [
+      "광천골드맛김"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "광천골드맛김",
+      "form": "손잡이형 상자",
+      "description": [
+        "남색 손잡이와 흰색 상자에 작은 패턴을 조합했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-20",
+    "title": "광천금메달 SALTED SEAFOOD",
+    "photos": [
+      "20.webp"
+    ],
+    "keywords": [
+      "광천금메달 SALTED SEAFOOD"
+    ],
+    "details": {
+      "brand": "광천금메달",
+      "product": "SALTED SEAFOOD",
+      "form": "병 라벨",
+      "description": [
+        "라벨 양옆의 색과 패턴으로 종류를 구분하고 중앙에 제품명을 세로로 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-21",
+    "title": "광천금메달 오젓",
+    "photos": [
+      "21.webp"
+    ],
+    "keywords": [
+      "광천금메달 오젓"
+    ],
+    "details": {
+      "brand": "광천금메달",
+      "product": "오젓",
+      "form": "단상자 · 원형 용기",
+      "description": [
+        "용기와 상자에 같은 새우 그림과 따뜻한 미색을 사용했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-22",
+    "title": "드림팜 진천네 대추를 품은 노루궁뎅이 버섯즙",
+    "photos": [
+      "22.webp"
+    ],
+    "keywords": [
+      "드림팜 진천네 대추를 품은 노루궁뎅이 버섯즙"
+    ],
+    "details": {
+      "brand": "드림팜 진천네",
+      "product": "대추를 품은 노루궁뎅이 버섯즙",
+      "form": "단상자",
+      "description": [
+        "대추와 버섯을 한 장의 그림으로 연결해 주원료를 보여 줍니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-23",
+    "title": "밥상도 풍년 건강한 식탁을 만들다",
+    "photos": [
+      "23.webp"
+    ],
+    "keywords": [
+      "밥상도 풍년 건강한 식탁을 만들다"
+    ],
+    "details": {
+      "brand": "밥상도 풍년",
+      "product": "건강한 식탁을 만들다",
+      "form": "선물 상자",
+      "description": [
+        "넓은 상자 전면에 초록색 들판을 가로로 펼쳐 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-26",
+    "title": "연세대학교 연세생활건강 어린이 루테인 비타민A 플러스",
+    "photos": [
+      "26.webp"
+    ],
+    "keywords": [
+      "연세대학교연세생활건강 어린이 루테인 비타민A 플러스"
+    ],
+    "details": {
+      "brand": "연세대학교 연세생활건강",
+      "product": "어린이 루테인 비타민A 플러스",
+      "form": "단상자 · 스틱",
+      "description": [
+        "어린이 캐릭터를 상자와 개별 스틱에 반복했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-27",
+    "title": "연세대학교 연세생활건강 헬씨드 초임계 알티지 오메가3",
+    "photos": [
+      "27.webp"
+    ],
+    "keywords": [
+      "연세대학교연세생활건강 헬씨드 초임계 알티지 오메가3"
+    ],
+    "details": {
+      "brand": "연세대학교 연세생활건강",
+      "product": "헬씨드 초임계 알티지 오메가3",
+      "form": "단상자",
+      "description": [
+        "주황색 띠와 캡슐 이미지로 흰 상자에 포인트를 주었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-28",
+    "title": "이든센 센텔라콜라겐",
+    "photos": [
+      "28.webp"
+    ],
+    "keywords": [
+      "이든센 센텔라콜라겐"
+    ],
+    "details": {
+      "brand": "이든센",
+      "product": "센텔라콜라겐",
+      "form": "단상자",
+      "description": [
+        "연두색 바탕 위에 식물 잎을 겹쳐 원료를 표현했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-29",
+    "title": "자담인 고려홍삼절편",
+    "photos": [
+      "29.webp"
+    ],
+    "keywords": [
+      "자담인 고려홍삼절편"
+    ],
+    "details": {
+      "brand": "자담인",
+      "product": "고려홍삼절편",
+      "form": "단상자",
+      "description": [
+        "짙은 남색 위에 금빛 산세를 그려 상자 아래쪽을 장식했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-30",
+    "title": "자담인 홍삼엑기스",
+    "photos": [
+      "30.webp"
+    ],
+    "keywords": [
+      "자담인 홍삼엑기스"
+    ],
+    "details": {
+      "brand": "자담인",
+      "product": "홍삼엑기스",
+      "form": "단상자 · 스틱",
+      "description": [
+        "붉은색과 검은색을 대비시키고 세로로 제품명을 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-33",
+    "title": "지리산 604 아카시아 꿀",
+    "photos": [
+      "33.webp"
+    ],
+    "keywords": [
+      "지리산 604 아카시아 꿀"
+    ],
+    "details": {
+      "brand": "지리산 604",
+      "product": "아카시아 꿀",
+      "form": "선물 상자 · 병",
+      "description": [
+        "주황색 상자 안에 세 병을 나란히 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-34",
+    "title": "진천군 Jincheon Tiger",
+    "photos": [
+      "34.webp"
+    ],
+    "keywords": [
+      "진천군 Jincheon Tiger"
+    ],
+    "details": {
+      "brand": "진천군",
+      "product": "Jincheon Tiger",
+      "form": "선물 상자",
+      "description": [
+        "황금색 상자 위에 호랑이 그림을 넣고 개별 칸에 제품을 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-35",
+    "title": "진천네 호박팥차",
+    "photos": [
+      "35.webp"
+    ],
+    "keywords": [
+      "진천네 진천네 호박팥차"
+    ],
+    "details": {
+      "brand": "진천네",
+      "product": "호박팥차",
+      "form": "단상자",
+      "description": [
+        "적갈색 상자 하단에 호박과 팥을 그려 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-36",
+    "title": "푸다다 히알루룬산푸룬젤리스틱",
+    "photos": [
+      "36.webp"
+    ],
+    "keywords": [
+      "푸다다 히알루룬산푸룬젤리스틱"
+    ],
+    "details": {
+      "brand": "푸다다",
+      "product": "히알루룬산푸룬젤리스틱",
+      "form": "단상자 · 스틱",
+      "description": [
+        "보라색 바탕에 흰색 제품명을 배치하고 스틱에도 같은 색을 적용했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-37",
+    "title": "하이프로틴 젤리스틱",
+    "photos": [
+      "37.webp"
+    ],
+    "keywords": [
+      "하이프로틴 젤리스틱"
+    ],
+    "details": {
+      "brand": "하이프로틴",
+      "product": "젤리스틱",
+      "form": "단상자 · 스틱",
+      "description": [
+        "연두색과 분홍색 바탕에 커다란 hi 글자를 공통으로 사용했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-38",
+    "title": "헬씨드 관절업옵티MSM2000",
+    "photos": [
+      "38.webp"
+    ],
+    "keywords": [
+      "헬씨드 관절업옵티MSM2000"
+    ],
+    "details": {
+      "brand": "헬씨드",
+      "product": "관절업옵티MSM2000",
+      "form": "단상자 · 원통형 용기",
+      "description": [
+        "남색 바탕에 제품명과 관절 그림을 밝게 표현했습니다."
+      ]
     }
   }
 ];
@@ -758,12 +1184,13 @@
       info.append(el('p','nw-package-brand',details.brand),el('h2','nw-package-product',details.product));
       const facts = el('dl','nw-package-facts');
       [['패키지 구조',details.form],['패키지 소재',details.material],['인쇄 도수',details.print],['후가공',details.finish]].forEach(([label,value]) => {
+        if (!value) return;
         const row = el('div','nw-package-fact');
         row.append(el('dt','',label),el('dd','',value || '확인 중'));
         facts.append(row);
       });
       const specs = el('div','nw-package-specs');
-      specs.append(facts,el('p','nw-package-spec-note','인쇄 도수는 디자인 기준 권장 사양이며 지기구조는 실제 칼선 기준으로 확정합니다.'));
+      specs.append(facts);
       const story = el('section','nw-package-story');
       story.append(el('h3','','디자인 설명'));
       story.append(el('p','',list(details.description).join(' ')));
