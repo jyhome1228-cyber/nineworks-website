@@ -621,6 +621,407 @@
     }
   },
   {
+    "id": "package-261218-d00",
+    "title": "agosto MOSCATO",
+    "photos": [
+      "d00.webp"
+    ],
+    "feature": "보틀과 파우치, 컵으로 만나는 모스카토",
+    "keywords": [
+      "agosto"
+    ],
+    "details": {
+      "brand": "agosto",
+      "product": "MOSCATO",
+      "form": "보틀 · 파우치 · 컵",
+      "material": "투명 라벨 · 복합 필름",
+      "print": "1도 (블랙)",
+      "finish": "라벨 무광 코팅",
+      "description": [
+        "모스카토 한 병과 한 잔을 야자수 그림으로 연결했습니다.",
+        "보틀과 파우치에는 풍경을 가는 사각 틀 안에 담았습니다.",
+        "투명한 병에서는 선 사이로 내용물이 비칩니다.",
+        "작은 컵에는 야자수 한 그루만 남겨 곡면에서도 그림이 한눈에 들어옵니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d01",
+    "title": "ANTI-VIRUS Screen Protector",
+    "photos": [
+      "d01.webp"
+    ],
+    "feature": "스마트폰 화면에 부착하는 보호 필름",
+    "keywords": [
+      "ANTI VIRUS Screen Protector"
+    ],
+    "details": {
+      "brand": "ANTI-VIRUS",
+      "product": "Screen Protector",
+      "form": "걸이형 단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "매대에 걸었을 때 보이는 긴 세로 면을 활용했습니다.",
+        "왼쪽 가장자리에 제품명을 세로로 세웠습니다.",
+        "중앙에는 휴대폰과 필름을 겹쳐 부착 위치를 보여줍니다.",
+        "하늘색과 흰색, 보라색 배경으로 제품을 구분했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d02",
+    "title": "CARFOOD 버거볼",
+    "photos": [
+      "d02.webp"
+    ],
+    "feature": "한 손에 들고 먹는 컵 타입 버거볼",
+    "keywords": [
+      "CARFOOD 버거볼"
+    ],
+    "details": {
+      "brand": "CARFOOD",
+      "product": "버거볼",
+      "form": "뚜껑형 컵",
+      "material": "식품용 코팅지",
+      "print": "4도 (CMYK)",
+      "finish": "외면 무광 코팅",
+      "description": [
+        "손에 들면 컵 아래쪽이 가려지는 점을 고려했습니다.",
+        "뚜껑 바로 아래에 버거 그림과 제품명을 모았습니다.",
+        "컵을 돌려도 재료 그림이 이어지도록 옆면까지 활용했습니다.",
+        "브라운과 옐로로 맛을 구분해 주문한 메뉴를 찾기 쉽게 했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d03",
+    "title": "CHAPTER 베이커리 세트",
+    "photos": [
+      "d03.webp"
+    ],
+    "feature": "커피와 구움과자를 함께 담는 테이크아웃 세트",
+    "keywords": [
+      "CHAPTER"
+    ],
+    "details": {
+      "brand": "CHAPTER",
+      "product": "베이커리 세트",
+      "form": "손잡이 상자 · 트레이 · 컵",
+      "material": "식품용 판지 · 컵지",
+      "print": "1도 (브라운)",
+      "finish": "트레이 내유 처리",
+      "description": [
+        "크루아상 한 개와 긴 파운드케이크에 필요한 포장 크기가 다릅니다.",
+        "파운드케이크는 낮은 트레이에 담아 윗면의 아이싱을 드러냈습니다.",
+        "여러 개를 담는 상자는 윗면을 접어 손잡이로 연결했습니다.",
+        "갈색 바탕에 흰 글자를 남겨 컵과 상자를 한 세트로 묶었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d04",
+    "title": "COCO'S MATCHA",
+    "photos": [
+      "d04.webp"
+    ],
+    "feature": "말차 음료와 말차 파우더를 아우르는 카페 시리즈",
+    "keywords": [
+      "COCO'S MATCHA"
+    ],
+    "details": {
+      "brand": "COCO'S",
+      "product": "MATCHA",
+      "form": "컵 · 지퍼 파우치",
+      "material": "컵지 · 복합 필름",
+      "print": "2도 (핑크·그린)",
+      "finish": "파우치 무광 라미네이팅",
+      "description": [
+        "말차의 초록빛이 돋보이도록 분홍색을 짝지었습니다.",
+        "투명 컵에는 음료 자체가 배경색이 됩니다.",
+        "종이컵에는 작은 잎 모양을 반복해 어느 방향에서도 무늬가 보입니다.",
+        "파우치에는 잎을 크게 확대해 제품명 주위를 감쌌습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d05",
+    "title": "Demassia Hempseed 커피",
+    "photos": [
+      "d05.webp"
+    ],
+    "feature": "햄프시드를 더한 병 커피",
+    "keywords": [
+      "Demassia Hempseed 커피"
+    ],
+    "details": {
+      "brand": "Demassia",
+      "product": "Hempseed 커피",
+      "form": "원통형 보틀",
+      "material": "미색 라벨지",
+      "print": "1도 (블랙)",
+      "finish": "라벨 무광 코팅",
+      "description": [
+        "커피와 햄프시드의 조합을 씨앗 빛깔의 라벨에 담았습니다.",
+        "중앙의 가는 선 그림이 원료에 시선을 모읍니다.",
+        "병의 둥근 면을 따라 배경 무늬가 이어집니다.",
+        "짙은 하단 띠에 제품 정보를 모아 그림과 구분했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d06",
+    "title": "FULIM 약산성 고체 클렌징",
+    "photos": [
+      "d06.webp",
+      "d07.webp"
+    ],
+    "feature": "고체 세정제와 펌프형 클렌저로 구성한 세정 라인",
+    "keywords": [
+      "FULIM 진정 제어 고체 클렌징 약산성"
+    ],
+    "details": {
+      "brand": "FULIM",
+      "product": "약산성 고체 클렌징",
+      "form": "단상자 · 펌프 보틀",
+      "material": "백판지 · PP 라벨",
+      "print": "2도 (올리브·먹색)",
+      "finish": "단상자 무광 코팅",
+      "description": [
+        "고체 제품의 납작한 상자와 긴 펌프 용기를 함께 구성했습니다.",
+        "두 상자는 올리브와 아이보리로 바탕을 달리했습니다.",
+        "상자 아랫단을 따라 영문 이름을 넓게 배치했습니다.",
+        "펌프 용기는 나란히 두었을 때 제품명이 같은 높이에서 읽힙니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d08",
+    "title": "GREEDY SCENT",
+    "photos": [
+      "d08.webp"
+    ],
+    "feature": "두 가지 크기의 실버 튜브에 담은 향 제품",
+    "keywords": [
+      "GREEDY SCENT"
+    ],
+    "details": {
+      "brand": "GREEDY",
+      "product": "SCENT",
+      "form": "튜브 · 단상자",
+      "material": "금속 튜브 · 미색 판지",
+      "print": "1도 (블랙)",
+      "finish": "단상자 무광 코팅",
+      "description": [
+        "빛을 반사하는 튜브와 빛을 흡수하는 종이의 질감을 대비했습니다.",
+        "튜브 중앙에 흰 라벨을 둘러 반사광 속에서도 이름이 읽힙니다.",
+        "상자에는 같은 폭의 글줄로 향에 관한 설명을 담았습니다.",
+        "작은 동봉 카드에는 이름만 남겨 여백을 넓혔습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d09",
+    "title": "MOHB 원두 컬렉션",
+    "photos": [
+      "d09.webp"
+    ],
+    "feature": "블렌드별로 골라 담는 커피 원두",
+    "keywords": [
+      "MOHB"
+    ],
+    "details": {
+      "brand": "MOHB",
+      "product": "원두 컬렉션",
+      "form": "원두 봉투 · 보틀",
+      "material": "복합 필름 · 점착지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "검은 봉투 앞에 여러 블렌드를 구별할 수 있는 색 표지를 붙였습니다.",
+        "둥근 테두리 안에 이름과 원두 정보를 모았습니다.",
+        "병에서는 투명한 면을 넓게 남겨 볶은 원두의 색이 보입니다.",
+        "서로 다른 용량을 비교할 때도 같은 모양의 표지가 기준이 됩니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d10",
+    "title": "Oralift 오랄 케어 세트",
+    "photos": [
+      "d10.webp"
+    ],
+    "feature": "휴대용 원형 케이스를 갖춘 구강 관리 세트",
+    "keywords": [
+      "Oralift"
+    ],
+    "details": {
+      "brand": "Oralift",
+      "product": "오랄 케어 세트",
+      "form": "싸바리 상자 · 원형 케이스",
+      "material": "회색판지 · 표지용 인쇄지",
+      "print": "2도 (차콜·브라운)",
+      "finish": "은박",
+      "description": [
+        "보관할 때와 휴대할 때의 형태를 나눠 설계했습니다.",
+        "긴 상자에는 가는 곡선을 겹쳐 뚜껑 가장자리로 흐르게 했습니다.",
+        "어두운 바탕 위에 밝은 글자를 올려 이름이 먼저 읽힙니다.",
+        "원형 케이스는 여닫는 방향에 맞춰 이름을 가운데 놓았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d11",
+    "title": "PUUR PROTEIN BAR",
+    "photos": [
+      "d11.webp"
+    ],
+    "feature": "한 개씩 꺼내 먹는 개별 포장 단백질 바",
+    "keywords": [
+      "PUUR PROTEIN BAR"
+    ],
+    "details": {
+      "brand": "PUUR",
+      "product": "PROTEIN BAR",
+      "form": "진열 상자 · 낱개 포장",
+      "material": "백판지 · 복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "상자 덮개를 세우면 제품 안내판이 됩니다.",
+        "세로로 쓴 굵은 이름이 좁은 상자 측면까지 이어집니다.",
+        "낱개 포장은 바의 단면과 제품 정보를 양쪽으로 나눴습니다.",
+        "상자에서 한 개만 꺼내도 어떤 맛인지 확인할 수 있습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d13",
+    "title": "STHEAPHIN 스테아핀",
+    "photos": [
+      "d13.webp"
+    ],
+    "feature": "여섯 정씩 나눠 담은 블리스터 포장",
+    "keywords": [
+      "STHEAPHIN스테아핀"
+    ],
+    "details": {
+      "brand": "STHEAPHIN",
+      "product": "스테아핀",
+      "form": "단상자 · 블리스터",
+      "material": "백판지 · 알루미늄 포일",
+      "print": "2도 (블루·블랙)",
+      "finish": "단상자 무광 코팅",
+      "description": [
+        "한 판에 여섯 정이 보이도록 위아래에 세 정씩 배열했습니다.",
+        "가운데 남은 공간에 파란 띠를 두어 이름을 표시했습니다.",
+        "상자에서는 같은 파란색을 영문 이름에만 사용했습니다.",
+        "복용 전 살펴볼 정보는 가로선으로 구분해 차례로 읽히게 했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d14",
+    "title": "THE SPA 샤워기 세트",
+    "photos": [
+      "d14.webp"
+    ],
+    "feature": "샤워 헤드와 교체용 필터를 담은 욕실 세트",
+    "keywords": [
+      "THE SPA"
+    ],
+    "details": {
+      "brand": "THE SPA",
+      "product": "샤워기 세트",
+      "form": "본품 상자 · 필터 상자",
+      "material": "미색 판지",
+      "print": "1도 (차콜)",
+      "finish": "무광 코팅",
+      "description": [
+        "긴 손잡이와 둥근 헤드에 맞춰 가로로 긴 상자를 썼습니다.",
+        "필터 상자는 부품별 크기에 맞춰 분리했습니다.",
+        "흰색 제품 옆에 놓이는 종이는 한 톤 따뜻하게 골랐습니다.",
+        "짧은 영문 이름을 여러 줄로 쌓아 작은 포장에도 같은 형태로 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d15",
+    "title": "김영란 섬야초",
+    "photos": [
+      "d15.webp"
+    ],
+    "feature": "한 포씩 휴대하는 섬야초 스틱",
+    "keywords": [
+      "김영란 섬야초"
+    ],
+    "details": {
+      "brand": "김영란",
+      "product": "섬야초",
+      "form": "단상자 · 스틱",
+      "material": "백판지 · 복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "섬의 능선과 물가의 풀을 여러 겹의 녹색으로 그렸습니다.",
+        "상자 아래쪽에 풍경을 모아 위쪽의 이름과 거리를 뒀습니다.",
+        "폭이 좁은 스틱에서는 한글 이름을 세로로 돌렸습니다.",
+        "낱개를 나란히 놓으면 포장 아래로 물가 풍경이 이어집니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d16",
+    "title": "동의명가 홍삼정 스틱",
+    "photos": [
+      "d16.webp"
+    ],
+    "feature": "한 포씩 짜 먹는 홍삼정",
+    "keywords": [
+      "동의명가 홍삼정 스틱"
+    ],
+    "details": {
+      "brand": "동의명가",
+      "product": "홍삼정 스틱",
+      "form": "단상자 · 스틱",
+      "material": "백판지 · 복합 필름",
+      "print": "2도 (블랙·골드)",
+      "finish": "단상자 금박",
+      "description": [
+        "검은 상자 아래에 뿌리의 잔선을 어두운 금색으로 담았습니다.",
+        "제품명 뒤에는 밝은 금색 띠를 놓아 작은 글씨의 대비를 높였습니다.",
+        "스틱에도 같은 띠를 둘러 낱개로 꺼냈을 때 이름이 보입니다.",
+        "상단의 문장과 하단의 뿌리 그림이 긴 포장의 중심을 잡습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-d17",
+    "title": "오우가 × 몽고간장 협업 패키지",
+    "photos": [
+      "d17.webp"
+    ],
+    "feature": "간장병과 테이크아웃 컵으로 만나는 두 브랜드",
+    "keywords": [
+      "오우가x몽고간장"
+    ],
+    "details": {
+      "brand": "오우가 × 몽고간장",
+      "product": "협업 패키지",
+      "form": "보틀 · 종이컵",
+      "material": "점착 라벨 · 컵지",
+      "print": "2도 (옐로·블랙)",
+      "finish": "라벨 유광 코팅",
+      "description": [
+        "간장병과 카페 컵을 같은 노란색으로 연결했습니다.",
+        "크기가 다른 두 병에는 몸통 너비에 맞춰 라벨 폭을 조절했습니다.",
+        "검은 글자 위아래로 두 브랜드의 표식을 배치했습니다.",
+        "컵에서는 흰 뚜껑과 바닥 사이에 노란 띠를 남겨 병과 짝을 이룹니다."
+      ]
+    }
+  },
+  {
     "id": "package-261218-c00",
     "title": "CNC COFFEE THEBROBEAN",
     "photos": [
@@ -1130,7 +1531,8 @@
     "id": "package-261218-b12",
     "title": "Romhealth",
     "photos": [
-      "b12.webp"
+      "b12.webp",
+      "d12.webp"
     ],
     "keywords": [
       "Romhealth"
@@ -2164,7 +2566,7 @@
         primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
         categories: [...new Set([...list(original?.categories),'package'])], kind: 'project',
         subtitle: project.feature, scope: '패키지 디자인', thumbnail: photos[0], packageGallery: photos, packageDetails: project.details || null,
-        packageOnly: !original, sortOrder: -100 + index };
+        packageOnly: !original, sortOrder: -packageProjects.length - 100 + index };
     });
     const curatedIds = new Set(curated.map(p => p.id));
     // The rebuilt package selection is authoritative on the public index.
