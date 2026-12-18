@@ -3885,6 +3885,43 @@
     tabs.setAttribute('aria-label', '수행 분야');
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null;
+    const tones=[
+      ['red','레드','#CC353B'],['orange','오렌지','#EF802B'],['yellow','옐로·골드','#F3C441'],
+      ['green','그린','#438755'],['mint','민트','#65C9BD'],['blue','블루','#4485D8'],
+      ['navy','네이비','#203661'],['purple','퍼플','#8756AB'],['pink','핑크','#E68BAA'],
+      ['brown','브라운','#855539'],['beige','베이지','#E8D6BB'],['white','화이트','#FFFFFF'],
+      ['gray','그레이','#96999B'],['black','블랙','#191919']
+    ];
+    function toneOf(hex){
+      if(!/^#[0-9a-f]{6}$/i.test(hex))return '';
+      const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+      const hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,l=(hi+lo)/2;
+      if(l<.11)return 'black';
+      if(d<.052||l>.955)return l>.89?'white':l<.23?'black':'gray';
+      const h=(360+60*(hi===r?(g-b)/d:hi===g?2+(b-r)/d:4+(r-g)/d))%360;
+      if(h>=15&&h<58&&l>.68&&d<.4)return 'beige';
+      if(h>=10&&h<51&&l<.49)return 'brown';
+      if(h<15||h>=345)return l>.66?'pink':'red';
+      if(h<34)return 'orange';
+      if(h<68)return 'yellow';
+      if(h<158)return 'green';
+      if(h<192)return 'mint';
+      if(h<252)return l<.35?'navy':'blue';
+      return h<316?'purple':'pink';
+    }
+    let tone='';
+    const bar=el('div','nw-tone-bar');
+    bar.setAttribute('role','group');bar.setAttribute('aria-label','패키지 주요 색상');
+    const caption=el('span','','패키지 색상');
+    bar.append(caption);
+    count.parentElement.prepend(bar);
+    const chips=tones.map(([key,name,color])=>{
+      const chip=button('','nw-tone',()=>{
+        clearTimeout(debounce);tone=tone===key?'':key;page=1;updateUrl();render();
+      });
+      chip.title=name;chip.setAttribute('aria-label',name);chip.style.setProperty('--tone',color);
+      bar.append(chip);return chip;
+    });
     let savedOnly=false;
     const savedButton=button('저장한 포트폴리오','nw-saved-filter',()=>{
       savedOnly=!savedOnly;category='package';page=1;input.value='';updateUrl();render();
@@ -3919,6 +3956,7 @@
       const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
       category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'all';
       savedOnly=category==='package'&&params.get('saved')==='1';
+      tone=['all','package'].includes(category)&&tones.some(t=>t[0]===params.get('color'))?params.get('color'):'';
       input.value = params.get('q') || '';
       page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
     }
@@ -3926,6 +3964,7 @@
       const address = new URL(location.href);
       address.hash = '';
       address.searchParams.delete('package');address.searchParams.delete('preview');
+      if(tone)address.searchParams.set('color',tone);else address.searchParams.delete('color');
       if(savedOnly)address.searchParams.set('saved','1');else address.searchParams.delete('saved');
       category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
       input.value.trim() ? address.searchParams.set('q', input.value.trim()) : address.searchParams.delete('q');
@@ -3953,6 +3992,16 @@
       syncSaved();
       const ids=favorites();
       filtered = matchingQuery.filter(p=>matchesCategory(p)&&(!savedOnly||ids.has(p.id)));
+      bar.hidden=!['all','package'].includes(category);
+      const groups=filtered.map(p=>list(p.packageDetails?.palette).map(toneOf));
+      const available=new Set(groups.flat());
+      chips.forEach((chip,i)=>{
+        const key=tones[i][0];
+        chip.setAttribute('aria-pressed',String(tone===key));
+        chip.disabled=tone!==key&&!available.has(key);
+      });
+      if(tone)filtered=filtered.filter((p,i)=>groups[i].includes(tone));
+      caption.textContent=tone?tones.find(t=>t[0]===tone)[1]+' · '+filtered.length+'개':'패키지 색상';
       const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
       page = Math.min(page, maxPage);
       const end = Math.min(page * PAGE_SIZE, filtered.length);
@@ -3965,7 +4014,7 @@
       grid.dataset.category = category;
       count.textContent = query ? '“' + query + '” 검색 결과' : '';
       count.hidden = !query;
-      count.parentElement.hidden = category === 'all' && !query;
+      count.parentElement.hidden = false;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
       filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || p.packageGallery || p.detailGallery ? openPackage : null)));
@@ -3981,7 +4030,7 @@
       more.hidden = end >= filtered.length;
       if (pagination) pagination.hidden = more.hidden;
       more.textContent = '프로젝트 더 보기';
-      if (reset) reset.hidden = category === 'all' && !query;
+      if (reset) reset.hidden = category === 'all' && !query && !tone;
       if (clear) clear.hidden = !query;
       root.setAttribute('aria-busy', 'false');
       if ((moveFocus || (more.hidden && document.activeElement === more)) && grid.children[previousCount]) {
@@ -3994,12 +4043,12 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      savedOnly=false; category = 'all'; input.value = ''; page = 1;
+      tone=''; savedOnly=false; category = 'all'; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
       const tab = button(label, 'nw-work-filter', () => {
-        clearTimeout(debounce); savedOnly=false; category = key; page = 1; updateUrl(); render();
+        clearTimeout(debounce); savedOnly=false; category = key; if(!['all','package'].includes(key))tone=''; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
       tabs.append(tab);
@@ -4064,7 +4113,7 @@
     requestAnimationFrame(sharedProject);
     return {
       update(next) { indexRecords(next); if (!composing) render(); },
-      destroy() { disposed = true; savedButton.remove();window.removeEventListener("storage",onStorage); packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
+      destroy() { disposed = true; bar.remove(); savedButton.remove();window.removeEventListener("storage",onStorage); packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
   function appendCopy(parent, value, cls = '') {

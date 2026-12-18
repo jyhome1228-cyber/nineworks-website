@@ -201,3 +201,12 @@
 
 /* NINEWORKS portfolio: square image edges and controls across every category. */
 .nw-works-page .nw-work-card,.nw-works-page .nw-work-card-link,.nw-works-page .nw-work-thumbnail,.nw-works-page .nw-work-thumbnail img,.nw-works-page .nw-work-search,.nw-works-page .nw-work-more,.nw-works-page .nw-work-viewer,.nw-works-page .nw-work-viewer-stage,.nw-works-page .nw-work-viewer-stage img,.nw-works-page .nw-work-viewer-toolbar a,.nw-works-page .nw-work-viewer-toolbar button,.nw-works-page .nw-work-viewer-controls,.nw-works-page .nw-work-viewer-controls button{border-radius:0!important}
+
+.nw-tone-bar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px}
+.nw-tone-bar[hidden]{display:none}
+.nw-tone-bar span{margin-right:8px}
+.nw-tone-bar .nw-tone{display:grid;place-items:center;background:none;border:0;padding:0;width:28px;height:32px;cursor:pointer}
+.nw-tone::before{content:"";width:19px;height:19px;background:var(--tone);box-shadow:inset 0 0 0 1px #0002}
+.nw-tone:disabled{opacity:.23;cursor:default}
+.nw-tone:is([aria-pressed=true],:hover:not(:disabled),:focus-visible)::before{outline:1px solid #171717;outline-offset:2px}
+@media(max-width:760px){.nw-tone-bar{width:100%;gap:2px}.nw-tone-bar span{width:100%;margin-bottom:4px}.nw-tone-bar .nw-tone{height:36px;width:34px}}
