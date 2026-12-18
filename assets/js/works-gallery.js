@@ -3823,14 +3823,19 @@
   }
   function packageTools(info,details){
     const chart=el('section','nw-colors');
-    chart.append(el('h3','','주요 색상'));
     const strip=el('div','nw-swatches');
+    strip.setAttribute('role','group');
+    strip.setAttribute('aria-label','주요 색상 · 목업 기준 화면용 HEX 참고값');
     for(const color of details.palette){
-      const sample=el('div'),chip=el('span');
+      const chip=button('','nw-chip',()=>{
+        chip.focus({preventScroll:true});
+        chip.toggleAttribute('data-show');
+      });
+      chip.addEventListener('blur',()=>chip.removeAttribute('data-show'));
+      chip.setAttribute('aria-label','색상 '+color);
       chip.style.backgroundColor=color;
-      sample.append(chip,el('code','',color));strip.append(sample);
+      chip.append(el('code','',color));strip.append(chip);
     }
-    chart.append(strip,el('p','nw-package-spec-note','목업 기준의 화면용 HEX 참고값으로 실제 인쇄색과 다를 수 있습니다.'));
     const actions=el('div','nw-collect'),status=el('div','nw-save-status');
     status.setAttribute('role','status');
     const share=button('공유하기','',async()=>{
@@ -3858,7 +3863,7 @@
       sync(active);status.textContent=active?'이 브라우저의 저장한 포트폴리오에 추가했습니다.':'저장을 취소했습니다.';
       details.refresh();
     });
-    sync(favorites().has(details.id));actions.append(share,save);info.append(chart,actions,status);
+    sync(favorites().has(details.id));actions.append(share,save);chart.append(strip,actions);info.append(chart,status);
   }
   function renderIndex(items) {
     const tabs = root.querySelector('[data-work-filters]');
