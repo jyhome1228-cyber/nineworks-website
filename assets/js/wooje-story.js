@@ -62,6 +62,19 @@
     }
   });
   dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+  const major = document.querySelector('.nw-selected-grid');
+  if (major) {
+    // Delegate to the grid so CMS replacements keep the same interaction.
+    major.addEventListener('click',e=>{
+      if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      const card=e.target.closest('[data-selected-project="wooje-stay"]');
+      const link=card?.querySelector('a.nw-selected-card-link');
+      if(!link)return;
+      show(link);
+      e.preventDefault();
+      e.stopPropagation();
+    },true);
+  }
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     const link=e.target.closest('a[href]');
