@@ -63,12 +63,12 @@ window.nwShelf={bind,read,mount,key};
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
         <a href="/projects.html">Projects</a><a href="/selected-works.html">Major Portfolio</a>
-        <a href="/portfolio.html">Sub Portfolio</a><a href="/lab.html">Lab</a>
+        <a href="/portfolio.html">Sub Portfolio</a>
         <a href="/news.html">News</a><a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
         <a href="/performance.html">기업현황</a><a href="/recruit.html">채용 안내</a>
-        <a href="/designer.html">대표 디자이너</a><a href="/lab.html">연구와 개발</a>
+        <a href="/designer.html">대표 디자이너</a>
         <a href="https://www.behance.net/the9works" target="_blank" rel="noopener noreferrer">Behance</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact">
@@ -83,7 +83,7 @@ window.nwShelf={bind,read,mount,key};
 
   const homeSections = {
     '#about': '/about.html', '#business': '/projects.html', '#services': '/projects.html',
-    '#projects': '/selected-works.html', '#research': '/lab.html', '#contact': '/contact.html'
+    '#projects': '/selected-works.html', '#research': '/about.html', '#contact': '/contact.html'
   };
   function followOldHomeSection() {
     if (!['/', '/index.html'].includes(location.pathname)) return;
@@ -148,7 +148,7 @@ window.nwShelf={bind,read,mount,key};
   if (current === '/portfolio-detail.html') {
     const origin = new URLSearchParams(location.search).get('from');
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
-      : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/lab.html' : '/portfolio.html';
+      : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/news.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html', '/website-projects.html', '/system-projects.html', '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
