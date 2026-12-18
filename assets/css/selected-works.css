@@ -50,13 +50,13 @@
  .nw-selected-page .nw-selected-intro h1{font-size:22px}
  .nw-selected-page .nw-selected-intro p{font-size:13px;line-height:1.8;margin-top:9px}
  .nw-selected-page .nw-selected-collection{padding-bottom:42px}
- .nw-selected-page .nw-selected-grid{gap:34px 18px}
+ .nw-selected-page .nw-selected-grid{grid-template-columns:minmax(0,1fr);gap:32px 0}
  .nw-selected-page .nw-selected-copy{padding-top:12px}
  .nw-selected-page .nw-selected-copy h2{font-size:16px}
  .nw-selected-page .nw-selected-next p{font-size:13px}
 }
 @media(max-width:560px){
- .nw-selected-page .nw-selected-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+
  .nw-selected-page .nw-selected-next{padding:20px 0 25px}
  .nw-selected-page .nw-selected-next-inner{flex-direction:column;align-items:flex-start;gap:8px}
 }

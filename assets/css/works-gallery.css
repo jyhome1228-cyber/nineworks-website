@@ -179,7 +179,7 @@
  .nw-works-tools{gap:18px;margin-bottom:24px}.nw-work-filters{gap:0 19px}.nw-work-filter{padding:11px 0;font-size:13px;min-height:44px}
  .nw-work-category-description{font-size:12px;margin-top:-8px}.nw-work-connection-error{padding:30px 0}.nw-work-connection-error h2{font-size:20px}.nw-work-status{font-size:13px}
  .nw-work-toolbar{flex-direction:column;align-items:stretch;gap:16px}.nw-work-search{flex-basis:auto;width:100%}.nw-work-search input{font-size:16px}.nw-work-count{font-size:13px}.nw-work-count-group{justify-content:space-between}
- .nw-work-grid{gap:30px 16px}.nw-work-card .nw-card-meta h3{font-size:16px}.nw-work-card .nw-card-meta p{font-size:12px}.nw-work-card .nw-card-meta .nw-work-card-category{font-size:12px}
+ .nw-works-page.nw-work-card .nw-card-meta h3{font-size:16px}.nw-work-card .nw-card-meta p{font-size:12px}.nw-work-card .nw-card-meta .nw-work-card-category{font-size:12px}
  .nw-work-text{padding:22px}.nw-work-text strong{font-size:20px}.nw-work-text p,.nw-work-text ul{font-size:12px}.nw-work-text-category{font-size:11px;margin-bottom:10px}
  .nw-work-pagination{margin-top:30px}.nw-work-back{margin-bottom:26px}.nw-work-intro{margin-bottom:25px}.nw-work-subtitle{font-size:14px}.nw-work-category{font-size:12px}
  .nw-work-facts{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}.nw-work-fact{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:11px 0;font-size:13px}.nw-work-fact.is-wide{order:0}
