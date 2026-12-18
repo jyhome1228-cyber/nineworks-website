@@ -1,3 +1,25 @@
+(()=>{
+const key='nw.reading.v1';
+function read(){
+ try{return JSON.parse(localStorage.getItem(key)||'[]').filter(i=>typeof i.title==='string'&&/^\/(?!\/)/.test(i.url)&&new URL(i.url,location.origin).origin===location.origin)}catch{return []}
+}
+function bind(btn,item){
+ const note=document.createElement('span');note.setAttribute('role','status');note.style.cssText='display:block;font:400 14px/1.6 Pretendard,sans-serif';
+ btn.after(note);
+ const sync=()=>{const active=read().some(i=>i.url===item.url);btn.textContent=active?'저장 취소':item.kind+' 담기';btn.setAttribute('aria-pressed',String(active))};
+ sync();
+ btn.onclick=()=>{
+ const all=read(),next=all.filter(i=>i.url!==item.url),adding=next.length===all.length;
+ if(adding)next.unshift(item);
+ try{localStorage.setItem(key,JSON.stringify(next));sync();note.textContent=adding?item.kind+(item.kind!=='매거진'?'를':'을')+' 담았어요.':'저장을 취소했습니다.'}
+ catch{note.textContent='브라우저 저장 설정을 확인해 주세요.'}
+ };
+}
+function mount(parent,item){
+ const b=document.createElement('button');b.type='button';b.style.cssText='display:block;margin:14px 0 6px;background:white;color:#171717;border:1px solid #bbb;padding:7px 12px;font:500 13px Pretendard,sans-serif;cursor:pointer;border-radius:0';parent.append(b);bind(b,item)
+}
+window.nwShelf={bind,read,mount,key};
+})();
 (() => {
   const root = document.querySelector('[data-magazine-detail-root]');
   if (!root) return;
@@ -88,5 +110,7 @@
     ${endHTML}
   </article>`;
 
+  const title=root.querySelector('h1');
+  if(title)nwShelf.mount(title.parentElement,{title:article.title,kind:'매거진',url:'/magazine-detail.html?article='+encodeURIComponent(id)});
   window.dispatchEvent(new Event('resize'));
 })();

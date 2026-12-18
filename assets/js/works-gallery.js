@@ -3095,6 +3095,10 @@
     "feature": "한 포씩 즐기는 스틱형 단백질 젤리"
   }
 ];
+  if(root.dataset.worksRoot==='library'){
+    window.nwPackages=packageProjects.map(p=>({id:p.id,title:p.title,image:packageCDN+p.photos[0],colors:p.details.palette}));
+    return;
+  }
   function packagePortfolio(records) {
     const base = new Map(records.map(p => [p.id,p]));
     const curated = packageProjects.map((project, index) => {
@@ -3860,7 +3864,7 @@
       if(active)ids.add(details.id);else ids.delete(details.id);
       try{localStorage.setItem(savedKey,JSON.stringify([...ids]))}
       catch{status.textContent='저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.';return}
-      sync(active);status.textContent=active?'이 브라우저의 저장한 포트폴리오에 추가했습니다.':'저장을 취소했습니다.';
+      sync(active);status.textContent=active?'포트폴리오를 담았어요.':'저장을 취소했습니다.';
       details.refresh();
     });
     sync(favorites().has(details.id));actions.append(share,save);chart.append(strip,actions);info.append(chart,status);
@@ -3899,7 +3903,7 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo || (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
+      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,saveItem:{kind:'포트폴리오',title:p.title,url:'/portfolio.html?filter=detailpage&preview='+encodeURIComponent(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview));
@@ -3921,7 +3925,7 @@
     function updateUrl(push = false) {
       const address = new URL(location.href);
       address.hash = '';
-      address.searchParams.delete('package');
+      address.searchParams.delete('package');address.searchParams.delete('preview');
       if(savedOnly)address.searchParams.set('saved','1');else address.searchParams.delete('saved');
       category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
       input.value.trim() ? address.searchParams.set('q', input.value.trim()) : address.searchParams.delete('q');
@@ -4045,11 +4049,11 @@
     readState(); render(); restoreAnchor();
     function sharedProject(){
       if(disposed)return;
-      const id=new URLSearchParams(location.search).get('package');
-      if(!id||!packageIds.has(id))return;
+      const params=new URLSearchParams(location.search),preview=params.get('preview'),id=preview||params.get('package');
+      if(!id||(!preview&&!packageIds.has(id)))return;
       const notice=document.querySelector('dialog[open]');
       if(notice){notice.addEventListener('close',sharedProject,{once:true});return}
-      const item=renewalRecords.find(p=>p.id===id);
+      const item=(preview?records:renewalRecords).find(p=>p.id===id&&(!preview||p.detailInfo));
       if(!item)return;
       const pos=filtered.indexOf(item);
       if(pos>=page*PAGE_SIZE){page=Math.floor(pos/PAGE_SIZE)+1;render()}
@@ -4176,6 +4180,7 @@
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
       if(details.id&&details.palette)packageTools(info,details);
+      if(details.saveItem)window.nwShelf?.mount(info,details.saveItem);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -4346,7 +4351,7 @@
       if(value) facts.append(el('dt','',key),el('dd','',value));
     }
     if(live) facts.append(el('dt','','Website'),externalLink('Visit Website',live));
-    meta.append(facts);article.append(meta);
+    meta.append(facts);article.append(meta);window.nwShelf?.mount(meta.firstElementChild.parentElement,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
     function copy(label,heading,body){
       const block=el('section','bc-copy');
       block.append(el('h2','',label));
@@ -4433,6 +4438,7 @@
     top.append(link(backLabel(), backHref(p.id)), link('프로젝트 문의', contactHref(p)));
     const intro = el('header', 'nw-work-intro');
     intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
+    window.nwShelf?.mount(intro,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
     appendCopy(intro, data.subtitle, 'nw-work-subtitle');
     if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
     intro.append(projectFacts(p, data));

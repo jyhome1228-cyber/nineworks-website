@@ -1,3 +1,25 @@
+(()=>{
+const key='nw.reading.v1';
+function read(){
+ try{return JSON.parse(localStorage.getItem(key)||'[]').filter(i=>typeof i.title==='string'&&/^\/(?!\/)/.test(i.url)&&new URL(i.url,location.origin).origin===location.origin)}catch{return []}
+}
+function bind(btn,item){
+ const note=document.createElement('span');note.setAttribute('role','status');note.style.cssText='display:block;font:400 14px/1.6 Pretendard,sans-serif';
+ btn.after(note);
+ const sync=()=>{const active=read().some(i=>i.url===item.url);btn.textContent=active?'저장 취소':item.kind+' 담기';btn.setAttribute('aria-pressed',String(active))};
+ sync();
+ btn.onclick=()=>{
+ const all=read(),next=all.filter(i=>i.url!==item.url),adding=next.length===all.length;
+ if(adding)next.unshift(item);
+ try{localStorage.setItem(key,JSON.stringify(next));sync();note.textContent=adding?item.kind+(item.kind!=='매거진'?'를':'을')+' 담았어요.':'저장을 취소했습니다.'}
+ catch{note.textContent='브라우저 저장 설정을 확인해 주세요.'}
+ };
+}
+function mount(parent,item){
+ const b=document.createElement('button');b.type='button';b.style.cssText='display:block;margin:14px 0 6px;background:white;color:#171717;border:1px solid #bbb;padding:7px 12px;font:500 13px Pretendard,sans-serif;cursor:pointer;border-radius:0';parent.append(b);bind(b,item)
+}
+window.nwShelf={bind,read,mount,key};
+})();
 /* Shared navigation for the public, independent pages. */
 (() => {
   'use strict';
@@ -16,6 +38,15 @@
     if (about) about.after(designer);
     else nav.append(designer);
   }
+  const account=document.createElement('a');
+  account.href='/my.html';account.title='마이페이지';account.setAttribute('aria-label','마이페이지');
+  account.style.cssText='display:flex;align-items:center;justify-content:center;width:32px;height:40px;flex:none;color:inherit';
+  account.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.2" r="4"/><path d="M4 21v-1a8 6.3 0 0 1 16 0v1"/></svg>';
+  const wide=matchMedia('(min-width:901px)');
+  function place(){if(wide.matches){nav.append(account);account.style.marginLeft='-6px';toggle.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto';toggle.style.marginLeft='-10px'}}
+  place();wide.addEventListener('change',place);
+  const news=document.querySelector('.nw-news-detail article');
+  if(news)nwShelf.mount(news,{kind:'뉴스',title:news.querySelector('h1')?.textContent||document.title,url:location.pathname});
   const footer = document.querySelector('.nw-footer[data-nw-shell]');
   if (footer) {
     const main = footer.querySelector('.nw-footer-main');
