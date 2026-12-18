@@ -2313,6 +2313,506 @@
     ].filter(allowed).map(p => ({ ...p, kind: 'archive' }));
     return [...new Map([...projects, ...archives].map(p => [p.id, p])).values()];
   }
+  const detailInfo = {
+  "detail-1": {
+    "brand": "동국제약",
+    "product": "마데카프라임",
+    "feature": "집에서 사용하는 피부 관리 디바이스",
+    "type": "뷰티 디바이스",
+    "focus": "기능과 사용법",
+    "description": [
+      "얼굴에 기기를 대는 모습으로 사용법을 소개합니다.",
+      "헤드와 조작부를 확대해 기기 구조를 보여 줍니다.",
+      "앰플과 함께 쓰는 과정을 순서대로 담았습니다.",
+      "보라색으로 기능별 제목과 설명을 구분했습니다."
+    ]
+  },
+  "detail-2": {
+    "brand": "할리스커피",
+    "product": "디저트",
+    "feature": "커피와 곁들이는 할리스 디저트 메뉴",
+    "type": "카페 디저트",
+    "focus": "메뉴 선택",
+    "description": [
+      "케이크 한 조각을 중심으로 메뉴를 소개합니다.",
+      "단면을 보여 줘 층마다 다른 재료가 드러납니다.",
+      "맛을 고를 때 필요한 설명을 사진에 붙였습니다.",
+      "모바일에서 메뉴별로 비교하기 쉽게 나눴습니다."
+    ]
+  },
+  "detail-3": {
+    "brand": "동국제약",
+    "product": "테카티놀 앰플 & 토너",
+    "feature": "토너와 앰플로 이어지는 두 단계 스킨케어",
+    "type": "스킨케어",
+    "focus": "제품별 역할",
+    "description": [
+      "같은 라인의 토너와 앰플을 함께 소개합니다.",
+      "피부를 정돈하는 토너부터 순서대로 보여 줍니다.",
+      "앰플은 용기와 제형을 가까이에서 담았습니다.",
+      "두 제품을 함께 쓰는 순서로 설명을 연결했습니다."
+    ]
+  },
+  "detail-4": {
+    "brand": "토일럽",
+    "product": "토일럽",
+    "feature": "일상 속 사용 장면으로 보는 토일럽",
+    "type": "브랜드 소개",
+    "focus": "제품 사용 장면",
+    "description": [
+      "토일럽의 제품을 실제로 쓰는 상황에서 출발합니다.",
+      "첫 화면에서 제품명과 형태를 함께 보여 줍니다.",
+      "장면마다 눈여겨볼 특징을 한 가지씩 짚습니다.",
+      "사용 전 확인할 내용은 짧은 문장으로 정리했습니다."
+    ]
+  },
+  "detail-5": {
+    "brand": "모브커피",
+    "product": "모브커피",
+    "feature": "한 잔의 향과 맛으로 고르는 커피",
+    "type": "커피",
+    "focus": "향미와 음용법",
+    "description": [
+      "커피를 고를 때 궁금한 맛과 향을 먼저 다룹니다.",
+      "원두와 추출한 커피를 연결해 보여 줍니다.",
+      "향미를 나타내는 단어는 따로 읽히도록 했습니다.",
+      "한 잔을 즐기는 장면으로 소개를 마무리합니다."
+    ]
+  },
+  "detail-6": {
+    "brand": "오믹셀",
+    "product": "오믹셀",
+    "feature": "오믹셀의 제품 구성과 사용 가이드",
+    "type": "제품 소개",
+    "focus": "구성과 사용법",
+    "description": [
+      "제품을 처음 접하는 사람의 질문을 기준으로 삼았습니다.",
+      "제품의 전체 모습과 구성부터 소개합니다.",
+      "세부 사진 옆에서 각 부분의 역할을 설명합니다.",
+      "직접 사용할 때 필요한 순서로 내용을 정리했습니다."
+    ]
+  },
+  "detail-7": {
+    "brand": "솜솜라이크",
+    "product": "피크닉매트",
+    "feature": "야외에 펼쳐 쓰는 휴대용 피크닉매트",
+    "type": "아웃도어",
+    "focus": "크기와 휴대성",
+    "description": [
+      "매트를 펼쳤을 때의 공간을 먼저 보여 줍니다.",
+      "소지품과 함께 놓아 크기를 가늠하게 했습니다.",
+      "표면을 확대해 무늬와 질감을 살폈습니다.",
+      "사용 후 접어 이동하는 과정까지 연결합니다."
+    ]
+  },
+  "detail-8": {
+    "brand": "보태니컬",
+    "product": "안티헤어로스 샴푸",
+    "feature": "두피와 모발을 함께 씻는 데일리 샴푸",
+    "type": "헤어 케어",
+    "focus": "세정과 사용법",
+    "description": [
+      "머리를 감을 때 두피에 닿는 샴푸를 소개합니다.",
+      "원료 설명과 제형 이미지를 가까이 배치했습니다.",
+      "거품을 내는 장면에서 사용감을 보여 줍니다.",
+      "두피부터 모발까지 씻는 순서를 안내합니다."
+    ]
+  },
+  "detail-9": {
+    "brand": "무벅",
+    "product": "버그프리 기피제",
+    "feature": "야외 활동 전 챙기는 벌레 기피제",
+    "type": "야외용품",
+    "focus": "사용 전 확인사항",
+    "description": [
+      "나들이를 앞두고 기피제를 찾는 상황을 담았습니다.",
+      "휴대할 때의 크기와 용기 형태를 보여 줍니다.",
+      "사용 대상과 사용 방법을 구분해 안내합니다.",
+      "주의 사항은 다시 찾기 쉽게 별도로 정리했습니다."
+    ]
+  },
+  "detail-10": {
+    "brand": "머스코비",
+    "product": "듀벳",
+    "feature": "침대 위를 감싸는 포근한 이불",
+    "type": "침구",
+    "focus": "소재와 사이즈",
+    "description": [
+      "침대에 펼친 이불로 전체 실루엣을 보여 줍니다.",
+      "가장자리를 접어 두께와 볼륨을 표현했습니다.",
+      "원단의 결은 가까이에서 살필 수 있게 담았습니다.",
+      "침대에 맞는 크기를 고르도록 규격을 정리했습니다."
+    ]
+  },
+  "detail-11": {
+    "brand": "아르테포맨",
+    "product": "아르테포맨",
+    "feature": "남성의 일상에 맞춘 그루밍 제품",
+    "type": "남성 케어",
+    "focus": "일상 관리",
+    "description": [
+      "매일 손이 가는 남성용 케어 제품을 소개합니다.",
+      "제품을 고를 때 필요한 차이를 먼저 짚습니다.",
+      "손에 들고 사용하는 모습으로 크기를 전합니다.",
+      "관리 순서에 맞춰 사용 방법을 이어갑니다."
+    ]
+  },
+  "detail-12": {
+    "brand": "바노바기 & 네오메딕스",
+    "product": "피포뮬러",
+    "feature": "두 브랜드가 함께 선보인 피포뮬러",
+    "type": "공동 브랜드",
+    "focus": "제품 구성",
+    "description": [
+      "두 브랜드의 이름과 피포뮬러를 함께 소개합니다.",
+      "공동 기획한 제품의 특징을 먼저 짚습니다.",
+      "제품 사진에 맞춰 구성 정보를 나눴습니다.",
+      "구매 전에 확인할 항목을 한곳에 모았습니다."
+    ]
+  },
+  "detail-13": {
+    "brand": "마데카 더마 에스테클리닉",
+    "product": "스킨 마이크로바이옴 앰플",
+    "feature": "마이크로바이옴을 주제로 한 스킨케어 앰플",
+    "type": "스킨케어",
+    "focus": "성분과 제형",
+    "description": [
+      "긴 제품명에서 마이크로바이옴을 먼저 짚습니다.",
+      "원료 설명은 제품 사진과 구분해 읽도록 했습니다.",
+      "한 방울의 모습으로 앰플의 농도를 표현합니다.",
+      "피부에 펴 바르는 장면까지 이어집니다."
+    ]
+  },
+  "detail-14": {
+    "brand": "할리스",
+    "product": "레드 벨벳",
+    "feature": "붉은 시트와 크림이 어우러진 케이크",
+    "type": "카페 디저트",
+    "focus": "단면과 풍미",
+    "description": [
+      "레드 벨벳의 붉은 시트가 주인공입니다.",
+      "조각의 단면을 통해 크림 층을 보여 줍니다.",
+      "붉은색과 흰색의 대비로 맛의 차이를 표현했습니다.",
+      "커피와 곁들이는 장면으로 메뉴를 제안합니다."
+    ]
+  },
+  "detail-15": {
+    "brand": "쥬드",
+    "product": "클렌저",
+    "feature": "손을 씻을 때 쓰는 펌프형 클렌저",
+    "type": "핸드 케어",
+    "focus": "제형과 세정",
+    "description": [
+      "세면대에 놓인 클렌저의 크기부터 보여 줍니다.",
+      "펌프를 눌러 덜어내는 모습을 담았습니다.",
+      "손바닥에서 거품이 나는 과정으로 제형을 전합니다.",
+      "헹구는 단계까지 사용 흐름을 연결합니다."
+    ]
+  },
+  "detail-16": {
+    "brand": "동국제약",
+    "product": "마데카 그린 리얼 포어 패드",
+    "feature": "한 장씩 꺼내 쓰는 피부결 관리 패드",
+    "type": "스킨케어",
+    "focus": "패드와 사용법",
+    "description": [
+      "패드 한 장의 크기와 모양을 보여 줍니다.",
+      "표면을 확대해 피부에 닿는 결을 표현했습니다.",
+      "얼굴에 올린 모습으로 사용 범위를 가늠하게 했습니다.",
+      "용기에서 꺼내 사용하는 순서로 안내합니다."
+    ]
+  },
+  "detail-17": {
+    "brand": "수퍼 리퀴드",
+    "product": "더마 밸런스 젤",
+    "feature": "피부에 펴 바르는 젤 타입 케어 제품",
+    "type": "피부 관리",
+    "focus": "젤의 질감",
+    "description": [
+      "젤을 덜어낸 모습에서 설명을 시작합니다.",
+      "빛이 통과하는 정도로 투명감을 표현했습니다.",
+      "얇게 펼칠 때의 질감 변화를 이어 보여 줍니다.",
+      "사용량과 바르는 방법을 함께 살펴보게 했습니다."
+    ]
+  },
+  "detail-18": {
+    "brand": "카푸드",
+    "product": "버거볼",
+    "feature": "버거의 재료를 한 그릇에 담은 메뉴",
+    "type": "식품",
+    "focus": "재료와 구성",
+    "description": [
+      "버거를 그릇에 담아 먹는 방식을 소개합니다.",
+      "위에서 바라본 한 그릇에 재료를 담았습니다.",
+      "재료별 색과 모양을 살려 조합을 보여 줍니다.",
+      "한 끼로 즐기는 장면에서 양을 가늠하게 했습니다."
+    ]
+  },
+  "detail-19": {
+    "brand": "메카버스",
+    "product": "아이패드 케이스",
+    "feature": "아이패드 본체에 맞춰 끼우는 보호 케이스",
+    "type": "태블릿 액세서리",
+    "focus": "장착과 호환성",
+    "description": [
+      "아이패드에 끼운 모습으로 디자인을 소개합니다.",
+      "카메라와 버튼 주변을 가까이 보여 줍니다.",
+      "모서리를 감싸는 범위는 측면에서 확인합니다.",
+      "기종별로 맞는 옵션을 찾도록 정리했습니다."
+    ]
+  },
+  "detail-20": {
+    "brand": "쥬드",
+    "product": "데일리 케어",
+    "feature": "매일 사용하는 쥬드의 케어 라인",
+    "type": "데일리 케어",
+    "focus": "라인업",
+    "description": [
+      "함께 사용하는 제품을 한 장면에 담았습니다.",
+      "용기별 모양과 크기를 나란히 비교합니다.",
+      "각 제품을 쓰는 순간과 용도를 연결했습니다.",
+      "일상적인 관리 순서가 자연스럽게 이어집니다."
+    ]
+  },
+  "detail-21": {
+    "brand": "아클리브",
+    "product": "아이패드 필름",
+    "feature": "기종별로 고르는 아이패드 화면 보호 필름",
+    "type": "태블릿 액세서리",
+    "focus": "부착과 호환성",
+    "description": [
+      "화면을 덮는 필름의 범위를 보여 줍니다.",
+      "전면 카메라와 가장자리의 위치를 짚었습니다.",
+      "필름을 붙이는 과정을 단계별로 나눴습니다.",
+      "주문 전에 기종과 화면 크기를 확인하게 했습니다."
+    ]
+  },
+  "detail-22": {
+    "brand": "여주",
+    "product": "여주 주스",
+    "feature": "여주를 음료로 즐기는 주스",
+    "type": "음료",
+    "focus": "원료와 음용",
+    "description": [
+      "여주 특유의 울퉁불퉁한 표면을 보여 줍니다.",
+      "원물과 주스를 이어 보여 재료를 소개합니다.",
+      "잔에 담긴 색으로 음료의 인상을 전합니다.",
+      "마시기 전 확인할 정보를 항목별로 모았습니다."
+    ]
+  },
+  "detail-23": {
+    "brand": "컬리올리",
+    "product": "속눈썹",
+    "feature": "눈매에 맞춰 고르는 속눈썹",
+    "type": "아이 메이크업",
+    "focus": "컬과 길이",
+    "description": [
+      "속눈썹의 곡선을 옆에서 보여 줍니다.",
+      "눈을 떴을 때의 모습으로 길이를 가늠하게 했습니다.",
+      "모의 간격에 따라 달라지는 인상을 비교합니다.",
+      "눈매에 맞는 모양을 고르는 기준을 정리했습니다."
+    ]
+  },
+  "detail-24": {
+    "brand": "하이 프로틴",
+    "product": "젤리",
+    "feature": "한 포씩 휴대하는 스틱형 단백질 젤리",
+    "type": "간식",
+    "focus": "맛과 포장",
+    "description": [
+      "단백질을 젤리로 즐기는 방식을 소개합니다.",
+      "스틱을 뜯은 모습으로 젤리의 질감을 보여 줍니다.",
+      "포장 색과 맛 이름을 함께 배치했습니다.",
+      "한 포 분량과 한 상자 구성을 나눠 안내합니다."
+    ]
+  },
+  "detail-25": {
+    "brand": "Raine Lab",
+    "product": "도마",
+    "feature": "주방 조리대 위에서 쓰는 도마",
+    "type": "주방용품",
+    "focus": "작업 면과 크기",
+    "description": [
+      "조리대에 도마를 놓고 사용 면적을 보여 줍니다.",
+      "식재료와 칼을 함께 담아 폭을 가늠하게 했습니다.",
+      "측면의 두께와 표면의 결을 따로 살폈습니다.",
+      "사용 뒤 세척과 보관 정보를 모았습니다."
+    ]
+  },
+  "detail-26": {
+    "brand": "상주 으뜸농원",
+    "product": "곶감",
+    "feature": "상주에서 말린 곶감 선물세트",
+    "type": "지역 먹거리",
+    "focus": "산지와 선물 구성",
+    "description": [
+      "상주에서 자란 감으로 만든 곶감을 소개합니다.",
+      "통째로 말린 모양과 속살을 함께 담았습니다.",
+      "곶감 한 알의 크기와 빛깔이 드러납니다.",
+      "선물로 받을 때의 포장 구성을 보여 줍니다."
+    ]
+  },
+  "detail-27": {
+    "brand": "더 페트리셔",
+    "product": "본 마탱 센텔라 캄 토너",
+    "feature": "병풀을 담은 데일리 토너",
+    "type": "스킨케어",
+    "focus": "원료와 사용감",
+    "description": [
+      "센텔라가 병풀이라는 점부터 설명합니다.",
+      "식물의 잎과 토너를 한 화면에서 연결했습니다.",
+      "손에 덜어낸 모습으로 묽은 질감을 전합니다.",
+      "세안 후 토너를 바르는 순서를 소개합니다."
+    ]
+  },
+  "detail-28": {
+    "brand": "더 페트리셔",
+    "product": "히알루론 딥 컴포트 토너",
+    "feature": "수분 관리에 초점을 둔 히알루론 토너",
+    "type": "스킨케어",
+    "focus": "보습과 제형",
+    "description": [
+      "토너를 고를 때 궁금한 수분감에 집중했습니다.",
+      "히알루론 성분과 제형 설명을 나눴습니다.",
+      "피부에 얇게 펴지는 모습으로 질감을 전합니다.",
+      "손바닥에 덜어 사용하는 장면으로 이어집니다."
+    ]
+  },
+  "detail-29": {
+    "brand": "더 페트리셔",
+    "product": "퓨어 더스트 풋크림",
+    "feature": "발과 뒤꿈치에 펴 바르는 풋크림",
+    "type": "풋 케어",
+    "focus": "크림과 사용 부위",
+    "description": [
+      "건조해지기 쉬운 발뒤꿈치에 주목했습니다.",
+      "튜브에서 덜어낸 크림의 밀도를 보여 줍니다.",
+      "발에 바르는 부위와 손동작을 연결합니다.",
+      "샤워 후 관리 순서에 맞춰 사용법을 정리했습니다."
+    ]
+  },
+  "detail-30": {
+    "brand": "더 페트리셔",
+    "product": "클라우드 엔자임 파우더 워시",
+    "feature": "물과 만나 거품이 되는 가루 세안제",
+    "type": "클렌징",
+    "focus": "제형 변화",
+    "description": [
+      "가루가 거품으로 바뀌는 과정이 핵심입니다.",
+      "마른 손에 덜어낸 파우더의 입자를 보여 줍니다.",
+      "물을 더하고 문지르는 단계를 구분했습니다.",
+      "풍성해진 거품을 통해 세안 장면으로 이어집니다."
+    ]
+  },
+  "detail-31": {
+    "brand": "Future Way",
+    "product": "마스크",
+    "feature": "얼굴을 감싸는 일상용 마스크",
+    "type": "생활용품",
+    "focus": "형태와 착용",
+    "description": [
+      "마스크를 펼친 모습에서 시작합니다.",
+      "얼굴 옆선에 닿는 부분을 가까이 보여 줍니다.",
+      "착용했을 때 코와 턱을 덮는 범위를 짚었습니다.",
+      "크기를 선택할 때 볼 정보를 나눴습니다."
+    ]
+  },
+  "detail-32": {
+    "brand": "더 페트리셔",
+    "product": "레인리프 멀티 시카 젤크림",
+    "feature": "젤과 크림의 질감을 함께 담은 시카 케어",
+    "type": "스킨케어",
+    "focus": "제형과 사용감",
+    "description": [
+      "젤크림이 손끝에서 펴지는 과정에 집중했습니다.",
+      "덜어낸 순간에는 크림의 형태를 보여 줍니다.",
+      "얇게 바른 뒤에는 젤의 투명감을 살렸습니다.",
+      "시카 성분 이야기에서 바르는 방법으로 이어집니다."
+    ]
+  },
+  "detail-33": {
+    "brand": "더스파",
+    "product": "더스파",
+    "feature": "욕실에서 사용하는 더스파 제품 가이드",
+    "type": "욕실용품",
+    "focus": "구조와 사용법",
+    "description": [
+      "욕실에서 제품을 쓰는 장면을 먼저 소개합니다.",
+      "전체 형태와 손에 닿는 부분을 구분했습니다.",
+      "세부 구조 옆에서 각 부분의 역할을 설명합니다.",
+      "사용 전후에 확인할 사항을 정리했습니다."
+    ]
+  },
+  "detail-34": {
+    "brand": "마음이든",
+    "product": "마음이든",
+    "feature": "마음이든의 제품 구성과 선택 가이드",
+    "type": "브랜드 소개",
+    "focus": "상품 구성",
+    "description": [
+      "브랜드 이름과 대표 제품을 함께 소개합니다.",
+      "제품을 고를 때 필요한 특징을 먼저 짚습니다.",
+      "구성별 차이를 이미지 가까이에 설명했습니다.",
+      "주문 전 확인할 내용을 한곳에 모았습니다."
+    ]
+  },
+  "detail-35": {
+    "brand": "모비스",
+    "product": "모비스",
+    "feature": "모비스 제품의 외형과 주요 기능 안내",
+    "type": "제품 소개",
+    "focus": "기능과 사용 환경",
+    "description": [
+      "제품의 전체 모습으로 소개를 시작합니다.",
+      "기능을 설명할 때 해당 부분을 확대합니다.",
+      "사용 환경에 따라 살펴볼 차이를 짚었습니다.",
+      "선택에 필요한 항목을 마지막에 정리합니다."
+    ]
+  },
+  "detail-36": {
+    "brand": "더 페트리셔",
+    "product": "듀베일 핸드크림",
+    "feature": "손을 씻은 뒤 바르는 보습 크림",
+    "type": "핸드 케어",
+    "focus": "보습과 사용감",
+    "description": [
+      "손을 씻고 크림을 바르는 일상을 담았습니다.",
+      "손등 위에 덜어낸 크림의 질감을 보여 줍니다.",
+      "손가락 사이에 펴 바르는 과정을 연결합니다.",
+      "휴대할 때의 크기도 손과 함께 가늠하게 했습니다."
+    ]
+  },
+  "detail-37": {
+    "brand": "아이패드",
+    "product": "아이패드",
+    "feature": "화면과 본체를 함께 살펴보는 태블릿 가이드",
+    "type": "태블릿",
+    "focus": "화면과 외형",
+    "description": [
+      "화면이 차지하는 면적을 정면에서 보여 줍니다.",
+      "옆모습에서는 본체의 얇은 두께를 짚었습니다.",
+      "기기를 손에 든 장면으로 크기를 전합니다.",
+      "화면을 사용하는 상황별로 정보를 나눴습니다."
+    ]
+  }
+};
+  function detailPreview(p) {
+    if (p.id === 'centellian-24') {
+      const withoutDetail = tags => list(tags).filter(t => t !== 'detailpage');
+      return {...p, filters:withoutDetail(p.filters), categories:withoutDetail(p.categories)};
+    }
+    if (!list(p.filters).includes('detailpage')) return p;
+    const data = detailInfo[p.id] || detailInfo[p.canonicalId];
+    const gallery = [...new Set([imageUrl(p), ...list(p.images).map(x=>safeUrl(imageSource(x)))].filter(Boolean))];
+    if (!gallery.length) return p;
+    const feature = data?.feature || p.subtitle || p.title;
+    return {...p, subtitle:feature, detailGallery: gallery, detailInfo:{
+      brand:data && data.brand !== data.product ? data.brand : data?.type || p.client || '상세페이지',
+      product:data?.product || p.title,
+      facts:[['제품군',data?.type],['작업 유형','상품 상세페이지'],['주요 내용',data?.focus],['시안 이미지',gallery.length+'장']],
+      description:data?.description || [feature]
+    }};
+  }
   function orderItems(items) {
     return items.map((p, index) => ({ p, index })).sort((a, b) => {
       const ar = a.p.featured ? (featured.get(a.p.id) ?? 1000) : 2000;
@@ -2323,7 +2823,7 @@
   function card(p, index, openPackage) {
     const article = el('article', 'nw-card nw-work-card');
     article.id = 'work-' + p.id;
-    const packageMode = Boolean(openPackage && (p.packageGallery || visibleFilters(p).includes('package')));
+    const packageMode = Boolean(openPackage && (p.detailGallery || p.packageGallery || visibleFilters(p).includes('package')));
     const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
     if (packageMode) {
@@ -2385,14 +2885,14 @@
     let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null;
     function openPackage(p, anchor) {
-      const urls = list(p.packageGallery).length ? p.packageGallery : [imageUrl(p)];
+      const urls = p.detailGallery || (list(p.packageGallery).length ? p.packageGallery : [imageUrl(p)]);
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.packageDetails);
+      return packageLightbox.openSet(anchor, entries, p.detailInfo || p.packageDetails);
     }
     function indexRecords(next) {
-      records = orderItems(next.filter(p => !isWebsiteWork(p)));
+      records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview));
       renewalRecords = orderItems(packagePortfolio(records));
       searchIndex = new Map([...records,...renewalRecords].map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
@@ -2417,6 +2917,7 @@
     }
     function matchesCategory(p) {
       if (category === 'package') return list(p.packageGallery).length > 0;
+      if (category === 'all' && p.id === 'centellian-24') return false;
       return category === 'all' || list(p.filters).includes(category);
     }
     function render(append = false, moveFocus = false) {
@@ -2448,7 +2949,7 @@
       count.parentElement.hidden = category === 'all' && !query;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
-      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || p.packageGallery ? openPackage : null)));
+      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || p.packageGallery || p.detailGallery ? openPackage : null)));
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
@@ -2629,14 +3130,15 @@
       info.hidden = false;
       info.append(el('p','nw-package-brand',details.brand),el('h2','nw-package-product',details.product));
       const facts = el('dl','nw-package-facts');
-      [['패키지 구조',details.form],['패키지 소재',details.material],['인쇄 도수',details.print],['후가공',details.finish]].forEach(([label,value]) => {
+      (details.facts || [['패키지 구조',details.form],['패키지 소재',details.material],['인쇄 도수',details.print],['후가공',details.finish]]).forEach(([label,value]) => {
         if (!value) return;
         const row = el('div','nw-package-fact');
         row.append(el('dt','',label),el('dd','',value || '확인 중'));
         facts.append(row);
       });
       const specs = el('div','nw-package-specs');
-      specs.append(facts,el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
+      specs.append(facts);
+      if (!details.facts) specs.append(el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
       const story = el('section','nw-package-story');
       story.append(el('h3','','디자인 설명'));
       for (const line of list(details.description)) story.append(el('p','',line));
@@ -2678,7 +3180,7 @@
         try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
         entries.splice(0, entries.length, ...items);
         if (packageMode) { renderPackageInfo(details); dialog.scrollTop = 0; }
-        rollingPaused = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        rollingPaused = !!details?.facts || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         toggleRolling.textContent = rollingPaused ? '재생' : '정지';
         toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
         opener = anchor; show(0); startRolling();
