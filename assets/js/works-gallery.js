@@ -21,6 +21,751 @@
   const packageCDN = '/assets/images/package/261218/';
   const packageProjects = [
   {
+    "id": "package-261218-b00",
+    "title": "%eat PREMIUM MEAL",
+    "photos": [
+      "b00.webp"
+    ],
+    "keywords": [
+      "%eat PREMIUM MEAL"
+    ],
+    "details": {
+      "brand": "%eat",
+      "product": "PREMIUM MEAL",
+      "form": "파우치 · 단상자",
+      "material": "크라프트지 · 백판지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "갈색 파우치에 검은 라벨을 붙였습니다.",
+        "상자에는 산의 능선을 겹쳐 그렸습니다.",
+        "밝은 곡선이 짙은 바탕을 가로지릅니다.",
+        "두 패키지에 같은 크기의 로고를 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b01",
+    "title": "ALLDAY ZULO PREMIUM BATH BRAND",
+    "photos": [
+      "b01.webp"
+    ],
+    "keywords": [
+      "ALLDAY ZULO PREMIUM BATH BRAND"
+    ],
+    "details": {
+      "brand": "ALLDAY ZULO",
+      "product": "PREMIUM BATH BRAND",
+      "form": "튜브 · 단상자",
+      "material": "PE 튜브 · 백판지",
+      "print": "2도 (브라운·베이지)",
+      "finish": "단상자 무광 코팅",
+      "description": [
+        "꽃잎 모양을 모서리에 걸쳐 배치했습니다.",
+        "크림색 바탕에 갈색 꽃잎이 돋보입니다.",
+        "중앙에는 작은 로고와 제품명을 모았습니다.",
+        "튜브 하단에도 꽃잎을 이어 그렸습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b02",
+    "title": "BLENDING BLACK 공정무역 캡슐커피 기다린 캡슐 블랙",
+    "photos": [
+      "b02.webp"
+    ],
+    "keywords": [
+      "BLENDING BLACK 공정무역 캡슐커피 기다린 캡슐 블랙"
+    ],
+    "details": {
+      "brand": "BLENDING BLACK",
+      "product": "공정무역 캡슐커피 기다린 캡슐 블랙",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "커피의 색을 산의 능선으로 표현했습니다.",
+        "먼 산은 밝게, 가까운 산은 짙게 그렸습니다.",
+        "그림 아래 흰 여백에 제품명을 넣었습니다.",
+        "긴 상자에 맞춰 풍경을 세로로 담았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b03",
+    "title": "EASY US 일회용 마스크",
+    "photos": [
+      "b03.webp"
+    ],
+    "keywords": [
+      "EASY US 일회용 마스크"
+    ],
+    "details": {
+      "brand": "EASY US",
+      "product": "일회용 마스크",
+      "form": "걸이형 파우치",
+      "material": "복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "하늘색 바탕에 흰 마스크를 크게 담았습니다.",
+        "마스크의 주름과 귀걸이 형태를 보여 줍니다.",
+        "제품명은 왼쪽 아래에 굵게 배치했습니다.",
+        "뒷면에는 착용 순서를 그림으로 설명했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b04",
+    "title": "HOLLYS COFFEE 할리스 바닐라 딜라이트 에디션",
+    "photos": [
+      "b04.webp"
+    ],
+    "keywords": [
+      "HOLLYSCOFFEE 바닐라딜라이트 에디션"
+    ],
+    "details": {
+      "brand": "HOLLYS COFFEE 할리스",
+      "product": "바닐라 딜라이트 에디션",
+      "form": "선물 상자",
+      "material": "합지용 인쇄지 · 보드지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "넓은 전면을 따뜻한 골드 톤으로 채웠습니다.",
+        "오른쪽에 세로 띠를 둘러 시선을 모았습니다.",
+        "띠 안에 커피 잔과 원료 그림을 담았습니다.",
+        "왼쪽 위에는 작은 흰 로고를 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b05",
+    "title": "K-GINSENG COFFEE",
+    "photos": [
+      "b05.webp"
+    ],
+    "keywords": [
+      "K GINSENG COFFEE"
+    ],
+    "details": {
+      "brand": "K-GINSENG",
+      "product": "COFFEE",
+      "form": "선물 상자 · 스틱",
+      "material": "백판지 · 복합 필름",
+      "print": "2도 (브라운·골드)",
+      "finish": "금박",
+      "description": [
+        "짙은 갈색 상자에 금빛 문양을 넣었습니다.",
+        "가는 선이 상자의 긴 면을 따라 이어집니다.",
+        "제품명은 왼쪽에 가로로 배치했습니다.",
+        "스틱에도 갈색과 금색 조합을 이어 썼습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b06",
+    "title": "Lean Body 아미율 다이어트",
+    "photos": [
+      "b06.webp"
+    ],
+    "keywords": [
+      "Lean Body 아미율 다이어트"
+    ],
+    "details": {
+      "brand": "Lean Body",
+      "product": "아미율 다이어트",
+      "form": "덮개형 세트 상자 · 소형 단상자",
+      "material": "보드지 · 백판지",
+      "print": "2도 (로즈·브라운)",
+      "finish": "무광 합지",
+      "description": [
+        "덮개 안쪽을 차분한 장밋빛으로 채웠습니다.",
+        "소형 상자 세 개를 나란히 담았습니다.",
+        "밝은 앞면과 짙은 옆면을 구분했습니다.",
+        "뚜껑을 열면 안쪽 로고가 먼저 보입니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b07",
+    "title": "mamame TEMPEH CHIPS",
+    "photos": [
+      "b07.webp"
+    ],
+    "keywords": [
+      "mamame TEMPEHCHIPS"
+    ],
+    "details": {
+      "brand": "mamame",
+      "product": "TEMPEH CHIPS",
+      "form": "스탠드 파우치",
+      "material": "크라프트 복합지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "종이 질감을 살린 바탕에 갈색 글자를 썼습니다.",
+        "칩 이름은 두 줄로 나눠 크게 넣었습니다.",
+        "아래쪽에는 노란 칩을 겹쳐 그렸습니다.",
+        "뒷면은 세로 구획으로 정보를 나눴습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b08",
+    "title": "Mayer 마예르 얼룩제거제 프로틴",
+    "photos": [
+      "b08.webp"
+    ],
+    "keywords": [
+      "Mayer 마예르 얼룩제거제 프로틴",
+      "마에르"
+    ],
+    "details": {
+      "brand": "Mayer 마예르",
+      "product": "얼룩제거제 프로틴",
+      "form": "노즐형 리필 파우치",
+      "material": "복합 필름",
+      "print": "2도 (네이비·검정)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "흰 파우치 위쪽에 긴 노즐을 달았습니다.",
+        "앞면의 선화로 사용 장면을 보여 줍니다.",
+        "남색 띠로 설명과 제품명을 구분했습니다.",
+        "뒷면의 주의 사항은 단락별로 나눴습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b09",
+    "title": "MEDIMARINE MELTING NANO SHEET",
+    "photos": [
+      "b09.webp"
+    ],
+    "keywords": [
+      "MEDIMARINE MELTING NANO SHEET"
+    ],
+    "details": {
+      "brand": "MEDIMARINE",
+      "product": "MELTING NANO SHEET",
+      "form": "평면 파우치",
+      "material": "복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "부분 유광 코팅",
+      "description": [
+        "녹색 바탕에 둥근 시트를 겹쳐 담았습니다.",
+        "밝은 테두리로 얇은 막을 표현했습니다.",
+        "흰 영문 제품명은 위쪽에 정렬했습니다.",
+        "시트 아래에는 작은 로고를 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b10",
+    "title": "PYRAMID Flake Salt",
+    "photos": [
+      "b10.webp"
+    ],
+    "keywords": [
+      "PYRAMID Flake Salt"
+    ],
+    "details": {
+      "brand": "PYRAMID",
+      "product": "Flake Salt",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "1도 (검정)",
+      "finish": "무광 코팅",
+      "description": [
+        "흰 상자 중앙에 산 모양을 그렸습니다.",
+        "산의 각진 윤곽이 소금 결정을 연상시킵니다.",
+        "영문 이름은 그림 바로 아래에 놓았습니다.",
+        "위아래 여백을 넓게 남겼습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b11",
+    "title": "Roasting Visor 커피 원두와 테이크아웃 컵",
+    "photos": [
+      "b11.webp"
+    ],
+    "keywords": [
+      "Roasting Visor"
+    ],
+    "details": {
+      "brand": "Roasting Visor",
+      "product": "커피 원두와 테이크아웃 컵",
+      "form": "원두 봉투 · 종이컵",
+      "material": "크라프트 복합지 · 코팅 원지",
+      "print": "1도 (브라운)",
+      "finish": "컵 외면 수성 코팅",
+      "description": [
+        "원두 봉투의 종이 질감을 살렸습니다.",
+        "아래쪽에 원두 정보를 표로 정리했습니다.",
+        "컵에는 둥근 갈색 면을 크게 넣었습니다.",
+        "흰 바탕 사이로 종이색이 이어집니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b12",
+    "title": "Romhealth",
+    "photos": [
+      "b12.webp"
+    ],
+    "keywords": [
+      "Romhealth"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "Romhealth",
+      "form": "원통형 보틀",
+      "material": "백색 PP 라벨",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "갈색 병에 흰 라벨을 넓게 둘렀습니다.",
+        "사슴의 뿔이 위로 뻗는 모습을 담았습니다.",
+        "그림 아래에 영문 로고를 배치했습니다.",
+        "하단의 녹색 띠에 세부 정보를 모았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b13",
+    "title": "THEMIEL HONEY",
+    "photos": [
+      "b13.webp"
+    ],
+    "keywords": [
+      "THEMIEL HONEY"
+    ],
+    "details": {
+      "brand": "THEMIEL",
+      "product": "HONEY",
+      "form": "원형 병 · 라벨",
+      "material": "점착지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "검은 라벨에 다섯 가지 색을 더했습니다.",
+        "병마다 위아래 색 띠를 한 쌍으로 맞췄습니다.",
+        "중앙의 영문 로고는 흰색으로 통일했습니다.",
+        "나란히 놓으면 띠의 색으로 종류를 구분합니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b14",
+    "title": "THEMIEL WHITE HONEY",
+    "photos": [
+      "b14.webp"
+    ],
+    "keywords": [
+      "THEMIEL WHITEHONEY"
+    ],
+    "details": {
+      "brand": "THEMIEL",
+      "product": "WHITE HONEY",
+      "form": "유리병 · 단상자",
+      "material": "백판지 · 점착지",
+      "print": "1도 (검정)",
+      "finish": "무광 코팅",
+      "description": [
+        "흰 꿀의 빛깔을 상자 바탕에 담았습니다.",
+        "영문 이름을 두 줄로 넓게 펼쳤습니다.",
+        "검은 뚜껑과 짙은 글자가 대비를 이룹니다.",
+        "병에는 밝은 라벨을 좁게 둘렀습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b15",
+    "title": "골든퀸",
+    "photos": [
+      "b15.webp"
+    ],
+    "keywords": [
+      "골든퀸"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "골든퀸",
+      "form": "스탠드 봉투",
+      "material": "복합지",
+      "print": "2도 (브라운·레드)",
+      "finish": "무광 코팅",
+      "description": [
+        "미색 봉투에 세로 글씨를 넣었습니다.",
+        "상단에 작은 붉은 인장을 배치했습니다.",
+        "아래쪽에는 산의 윤곽을 겹쳐 그렸습니다.",
+        "그림 위의 여백을 넓게 남겼습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b16",
+    "title": "금고깃집 통돼지김치찌개",
+    "photos": [
+      "b16.webp"
+    ],
+    "keywords": [
+      "금고깃집 통돼지김치찌개"
+    ],
+    "details": {
+      "brand": "금고깃집",
+      "product": "통돼지김치찌개",
+      "form": "트레이 · 종이 슬리브",
+      "material": "백판지 · PP 트레이",
+      "print": "4도 (CMYK)",
+      "finish": "슬리브 무광 코팅",
+      "description": [
+        "흰 슬리브가 검은 용기 중앙을 감쌉니다.",
+        "오른쪽에 찌개 사진을 크게 담았습니다.",
+        "사진 아래에는 메뉴명을 굵게 넣었습니다.",
+        "왼쪽에 조리 정보를 줄별로 정리했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b17",
+    "title": "동원 훈제연어 페퍼스테이크",
+    "photos": [
+      "b17.webp"
+    ],
+    "keywords": [
+      "동원 동원 훈제연어 페퍼스테이크"
+    ],
+    "details": {
+      "brand": "동원",
+      "product": "훈제연어 페퍼스테이크",
+      "form": "가로형 단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "유광 코팅",
+      "description": [
+        "전면을 짙은 갈색과 주황색으로 나눴습니다.",
+        "가운데 검은 접시에 연어를 담았습니다.",
+        "긴 제품명을 상단에 한 줄로 배치했습니다.",
+        "두 배경색에 맞춰 글자의 명도를 바꿨습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b18",
+    "title": "몽그리",
+    "photos": [
+      "b18.webp"
+    ],
+    "keywords": [
+      "몽그리"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "몽그리",
+      "form": "지퍼형 스탠드 파우치",
+      "material": "복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "흰 봉투 가운데에 제품 두 개를 담았습니다.",
+        "갈색과 노란색으로 종류를 구분했습니다.",
+        "상단 지퍼와 하단 띠의 색을 맞췄습니다.",
+        "가운데 이름은 둥근 글자로 크게 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b19",
+    "title": "미친스킨 CRAZYSKIN CICA DENTAL",
+    "photos": [
+      "b19.webp"
+    ],
+    "keywords": [
+      "미친스킨 CRAZYSKIN CICA DENTAL"
+    ],
+    "details": {
+      "brand": "미친스킨 CRAZYSKIN",
+      "product": "CICA DENTAL",
+      "form": "튜브 · 단상자",
+      "material": "PE 튜브 · 백판지",
+      "print": "2도 (그린·검정)",
+      "finish": "단상자 무광 코팅",
+      "description": [
+        "녹색과 흰색으로 튜브의 양 끝을 나눴습니다.",
+        "가운데 흰 면에는 작은 글자를 모았습니다.",
+        "상자 측면은 짙은 녹색으로 감쌌습니다.",
+        "세로로 긴 상자에 맞춰 이름을 돌려 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b20",
+    "title": "연곶감",
+    "photos": [
+      "b20.webp"
+    ],
+    "keywords": [
+      "연곶감"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "연곶감",
+      "form": "덮개형 선물 상자",
+      "material": "싸개지 · 보드지",
+      "print": "2도 (오렌지·브라운)",
+      "finish": "무광 합지",
+      "description": [
+        "잘 익은 감을 닮은 주황색을 골랐습니다.",
+        "뚜껑 가운데에 작은 이름을 넣었습니다.",
+        "곶감 그림은 글자 아래에 배치했습니다.",
+        "짙은 받침으로 뚜껑의 윤곽을 살렸습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b21",
+    "title": "연세대학교 키즈텐 밀크",
+    "photos": [
+      "b21.webp"
+    ],
+    "keywords": [
+      "연세대학교 키즈텐 밀크"
+    ],
+    "details": {
+      "brand": "연세대학교",
+      "product": "키즈텐 밀크",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "연한 파란색으로 상자 테두리를 둘렀습니다.",
+        "흰 바탕 중앙에 키즈텐 이름을 넣었습니다.",
+        "아래쪽에는 캐릭터를 나란히 그렸습니다.",
+        "옆면의 작은 그림이 앞면과 이어집니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b22",
+    "title": "연세대학교 연세생활건강 샤인미 리포좀 글루타치온 화이트",
+    "photos": [
+      "b22.webp"
+    ],
+    "keywords": [
+      "연세대학교연세생활건강 샤인미 리포좀 글루타치온 화이트"
+    ],
+    "details": {
+      "brand": "연세대학교 연세생활건강",
+      "product": "샤인미 리포좀 글루타치온 화이트",
+      "form": "단상자 · 스틱",
+      "material": "백판지 · 복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "단상자 부분 UV",
+      "description": [
+        "가로 상자 오른쪽에 둥근 막을 그렸습니다.",
+        "원의 투명한 층으로 리포좀을 표현했습니다.",
+        "왼쪽에는 긴 이름을 두 줄로 나눴습니다.",
+        "스틱은 흰 바탕과 파란 선을 이어 썼습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b23",
+    "title": "연세대학교 연세생활건강 키즈텐 어린이 종합비타민 미네랄",
+    "photos": [
+      "b23.webp"
+    ],
+    "keywords": [
+      "연세대학교연세생활건강 키즈텐 어린이 종합비타민 미네랄"
+    ],
+    "details": {
+      "brand": "연세대학교 연세생활건강",
+      "product": "키즈텐 어린이 종합비타민 미네랄",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 코팅",
+      "description": [
+        "상자 가장자리를 연두색으로 감쌌습니다.",
+        "상단의 파란 로고와 제품명을 구분했습니다.",
+        "하단에는 캐릭터와 풀밭을 함께 담았습니다.",
+        "키즈텐 밀크와 같은 위치에 그림을 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b24",
+    "title": "연세대학교 연세생활건강 헬씨드 초임계 루테인 아스타잔틴",
+    "photos": [
+      "b24.webp"
+    ],
+    "keywords": [
+      "연세대학교연세생활건강 헬씨드 초임계 루테인 아스타잔틴"
+    ],
+    "details": {
+      "brand": "연세대학교 연세생활건강",
+      "product": "헬씨드 초임계 루테인 아스타잔틴",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "부분 유광 코팅",
+      "description": [
+        "흰 상자에 푸른 캡슐을 세로로 넣었습니다.",
+        "캡슐 옆에는 원료 이름을 굵게 썼습니다.",
+        "오른쪽 위에는 원형 문양을 배치했습니다.",
+        "파란색 띠에 하단 정보를 모았습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b25",
+    "title": "완벽하군",
+    "photos": [
+      "b25.webp"
+    ],
+    "keywords": [
+      "완벽하군"
+    ],
+    "details": {
+      "brand": "패키지 디자인",
+      "product": "완벽하군",
+      "form": "원통형 병",
+      "material": "백색 PP 라벨",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "노란 뚜껑과 라벨의 색을 맞췄습니다.",
+        "앞면 가운데에 부채꼴 그림을 넣었습니다.",
+        "그 아래에 제품명을 가로로 배치했습니다.",
+        "뒷면의 긴 설명은 단락별로 나눴습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b26",
+    "title": "위글리염 애사비젤리 사과",
+    "photos": [
+      "b26.webp"
+    ],
+    "keywords": [
+      "위글리염 애사비젤리 사과"
+    ],
+    "details": {
+      "brand": "위글리염",
+      "product": "애사비젤리 사과",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "4도 (CMYK)",
+      "finish": "부분 유광 코팅",
+      "description": [
+        "붉은 상자에 사과의 색을 담았습니다.",
+        "위쪽에는 주황색 곡선을 넣었습니다.",
+        "흰 영문 로고를 두 줄로 크게 썼습니다.",
+        "아래에는 작은 사과 그림을 배치했습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b27",
+    "title": "유기농홍삼 배농축액",
+    "photos": [
+      "b27.webp"
+    ],
+    "keywords": [
+      "유기농홍삼 배농축액"
+    ],
+    "details": {
+      "brand": "유기농홍삼",
+      "product": "배농축액",
+      "form": "선물 상자",
+      "material": "합지용 인쇄지 · 보드지",
+      "print": "4도 (CMYK)",
+      "finish": "무광 라미네이팅",
+      "description": [
+        "미색 바탕에 옅은 풍경을 그렸습니다.",
+        "왼쪽 아래에 기와지붕을 배치했습니다.",
+        "오른쪽에는 세로로 제품명을 넣었습니다.",
+        "두 요소 사이에 넓은 여백을 뒀습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b28",
+    "title": "지리산 604 야생화 스틱꿀",
+    "photos": [
+      "b28.webp"
+    ],
+    "keywords": [
+      "지리산604 야생화 스틱꿀"
+    ],
+    "details": {
+      "brand": "지리산 604",
+      "product": "야생화 스틱꿀",
+      "form": "단상자",
+      "material": "백판지",
+      "print": "2도 (블루·검정)",
+      "finish": "무광 코팅",
+      "description": [
+        "파란 곡선으로 산의 높낮이를 그렸습니다.",
+        "능선 안쪽에 작은 꽃을 흩어 놓았습니다.",
+        "흰 여백에는 이름을 세로로 배치했습니다.",
+        "옆면까지 꽃무늬가 이어집니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b29",
+    "title": "진천네 빨간 약호박즙",
+    "photos": [
+      "b29.webp"
+    ],
+    "keywords": [
+      "진천네 빨간 약호박즙"
+    ],
+    "details": {
+      "brand": "진천네",
+      "product": "빨간 약호박즙",
+      "form": "손잡이 상자 · 파우치",
+      "material": "골판지 · 복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "상자 무광 코팅",
+      "description": [
+        "손잡이를 호박빛 주황색으로 채웠습니다.",
+        "아래에는 크기가 다른 호박을 그렸습니다.",
+        "제품명은 왼쪽의 밝은 면에 놓았습니다.",
+        "개별 포에도 같은 호박 그림을 넣었습니다."
+      ]
+    }
+  },
+  {
+    "id": "package-261218-b30",
+    "title": "진천네 햇살사과 주스",
+    "photos": [
+      "b30.webp"
+    ],
+    "keywords": [
+      "진천네 햇살사과 주스"
+    ],
+    "details": {
+      "brand": "진천네",
+      "product": "햇살사과 주스",
+      "form": "손잡이 상자 · 스파우트 파우치",
+      "material": "골판지 · 복합 필름",
+      "print": "4도 (CMYK)",
+      "finish": "상자 무광 코팅",
+      "description": [
+        "미색 상자 중앙에 빨간 사과를 그렸습니다.",
+        "작은 잎사귀를 사과 위에 펼쳤습니다.",
+        "그림 아래에는 한글 이름을 크게 넣었습니다.",
+        "한 포에도 사과와 제품명을 함께 담았습니다."
+      ]
+    }
+  },
+  {
     "id": "hollys",
     "title": "할리스 바닐라 딜라이트 스틱",
     "photos": [
