@@ -210,3 +210,9 @@
 .nw-tone:disabled{opacity:.23;cursor:default}
 .nw-tone:is([aria-pressed=true],:hover:not(:disabled),:focus-visible)::before{outline:1px solid #171717;outline-offset:2px}
 @media(max-width:760px){.nw-tone-bar{width:100%;gap:2px}.nw-tone-bar span{width:100%;margin-bottom:4px}.nw-tone-bar .nw-tone{height:36px;width:34px}}
+
+/* Portfolio collection: one compact control after the case content. */
+.nw-work-save-bottom{display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(24px,3vw,44px) 0;margin:0;width:100%}
+.nw-work-save-bottom .nw-work-save-button{width:auto;min-width:156px;min-height:42px;padding:10px 22px;border:1px solid #bcbcbc;border-radius:0;background:#fff;color:#171717;font:500 14px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;cursor:pointer}
+.nw-work-save-bottom .nw-work-save-button:hover,.nw-work-save-bottom .nw-work-save-button[aria-pressed="true"]{background:#171717;color:#fff;border-color:#171717}
+.nw-work-save-bottom > [role="status"]:empty{display:none!important}

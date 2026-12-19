@@ -4396,7 +4396,7 @@
     });
     return section.childElementCount > 1 ? section : null;
   }
-  function brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution}) {
+  function brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom}) {
     const article=el('article','bc');
     const woo=p.id==='wooje-stay';
     const hero=story.querySelector('.nw-work-hero');
@@ -4409,7 +4409,6 @@
     }
     if(live) facts.append(el('dt','','Website'),externalLink('Visit Website',live));
     meta.append(facts);article.append(meta);
-    if(!woo)window.nwShelf?.mount(meta,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
     function copy(label,heading,body){
       const block=el('section','bc-copy');
       block.append(el('h2','',label));
@@ -4446,6 +4445,7 @@
     if(p.id==='cfinder' && window.nwCfinderCase)window.nwCfinderCase({article,hero,data,copy});
     if(p.id==='pentagon' && window.nwPentagonCase)window.nwPentagonCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
+    if(saveBottom)article.append(saveBottom);
     top.className='bc-end';article.append(top);
     return article;
   }
@@ -4498,7 +4498,12 @@
     top.append(link(backLabel(), backHref(p.id)), link('프로젝트 문의', contactHref(p)));
     const intro = el('header', 'nw-work-intro');
     intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
-    window.nwShelf?.mount(intro,{kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
+    const saveBottom = window.nwShelf?.bind ? el('div', 'nw-work-save-bottom') : null;
+    if (saveBottom) {
+      const save = el('button', 'nw-work-save-button'); save.type = 'button';
+      saveBottom.append(save);
+      window.nwShelf.bind(save, {kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
+    }
     appendCopy(intro, data.subtitle, 'nw-work-subtitle');
     if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
     intro.append(projectFacts(p, data));
@@ -4613,9 +4618,9 @@
     const brand = p.id==='wooje-stay' || visibleFilters(p).includes('branding') || visibleFilters(p).includes('localbranding');
     root.closest('main')?.classList.toggle('bc-main',brand);
     if(brand){
-      const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution});
+      const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom});
       root.replaceChildren(page,related);
-    } else root.replaceChildren(layout, related, end); root.setAttribute('aria-busy', 'false');
+    } else root.replaceChildren(layout, ...(saveBottom ? [saveBottom] : []), related, end); root.setAttribute('aria-busy', 'false');
     if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
     return true;
   }
