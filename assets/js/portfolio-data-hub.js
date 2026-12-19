@@ -126,7 +126,8 @@
       "filters": [
         "branding"
       ],
-      "thumbnail": "/assets/images/cfinder/cover.svg",
+      "thumbnail": "/assets/images/cfinder/cover-main.svg",
+      "sortOrder": 0,
       "keywords": [
         "C-FINDER",
         "CFINDER",
@@ -254,7 +255,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.2' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;

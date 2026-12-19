@@ -1,4 +1,4 @@
-/* C-Finder brand case: replace the seven applicationImages null entries with supplied images in order. */
+/* C-Finder brand case — original application images grouped in seven visual sections. */
 window.NW_WORK = {
   "id": "cfinder",
   "title": "C-Finder",
@@ -7,8 +7,63 @@ window.NW_WORK = {
   "scope": "Brand Identity · Visual System · Motion Identity",
   "summary": "C-Finder의 로고를 중심으로 심벌, 워드마크, 컬러와 그래픽의 시각적 관계를 정리했습니다.\n\n정적인 아이덴티티를 움직임으로 확장해 화면과 오브젝트에서 일관된 인상을 전달하도록 구성했습니다.",
   "lead": "C-Finder의 로고를 중심으로 심벌, 워드마크, 컬러와 그래픽의 시각적 관계를 정리했습니다.",
-  "thumbnail": "/assets/images/cfinder/cover.svg",
-  "applicationImages": [null, null, null, null, null, null, null],
+  "thumbnail": "/assets/images/cfinder/cover-main.svg",
+  "applicationImages": [
+  [
+    {
+      "src": "/assets/images/cfinder/characters-display.webp",
+      "alt": "C-Finder 입체 캐릭터 심벌 전시"
+    },
+    {
+      "src": "/assets/images/cfinder/characters-system.webp",
+      "alt": "C-Finder 심벌 캐릭터 그래픽 시스템"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/logo-board.webp",
+      "alt": "C-Finder 블루와 화이트 로고 보드"
+    },
+    {
+      "src": "/assets/images/cfinder/dimensional-sign.webp",
+      "alt": "C-Finder 입체 로고 사인"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/laptop.webp",
+      "alt": "C-Finder 노트북 화면 브랜드 적용"
+    },
+    {
+      "src": "/assets/images/cfinder/mobile.webp",
+      "alt": "C-Finder 모바일 화면 브랜드 적용"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/presentation-box.webp",
+      "alt": "C-Finder 브랜드 프레젠테이션 패키지"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/brand-kit.webp",
+      "alt": "C-Finder 브랜드 키트와 응용 오브젝트"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/printed-materials.webp",
+      "alt": "C-Finder 브랜드 인쇄물과 편집 디자인"
+    }
+  ],
+  [
+    {
+      "src": "/assets/images/cfinder/stationery.webp",
+      "alt": "C-Finder 명함과 문구류 브랜드 적용"
+    }
+  ]
+],
   "sections": [
     {
       "label": "Brand Concept",
