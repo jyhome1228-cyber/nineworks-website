@@ -73,18 +73,25 @@ window.nwCfinderCase=({article,hero,data,copy})=>{
  if(hero)hero.replaceWith(cover);else article.prepend(cover);
  const find=label=>Array.from(article.querySelectorAll('.bc-copy')).find(section=>section.querySelector('h2')?.textContent===label);
  const visual=find('Visual Identity'),color=find('Color System'),motif=find('Graphic Motif');
+ // Keep the existing project photography with the story it illustrates, rather than in a single gallery.
+ for(const [label,index] of [['Overview',2],['Brand Goal',5],['Design Values',1],['Brand Concept',0]]){
+  const frame=mediaRow(slot(photos,index));
+  const section=find(label);
+  if(section)section.after(frame);else article.append(frame);
+ }
  if(visual){
   const gallery=galleryAfter(visual);
   const figures=gallery?[...gallery.querySelectorAll('figure')]:[];
   if(gallery)gallery.remove();
-  visual.after(loop('symbol'),mediaRow(figures[0],slot(photos,0,'4/3')),loop('blink'),loop('wordmark'),mediaRow(figures[1],slot(photos,1,'4/3')));
- }else article.append(loop('symbol'),mediaRow(slot(photos,0)),loop('blink'),loop('wordmark'),mediaRow(slot(photos,1)));
+  const studies=figures.filter(Boolean);
+  visual.after(loop('symbol'),...(studies.length?[mediaRow(studies)]:[]),loop('wordmark'),loop('blink'));
+ }else article.append(loop('symbol'),loop('wordmark'),loop('blink'));
  const motion=copy('Motion Identity','호기심을 움직임으로 표현하는 방식','정적인 심벌에 시간의 흐름을 부여해 C-Finder의 호기심과 친근함을 전달합니다. 눈을 깜빡이는 짧은 움직임은 심벌에 생동감을 더하며, 획과 레터링의 순차적인 전개는 발견의 과정을 시각적으로 표현합니다. 모션은 별도의 영상 재생 없이 각각 반복되도록 구성하여 디지털 환경에서도 브랜드의 특징이 자연스럽게 드러나도록 했습니다. 모든 애니메이션은 원본 로고의 형태와 색상을 유지하고, 움직임 자체가 정보 전달을 방해하지 않도록 설계했습니다.').closest('.bc-copy');
  const blink=article.querySelector('nw-cfinder-loop[scene="blink"]');if(blink)blink.before(motion);
  const type=copy('Typography','검사의 정보 구조를 명료하게 전달하는 서체','디지털 검사 화면과 결과 문서는 긴 시간 정보를 읽고 비교해야 하는 환경이므로 가독성과 정보 위계를 우선했습니다. Pretendard의 단정한 골격은 굵고 기울어진 로고를 안정적으로 보완하며, 한글과 영문의 시각적 균형을 유지합니다. 제목에는 Bold, 중간 정보와 강조에는 Medium, 질문과 본문에는 Regular를 적용하는 방향을 설정했습니다. 글자 크기와 여백을 함께 조율하여 학생이 복잡한 정보를 보다 명료하게 살펴볼 수 있도록 구성했습니다.');
  const typeBlock=type.closest('.bc-copy'),typePanel=specimen();
- if(color){for(const node of [typeBlock,loop('typography'),typePanel,mediaRow(slot(photos,2))])article.insertBefore(node,color)}
- else article.append(loop('typography'),typePanel,mediaRow(slot(photos,2)));
+ if(color){for(const node of [typeBlock,loop('typography'),typePanel])article.insertBefore(node,color)}
+ else article.append(loop('typography'),typePanel);
  if(color){
   const gallery=galleryAfter(color);color.after(loop('color'));
   const tokens=palette(),frame=mediaRow(slot(photos,3));
@@ -96,6 +103,6 @@ window.nwCfinderCase=({article,hero,data,copy})=>{
   motif.after(loop('motif'),mediaRow(figure,slot(photos,4,'16/9')));
  }else article.append(loop('motif'),mediaRow(slot(photos,4)));
  copy('Brand Applications','다양한 접점에서 이어지는 브랜드 경험','브랜드 아이덴티티는 한 번의 로고 노출보다 여러 접점에서 일관된 인상으로 기억되는 것이 중요합니다. 검사 화면과 결과 자료, 휴대용 인쇄물, 패키지와 문구류에 블루·화이트의 대비와 심벌의 형태를 반복해 적용했습니다. 매체의 크기와 사용 목적에 따라 로고, 캐릭터, 패턴의 비중을 조절하여 정보 전달과 브랜드 표현의 균형을 유지합니다. 키캡과 명함 모션은 이러한 시각 체계가 다른 오브젝트로도 확장될 수 있음을 보여주는 콘셉트 그래픽입니다.');
- article.append(loop('keycaps'),mediaRow(slot(photos,5)),loop('stationery'),mediaRow(slot(photos,6)));
+ article.append(loop('keycaps'),loop('stationery'),mediaRow(slot(photos,6)));
 };
 })();
