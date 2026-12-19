@@ -53,6 +53,7 @@
 
   const DETAIL_FILES = {
     cfinder: 'works/cfinder.js',
+    pentagon: 'works/pentagon.js',
     '1616-brunch-coffee': 'works/1616.js',
     aesost: 'works/aesost.js',
     'centellian-24': 'works/centellian-24.js',
@@ -117,6 +118,29 @@
   };
 
   const EXTRA_PROJECTS = [
+    {
+      "id": "pentagon",
+      "title": "PENTAGON",
+      "client": "펜타곤",
+      "subtitle": "다섯 전문성을 하나의 해결 구조로 연결하는 펜타곤의 브랜드 아이덴티티.",
+      "scope": "Brand Identity · Visual System · Motion Identity",
+      "filters": [
+        "branding"
+      ],
+      "thumbnail": "/assets/images/pentagon/cover.svg",
+      "sortOrder": 0,
+      "keywords": [
+        "PENTAGON",
+        "펜타곤",
+        "BRAND IDENTITY",
+        "MOTION IDENTITY",
+        "ORANGE",
+        "YELLOW"
+      ],
+      "sourcePath": "assets/js/portfolio-data-hub.js",
+      "sidebarOverview": "다섯 개의 전문 영역을 하나의 구조로 연결하는 통합 전문 서비스의 브랜드 아이덴티티입니다.",
+      "sidebarExecution": "다섯 색채 조각의 유기적인 결합을 중심으로 영문·국문 로고, 색채, 그래픽과 모션을 구성했습니다."
+    },
     {
       "id": "cfinder",
       "title": "C-Finder",
@@ -255,7 +279,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.5' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;

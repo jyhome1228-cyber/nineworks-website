@@ -4444,6 +4444,7 @@
       }
     }
     if(p.id==='cfinder' && window.nwCfinderCase)window.nwCfinderCase({article,hero,data,copy});
+    if(p.id==='pentagon' && window.nwPentagonCase)window.nwPentagonCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     top.className='bc-end';article.append(top);
     return article;
