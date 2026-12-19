@@ -4201,12 +4201,20 @@
     if (packageMode) controls.append(previous,counter,next,toggleRolling);
     else controls.append(previous,next);
     const info = el('section','nw-package-info');
+    let scrollContent = null;
     if (packageMode) {
       const content = el('div','nw-package-content');
+      scrollContent = content;
+      content.tabIndex = 0;
+      content.setAttribute('role','region');
+      content.setAttribute('aria-label','프로젝트 상세 정보');
+      close.classList.add('nw-package-close');
+      close.textContent = '×';
+      close.setAttribute('aria-label','팝업 닫기');
       const mediaColumn = el('div','nw-package-media-column');
       mediaColumn.append(stage, controls);
       content.append(mediaColumn, info);
-      dialog.append(content);
+      dialog.append(close, content);
     } else dialog.append(toolbar, stage, controls);
     function renderPackageInfo(details) {
       info.replaceChildren();
@@ -4268,14 +4276,14 @@
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
           renderPackageInfo(details);
-          dialog.scrollTop = 0;
+          scrollContent.scrollTop = 0;
         }
         rollingPaused = !!details?.facts || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         toggleRolling.textContent = rollingPaused ? '재생' : '정지';
         toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
         opener = anchor; show(0); startRolling();
         document.documentElement.classList.add('nw-image-viewer-open');
-        (packageMode ? dialog : close).focus({ preventScroll:true });
+        (packageMode ? scrollContent : close).focus({ preventScroll:true });
         return true;
       },
       add(anchor, src, alt) {
