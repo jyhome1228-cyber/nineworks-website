@@ -121,12 +121,12 @@
       "id": "cfinder",
       "title": "C-Finder",
       "client": "C-Finder",
-      "subtitle": "곡선형 심벌과 선명한 블루를 중심으로 정적인 브랜드 아이덴티티를 움직임으로 확장했습니다.",
+      "subtitle": "중·고등학생용 통합 진로검사의 발견 경험을 브랜드 아이덴티티와 모션으로 표현했습니다.",
       "scope": "Brand Identity · Visual System · Motion Identity",
       "filters": [
         "branding"
       ],
-      "thumbnail": "/assets/images/cfinder/cover-main.svg",
+      "thumbnail": "/assets/images/cfinder/cover-clean.svg",
       "sortOrder": 0,
       "keywords": [
         "C-FINDER",
@@ -255,7 +255,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.2' : '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;

@@ -118,3 +118,23 @@ body.nw-work-page #main.bc-main:has(.bc-wooje){padding:0 0 52px;max-width:1440px
 .cf-image-row .cf-application-slot:has(img){aspect-ratio:3/2}
 .cf-image-row .cf-application-slot:has(img) a,.cf-image-row .cf-application-slot:has(img) img{height:100%;object-fit:contain}
 @media(max-width:760px){.bc.bc-cfinder .cf-motion-hero{margin-inline:0}.cf-image-row>.cf-application-slot{grid-column:1/-1}}
+
+/* C-Finder case: align every section with the shared header/footer wrap. */
+body.nw-work-page #main.bc-main:has(.bc-cfinder){width:min(calc(100% - 88px),1440px);max-width:1440px;margin-inline:auto;padding:0 0 60px}
+.bc-main:has(.bc-cfinder) :is(.nw-work-related,.nw-work-next-step,.nw-work-status:not([hidden])),.bc-main .bc.bc-cfinder{width:100%;max-width:none;margin-inline:0}
+.bc-main .bc.bc-cfinder{--space:clamp(36px,4vw,64px);--cf-gap:clamp(12px,1.3vw,20px);font-size:16px;line-height:1.8}
+.bc.bc-cfinder :is(.bc-copy,.bc-meta){grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--cf-gap)}
+.bc.bc-cfinder .bc-text{max-width:70em;min-width:0}
+.bc.bc-cfinder .bc-copy h2,.bc.bc-cfinder .bc-text h3{font-size:18px;line-height:1.5}
+.bc.bc-cfinder .bc-copy .bc-text h3+p{margin-top:14px}
+.bc.bc-cfinder :is(.cf-image-row,.bc-gallery,.cf-color-tokens){gap:var(--cf-gap);align-items:start}
+.bc.bc-cfinder :is(.cf-image-row,.bc-gallery)>figure{width:100%;margin:0;min-width:0;max-width:none;aspect-ratio:3/2;height:auto;overflow:hidden;display:block}
+.bc.bc-cfinder :is(.cf-image-row,.bc-gallery)>figure>a{width:100%;height:100%;display:block;position:relative;overflow:hidden}
+.bc.bc-cfinder :is(.cf-image-row,.bc-gallery)>figure img{width:100%;height:100%;display:block;max-width:none;max-height:none;object-fit:contain;object-position:center;margin:0}
+.bc.bc-cfinder .cf-motion-block{margin-bottom:var(--cf-gap)}
+.bc.bc-cfinder .cf-motion-hero{margin:32px 0 var(--space)}
+.bc.bc-cfinder .bc-end{margin:0;padding:var(--space) 0}
+.bc-main:has(.bc-cfinder) .nw-work-related{margin-top:var(--cf-gap,20px)}
+@media(min-width:761px) and (max-width:1024px){body.nw-work-page #main.bc-main:has(.bc-cfinder){width:calc(100% - 64px)}}
+@media(max-width:760px){body.nw-work-page #main.bc-main:has(.bc-cfinder){width:calc(100% - 40px);padding-bottom:42px}.bc-main .bc.bc-cfinder{font-size:15px;line-height:1.75;--space:34px;--cf-gap:10px}.bc.bc-cfinder :is(.bc-copy,.bc-meta){grid-template-columns:minmax(0,1fr);gap:12px}.bc.bc-cfinder .bc-copy h2,.bc.bc-cfinder .bc-text h3{font-size:17px}.bc.bc-cfinder .cf-motion-hero{margin-top:18px}.bc.bc-cfinder :is(.cf-image-row,.bc-gallery)>figure{grid-column:1/-1}}
+@media(max-width:360px){body.nw-work-page #main.bc-main:has(.bc-cfinder){width:calc(100% - 32px)}}
