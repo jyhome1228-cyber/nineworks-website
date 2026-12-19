@@ -52,6 +52,7 @@
   ];
 
   const DETAIL_FILES = {
+    cfinder: 'works/cfinder.js',
     '1616-brunch-coffee': 'works/1616.js',
     aesost: 'works/aesost.js',
     'centellian-24': 'works/centellian-24.js',
@@ -116,6 +117,25 @@
   };
 
   const EXTRA_PROJECTS = [
+    {
+      "id": "cfinder",
+      "title": "C-Finder",
+      "client": "C-Finder",
+      "subtitle": "곡선형 심벌과 선명한 블루를 중심으로 정적인 브랜드 아이덴티티를 움직임으로 확장했습니다.",
+      "scope": "Brand Identity · Visual System · Motion Identity",
+      "filters": [
+        "branding"
+      ],
+      "thumbnail": "/assets/images/cfinder/cover.svg",
+      "keywords": [
+        "C-FINDER",
+        "CFINDER",
+        "BRAND IDENTITY",
+        "MOTION IDENTITY",
+        "BLUE"
+      ],
+      "sourcePath": "assets/js/portfolio-data-hub.js"
+    },
     {
       id: 'relim-branding',
       title: 'RE:LIM 브랜드 아이덴티티',

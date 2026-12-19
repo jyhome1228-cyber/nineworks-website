@@ -78,3 +78,8 @@ body.nw-work-page #main.bc-main:has(.bc-wooje){padding:0 0 52px;max-width:1440px
 .bc.bc-wooje .bc-values figcaption{padding-right:0}
 .bc.bc-wooje .bc-palette small{font-size:12px}
 @media(max-width:760px){.bc.bc-wooje .bc-meta h1{font-size:20px}.bc.bc-wooje .bc-values figcaption{padding:16px 0 0}}
+
+/* C-Finder motion player shares the existing brand-case content width. */
+.bc .bc-cfinder-motion{position:relative;width:100%;padding-top:calc(56.25% + 76px);margin:0 0 var(--space);background:#111215;overflow:hidden}
+.bc .bc-cfinder-motion iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(max-width:650px){.bc .bc-cfinder-motion{padding-top:calc(56.25% + 70px)}}
