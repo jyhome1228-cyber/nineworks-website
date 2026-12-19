@@ -115,7 +115,19 @@ input[type=range]{position:absolute;inset:0;width:100%;height:18px;margin:0;opac
 #viewport:fullscreen .fullscreen-exit{display:flex}
 @media(max-width:650px){body{padding:14px 12px;min-height:100svh}.masthead{font-size:11px;padding-bottom:10px}.controls{grid-template-columns:88px minmax(0,1fr) auto;gap:10px;padding-top:12px}.btns{gap:4px}.ctrl{width:27px;height:30px}.ctrl svg{width:14px;height:14px}.end-controls{gap:5px}.loop{min-width:39px;font-size:10px}.meta{font-size:10px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.ctrl{transition:none}}
-.embed{min-height:0;padding:0;display:block}.embed .shell{width:100%;margin:0}.embed .masthead{display:none}.embed .viewport{box-shadow:none}.embed .controls{padding:10px 12px 14px}.embed .meta{color:#bfc2cd}@media(max-width:650px){.embed .controls{padding:10px 8px;grid-template-columns:98px minmax(0,1fr) auto;gap:8px}.embed .ctrl{width:30px;height:34px}.embed .loop{width:auto;min-width:38px}.embed .meta{font-size:10px}} </style>
+.embed{min-height:0;padding:0;display:block}.embed .shell{width:100%;margin:0}.embed .masthead{display:none}.embed .viewport{box-shadow:none}.embed .controls{padding:10px 12px 14px}.embed .meta{color:#bfc2cd}@media(max-width:650px){.embed .controls{padding:10px 8px;grid-template-columns:98px minmax(0,1fr) auto;gap:8px}.embed .ctrl{width:30px;height:34px}.embed .loop{width:auto;min-width:38px}.embed .meta{font-size:10px}} 
+.stype{background:#fff;color:var(--blue)}
+.stype .type-hero{position:absolute;left:78px;right:78px;top:125px;padding:0 0 38px;border-bottom:1px solid #214ff245;display:flex;align-items:end;justify-content:space-between;gap:30px}
+.stype .type-hero strong{font-size:126px;line-height:1;letter-spacing:-.065em;font-weight:700}
+.stype .type-hero .name{font-size:26px;font-weight:600;white-space:nowrap}
+.stype .type-spec{position:absolute;left:78px;right:78px;top:330px;display:grid;grid-template-columns:1.2fr 1fr;gap:85px}
+.stype .type-sample{font-size:38px;line-height:1.32;letter-spacing:-.045em;font-weight:500;overflow-wrap:anywhere}
+.stype .type-sample small{display:block;font-size:15px;letter-spacing:0;font-weight:500;margin-bottom:16px}
+.stype .type-weights{display:grid;gap:18px}
+.stype .weight-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid #214ff240;font-size:18px}
+.stype .weight-row b{font-size:35px;letter-spacing:-.05em}
+.stype .type-foot{position:absolute;bottom:42px;left:78px;font-size:15px;font-weight:500}
+</style>
 </head>
 <body>
 <script>if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed')</script>
@@ -173,6 +185,12 @@ input[type=range]{position:absolute;inset:0;width:100%;height:18px;margin:0;opac
 <div class="swatch left"><div class="swatch-label">Primary Blue</div><div class="mid"><svg class="logo" viewBox="0 0 164.36 43.39"><use href="#cf-full"/></svg></div><div class="detail"><div><div class="value">#214FF2</div><div class="bottomline">RGB 33 · 79 · 242</div></div><span>Blue</span></div></div>
 <div class="swatch right"><div class="swatch-label">White</div><div class="mid"><svg class="logo" viewBox="0 0 164.36 43.39"><use href="#cf-full"/></svg></div><div class="detail"><div><div class="value">#FFFFFF</div><div class="bottomline">RGB 255 · 255 · 255</div></div><span>White</span></div></div>
 </section>
+<section class="scene stype">
+<div class="small-label">Typography</div><div class="right-label">Digital type proposal</div>
+<div class="type-hero"><strong>C-Finder</strong><span class="name">Pretendard</span></div>
+<div class="type-spec"><div class="type-sample"><small>Character set</small>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</div><div class="type-weights"><div class="weight-row"><b style="font-weight:700">Aa 가</b><span>Bold 700</span></div><div class="weight-row"><b style="font-weight:500">Aa 가</b><span>Medium 500</span></div><div class="weight-row"><b style="font-weight:400">Aa 가</b><span>Regular 400</span></div></div></div>
+<div class="type-foot">Digital typography · Type specimen</div>
+</section>
 <section class="scene s5">
 <div class="pattern" id="pattern"></div>
 <div class="cover"><svg class="logo" viewBox="0 0 164.36 43.39"><use href="#cf-full"/></svg></div>
@@ -225,6 +243,7 @@ const chapters=[
  {name:'Symbol structure',duration:4.4},
  {name:'Wordmark',duration:3.8},
  {name:'Color system',duration:3.4},
+ {name:'Typography',duration:4},
  {name:'Graphic motif',duration:3.6},
  {name:'Object application',duration:4.2},
  {name:'Stationery',duration:4},
@@ -234,7 +253,7 @@ let sum=0;chapters.forEach((c,i)=>{c.start=sum;c.end=sum+c.duration;c.el=scenes[
 const duration=sum; // Controls reflect the computed runtime.
 const viewport=$('#viewport'),stage=$('#stage'),seek=$('#seek'),play=$('#play'),progress=$('#progress'),scrubDot=$('#scrubDot'),time=$('#time'),chapter=$('#chapter'),loop=$('#loop');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let position=reduce?2.8:0,playing=!reduce,repeat=true,last=performance.now(),active=-1;
+let position=reduce?duration-.65:0,playing=!reduce,repeat=true,last=performance.now(),active=-1;
 seek.max=Math.round(duration*1000);
 $('#ticks').innerHTML=chapters.slice(1).map(c=>'<i class="tick" style="left:'+(c.start/duration*100)+'%"></i>').join('');
 const clamp=(x,min=0,max=1)=>Math.min(max,Math.max(min,x));
@@ -290,19 +309,26 @@ function draw(t,i){
  break;
  }
  case 4:{
+ const a=tween(t,.08,1.05), b=tween(t,.6,1.65), c=tween(t,.95,2.1);
+ style('.stype .type-hero',{opacity:a,transform:'translateY('+mix(32,0,a)+'px)'});
+ style('.stype .type-sample',{opacity:b,transform:'translateY('+mix(28,0,b)+'px)'});
+ $('.stype .weight-row').forEach((el,j)=>{const x=tween(t,.8+j*.16,1.8+j*.16);el.style.opacity=x;el.style.transform='translateX('+mix(32,0,x)+'px)'});
+ fade('.stype .type-foot',c);break;
+ }
+ case 5:{
  const v=smooth(p);
  style('.s5 .pattern',{transform:'translate('+mix(-110,60,v)+'px,'+mix(90,-60,v)+'px) rotate(-13deg) scale('+mix(.94,1.11,v)+')'});
  $$('.pattern-cell').forEach((el,j)=>{const z=tween(t,(j%7)*.035,.65+(j%7)*.035);el.style.transform='scale('+mix(.5,1,z)+')';el.style.opacity=String(.94*z)});
  const z=tween(t,1.0,2.15);style('.s5 .cover',{opacity:z,transform:'scale('+mix(.72,1,z)+') rotate('+mix(7,0,z)+'deg)'});break;
  }
- case 5:{
+ case 6:{
  const v=tween(t,.03,1.4), travel=smooth(p);
  style('.s6 .keyfield',{transform:'translateY('+mix(65,-8,v)+'px) scale('+mix(.85,1.08,travel)+')'});
  style('.s6 .keys',{transform:'rotateX('+mix(52,35,travel)+'deg) rotateZ('+mix(-27,-19,travel)+'deg) translateY(-3px)'});
  $$('.key').forEach((el,j)=>{const z=tween(t,.12+j*.055,.95+j*.055);const down=el.classList.contains('feature')?Math.sin(Math.PI*tween(t,1.7+(j%3)*.12,2.6+(j%3)*.12,smooth))*19:0;el.style.opacity=z;el.style.transform='translateZ('+((1-z)*75-down)+'px)'});
  fade('.keycaption',tween(t,1.1,2.1));break;
  }
- case 6:{
+ case 7:{
  const v=smooth(p),a=tween(t,0,1.1),b=tween(t,.28,1.4),c=tween(t,.56,1.7);
  style('.stationery',{transform:'translate('+mix(45,-15,v)+'px,'+mix(25,-25,v)+'px) rotateX('+mix(31,16,v)+'deg) rotateZ('+mix(-16,-9,v)+'deg)'});
  style('.sheet',{opacity:a,transform:'translate3d('+mix(0,0,a)+'px,'+mix(-140,0,a)+'px,3px)'});
@@ -310,7 +336,7 @@ function draw(t,i){
  style('.cardback',{opacity:c,transform:'translateX('+mix(160,0,c)+'px) rotateZ('+mix(22,11,c)+'deg) translateZ(23px)'});
  break;
  }
- case 7:{
+ case 8:{
  const v=tween(t,.12,1.3),r=tween(t,.15,3.1,smooth);
  style('.s8 .final-logo',{opacity:v,transform:'scale('+mix(.84,1,v)+') translateY('+mix(25,0,v)+'px)'});
  style('.s8 .ripples',{transform:'translate(-50%,-50%) scale('+mix(.55,1.14,r)+')',opacity:1-r*.75});
@@ -337,7 +363,7 @@ function render(){
  if(transition){
   draw(chapters[i-1].duration,i-1);
   const x=tween(local,0,.48,smooth);
-  if([1,3,4].includes(i)) c.el.style.clipPath='inset(0 '+(100*(1-x))+'% 0 0)';
+  if([1,3,5].includes(i)) c.el.style.clipPath='inset(0 '+(100*(1-x))+'% 0 0)';
   else c.el.style.opacity=x;
  }
  draw(local,i);

@@ -79,7 +79,24 @@ body.nw-work-page #main.bc-main:has(.bc-wooje){padding:0 0 52px;max-width:1440px
 .bc.bc-wooje .bc-palette small{font-size:12px}
 @media(max-width:760px){.bc.bc-wooje .bc-meta h1{font-size:20px}.bc.bc-wooje .bc-values figcaption{padding:16px 0 0}}
 
-/* C-Finder motion player shares the existing brand-case content width. */
-.bc .bc-cfinder-motion{position:relative;width:100%;padding-top:calc(56.25% + 76px);margin:0 0 var(--space);background:#111215;overflow:hidden}
-.bc .bc-cfinder-motion iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-@media(max-width:650px){.bc .bc-cfinder-motion{padding-top:calc(56.25% + 70px)}}
+
+/* C-Finder — brand case sections, native inline motion and seven reserved application images. */
+.bc.bc-cfinder .cf-type-specimen,.bc.bc-cfinder .cf-color-tokens,.bc.bc-cfinder .cf-application-grid{width:100%;margin:0 0 var(--space)}
+.cf-type-specimen{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #dedede;color:#214ff2;font-family:Pretendard,sans-serif}
+.cf-type-main,.cf-type-weights{padding:clamp(20px,4vw,48px)}
+.cf-type-main{border-right:1px solid #dedede;overflow-wrap:anywhere}
+.cf-type-main small{display:block;font-size:14px;font-weight:600}
+.cf-type-aa{display:block;font-size:clamp(52px,7vw,100px);line-height:1.1;letter-spacing:-.07em;margin:28px 0;font-weight:700}
+.cf-type-main p{margin:2px 0;font-size:clamp(12px,1.35vw,18px);line-height:1.45;letter-spacing:-.025em}
+.cf-type-weights{display:flex;flex-direction:column;justify-content:center;gap:25px;background:#f6f8ff}
+.cf-type-weight{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:15px;border-bottom:1px solid #cfdaff}
+.cf-type-weight span:first-child{font-size:clamp(17px,2.1vw,25px);line-height:1.4}.cf-type-weight span:last-child{font-size:13px}
+.cf-color-tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cf-color-token{display:flex;flex-direction:column;justify-content:space-between;min-height:170px;padding:24px;text-align:left;border:1px solid #dbe1f2;border-radius:0;font-family:inherit;cursor:pointer}
+.cf-color-token-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.cf-copy-label{font-size:12px;font-weight:400}.cf-color-token-detail{display:flex;flex-direction:column;gap:2px}.cf-color-token-detail strong{font-size:clamp(21px,2.55vw,32px);line-height:1.25;letter-spacing:-.035em}.cf-color-token-detail span{font-size:13px}
+.cf-application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cf-application-slot{margin:0;aspect-ratio:3/2;background:#f1f2f3;border:1px solid #e6e6e6;overflow:hidden}
+.cf-application-slot:last-child{grid-column:1/-1;aspect-ratio:16/9}.cf-application-slot:has(img){height:auto;aspect-ratio:auto;border:0;background:transparent}
+.cf-application-slot a,.cf-application-slot img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){.cf-type-specimen,.cf-color-tokens,.cf-application-grid{grid-template-columns:1fr;gap:10px}.cf-type-specimen{gap:0}.cf-type-main{border-right:0;border-bottom:1px solid #dedede}.cf-type-weights{gap:16px}.cf-application-slot:last-child{aspect-ratio:3/2}.cf-color-token{min-height:126px;padding:18px}}

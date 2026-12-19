@@ -4443,18 +4443,7 @@
         gallery(Array.from(chapter.querySelectorAll('figure')));index++;
       }
     }
-    if(p.id==='cfinder'){
-      copy('Motion Identity','정적인 아이덴티티에서 움직이는 브랜드로','심벌의 등장과 조형선, 워드마크의 결합, 컬러의 반전, 그래픽 패턴과 응용 오브젝트를 하나의 31초 시퀀스로 연결했습니다. 키캡과 명함은 시각 체계의 확장 가능성을 보여주는 콘셉트 목업입니다.');
-      const player=el('div','bc-cfinder-motion');
-      const frame=el('iframe');
-      frame.src='/assets/images/cfinder/motion.html?embed=1';
-      frame.title='C-Finder 브랜드 아이덴티티 모션';
-      frame.loading='lazy';
-      frame.setAttribute('allowfullscreen','');
-      frame.setAttribute('allow','fullscreen');
-      player.append(frame);
-      article.append(player);
-    }
+    if(p.id==='cfinder' && window.nwCfinderCase)window.nwCfinderCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     top.className='bc-end';article.append(top);
     return article;

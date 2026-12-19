@@ -1,4 +1,4 @@
-/* C-Finder brand case: add approved application images as a new section when supplied. */
+/* C-Finder brand case: replace the seven applicationImages null entries with supplied images in order. */
 window.NW_WORK = {
   "id": "cfinder",
   "title": "C-Finder",
@@ -8,6 +8,7 @@ window.NW_WORK = {
   "summary": "C-Finder의 로고를 중심으로 심벌, 워드마크, 컬러와 그래픽의 시각적 관계를 정리했습니다.\n\n정적인 아이덴티티를 움직임으로 확장해 화면과 오브젝트에서 일관된 인상을 전달하도록 구성했습니다.",
   "lead": "C-Finder의 로고를 중심으로 심벌, 워드마크, 컬러와 그래픽의 시각적 관계를 정리했습니다.",
   "thumbnail": "/assets/images/cfinder/cover.svg",
+  "applicationImages": [null, null, null, null, null, null, null],
   "sections": [
     {
       "label": "Brand Concept",
