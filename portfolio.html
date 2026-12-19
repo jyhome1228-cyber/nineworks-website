@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261214"><link rel="stylesheet" href="/assets/css/site-shell.css?v=20261215.2"><link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214"><link rel="stylesheet" href="/assets/css/works-gallery.css?v=20261218.27"><script defer src="/assets/js/site-shell.js?v=20261218.10"></script><script defer src="/assets/js/portfolio-catalog.js?v=20261214.12"></script>
 <script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261214.12"></script>
-<script defer src="/assets/js/portfolio-data-hub.js?v=20261214.12"></script><script defer src="/assets/js/works-gallery.js?v=20261218.27"></script><title>Sub Portfolio | NINEWORKS</title><meta name="description" content="나인웍스의 브랜딩, 패키지 디자인, 상세페이지, 웹사이트, 시스템 및 다양한 프로젝트"><meta name="robots" content="index,follow,max-image-preview:large">
+<script defer src="/assets/js/portfolio-data-hub.js?v=20261214.12"></script><script defer src="/assets/js/works-gallery.js?v=20261219.1"></script><title>Sub Portfolio | NINEWORKS</title><meta name="description" content="나인웍스의 브랜딩, 패키지 디자인, 상세페이지, 웹사이트, 시스템 및 다양한 프로젝트"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://9works.kr/portfolio.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.imweb.me" crossorigin>
@@ -22,11 +22,19 @@
 .nw-package-card .nw-work-thumbnail{aspect-ratio:3/2;border-radius:0}
 .nw-package-card .nw-work-thumbnail img{object-fit:cover;object-position:center}
 /* The package viewer is an image-first editorial card, not a full-screen gallery. */
-.nw-work-viewer.nw-package-viewer[open]{display:block;position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 48px));height:fit-content;min-height:0;max-height:calc(100dvh - 48px);padding:0;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;background:#fff;scrollbar-width:thin}
+.nw-work-viewer.nw-package-viewer[open]{display:block;position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 48px));height:fit-content;min-height:0;max-height:90dvh;padding:0;overflow:visible;border:0;border-radius:0;background:#fff}
 .nw-package-viewer::backdrop{background:rgba(15,15,15,.68)}
 .nw-package-viewer .nw-work-viewer-toolbar{display:none!important}
 .nw-package-viewer:focus{outline:none}
-.nw-package-content{display:block;overflow:visible;padding:0}
+.nw-package-content{display:block;max-height:90dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:0}
+.nw-package-content::-webkit-scrollbar,.nw-work-viewer-stage::-webkit-scrollbar{display:none;width:0;height:0}
+.nw-work-viewer-stage{scrollbar-width:none;-ms-overflow-style:none}
+.nw-package-content:focus{outline:none}
+.nw-package-content:focus-visible{outline:2px solid #171717;outline-offset:-2px}
+.nw-package-viewer .nw-package-close{position:absolute;top:0;left:calc(100% + 8px);z-index:5;display:grid;place-items:center;width:44px;height:44px;padding:0;background:#171717;color:#fff;border:0;border-radius:0;font:400 28px/1 Arial,sans-serif;cursor:pointer}
+.nw-package-viewer .nw-package-close:hover{background:#333}
+.nw-package-viewer .nw-package-close:focus-visible{outline-color:#fff}
+@media(max-width:1080px){.nw-package-viewer .nw-package-close{left:auto;right:8px;top:8px}}
 .nw-package-viewer.nw-detail-viewer .nw-work-viewer-stage{aspect-ratio:auto;display:block}
 .nw-package-viewer.nw-detail-viewer .nw-work-viewer-stage[aria-busy="true"]{aspect-ratio:3/2}
 .nw-package-viewer.nw-detail-viewer .nw-work-viewer-stage img{width:100%;height:auto;max-height:none}
@@ -57,7 +65,7 @@
 .nw-package-fact{padding:5px 0}
 .nw-package-story p{font-size:13px}
 }
-@media(max-width:860px){.nw-work-viewer.nw-package-viewer[open]{width:calc(100% - 24px);height:fit-content;max-height:calc(100dvh - 24px);border-radius:0}.nw-package-info{padding:19px 18px 22px}.nw-package-product{font-size:20px;margin-bottom:16px}.nw-package-detail-grid{grid-template-columns:1fr;gap:17px}.nw-package-story p{font-size:13px}}
+@media(max-width:860px){.nw-work-viewer.nw-package-viewer[open]{width:calc(100% - 24px);height:fit-content;max-height:90dvh;border-radius:0}.nw-package-info{padding:19px 18px 22px}.nw-package-product{font-size:20px;margin-bottom:16px}.nw-package-detail-grid{grid-template-columns:1fr;gap:17px}.nw-package-story p{font-size:13px}}
 .nw-work-filters .nw-work-filter[aria-pressed="true"]:hover{text-decoration:none}
 .nw-works-intro p.nw-portfolio-preparing{margin-top:14px;font-weight:600}
 </style>
