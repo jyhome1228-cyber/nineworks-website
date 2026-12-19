@@ -127,7 +127,7 @@
       "filters": [
         "branding"
       ],
-      "thumbnail": "/assets/images/pentagon/cover.svg",
+      "thumbnail": "/assets/images/pentagon/cover-orange.svg",
       "sortOrder": 0,
       "keywords": [
         "PENTAGON",
@@ -279,7 +279,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.5' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.6' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;

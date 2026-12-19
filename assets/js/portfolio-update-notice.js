@@ -109,7 +109,11 @@
       dialog.remove();
       restoreScroll();
       if (restoreFocus) {
-        const target = previousFocus?.isConnected && previousFocus !== document.body ? previousFocus : header.querySelector('a,button');
+        // This notice opens automatically, so there is usually no trigger to restore.
+        // Do not force focus onto the home/logo link and draw a spurious frame.
+        const hasPrior = previousFocus?.isConnected && previousFocus !== document.body && previousFocus !== document.documentElement;
+        const target = hasPrior ? previousFocus : document.querySelector('main');
+        if (!hasPrior && target && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target?.focus?.({ preventScroll: true });
       }
     }

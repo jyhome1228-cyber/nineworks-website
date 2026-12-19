@@ -78,3 +78,7 @@ html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--nw-header-height) + 1
  .nw-footer[data-nw-shell] .nw-footer-links{grid-template-columns:1fr}
 }
 @media(max-width:360px){.nw-footer[data-nw-shell] .nw-footer-main{grid-template-columns:1fr}.nw-footer[data-nw-shell] .nw-footer-col:last-child{grid-column:auto}}
+
+/* Keyboard focus remains visible without drawing a rectangular logo frame. */
+.nw-header[data-nw-shell] .nw-brand:focus-visible{outline:none;box-shadow:0 2px 0 currentColor}
+main[tabindex="-1"]:focus{outline:none}
