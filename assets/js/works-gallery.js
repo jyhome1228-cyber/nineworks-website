@@ -3141,8 +3141,7 @@
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
-    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png',
-    'pajama-jam': 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/fe5ccd9c85840.png'
+    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   // Website and system implementation cases are being curated separately
@@ -4602,7 +4601,7 @@
     // Use archived image groups only when a case has no authored images.
     const hasCaseImages = [...sections, ...legacyImageSections].some(source => list(source?.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
     const preserveArchiveImages = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true && bundle?.hasAuthoredCaseImages === false;
-    if ((!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
+    if (!work.suppressArchiveImages && (!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
       const block = el('section', 'nw-work-chapter');
       appendImages(block, source.images, data.title, seen, lightbox);
       if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }

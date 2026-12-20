@@ -29,16 +29,16 @@ window.nwPajamaCase=({article,hero,copy})=>{
  if(!document.querySelector('link[data-pj-font]')){
    const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Quicksand:wght@400..700&display=swap';font.dataset.pjFont='';document.head.append(font);
  }
- const overview=find(article,'Overview'),goal=find(article,'Brand Goal'),values=find(article,'Design Values'),visual=find(article,'Visual Identity'),color=find(article,'Color System'),apps=find(article,'Brand Applications'),experience=find(article,'Brand Experience');
+ const overview=find(article,'Overview'),goal=find(article,'Brand Goal'),values=find(article,'Design Values'),concept=find(article,'Brand Concept'),visual=find(article,'Visual Identity'),color=find(article,'Color System'),apps=find(article,'Brand Applications'),experience=find(article,'Brand Experience');
  if(!overview||!goal||!values||!visual||!color)return;
  const addCopy=(anchor,label,title,body)=>{const n=copy(label,title,body).closest('.bc-copy');anchor.after(n);return n};
  const goalPhotos=galleryAfter(goal);
  if(goalPhotos?.matches('.bc-gallery')&&goalPhotos.firstElementChild){const full=el('div','bc-gallery pj-cover-photo');full.append(goalPhotos.firstElementChild);overview.after(full);if(!goalPhotos.children.length)goalPhotos.remove();}
- values.after(board('pj-purple pj-symbol-pulse',mark(),'노란 포인트와 심볼의 반복 모션'));
+ goal.after(board('pj-purple pj-symbol-pulse',mark(),'노란 포인트와 심볼의 반복 모션'));
  const visualGallery=galleryAfter(visual);
  const symbolStudy=board('pj-lavender pj-symbol-study','<div class="pj-study-grid"></div>'+mark()+'<span class="pj-study-label">Symbol study</span>','원본 심볼 조형 연구 모션');
  const assembly=board('pj-purple pj-assembly',word('pj-letter-appear'),'원본 글자들이 순서대로 완성되는 로고 모션');
- visual.after(symbolStudy,assembly);
+ (concept||values).after(symbolStudy);visual.after(assembly);
  const motion=addCopy(assembly,'Motion Identity','소리의 시작과 협업의 리듬','하나의 작은 소리가 다른 소리와 만나 음악을 완성하는 흐름을 모션으로 해석했습니다. 워드마크의 글자들은 개별적으로 움직이다 다시 정렬되고, 옐로우 포인트는 가볍게 튀어 오르며 시각적 악센트를 만듭니다. 모든 움직임은 원본 조형을 유지하고 독립적인 루프로 반복되도록 구성했습니다. 과도한 효과 없이 편안함과 창작의 에너지를 함께 전달하는 것이 모션의 목적입니다.');
  const rhythmic=board('pj-deep pj-rhythm',word('pj-letter-rhythm'),'워드마크 리듬 모션');motion.after(rhythmic);
  const type=addCopy(rhythmic,'Typography','둥글고 경쾌한 영문 커뮤니케이션','영문 활용 서체로는 둥근 획과 기하학적 형태의 Quicksand를 제안합니다. 원본 워드마크의 부드러운 인상을 보완하며, Regular는 설명, Medium은 주요 정보, Bold는 제목과 강조 문구의 위계를 형성하도록 활용할 수 있습니다. 커스텀 로고의 원형을 변경하지 않고 디지털과 인쇄 커뮤니케이션에 적용하는 보조 서체로 구분했습니다. 실제 지정 서체가 아닌 활용 제안입니다.');
@@ -47,20 +47,19 @@ window.nwPajamaCase=({article,hero,copy})=>{
  sample.innerHTML='<small>Quicksand · English type proposal</small><strong class="cf-type-aa">Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p>';
  for(const [label,w] of [['Bold',700],['Medium',500],['Regular',400]]){const row=el('div','cf-type-weight'),example=el('span','','Make music together'),info=el('span','',label+' '+w);example.style.fontWeight=w;row.append(example,info);weights.append(row);}
  specimen.append(sample,weights);type.after(typeMotion,specimen);
- const colorPhotos=galleryAfter(color);
  const palette=el('div','cf-color-tokens pj-palette');
- for(const [name,hex,rgb,fg] of [['Pajama Purple','#B063FF','176, 99, 255','#180147'],['Deep Purple','#180147','24, 1, 71','#E4CBFF'],['Light Lavender','#E4CBFF','228, 203, 255','#180147'],['Yellow Accent','#FDC808','253, 200, 8','#180147']]){
+ for(const [name,hex,rgb,fg,role] of [['Pajama Purple','#B063FF','176, 99, 255','#180147','Primary brand color · 메인 배경'],['Deep Purple','#180147','24, 1, 71','#E4CBFF','Logo & typography · 로고 및 텍스트'],['Light Lavender','#E4CBFF','228, 203, 255','#180147','Secondary color · 부드러운 보조 배경'],['Yellow Accent','#FDC808','253, 200, 8','#180147','Accent color · 로고 포인트']]){
    const chip=el('button','cf-color-token');chip.type='button';chip.style.background=hex;chip.style.color=fg;chip.setAttribute('aria-label',hex+' 색상 코드 복사');
-   chip.innerHTML='<div class="cf-color-token-top"><span>'+name+'</span><span class="cf-copy-label">Copy HEX</span></div><div class="cf-color-token-detail"><strong>'+hex+'</strong><span>RGB '+rgb+'</span></div>';
+   chip.innerHTML='<div class="cf-color-token-top"><span>'+name+'</span><span class="cf-copy-label">Copy HEX</span></div><div class="cf-color-token-detail"><strong>'+hex+'</strong><span>RGB '+rgb+'</span><span class="pj-color-role">'+role+'</span></div>';
    chip.addEventListener('click',async()=>{const label=chip.querySelector('.cf-copy-label');try{await navigator.clipboard.writeText(hex);label.textContent='Copied';setTimeout(()=>label.textContent='Copy HEX',1500)}catch(_){label.textContent=hex}});palette.append(chip);
  }
  const colorMotion=board('pj-color-motion','<div class="pj-color-layer pj-purple">'+word()+'</div><div class="pj-color-layer pj-deep pj-color-reverse">'+word()+'</div>','보라색과 딥 퍼플 로고 반전 모션');color.after(colorMotion,palette);
+ const guide=el('div','pj-color-guide');
+ guide.innerHTML='<div class="pj-guide-copy"><h3>Color contrast</h3><p>딥 퍼플을 중심으로 명확한 대비를 유지합니다. 옐로우는 넓은 배경보다 작은 포인트에 우선 활용하는 제안입니다.</p></div><div class="pj-contrast-list"><div><span class="pj-contrast-bar pj-purple">Aa</span><span>Purple / Deep Purple</span><strong>5.36:1</strong></div><div><span class="pj-contrast-bar pj-lavender">Aa</span><span>Lavender / Deep Purple</span><strong>12.60:1</strong></div><div><span class="pj-contrast-bar pj-yellow">Aa</span><span>Yellow / Deep Purple</span><strong>11.85:1</strong></div></div>';
+ palette.after(guide);
  const appGallery=galleryAfter(apps);
- if(appGallery?.matches('.bc-gallery')&&appGallery.children.length>3){
-   const tail=el('div','bc-gallery');while(appGallery.children.length>3)tail.append(appGallery.children[3]);
-   const motif=addCopy(appGallery,'Graphic Motif','작은 포인트에서 시작되는 연결','로고 첫 글자의 옐로우 포인트와 둥근 형태를 각각 독립적인 시각 요소로 해석했습니다. 점의 짧은 움직임을 통해 음악의 시작과 참여를 표현하며, 원본 심볼로 다시 연결되는 구성을 제안했습니다. 그래픽은 서비스의 복잡한 정보를 장식하기보다 브랜드가 가진 편안한 리듬을 전달하는 보조 요소로 활용할 수 있습니다.');
-   const beat=board('pj-purple pj-beat',svg('142 145 55 88',symbol(),'Pajama Jam 심볼'),'옐로우 포인트의 리듬 모션');motif.after(beat);beat.after(tail);
- }
+ const motif=addCopy(guide,'Graphic Motif','작은 포인트에서 시작되는 연결','로고 첫 글자의 옐로우 포인트와 둥근 형태를 각각 독립적인 시각 요소로 해석했습니다. 점의 짧은 움직임을 통해 음악의 시작과 참여를 표현하며, 원본 심볼로 다시 연결되는 구성을 제안했습니다. 그래픽은 서비스의 복잡한 정보를 장식하기보다 브랜드가 가진 편안한 리듬을 전달하는 보조 요소로 활용할 수 있습니다.');
+ const beat=board('pj-purple pj-beat',svg('142 145 55 88',symbol(),'Pajama Jam 심볼'),'옐로우 포인트의 리듬 모션');motif.after(beat);
  // Divide the final image-heavy chapter into editorial groups around its existing content.
  const finalGallery=galleryAfter(experience);
  if(finalGallery?.matches('.bc-gallery')&&finalGallery.children.length>6){

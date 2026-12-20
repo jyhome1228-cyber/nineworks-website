@@ -327,3 +327,16 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 .pj-motion:not(.pj-playing) *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.pj-motion *{animation:none!important;opacity:1!important;transform:none!important}.pj-color-reverse{opacity:0!important}}
 @media(max-width:760px){.bc.bc-pajama .pj-photo-row{grid-template-columns:minmax(0,1fr)}.bc-pajama .pj-palette{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-pajama .pj-palette .cf-color-token{padding:12px;min-height:140px}.pj-palette .cf-color-token-top{flex-wrap:wrap}.pj-palette .cf-color-token-detail strong{font-size:20px}}
+
+/* PAJAMA JAM: a restrained wordmark scale and source-based color data. */
+.pj-board svg{width:43%}
+.pj-symbol-pulse svg,.pj-symbol-study svg,.pj-beat svg{width:13%}
+.pj-palette .pj-color-role{margin-top:12px;line-height:1.5;font-size:13px}
+.bc-pajama .pj-color-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--cf-gap);border:1px solid #e3dbea;margin:0 0 var(--space);padding:clamp(18px,3vw,38px);min-width:0;color:#180147}
+.pj-guide-copy h3{font-size:18px;margin:0 0 12px;font-weight:600}.pj-guide-copy p{font-size:15px;line-height:1.7;margin:0}
+.pj-contrast-list{display:grid;gap:12px;min-width:0}
+.pj-contrast-list>div{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid #e3dbea}
+.pj-contrast-list strong{font-size:15px;font-weight:600;white-space:nowrap}
+.pj-contrast-bar{display:grid;place-items:center;aspect-ratio:4/3;font-weight:700;font-size:19px}
+.pj-yellow{background:#FDC808;color:#180147}
+@media(max-width:760px){.bc-pajama .pj-color-guide{grid-template-columns:1fr}.pj-contrast-list>div{font-size:12px;gap:8px;grid-template-columns:42px minmax(0,1fr) auto}}
