@@ -268,3 +268,12 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 .bc-somsomlike .som-guide-specimen,.bc-somsomlike .som-type-motion-inner{font-family:'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;letter-spacing:-.02em}
 .bc-somsomlike .som-guide-specimen .cf-type-aa,.bc-somsomlike .som-type-motion-phrase{letter-spacing:-.045em}
 .bc-somsomlike .som-guide-specimen .cf-type-weight span:first-child{font-size:clamp(17px,2.1vw,26px)}
+
+/* SOMSOM LIKE photographic layout: preserve original pixels and aspect ratios. */
+.bc.bc-somsomlike .bc-gallery.som-natural-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cf-gap)}
+.bc.bc-somsomlike .som-photo-row{display:grid;grid-template-columns:minmax(0,var(--som-a,1fr)) minmax(0,var(--som-b,1fr));gap:var(--cf-gap);align-items:start;min-width:0}
+.bc.bc-somsomlike .som-photo-row.som-photo-full{grid-template-columns:minmax(0,1fr)}
+.bc.bc-somsomlike .som-photo-row>figure{width:100%;max-width:none;height:auto;aspect-ratio:auto;min-width:0;display:block;margin:0;overflow:visible}
+.bc.bc-somsomlike .som-photo-row>figure>a{display:block;width:100%;height:auto;overflow:visible}
+.bc.bc-somsomlike .som-photo-row>figure img{display:block;width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:auto 3/2;object-fit:contain;margin:0}
+@media(max-width:760px){.bc.bc-somsomlike .som-photo-row{grid-template-columns:minmax(0,1fr)}}
