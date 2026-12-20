@@ -3140,7 +3140,7 @@
     'relim-branding': '/assets/images/relim/cover.svg',
     chapter: '/assets/images/chapter/cover.svg',
     '1plan': '/assets/images/1plan/cover.svg',
-    selit: '/assets/images/selit/cover.svg',
+    selit: '/assets/images/selit/cover.svg?v=20261220.51',
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
