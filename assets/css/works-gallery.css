@@ -216,3 +216,8 @@
 .nw-work-save-bottom .nw-work-save-button{width:auto;min-width:156px;min-height:42px;padding:10px 22px;border:1px solid #bcbcbc;border-radius:0;background:#fff;color:#171717;font:500 14px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;cursor:pointer}
 .nw-work-save-bottom .nw-work-save-button:hover,.nw-work-save-bottom .nw-work-save-button[aria-pressed="true"]{background:#171717;color:#fff;border-color:#171717}
 .nw-work-save-bottom > [role="status"]:empty{display:none!important}
+
+/* Logo-first branding thumbnails — one representative still, never a carousel. */
+.nw-work-thumbnail > .nw-work-hover-preview{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;pointer-events:none;transition:opacity .35s ease;transform:none;background:#fff}
+@media(hover:hover) and (pointer:fine){.nw-work-card-link:is(:hover,:focus-visible) .nw-work-thumbnail.is-hover-preview-ready > .nw-work-hover-preview{opacity:1}}
+@media(prefers-reduced-motion:reduce){.nw-work-thumbnail > .nw-work-hover-preview{transition:none}}

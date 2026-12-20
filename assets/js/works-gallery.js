@@ -3126,7 +3126,14 @@
     return [...curated, ...remaining];
   }
   const presentationCovers = {
-    'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png'
+    'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
+    'ouga': '/assets/images/ouga/cover-green.svg'
+  };
+  // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
+  const presentationPreviews = {
+    cfinder: '/assets/images/cfinder/characters-display.webp',
+    pentagon: '/assets/images/pentagon/symbol-board-white.svg',
+    ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   const featuredIds = catalog?.featuredIds || [];
@@ -3804,6 +3811,18 @@
       picture.height = 600;
       picture.addEventListener('error', fallback, { once: true });
       media.append(picture);
+      if (!packageMode && (filters.includes('branding') || filters.includes('localbranding'))) {
+        const hoverSrc = safeUrl(p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
+        if (hoverSrc && hoverSrc !== src && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+          const preview = image('', '', 'lazy');
+          preview.className = 'nw-work-hover-preview';
+          preview.setAttribute('aria-hidden', 'true');
+          preview.addEventListener('load', () => media.classList.add('is-hover-preview-ready'), {once:true});
+          preview.addEventListener('error', () => {preview.remove();media.classList.remove('is-hover-preview-ready')}, {once:true});
+          media.append(preview);
+          preview.src = hoverSrc;
+        }
+      }
     } else fallback();
     const meta = el('div', 'nw-card-meta nw-work-card-meta');
     meta.append(el('h3', '', p.title));
@@ -4444,6 +4463,7 @@
     }
     if(p.id==='cfinder' && window.nwCfinderCase)window.nwCfinderCase({article,hero,data,copy});
     if(p.id==='pentagon' && window.nwPentagonCase)window.nwPentagonCase({article,hero,data,copy});
+    if(p.id==='ouga' && window.nwOugaCase)window.nwOugaCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     if(saveBottom)article.append(saveBottom);
     top.className='bc-end';article.append(top);
