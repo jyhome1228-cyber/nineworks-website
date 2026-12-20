@@ -492,8 +492,9 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 .rl-board{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:3/2;min-width:0;color:#343e2c;background:white;border:1px solid #e1e1e1;box-sizing:border-box}
 .rl-full .rl-board{aspect-ratio:16/9}
 .rl-green{background:#343e2c;color:white;border:0}
-.rl-board svg{display:block;width:50%;height:auto;position:relative;overflow:visible}
-.rl-mark svg{width:28%}.rl-word svg{width:48%}
+.rl-board svg{display:block;width:42%;height:auto;position:relative;overflow:visible}
+.bc.bc-relim>.rl-hero svg{width:38%}
+.rl-mark svg{width:25%}.rl-word svg{width:43%}
 .bc.bc-relim .rl-row>figure{margin:0;width:100%;max-width:none;min-width:0;display:block;overflow:hidden}
 .bc.bc-relim .rl-full>figure>a,.bc.bc-relim .rl-full>figure img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain}
 @media(min-width:761px){
@@ -523,3 +524,16 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 .rl-token>span:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-weight:600;font-size:13px}.rl-token small{font-size:11px;font-weight:400}.rl-token strong{font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.2;margin:2px 0}.rl-token>span:nth-last-child(2),.rl-token>span:last-child{font-size:11px;line-height:1.45}
 @media(max-width:760px){.bc.bc-relim>.rl-hero{margin-top:18px;aspect-ratio:3/2}.rl-row,.rl-spec{grid-template-columns:1fr}.rl-spec>div+div{border-left:0;border-top:1px solid #e1e1e1}.bc.bc-relim .rl-row>figure>a,.bc.bc-relim .rl-row>figure img{display:block;width:100%;height:auto;aspect-ratio:auto;max-width:none;object-fit:contain}.rl-palette{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-full .rl-board{aspect-ratio:3/2}}
 @media(prefers-reduced-motion:reduce){.rl-motion *{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}.rl-reverse>div:last-child{opacity:0!important}}
+
+/* RE:LIM color pair — a calm, independent palette reveal, with full lockups intact. */
+.bc.bc-relim .rl-color-motion>div{position:absolute;inset:0;display:grid;place-items:center}
+.bc.bc-relim .rl-color-motion svg{width:42%}
+.bc.bc-relim .rl-color-dark .rl-color-base{background:#343E2C;color:#fff}
+.bc.bc-relim .rl-color-dark .rl-color-next{background:#E5E9E0;color:#343E2C}
+.bc.bc-relim .rl-color-light .rl-color-base{background:#fff;color:#343E2C}
+.bc.bc-relim .rl-color-light .rl-color-next{background:#87947B;color:#152419}
+.bc.bc-relim .rl-color-motion .rl-color-next{clip-path:inset(0 100% 0 0);animation:rlColorWipe 9s cubic-bezier(.45,0,.2,1) infinite}
+.bc.bc-relim .rl-color-light .rl-color-next{clip-path:inset(0 0 0 100%);animation-name:rlColorWipeRight}
+@keyframes rlColorWipe{0%,24%,100%{clip-path:inset(0 100% 0 0)}39%,76%{clip-path:inset(0 0 0 0)}91%{clip-path:inset(0 100% 0 0)}}
+@keyframes rlColorWipeRight{0%,24%,100%{clip-path:inset(0 0 0 100%)}39%,76%{clip-path:inset(0 0 0 0)}91%{clip-path:inset(0 0 0 100%)}}
+@media(prefers-reduced-motion:reduce){.bc.bc-relim .rl-color-motion .rl-color-next{display:none}}
