@@ -109,6 +109,9 @@
     if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
     attachImageFallback(image);
+    if (view.id === 'wooje-stay' && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const preview = document.createElement('img'); preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true'); preview.onload=()=>media.classList.add('woo-preview-ready'); preview.onerror=()=>preview.remove(); preview.src='/assets/images/wooje-stay/lobby.webp'; media.append(preview);
+    }
     return card;
   }
   function renderWorks(works, context) {
@@ -119,6 +122,7 @@
     const focusedId = focusedCard?.dataset.selectedProject;
     const base = new Map(context.base.map(work => [work.id, work]));
     const views = works.map(work => window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)));
+    for (const view of views) if (view.id === 'wooje-stay') { view.thumbnail = '/assets/images/wooje-stay/cover.svg'; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
     grid.replaceChildren(...cards);
     updateMetadata(views);

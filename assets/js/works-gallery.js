@@ -3134,7 +3134,8 @@
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
-    'pajama-jam': '/assets/images/pajama-jam/cover-purple.svg'
+    'pajama-jam': '/assets/images/pajama-jam/cover-purple.svg',
+    'wooje-stay': '/assets/images/wooje-stay/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
   const presentationPreviews = {
@@ -3142,7 +3143,8 @@
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
     somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png',
-    'pajama-jam': '/assets/images/pajama-jam/logo-sign.webp'
+    'pajama-jam': '/assets/images/pajama-jam/logo-sign.webp',
+    'wooje-stay': '/assets/images/wooje-stay/lobby.webp'
   };
   const labels = { ...(catalog?.labels || {}) };
   // Branding belongs to Main Projects; Portfolio opens on package work.
@@ -3193,7 +3195,7 @@
     return node;
   }
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
-  const coverSource = p => list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
+  const coverSource = p => p.id === 'wooje-stay' ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
@@ -3828,7 +3830,7 @@
       picture.addEventListener('error', fallback, { once: true });
       media.append(picture);
       if (!packageMode && (filters.includes('branding') || filters.includes('localbranding'))) {
-        const hoverSrc = safeUrl(p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
+        const hoverSrc = safeUrl(p.id === 'wooje-stay' ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
         if (hoverSrc && hoverSrc !== src && matchMedia('(hover:hover) and (pointer:fine)').matches) {
           const preview = image('', '', 'lazy');
           preview.className = 'nw-work-hover-preview';
@@ -4458,7 +4460,7 @@
       grid.append(...figures);article.append(grid);
     };
     if(woo && window.nwWoojeContent){
-      article.classList.add('bc-wooje');
+      article.classList.add('bc-wooje-new');
       window.nwWoojeContent(article,Array.from(projectSections.querySelectorAll('figure')));
     } else {
       const words=copy('Overview','',summary||lead||sidebarOverview||text(data.subtitle));
@@ -4557,7 +4559,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
@@ -4565,8 +4567,8 @@
       story.append(heroBlock);
     }
     if (overview.childElementCount) story.append(overview);
-    const sections = hasCMSField('sections') ? list(p.cmsData.sections) : list(work.sections);
-    const legacyImageSections = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true ? list(work.sections) : [];
+    const sections = p.id === 'wooje-stay' ? [{images:[{"src":"/assets/images/wooje-stay/lobby.webp","alt":"우제스테이 로비 금속 사인"},{"src":"/assets/images/wooje-stay/room-door.webp","alt":"객실 문고리 안내 태그"},{"src":"/assets/images/wooje-stay/uniform.webp","alt":"호텔 유니폼의 심볼 배지"},{"src":"/assets/images/wooje-stay/amenities.webp","alt":"객실 어메니티와 타월"},{"src":"/assets/images/wooje-stay/stationery.webp","alt":"우제스테이 인쇄물과 스테이셔너리"}]}] : hasCMSField('sections') ? list(p.cmsData.sections) : list(work.sections);
+    const legacyImageSections = p.id !== 'wooje-stay' && hasCMSField('sections') && p.cmsData.preserveLegacyContent === true ? list(work.sections) : [];
     const projectSections = el('div', 'nw-work-project-sections'); projectSections.id = 'project-content';
     sections.forEach(source => {
       if (!source || typeof source !== 'object') return;
@@ -4605,12 +4607,12 @@
     // Use archived image groups only when a case has no authored images.
     const hasCaseImages = [...sections, ...legacyImageSections].some(source => list(source?.images).some(value => safeUrl(typeof value === 'string' ? value : value?.src || value?.url)));
     const preserveArchiveImages = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true && bundle?.hasAuthoredCaseImages === false;
-    if (!work.suppressArchiveImages && (!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
+    if (p.id !== 'wooje-stay' && !work.suppressArchiveImages && (!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
       const block = el('section', 'nw-work-chapter');
       appendImages(block, source.images, data.title, seen, lightbox);
       if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
     });
-    if (p.kind === 'archive' || (p.cmsData && list(data.images).length)) {
+    if (p.id !== 'wooje-stay' && (p.kind === 'archive' || (p.cmsData && list(data.images).length))) {
       const block = el('section', 'nw-work-chapter nw-work-archive');
       const mode = list(p.filters).includes('instagram') ? 'is-feed' : list(p.filters).includes('detailpage') ? 'is-long' : 'is-archive';
       block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
