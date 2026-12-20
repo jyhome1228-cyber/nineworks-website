@@ -187,3 +187,7 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga)){widt
 .ouga-color-values{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px}
 .ouga-color-values strong{font-size:clamp(16px,1.9vw,26px);font-weight:600;letter-spacing:-.02em}
 @media(max-width:760px){.bc.bc-ouga .ouga-type,.bc.bc-ouga .ouga-palette{grid-template-columns:1fr}.bc.bc-ouga .bc-gallery>figure{aspect-ratio:auto;height:auto}.bc.bc-ouga .bc-gallery>figure img{height:auto}.ouga-type-label{font-size:13px}.ouga-type-letters{font-size:13px}}
+
+/* Fit the OUGA cover to the established full-width case container. */
+.bc.bc-ouga .nw-work-hero,.bc.bc-ouga .nw-work-hero .nw-work-media,.bc.bc-ouga .nw-work-hero .nw-work-figure{width:100%;max-width:none;margin-inline:0}
+.bc.bc-ouga .nw-work-hero img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:contain}
