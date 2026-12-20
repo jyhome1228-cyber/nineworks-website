@@ -149,6 +149,7 @@ window.nwShelf={bind,read,mount,key};
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
       : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
+  else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/in-house-projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {
