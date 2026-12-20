@@ -30,15 +30,18 @@ window.nwShelf={bind,read,mount,key};
   if (!toggle || !nav) return;
   // Keep one consistent information architecture across every public page.
   nav.innerHTML = [
-    ['Home', '/'],
-    ['About', '/about.html'],
-    ['Designer', '/designer.html'],
+    '<div class="nw-nav-group nw-nav-about">' +
+      '<a class="nw-nav-top" href="/about.html" aria-haspopup="true">About</a>' +
+      '<div class="nw-nav-submenu" aria-label="About 메뉴">' +
+        '<a class="nw-nav-sub" href="/designer.html">Designer</a>' +
+      '</div>' +
+    '</div>',
     ['Disciplines', '/projects.html'],
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Development Projects', '/development-projects.html'],
     ['Contact', '/contact.html']
-  ].map(([label, href]) => '<a class="nw-nav-top" href="' + href + '">' + label + '</a>').join('');
+  ].map(item => typeof item === 'string' ? item : '<a class="nw-nav-top" href="' + item[1] + '">' + item[0] + '</a>').join('');
   const account=document.createElement('a');
   account.href='/my.html';account.title='마이페이지';account.setAttribute('aria-label','마이페이지');
   account.style.cssText='display:flex;align-items:center;justify-content:center;width:32px;height:40px;flex:none;color:inherit';
@@ -60,8 +63,8 @@ window.nwShelf={bind,read,mount,key};
         </div>
       </div>
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
-        <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
-        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">BRANDING</a>
+        <a href="/about.html">About</a>
+        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Branding</a>
         <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Development Projects</a>
         <a href="/contact.html">Contact</a>
       </nav></div>
@@ -154,7 +157,8 @@ window.nwShelf={bind,read,mount,key};
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {
-    const active = new URL(anchor.href).pathname === current;
+    const path = new URL(anchor.href).pathname;
+    const active = path === current || (path === '/about.html' && current === '/designer.html');
     anchor.classList.toggle('is-current', active);
     if (active) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
