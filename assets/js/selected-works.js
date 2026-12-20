@@ -140,7 +140,7 @@
     sync.connect({
       root, target: grid, flag: 'featured',
       order: ['wooje-stay', 'ouga', 'relim-branding', 'aesost-branding', 'taepyung-branding', 'hollys', 'recelleclore'],
-      filter: work => work.primaryCategory === 'branding' || (Array.isArray(work.categories) && work.categories.includes('branding')),
+      filter: work => work.primaryCategory === 'branding',
       emptyText: '대표 브랜딩 프로젝트를 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
