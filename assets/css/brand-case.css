@@ -191,3 +191,10 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga)){widt
 /* Fit the OUGA cover to the established full-width case container. */
 .bc.bc-ouga .nw-work-hero,.bc.bc-ouga .nw-work-hero .nw-work-media,.bc.bc-ouga .nw-work-hero .nw-work-figure{width:100%;max-width:none;margin-inline:0}
 .bc.bc-ouga .nw-work-hero img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:16/9;object-fit:contain}
+
+/* OUGA paired photographs should fill matching frames, not letterbox. Keep full-row and mobile images at their original aspect ratios. */
+@media(min-width:761px){
+  .bc.bc-ouga .bc-gallery>figure:not(:last-child:nth-child(odd)){aspect-ratio:3/2;width:100%;height:auto;align-self:start;overflow:hidden}
+  .bc.bc-ouga .bc-gallery>figure:not(:last-child:nth-child(odd))>a{width:100%;height:100%;display:block;overflow:hidden}
+  .bc.bc-ouga .bc-gallery>figure:not(:last-child:nth-child(odd)) img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;margin:0}
+}
