@@ -5,3 +5,13 @@
 @media(max-width:900px){.major-subarchive-hero__top{grid-template-columns:1fr;gap:24px}.major-subarchive-hero__copy{justify-self:start}.major-subarchive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.major-subarchive-hero{padding:44px 0 36px}.major-subarchive-hero h1{font-size:clamp(28px,9vw,38px)}.major-subarchive-tools{align-items:flex-start;flex-direction:column;gap:8px}.major-subarchive-list{padding:32px 0 54px}.major-subarchive-grid{gap:22px 10px}.major-subarchive-card__info{display:block}.major-subarchive-card__info span{display:block;margin-top:6px}.major-subarchive-coming{padding:58px 0 80px}.major-subarchive-coming__box{padding:40px 14px}.major-subarchive-modal__head{padding:14px}.major-subarchive-modal__stage{padding:14px}.major-subarchive-modal__foot{padding:12px 14px}.major-subarchive-inquiry__dialog{padding:28px 20px}.major-subarchive-inquiry__options a{grid-template-columns:58px 1fr auto;padding:13px}}
 @media(prefers-reduced-motion:reduce){.major-subarchive-card__media img{transition:none!important}}
+ 
+/* Local Branding uses the same square-corner image grid as Package archive. */
+.major-subarchive-page[data-major-subarchive="localbranding"] .major-subarchive-card__media,
+.major-subarchive-page[data-major-subarchive="localbranding"] .major-subarchive-card__media img {
+  border-radius:0!important;
+}
+.major-subarchive-page[data-major-subarchive="localbranding"] .major-subarchive-card__media {
+  aspect-ratio:4/3;
+  overflow:hidden;
+}
