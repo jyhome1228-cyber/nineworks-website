@@ -18,21 +18,38 @@
     const copyAfter=(anchor,label,title,body)=>{const node=copy(label,title,body).parentElement;anchor.after(node);return node};
     const galleryAfter=node=>node?.nextElementSibling?.matches('.bc-gallery')?node.nextElementSibling:node;
     const overview=section('Overview'), goal=section('Brand Goal'), color=section('Color System'), identity=section('Visual Identity'), applications=section('Brand Applications'), experience=section('Brand Experience');
+    if(!overview||!goal||!color||!identity)return;
     const first=galleryAfter(goal);
     if(first?.matches('.bc-gallery')&&first.firstElementChild){
       const full=document.createElement('div');full.className='bc-gallery som-original-cover';full.append(first.firstElementChild);overview.after(full);
     }
     const values=copyAfter(galleryAfter(goal),'Design Values','가벼움, 친근함, 함께하는 즐거움','가벼움은 솜처럼 부드러운 브랜드 이름과 여유로운 곡선, 산뜻한 색채에서 시작합니다. 친근함은 스마일 심볼을 통해 별도의 설명 없이도 편안한 인상을 전달하는 방식으로 구현했습니다. 함께하는 즐거움은 제품을 사용하는 사람들의 관계와 주말 풍경을 중심으로 표현했습니다. 세 가지 가치를 바탕으로 일상에 가까운 아이덴티티를 구축하고, 다양한 제품과 매체에서도 동일한 브랜드의 기분이 이어지도록 구성했습니다.');
     const smileBoard=board('som-blue som-motion som-smile',svg('126 174 118 56',shape(11,'som-smile-path'),'SOMSOM LIKE 스마일 심볼'),'스마일 심볼 반복 모션');values.after(smileBoard);
-    const palette=document.createElement('div');palette.className='som-palette';
-    for(const [name,hex,rgb,theme] of [['SOM BLUE','#6F9FE9','111, 159, 233','som-blue'],['WHITE','#FFFFFF','255, 255, 255','som-white']]){
-      const item=document.createElement('div');item.className='som-color '+theme;item.innerHTML='<div class="som-color-sample">'+svg('425 173 114 64',logo(),'SOMSOM LIKE')+'</div><div class="som-color-meta"><span>'+name+'</span><strong>'+hex+'</strong><span>RGB '+rgb+'</span></div>';palette.append(item);
+    // Move the identity and type guide ahead of the extended color photography.
+    const colorGallery=galleryAfter(color);
+    const identityGallery=galleryAfter(identity);
+    const study=board('som-white som-motion som-study','<div class="som-study-grid"></div>'+svg('126 174 118 56',shape(11,'som-study-symbol'),'원본 스마일 심볼')+'<span class="som-study-label">Smile Symbol</span>','원본 스마일 심볼 조형의 움직임');
+    const assembly=board('som-white som-motion som-assembly',svg('425 173 114 64',logo(true),'SOMSOM LIKE 로고'),'레터링과 스마일 조합 모션');
+    if(identity)identity.after(study,assembly);
+    const type=copyAfter(identityGallery,'Typography','부드러운 레터링과 읽기 쉬운 정보 체계','로고는 둥근 곡선과 편안한 글자 간격으로 브랜드의 온화한 인상을 형성합니다. 영문 슬로건은 부드러운 획의 인상을 유지하고, 디지털 화면에는 정돈된 산세리프 계열의 본문 서체를 제안합니다. Pretendard의 Regular는 설명과 정보, Medium은 강조 문구, Bold는 제목의 위계를 구성하는 데 활용할 수 있습니다. 로고 자체의 원본 커스텀 레터링과 제안 서체를 구분해 일관성을 유지합니다.');
+    const typeMotion=board('som-blue som-motion som-type-motion','<div class="som-type-motion-inner"><span>Pretendard</span><strong class="som-type-motion-phrase">Aa 가</strong><div class="som-type-motion-text"><span style="--d:0ms">SOMSOM LIKE</span><span style="--d:180ms">함께하는 즐거움</span><span style="--d:360ms">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></div></div>','Pretendard 타이포그래피 반복 모션');
+    const specimen=document.createElement('div');specimen.className='cf-type-specimen som-guide-specimen';
+    const sample=document.createElement('div');sample.className='cf-type-main';sample.innerHTML='<small>Pretendard · Digital type proposal</small><strong class="cf-type-aa">Aa 가</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p>';
+    const weights=document.createElement('div');weights.className='cf-type-weights';
+    for(const [label,weight] of [['Bold',700],['Medium',500],['Regular',400]]){
+      const row=document.createElement('div');row.className='cf-type-weight';const example=document.createElement('span');example.textContent='함께하는 즐거움';example.style.fontWeight=weight;const info=document.createElement('span');info.textContent=label+' '+weight;row.append(example,info);weights.append(row);
     }
-    color.after(palette);
-    const assembly=board('som-white som-motion som-assembly',svg('425 173 114 64',logo(true),'SOMSOM LIKE 로고'),'레터링과 스마일 조합 모션');identity.after(assembly);
-    const type=copyAfter(galleryAfter(identity),'Typography','부드러운 레터링과 읽기 쉬운 정보 체계','로고는 원형에 가까운 곡선과 편안한 글자 간격으로 브랜드의 온화한 인상을 형성합니다. 영문 슬로건은 둥글고 안정적인 획의 인상을 유지하고, 디지털 화면에서는 정돈된 산세리프 계열의 본문 서체를 사용해 정보 전달을 명확하게 하는 방향을 제안합니다. 로고 자체는 원본 커스텀 레터링을 유지하며 아래 표본은 디지털 활용을 위한 제안 서체입니다.');
-    const specimen=document.createElement('div');specimen.className='som-type';specimen.innerHTML='<div><span>Logo lettering · Original</span>'+svg('425 173 114 64',logo(),'원본 로고 레터링')+'</div><div><span>Pretendard · Digital type proposal</span><strong>함께하는 즐거움</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><small>Regular 400 · Medium 500 · Semibold 600</small></div>';type.after(specimen);
-    const motto=copyAfter(specimen,'Brand Slogan','솜처럼 가볍게, 함께하는 즐거움','“The joy of being together, as light as cotton”은 솜솜라이크가 전하고자 하는 감정의 중심입니다. 함께 있는 시간이 더 가볍고 편안하게 기억되도록 피크닉이라는 일상의 경험을 해석했습니다. 슬로건의 간결한 언어와 밝은 컬러, 부드러운 스마일 심볼은 같은 방향으로 연결됩니다. 제품뿐 아니라 브랜드를 만나는 순간에도 이러한 정서가 자연스럽게 전해지도록 구성했습니다.');
+    specimen.append(sample,weights);type.after(typeMotion,specimen);
+    const palette=document.createElement('div');palette.className='cf-color-tokens som-color-tokens';
+    for(const [name,hex,rgb,fg] of [['SOM BLUE','#6F9FE9','111, 159, 233','#142948'],['WHITE','#FFFFFF','255, 255, 255','#142948']]){
+      const chip=document.createElement('button');chip.type='button';chip.className='cf-color-token';chip.style.background=hex;chip.style.color=fg;chip.setAttribute('aria-label',hex+' 색상 코드 복사');
+      chip.innerHTML='<div class="cf-color-token-top"><span>'+name+'</span><span class="cf-copy-label">Copy HEX</span></div><div class="cf-color-token-detail"><strong>'+hex+'</strong><span>RGB '+rgb+'</span></div>';
+      chip.addEventListener('click',async()=>{const label=chip.querySelector('.cf-copy-label');try{await navigator.clipboard.writeText(hex);label.textContent='Copied';setTimeout(()=>label.textContent='Copy HEX',1500)}catch(_){label.textContent=hex}});palette.append(chip);
+    }
+    const colorMotion=board('som-motion som-color-motion','<div class="som-color-motion-layer">'+svg('425 173 114 64',logo(),'SOMSOM LIKE 화이트 로고')+'</div><div class="som-color-motion-layer som-color-motion-reverse">'+svg('425 173 114 64',logo(),'SOMSOM LIKE 블루 로고')+'</div>','브랜드 블루와 화이트 로고 반전 모션');
+    if(color){specimen.after(color);color.after(colorMotion,palette);if(colorGallery&&colorGallery!==color)palette.after(colorGallery);}
+    const mottoAnchor=colorGallery&&colorGallery!==color?colorGallery:palette;
+    const motto=copyAfter(mottoAnchor,'Brand Slogan','솜처럼 가볍게, 함께하는 즐거움','“The joy of being together, as light as cotton”은 솜솜라이크가 전하고자 하는 감정의 중심입니다. 함께 있는 시간이 더 가볍고 편안하게 기억되도록 피크닉이라는 일상의 경험을 해석했습니다. 슬로건의 간결한 언어와 밝은 컬러, 부드러운 스마일 심볼은 같은 방향으로 연결됩니다. 제품뿐 아니라 브랜드를 만나는 순간에도 이러한 정서가 자연스럽게 전해지도록 구성했습니다.');
     const sloganBoard=board('som-blue som-motion som-motto',svg('130 176 110 52',shape(11,'som-motto-smile'),'스마일 심볼')+svg('80 254 205 14',slogan(),'The joy of being together, as light as cotton'),'원본 슬로건 반복 모션');motto.after(sloganBoard);
     // Split the long application gallery, and keep the original order.
     const appGrid=galleryAfter(applications);

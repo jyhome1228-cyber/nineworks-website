@@ -237,3 +237,29 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 @media(min-width:761px){.bc.bc-somsomlike .bc-gallery>figure:not(:last-child:nth-child(odd)){aspect-ratio:3/2;height:auto;overflow:hidden}.bc.bc-somsomlike .bc-gallery>figure:not(:last-child:nth-child(odd)) img{width:100%;height:100%;object-fit:cover;object-position:center}}
 @media(max-width:760px){.bc.bc-somsomlike .bc-gallery>figure{aspect-ratio:auto;height:auto}.bc.bc-somsomlike .bc-gallery>figure img{height:auto;object-fit:contain}.bc-somsomlike .som-palette,.bc-somsomlike .som-type{grid-template-columns:1fr}.som-type svg{width:45%;margin:18px auto}.som-color-meta{padding:12px}}
 @media(prefers-reduced-motion:reduce){.som-motion :is(svg,path){animation:none!important;opacity:1!important;transform:none!important}}
+
+/* SOMSOM LIKE visual guidelines — same specimen and color-token hierarchy as C-Finder. */
+.bc-somsomlike .som-guide-specimen{color:#142948}
+.bc-somsomlike .som-guide-specimen .cf-type-aa{color:#6F9FE9}
+.bc-somsomlike .som-guide-specimen .cf-type-weights{background:#F3F7FD}
+.bc-somsomlike .som-guide-specimen .cf-type-weight{border-color:#D7E3F5}
+.bc-somsomlike .som-color-tokens .cf-color-token{min-height:clamp(150px,13vw,220px);border-color:#D7E3F5}
+.som-type-motion-inner{width:78%;display:grid;justify-items:start;align-content:center;gap:clamp(8px,1.3vw,20px);padding:0 2%;color:#fff;min-width:0}
+.som-type-motion-inner>span{font-size:clamp(13px,1.6vw,24px);font-weight:500}
+.som-type-motion-phrase{font-size:clamp(44px,10vw,132px);letter-spacing:-.07em;line-height:1;font-weight:700;animation:somTypeWeight 5.8s ease-in-out infinite}
+.som-type-motion-text{display:grid;gap:4px;min-width:0;width:100%;line-height:1.5}
+.som-type-motion-text span{font-size:clamp(12px,2vw,28px);overflow-wrap:anywhere;animation:somTypeLine 5.8s ease-in-out infinite;animation-delay:var(--d)}
+.som-color-motion{background:#6F9FE9}
+.som-color-motion-layer{position:absolute;inset:0;display:grid;place-items:center;background:#6F9FE9;color:#fff}
+.som-color-motion-layer svg{width:40%}
+.som-color-motion-reverse{color:#6F9FE9;background:white;animation:somColorFlip 6s ease-in-out infinite}
+.som-study-grid{position:absolute;inset:0;background-image:linear-gradient(#6f9fe916 1px,transparent 1px),linear-gradient(90deg,#6f9fe916 1px,transparent 1px);background-size:6% 10%}
+.som-study svg{position:relative;width:36%;overflow:visible}
+.som-study-label{position:absolute;top:6%;left:5%;font-size:clamp(11px,1.2vw,17px);color:#36587d}
+.som-study-symbol{animation:somStudy 5.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes somColorFlip{0%,24%,100%{opacity:0}40%,75%{opacity:1}92%{opacity:0}}
+@keyframes somTypeWeight{0%,100%{font-weight:700}38%{font-weight:400}67%{font-weight:500}}
+@keyframes somTypeLine{0%,100%{transform:translateY(0);opacity:1}40%{transform:translateY(5%);opacity:.55}65%{transform:translateY(0);opacity:1}}
+@keyframes somStudy{0%,100%{transform:scale(1)}38%{transform:scale(.9)}64%{transform:scale(1.045)}}
+.som-motion:not(.som-playing) :is(.som-type-motion-phrase,.som-type-motion-text span,.som-color-motion-reverse){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.som-motion :is(.som-type-motion-phrase,.som-type-motion-text span,.som-color-motion-reverse){animation:none!important}.som-color-motion-reverse{opacity:0!important}}
