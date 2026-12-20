@@ -3135,7 +3135,8 @@
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
     'pajama-jam': '/assets/images/pajama-jam/cover-purple.svg',
-    'wooje-stay': '/assets/images/wooje-stay/cover.svg'
+    'wooje-stay': '/assets/images/wooje-stay/cover.svg',
+    'aesost-branding': '/assets/images/aesost/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
   const presentationPreviews = {
@@ -3144,7 +3145,8 @@
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
     somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png',
     'pajama-jam': '/assets/images/pajama-jam/logo-sign.webp',
-    'wooje-stay': '/assets/images/wooje-stay/lobby.webp'
+    'wooje-stay': '/assets/images/wooje-stay/lobby.webp',
+    'aesost-branding': '/assets/images/aesost/interior.webp'
   };
   const labels = { ...(catalog?.labels || {}) };
   // Branding belongs to Main Projects; Portfolio opens on package work.
@@ -3195,7 +3197,7 @@
     return node;
   }
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
-  const coverSource = p => p.id === 'wooje-stay' ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
+  const coverSource = p => ['wooje-stay','aesost-branding'].includes(p.id) ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
@@ -3833,7 +3835,7 @@
       picture.addEventListener('error', fallback, { once: true });
       media.append(picture);
       if (!packageMode && isBrandCase(p)) {
-        const hoverSrc = safeUrl(p.id === 'wooje-stay' ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
+        const hoverSrc = safeUrl(['wooje-stay','aesost-branding'].includes(p.id) ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
         if (hoverSrc && hoverSrc !== src && matchMedia('(hover:hover) and (pointer:fine)').matches) {
           const preview = image('', '', 'lazy');
           preview.className = 'nw-work-hover-preview';
@@ -4462,7 +4464,10 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(woo && window.nwWoojeContent){
+    if(p.id==='aesost-branding' && window.nwAesostContent){
+      article.classList.add('bc-aesost');
+      window.nwAesostContent(article,Array.from(projectSections.querySelectorAll('figure')));
+    } else if(woo && window.nwWoojeContent){
       article.classList.add('bc-wooje-new');
       window.nwWoojeContent(article,Array.from(projectSections.querySelectorAll('figure')));
     } else {
@@ -4563,7 +4568,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
@@ -4571,7 +4576,7 @@
       story.append(heroBlock);
     }
     if (overview.childElementCount) story.append(overview);
-    const sections = p.id === 'wooje-stay' ? [{images:[{"src":"/assets/images/wooje-stay/lobby.webp","alt":"우제스테이 로비 금속 사인"},{"src":"/assets/images/wooje-stay/room-door.webp","alt":"객실 문고리 안내 태그"},{"src":"/assets/images/wooje-stay/uniform.webp","alt":"호텔 유니폼의 심볼 배지"},{"src":"/assets/images/wooje-stay/amenities.webp","alt":"객실 어메니티와 타월"},{"src":"/assets/images/wooje-stay/stationery.webp","alt":"우제스테이 인쇄물과 스테이셔너리"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/12f3c9f6011ab.png","alt":"우제스테이 기존 브랜드 디자인 자료 1"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/bbdb275b13045.png","alt":"우제스테이 기존 브랜드 디자인 자료 2"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/203a087a37949.png","alt":"우제스테이 기존 브랜드 디자인 자료 3"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/6347383c26e76.png","alt":"우제스테이 기존 브랜드 디자인 자료 4"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b6b49c413a3cd.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 5"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/17c1a798c3527.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 6"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/9b77ed2d366c4.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 7"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/038dbff9e3330.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 8"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/ec23cbf9aa6e3.png","alt":"우제스테이 기존 브랜드 디자인 자료 9"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b49854ec88f04.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 10"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/00349aa507d26.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 11"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/abb37f78b45f6.png","alt":"우제스테이 기존 브랜드 디자인 자료 12"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/27af68185bc38.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 13"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b11f3f6bcfa24.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 14"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/163d152ed9337.png","alt":"우제스테이 기존 브랜드 디자인 자료 15"}]}] : hasCMSField('sections') ? list(p.cmsData.sections) : list(work.sections);
+    const sections = p.id === 'aesost-branding' ? [{images:[{"src":"/assets/images/aesost/paper.webp","alt":"종이 위에 적용한 Aesost 로고"},{"src":"/assets/images/aesost/apparel.webp","alt":"퍼플 유니폼 심볼"},{"src":"/assets/images/aesost/website.webp","alt":"웹 화면 목업"},{"src":"/assets/images/aesost/interior.webp","alt":"실내 입체 사인"},{"src":"/assets/images/aesost/posters.webp","alt":"브랜드 포스터"},{"src":"/assets/images/aesost/exterior.webp","alt":"외부 공간 사인"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/4bbcadd1371fd.jpg","alt":"AESOST brand identity hero image"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/5d4231eea4ed9.png","alt":"AESOST identity application 01"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/f2d3a26ad479b.png","alt":"AESOST identity application 02"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/0d1d29643dbec.png","alt":"AESOST identity application 03"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/a5a87a662d8f9.png","alt":"AESOST identity application 04"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/462a0f10ddd04.png","alt":"AESOST visual language 01"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/13da1fc9a344d.png","alt":"AESOST visual language 02"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/120827597dd0d.png","alt":"AESOST visual language 03"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/f94607886ac79.png","alt":"AESOST visual language 04"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/e8ff3afefc106.png","alt":"AESOST visual language 05"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/48501dc5a8a5f.png","alt":"AESOST brand application 01"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/7d00252570650.png","alt":"AESOST brand application 02"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/2ac0cde37bead.png","alt":"AESOST brand application 03"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/bd3963cd1716b.png","alt":"AESOST brand application 04"},{"src":"https://cdn.imweb.me/upload/S20251008dcc1c9d70e3ac/a54a8276ea2cf.png","alt":"AESOST brand application 05"}]}] : p.id === 'wooje-stay' ? [{images:[{"src":"/assets/images/wooje-stay/lobby.webp","alt":"우제스테이 로비 금속 사인"},{"src":"/assets/images/wooje-stay/room-door.webp","alt":"객실 문고리 안내 태그"},{"src":"/assets/images/wooje-stay/uniform.webp","alt":"호텔 유니폼의 심볼 배지"},{"src":"/assets/images/wooje-stay/amenities.webp","alt":"객실 어메니티와 타월"},{"src":"/assets/images/wooje-stay/stationery.webp","alt":"우제스테이 인쇄물과 스테이셔너리"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/12f3c9f6011ab.png","alt":"우제스테이 기존 브랜드 디자인 자료 1"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/bbdb275b13045.png","alt":"우제스테이 기존 브랜드 디자인 자료 2"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/203a087a37949.png","alt":"우제스테이 기존 브랜드 디자인 자료 3"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/6347383c26e76.png","alt":"우제스테이 기존 브랜드 디자인 자료 4"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b6b49c413a3cd.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 5"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/17c1a798c3527.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 6"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/9b77ed2d366c4.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 7"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/038dbff9e3330.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 8"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/ec23cbf9aa6e3.png","alt":"우제스테이 기존 브랜드 디자인 자료 9"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b49854ec88f04.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 10"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/00349aa507d26.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 11"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/abb37f78b45f6.png","alt":"우제스테이 기존 브랜드 디자인 자료 12"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/27af68185bc38.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 13"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/b11f3f6bcfa24.jpeg","alt":"우제스테이 기존 브랜드 디자인 자료 14"},{"src":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/163d152ed9337.png","alt":"우제스테이 기존 브랜드 디자인 자료 15"}]}] : hasCMSField('sections') ? list(p.cmsData.sections) : list(work.sections);
     const legacyImageSections = p.id !== 'wooje-stay' && hasCMSField('sections') && p.cmsData.preserveLegacyContent === true ? list(work.sections) : [];
     const projectSections = el('div', 'nw-work-project-sections'); projectSections.id = 'project-content';
     sections.forEach(source => {

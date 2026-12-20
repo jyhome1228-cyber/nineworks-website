@@ -1,7 +1,7 @@
 /* Keep the curated presentation while applying published CMS content and visibility. */
 (() => {
   'use strict';
-  const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"]};
+  const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"],"aesost-branding":["/assets/images/aesost/cover.svg","/assets/images/aesost/interior.webp"]};
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
