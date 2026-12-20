@@ -3822,7 +3822,7 @@
     const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
     if (packageMode) {
-      if(p.packageDetails)anchor.href=packageUrl(p.id);
+      if(p.packageDetails||p.detailInfo)anchor.href=packageUrl(p.id);
       article.classList.add('nw-package-card');
       anchor.setAttribute('aria-haspopup','dialog');
       anchor.setAttribute('aria-label', p.title + ' 이미지 확대 보기');
@@ -3928,7 +3928,7 @@
       try{localStorage.setItem(savedKey,JSON.stringify([...ids]))}
       catch{status.textContent='저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.';return}
       sync(active);status.textContent=active?'포트폴리오를 담았어요.':'저장을 취소했습니다.';
-      details.refresh();
+      details.refresh?.();
     });
     sync(favorites().has(details.id));actions.append(share,save);if(strip.childElementCount)chart.append(strip);chart.append(actions);info.append(chart,status);
   }
@@ -4003,7 +4003,7 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,saveItem:{kind:'포트폴리오',title:p.title,url:'/portfolio.html?filter=detailpage&preview='+encodeURIComponent(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
+      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,refresh:()=>{syncSaved();if(savedOnly)render();},saveItem:{kind:'포트폴리오',title:p.title,url:packageUrl(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview).map(localBrandingPreview));
