@@ -246,3 +246,14 @@ img, picture, figure, video,
  .nw-home-project-meta h3{font-size:14px}
  .nw-home-project-meta p{font-size:11px}
 }
+
+
+/* Homepage header/footer use the same fluid gutters as the full-width project content. */
+.nw-home-page .nw-header[data-nw-shell] .nw-wrap,
+.nw-home-page .nw-footer[data-nw-shell] .nw-wrap{
+  width:calc(100% - clamp(36px,6vw,120px));
+  max-width:none;
+}
+.nw-home-page .nw-footer[data-nw-shell]{width:100%}
+.nw-home-page .nw-footer[data-nw-shell] .nw-footer-main,
+.nw-home-page .nw-footer[data-nw-shell] .nw-footer-bottom{width:100%}
