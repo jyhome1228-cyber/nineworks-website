@@ -3140,6 +3140,7 @@
     'relim-branding': '/assets/images/relim/cover.svg',
     chapter: '/assets/images/chapter/cover.svg',
     '1plan': '/assets/images/1plan/cover.svg',
+    selit: '/assets/images/selit/cover.svg',
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
@@ -3154,6 +3155,7 @@
     'relim-branding': 'https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1c2d0d8d3c1e6.png',
     chapter: '/assets/images/chapter/bag-and-boxes.webp',
     '1plan': 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/d9d41269d7313.jpeg',
+    selit: '/assets/images/selit/preview.svg',
     fulim: '/assets/images/fulim/store-interior.webp'
   };
   const labels = { ...(catalog?.labels || {}) };
@@ -4472,7 +4474,10 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(p.id==='fulim' && window.nwFulimContent){
+    if(p.id==='selit' && window.nwSelitContent){
+      article.classList.add('bc-selit');
+      window.nwSelitContent(article,Array.from(projectSections.querySelectorAll('figure')));
+    } else if(p.id==='fulim' && window.nwFulimContent){
       article.classList.add('bc-fulim');
       window.nwFulimContent(article,Array.from(projectSections.querySelectorAll('figure')));
     } else if(p.id==='1plan' && window.nwOneplanContent){
