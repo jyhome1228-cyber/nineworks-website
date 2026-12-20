@@ -153,7 +153,11 @@
     const previousIndex = Math.max(0, previousCards.indexOf(focusedCard));
     const focusedId = focusedCard?.dataset.selectedProject;
     const base = new Map(context.base.map(work => [work.id, work]));
-    const views = works.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work) }));
+    // Keep the completed logo-cover projects together, ahead of the remaining archive.
+    // Preserve CMS ordering and visibility within each group.
+    const hasCompletedCover = work => Object.prototype.hasOwnProperty.call(brandPresentation, work.id) || work.id === 'taepyung-branding';
+    const orderedWorks = [...works.filter(hasCompletedCover), ...works.filter(work => !hasCompletedCover(work))];
+    const views = orderedWorks.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work) }));
     for (const view of views) if (brandPresentation[view.id]) { view.thumbnail = brandPresentation[view.id][0]; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
     grid.replaceChildren(...cards);
