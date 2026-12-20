@@ -3781,6 +3781,16 @@
     ]
   }
 };
+  function localBrandingPreview(p) {
+    if (!list(p.filters).includes('localbranding')) return p;
+    const gallery = [...new Set([imageUrl(p), ...list(p.images).map(x => safeUrl(imageSource(x)))].filter(Boolean))];
+    if (!gallery.length) return p;
+    return {...p, detailGallery:gallery, detailInfo:{
+      id:p.id, shareable:true, brand:'GROW FARMERS', product:p.title,
+      facts:[['파트너','GROW FARMERS'],['작업 분야','로컬 브랜딩'],['수행 범위',p.scope || '로컬 브랜딩 · 패키지 디자인'],['이미지',gallery.length+'장']],
+      description:[p.title, '지역의 원물과 제품 특성이 소비자에게 명확하게 전달되도록 브랜드와 패키지의 시각 언어를 정리한 프로젝트입니다.']
+    }};
+  }
   function detailPreview(p) {
     if (p.id === 'centellian-24') {
       const withoutDetail = tags => list(tags).filter(t => t !== 'detailpage');
@@ -3808,7 +3818,7 @@
   function card(p, index, openPackage) {
     const article = el('article', 'nw-card nw-work-card');
     article.id = 'work-' + p.id;
-    const packageMode = Boolean(openPackage && (p.detailGallery || p.packageGallery || visibleFilters(p).includes('package')));
+    const packageMode = Boolean(openPackage && (p.detailGallery || p.packageGallery || visibleFilters(p).includes('package') || visibleFilters(p).includes('localbranding')));
     const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
     if (packageMode) {
@@ -3868,13 +3878,14 @@
   }
   const savedKey='nw.package.favorites.v1';
   const packageIds=new Set(packageProjects.map(p=>p.id));
+  let collectibleIds=new Set(packageIds);
   function favorites(){
-    try{return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]').filter(id=>packageIds.has(id)))}catch{return new Set()}
+    try{return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]').filter(id=>collectibleIds.has(id)))}catch{return new Set()}
   }
   function packageUrl(id){
     const link=new URL('/portfolio.html',location.href);
-    link.searchParams.set('filter','package');
-    link.searchParams.set('package',id);
+    if(String(id).startsWith('growfarmers-')){link.searchParams.set('filter','localbranding');link.searchParams.set('local',id);}
+    else{link.searchParams.set('filter','package');link.searchParams.set('package',id);}
     return link.href;
   }
   function packageTools(info,details){
@@ -3882,7 +3893,7 @@
     const strip=el('div','nw-swatches');
     strip.setAttribute('role','group');
     strip.setAttribute('aria-label','주요 색상 · 목업 기준 화면용 HEX 참고값');
-    for(const color of details.palette){
+    for(const color of list(details.palette)){
       const chip=button('','nw-chip',()=>{
         chip.focus({preventScroll:true});
         chip.toggleAttribute('data-show');
@@ -3919,7 +3930,7 @@
       sync(active);status.textContent=active?'포트폴리오를 담았어요.':'저장을 취소했습니다.';
       details.refresh();
     });
-    sync(favorites().has(details.id));actions.append(share,save);chart.append(strip,actions);info.append(chart,status);
+    sync(favorites().has(details.id));actions.append(share,save);if(strip.childElementCount)chart.append(strip);chart.append(actions);info.append(chart,status);
   }
   function renderIndex(items) {
     const tabs = root.querySelector('[data-work-filters]');
@@ -3980,7 +3991,7 @@
     });
     reset.after(savedButton);
     function syncSaved(){
-      savedButton.textContent='저장한 포트폴리오 ('+favorites().size+')';
+      savedButton.textContent='저장한 포트폴리오 ('+[...favorites()].filter(id=>packageIds.has(id)).length+')';
       savedButton.hidden=category!=='package';
       savedButton.setAttribute('aria-pressed',String(savedOnly));
     }
@@ -3995,7 +4006,8 @@
       return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,saveItem:{kind:'포트폴리오',title:p.title,url:'/portfolio.html?filter=detailpage&preview='+encodeURIComponent(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
     }
     function indexRecords(next) {
-      records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview));
+      records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview).map(localBrandingPreview));
+      collectibleIds = new Set([...packageIds, ...records.filter(p => list(p.filters).includes('localbranding')).map(p => p.id)]);
       renewalRecords = orderItems(packagePortfolio(records));
       searchIndex = new Map([...records,...renewalRecords].map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
@@ -4015,7 +4027,7 @@
     function updateUrl(push = false) {
       const address = new URL(location.href);
       address.hash = '';
-      address.searchParams.delete('package');address.searchParams.delete('preview');
+      address.searchParams.delete('package');address.searchParams.delete('preview');address.searchParams.delete('local');
       if(tone)address.searchParams.set('color',tone);else address.searchParams.delete('color');
       if(savedOnly)address.searchParams.set('saved','1');else address.searchParams.delete('saved');
       category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
@@ -4069,7 +4081,7 @@
       count.parentElement.hidden = false;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
-      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || p.packageGallery || p.detailGallery ? openPackage : null)));
+      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'package' || category === 'localbranding' || p.packageGallery || p.detailGallery ? openPackage : null)));
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
@@ -4150,11 +4162,11 @@
     readState(); render(); restoreAnchor();
     function sharedProject(){
       if(disposed)return;
-      const params=new URLSearchParams(location.search),preview=params.get('preview'),id=preview||params.get('package');
-      if(!id||(!preview&&!packageIds.has(id)))return;
+      const params=new URLSearchParams(location.search),preview=params.get('preview'),local=params.get('local'),id=preview||local||params.get('package');
+      if(!id||(!preview&&!local&&!packageIds.has(id)))return;
       const notice=document.querySelector('dialog[open]');
       if(notice){notice.addEventListener('close',sharedProject,{once:true});return}
-      const item=(preview?records:renewalRecords).find(p=>p.id===id&&(!preview||p.detailInfo));
+      const item=(preview||local?records:renewalRecords).find(p=>p.id===id&&(!preview&&!local||p.detailInfo));
       if(!item)return;
       const pos=filtered.indexOf(item);
       if(pos>=page*PAGE_SIZE){page=Math.floor(pos/PAGE_SIZE)+1;render()}
@@ -4288,7 +4300,7 @@
       for (const line of list(details.description)) story.append(el('p','',line));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
-      if(details.id&&details.palette)packageTools(info,details);
+      if(details.id&&(details.palette?.length||details.shareable))packageTools(info,details);
       if(details.saveItem)window.nwShelf?.mount(info,details.saveItem);
     }
     dialog.addEventListener('keydown', event => {
