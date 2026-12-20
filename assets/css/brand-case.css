@@ -263,3 +263,8 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 @keyframes somStudy{0%,100%{transform:scale(1)}38%{transform:scale(.9)}64%{transform:scale(1.045)}}
 .som-motion:not(.som-playing) :is(.som-type-motion-phrase,.som-type-motion-text span,.som-color-motion-reverse){animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.som-motion :is(.som-type-motion-phrase,.som-type-motion-text span,.som-color-motion-reverse){animation:none!important}.som-color-motion-reverse{opacity:0!important}}
+
+/* SOMSOM LIKE: rounded Latin type; keep the site-wide Korean typography intact. */
+.bc-somsomlike .som-guide-specimen,.bc-somsomlike .som-type-motion-inner{font-family:'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;letter-spacing:-.02em}
+.bc-somsomlike .som-guide-specimen .cf-type-aa,.bc-somsomlike .som-type-motion-phrase{letter-spacing:-.045em}
+.bc-somsomlike .som-guide-specimen .cf-type-weight span:first-child{font-size:clamp(17px,2.1vw,26px)}

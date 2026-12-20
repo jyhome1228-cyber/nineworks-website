@@ -3140,7 +3140,7 @@
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
-    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/45fe5515a9c8b.png'
+    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/938222428a0a0.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   // Website and system implementation cases are being curated separately

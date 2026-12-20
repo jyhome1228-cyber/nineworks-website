@@ -31,13 +31,13 @@
     const study=board('som-white som-motion som-study','<div class="som-study-grid"></div>'+svg('126 174 118 56',shape(11,'som-study-symbol'),'원본 스마일 심볼')+'<span class="som-study-label">Smile Symbol</span>','원본 스마일 심볼 조형의 움직임');
     const assembly=board('som-white som-motion som-assembly',svg('425 173 114 64',logo(true),'SOMSOM LIKE 로고'),'레터링과 스마일 조합 모션');
     if(identity)identity.after(study,assembly);
-    const type=copyAfter(identityGallery,'Typography','부드러운 레터링과 읽기 쉬운 정보 체계','로고는 둥근 곡선과 편안한 글자 간격으로 브랜드의 온화한 인상을 형성합니다. 영문 슬로건은 부드러운 획의 인상을 유지하고, 디지털 화면에는 정돈된 산세리프 계열의 본문 서체를 제안합니다. Pretendard의 Regular는 설명과 정보, Medium은 강조 문구, Bold는 제목의 위계를 구성하는 데 활용할 수 있습니다. 로고 자체의 원본 커스텀 레터링과 제안 서체를 구분해 일관성을 유지합니다.');
-    const typeMotion=board('som-blue som-motion som-type-motion','<div class="som-type-motion-inner"><span>Pretendard</span><strong class="som-type-motion-phrase">Aa 가</strong><div class="som-type-motion-text"><span style="--d:0ms">SOMSOM LIKE</span><span style="--d:180ms">함께하는 즐거움</span><span style="--d:360ms">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></div></div>','Pretendard 타이포그래피 반복 모션');
+    const type=copyAfter(identityGallery,'Typography','부드러운 레터링과 읽기 쉬운 정보 체계','로고는 둥근 곡선과 편안한 글자 간격으로 브랜드의 온화한 인상을 형성합니다. 영문 활용 서체는 둥글게 마감된 획과 유연한 형태의 Nunito를 제안합니다. 원본 로고가 가진 친근한 인상과 어울리면서도 Regular, Medium, Bold의 굵기에 따라 설명·강조·제목의 정보 위계를 명확하게 구분할 수 있습니다. 로고와 슬로건 원본은 그대로 유지하며 아래 서체는 영문 커뮤니케이션에 적용할 제안입니다.');
+    const typeMotion=board('som-blue som-motion som-type-motion','<div class="som-type-motion-inner"><span>Nunito</span><strong class="som-type-motion-phrase">Aa</strong><div class="som-type-motion-text"><span style="--d:0ms">SOMSOM LIKE</span><span style="--d:180ms">The joy of being together</span><span style="--d:360ms">ABCDEFGHIJKLMNOPQRSTUVWXYZ</span></div></div>','Nunito 타이포그래피 반복 모션');
     const specimen=document.createElement('div');specimen.className='cf-type-specimen som-guide-specimen';
-    const sample=document.createElement('div');sample.className='cf-type-main';sample.innerHTML='<small>Pretendard · Digital type proposal</small><strong class="cf-type-aa">Aa 가</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p>';
+    const sample=document.createElement('div');sample.className='cf-type-main';sample.innerHTML='<small>Nunito · English type proposal</small><strong class="cf-type-aa">Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p><p>abcdefghijklmnopqrstuvwxyz</p><p>0123456789</p>';
     const weights=document.createElement('div');weights.className='cf-type-weights';
     for(const [label,weight] of [['Bold',700],['Medium',500],['Regular',400]]){
-      const row=document.createElement('div');row.className='cf-type-weight';const example=document.createElement('span');example.textContent='함께하는 즐거움';example.style.fontWeight=weight;const info=document.createElement('span');info.textContent=label+' '+weight;row.append(example,info);weights.append(row);
+      const row=document.createElement('div');row.className='cf-type-weight';const example=document.createElement('span');example.textContent='as light as cotton';example.style.fontWeight=weight;const info=document.createElement('span');info.textContent=label+' '+weight;row.append(example,info);weights.append(row);
     }
     specimen.append(sample,weights);type.after(typeMotion,specimen);
     const palette=document.createElement('div');palette.className='cf-color-tokens som-color-tokens';
