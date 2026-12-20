@@ -36,7 +36,7 @@ window.nwShelf={bind,read,mount,key};
     ['Disciplines', '/projects.html'],
     ['Main Projects', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
-    ['In-house Projects', '/in-house-projects.html'],
+    ['Development Projects', '/in-house-projects.html'],
     ['Contact', '/contact.html']
   ].map(([label, href]) => '<a class="nw-nav-top" href="' + href + '">' + label + '</a>').join('');
   const account=document.createElement('a');
@@ -62,7 +62,7 @@ window.nwShelf={bind,read,mount,key};
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
         <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Main Projects</a>
-        <a href="/portfolio.html">Portfolio</a><a href="/in-house-projects.html">In-house Projects</a>
+        <a href="/portfolio.html">Portfolio</a><a href="/in-house-projects.html">Development Projects</a>
         <a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
