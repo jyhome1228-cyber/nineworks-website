@@ -27,7 +27,8 @@ row(board('rl-green rl-type','<div><small>Manrope · Latin</small><strong>Aa</st
 const spec=node('div','rl-spec');spec.innerHTML='<div><small>Manrope · Latin</small><strong>Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div><div><small>Pretendard · Korean</small><strong>가나다</strong><p style="font-weight:700">자연 속에서 머무는 시간 · Bold</p><p style="font-weight:500">자연 속에서 머무는 시간 · Medium</p><p>자연 속에서 머무는 시간 · Regular</p></div>';article.append(spec);
 old(10,11);old(12,13);
 copy('Color System','자연을 닮은 깊은 녹색','원본 SVG의 #343E2C를 기본색으로 사용하고 화이트와 함께 로고의 명확한 대비를 유지합니다. 차분한 세이지 톤과 연한 녹색은 자연의 다양한 색조를 반영한 보조색 제안으로, 넓은 배경이나 정보 구분에 활용할 수 있습니다. 아래의 기본 녹색을 제외한 색상은 기존 공식 가이드를 단정하지 않고 활용 방향으로 제시했습니다.');
-row(board('rl-green rl-static',logo),board('rl-white rl-static',logo));
+const colorBoard=(classes)=>board('rl-motion rl-color-motion '+classes,'<div class="rl-color-base">'+logo+'</div><div class="rl-color-next">'+logo+'</div>');
+row(colorBoard('rl-color-dark'),colorBoard('rl-color-light'));
 const palette=node('div','rl-palette');
 for(const [name,hex,ink,role] of [['Relim Green','#343E2C','#fff','원본 SVG'],['White','#FFFFFF','#343E2C','반전·배경 제안'],['Sage','#87947B','#152419','보조색 제안'],['Pale Green','#E5E9E0','#343E2C','배경 제안']]){const b=node('button','rl-token');b.type='button';b.style.background=hex;b.style.color=ink;b.innerHTML='<span>'+name+' <small>Copy HEX</small></span><strong>'+hex+'</strong><span>RGB '+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+'</span><span>'+role+'</span>';b.setAttribute('aria-label',name+' '+hex+' 복사');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(hex);b.querySelector('small').textContent='Copied';setTimeout(()=>b.querySelector('small').textContent='Copy HEX',1400)}catch{b.querySelector('small').textContent='Copy unavailable'}});palette.append(b)}article.append(palette);
 old(14,15);old(16,17);
