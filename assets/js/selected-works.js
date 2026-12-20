@@ -142,7 +142,7 @@
   const sync = window.NW_FEATURED_SYNC;
   if (sync?.connect) {
     sync.connect({
-      root, target: grid, flag: 'featured',
+      root, target: grid, flag: 'featured', includeAll: true,
       order: ['cfinder', 'pentagon', 'wooje-stay', 'ouga', 'aesost-branding', 'taepyung-branding', 'relim-branding', 'hollys', 'cocos-matcha'],
       filter: work => work.primaryCategory === 'branding',
       emptyText: '대표 브랜딩 프로젝트를 준비하고 있습니다.',
