@@ -4,7 +4,7 @@ Official website: https://9works.kr/ — static HTML, CSS and JavaScript served 
 
 ## Public pages
 
-- `index.html`: original animated sculpture hero and a three-column rolling grid of six representative works
+- `index.html`: editorial homepage with nine curated branding projects and nine package design projects in separate three-column grids
 - `about.html`: company, capabilities and working process
 - `projects.html`: nine text-only work fields in a three-column, three-row desktop grid; two columns on tablet and one on mobile
 - `branding-projects.html`, `company-build-projects.html`, `service-creation-projects.html`, `package-projects.html`, `website-projects.html`, `system-projects.html`, `editorial-projects.html`, `content-projects.html`, `exhibition-projects.html`: independent guides with scope, deliverables and field-specific inquiry links. The older `ongoing-projects.html` guide stays available for existing links.
@@ -26,7 +26,7 @@ The common footer includes the privacy policy and a return-to-top link. The mobi
 
 The public UI uses `assets/css/white-gallery.css`, `site-shell.css`, `responsive-gallery.css`, `works-gallery.css` and `site-pages.css`. Navigation behavior is in `assets/js/site-shell.js`.
 
-The homepage keeps the original sculpture motion in `object-09.js`, followed by the three-column project grid in `home-showcase.css/js` and the same nine work fields in `home-practice.css` and `work-fields.css`. `portfolio-featured-sync.js` applies public CMS changes to Home and Major Portfolio while preserving their curated layouts. Portfolio grids display three columns on desktop, two on tablet and one on mobile. The carousel warms its next group of images, pauses on hover/focus/hidden tabs, supports touch and keyboard input, and starts paused when reduced motion is requested. `selected-works.css/js`, `project-guide.css`, `company-page.css`, `lab-page.css` and `news-pages.css` provide the current independent page layouts.
+The homepage uses a fluid full-width content canvas with responsive gutters, a compact editorial introduction, and two curated nine-project galleries for Branding and Package Design. Project images link directly to their existing detail or package-preview experiences. The nine work fields remain in `home-practice.css` and `work-fields.css`. Portfolio grids display three columns on desktop, two on tablet and one on mobile. The carousel warms its next group of images, pauses on hover/focus/hidden tabs, supports touch and keyboard input, and starts paused when reduced motion is requested. `selected-works.css/js`, `project-guide.css`, `company-page.css`, `lab-page.css` and `news-pages.css` provide the current independent page layouts.
 
 News content lives in `assets/js/news-data.js`. After editing it, run `node scripts/generate-news-pages.cjs` to update the list, compatibility links, independent article HTML and sitemap. `node scripts/generate-news-pages.cjs --check` verifies they are synchronized. News article bodies, dates, canonical URLs and social metadata are present in the initial HTML. `news.js` only adds category filtering, return context and compatibility navigation; articles remain readable without JavaScript. Use announcement dates for studio news and do not infer product launch dates from them.
 
