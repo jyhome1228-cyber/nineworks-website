@@ -3127,13 +3127,15 @@
   }
   const presentationCovers = {
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
-    'ouga': '/assets/images/ouga/cover-green.svg'
+    'ouga': '/assets/images/ouga/cover-green.svg',
+    'somsomlike': '/assets/images/somsomlike/cover-blue.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
   const presentationPreviews = {
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
-    ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png'
+    ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
+    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/45fe5515a9c8b.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   const featuredIds = catalog?.featuredIds || [];
@@ -4464,6 +4466,7 @@
     if(p.id==='cfinder' && window.nwCfinderCase)window.nwCfinderCase({article,hero,data,copy});
     if(p.id==='pentagon' && window.nwPentagonCase)window.nwPentagonCase({article,hero,data,copy});
     if(p.id==='ouga' && window.nwOugaCase)window.nwOugaCase({article,hero,data,copy});
+    if(p.id==='somsomlike' && window.nwSomsomCase)window.nwSomsomCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     if(saveBottom)article.append(saveBottom);
     top.className='bc-end';article.append(top);
@@ -4539,7 +4542,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.cmsData ? imageUrl(data) : safeUrl(presentationCovers[p.id] || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.cmsData ? imageUrl(data) : safeUrl((p.id==='somsomlike' ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
