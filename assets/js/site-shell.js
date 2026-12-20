@@ -28,16 +28,17 @@ window.nwShelf={bind,read,mount,key};
   const toggle = header.querySelector('.nw-menu');
   const nav = header.querySelector('.nw-nav');
   if (!toggle || !nav) return;
-  // Restore the fuller company footer and make the founder profile discoverable.
-  if (!nav.querySelector('a[href="/designer.html"]')) {
-    const about = nav.querySelector('a[href="/about.html"]');
-    const designer = document.createElement('a');
-    designer.className = 'nw-nav-top';
-    designer.href = '/designer.html';
-    designer.textContent = 'Designer';
-    if (about) about.after(designer);
-    else nav.append(designer);
-  }
+  // Keep one consistent information architecture across every public page.
+  nav.innerHTML = [
+    ['Home', '/'],
+    ['About', '/about.html'],
+    ['Designer', '/designer.html'],
+    ['Disciplines', '/projects.html'],
+    ['Main Projects', '/selected-works.html'],
+    ['Portfolio', '/portfolio.html'],
+    ['In-house Projects', '/in-house-projects.html'],
+    ['Contact', '/contact.html']
+  ].map(([label, href]) => '<a class="nw-nav-top" href="' + href + '">' + label + '</a>').join('');
   const account=document.createElement('a');
   account.href='/my.html';account.title='마이페이지';account.setAttribute('aria-label','마이페이지');
   account.style.cssText='display:flex;align-items:center;justify-content:center;width:32px;height:40px;flex:none;color:inherit';
@@ -45,8 +46,6 @@ window.nwShelf={bind,read,mount,key};
   const wide=matchMedia('(min-width:901px)');
   function place(){if(wide.matches){nav.append(account);account.style.marginLeft='-6px';toggle.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto';toggle.style.marginLeft='-10px'}}
   place();wide.addEventListener('change',place);
-  const news=document.querySelector('.nw-news-detail article');
-  if(news)nwShelf.mount(news,{kind:'뉴스',title:news.querySelector('h1')?.textContent||document.title,url:location.pathname});
   const footer = document.querySelector('.nw-footer[data-nw-shell]');
   if (footer) {
     const main = footer.querySelector('.nw-footer-main');
@@ -62,9 +61,9 @@ window.nwShelf={bind,read,mount,key};
       </div>
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
-        <a href="/projects.html">Projects</a><a href="/selected-works.html">Major Portfolio</a>
-        <a href="/portfolio.html">Sub Portfolio</a>
-        <a href="/news.html">News</a><a href="/contact.html">Contact</a>
+        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Main Projects</a>
+        <a href="/portfolio.html">Portfolio</a><a href="/in-house-projects.html">In-house Projects</a>
+        <a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
         <a href="/performance.html">기업현황</a><a href="/recruit.html">채용 안내</a>
@@ -149,7 +148,7 @@ window.nwShelf={bind,read,mount,key};
     const origin = new URLSearchParams(location.search).get('from');
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
       : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
-  } else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/news.html';
+  } else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html', '/website-projects.html', '/system-projects.html', '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {
