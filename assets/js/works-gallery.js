@@ -3133,14 +3133,16 @@
   const presentationCovers = {
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
-    'somsomlike': '/assets/images/somsomlike/cover-blue.svg'
+    'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
+    'pajama-jam': '/assets/images/pajama-jam/cover-purple.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
   const presentationPreviews = {
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
-    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png'
+    somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png',
+    'pajama-jam': 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/fe5ccd9c85840.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
   // Website and system implementation cases are being curated separately
@@ -4476,6 +4478,7 @@
     if(p.id==='pentagon' && window.nwPentagonCase)window.nwPentagonCase({article,hero,data,copy});
     if(p.id==='ouga' && window.nwOugaCase)window.nwOugaCase({article,hero,data,copy});
     if(p.id==='somsomlike' && window.nwSomsomCase)window.nwSomsomCase({article,hero,data,copy});
+    if(p.id==='pajama-jam' && window.nwPajamaCase)window.nwPajamaCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     if(saveBottom)article.append(saveBottom);
     top.className='bc-end';article.append(top);
@@ -4551,7 +4554,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.cmsData ? imageUrl(data) : safeUrl((p.id==='somsomlike' ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);

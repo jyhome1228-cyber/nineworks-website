@@ -67,6 +67,7 @@
     recelleclore: 'works/recelleclore.js',
     relim: 'works/relim.js',
     somsomlike: 'works/somsomlike.js',
+    'pajama-jam': 'works/pajama-jam.js',
     steapin: 'works/steapin.js',
     thomastone: 'works/thomastone.js',
     'the-petrichor': 'works/the-petrichor-safe.js',
@@ -279,7 +280,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.searchParams.get('bootVersion') || sourceUrl.pathname.endsWith('/works/somsomlike.js') ? '20261220.17' : sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.6' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.searchParams.get('bootVersion') || sourceUrl.pathname.endsWith('/works/pajama-jam.js') ? '20261220.18' : sourceUrl.pathname.endsWith('/works/somsomlike.js') ? '20261220.17' : sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.6' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
