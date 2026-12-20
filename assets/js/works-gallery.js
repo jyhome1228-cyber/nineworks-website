@@ -3144,7 +3144,10 @@
     somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png',
     'pajama-jam': '/assets/images/pajama-jam/logo-sign.webp'
   };
-  const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
+  const labels = { ...(catalog?.labels || {}) };
+  // Branding belongs to Main Projects; Portfolio opens on package work.
+  delete labels.branding;
+  delete labels.all;
   // Website and system implementation cases are being curated separately
   // under Development Projects; keep their records and direct links intact.
   delete labels.website;
@@ -3915,7 +3918,7 @@
     tabs.after(explanation);
     tabs.setAttribute('role', 'group');
     tabs.setAttribute('aria-label', '수행 분야');
-    let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
+    let category = 'package', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null;
     const tones=[
       ['red','레드','#CC353B'],['orange','오렌지','#EF802B'],['yellow','옐로·골드','#F3C441'],
@@ -3986,7 +3989,7 @@
     function readState() {
       const params = new URLSearchParams(location.search);
       const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
-      category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'all';
+      category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'package';
       savedOnly=category==='package'&&params.get('saved')==='1';
       tone=['all','package'].includes(category)&&tones.some(t=>t[0]===params.get('color'))?params.get('color'):'';
       input.value = params.get('q') || '';
@@ -4693,6 +4696,10 @@
         const restoreFocus = root.contains(document.activeElement);
         catalog = window.NW_PORTFOLIO_CATALOG;
         if (catalog) Object.assign(labels, catalog.labels);
+        delete labels.branding;
+        delete labels.all;
+        delete labels.website;
+        delete labels.system;
         if (root.dataset.worksRoot === 'detail') await hub.publicReady;
         paintAgain = false;
         if (hub.state.remoteStatus === 'unavailable') {
