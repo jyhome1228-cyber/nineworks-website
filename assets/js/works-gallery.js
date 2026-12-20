@@ -4078,7 +4078,7 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      tone=''; savedOnly=false; category = 'all'; input.value = ''; page = 1;
+      tone=''; savedOnly=false; category = 'package'; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
