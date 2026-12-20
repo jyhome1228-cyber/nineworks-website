@@ -66,3 +66,30 @@
 @keyframes sl-icon-mark{0%{opacity:0}22%,86%{opacity:1}100%{opacity:0}}
 @media(max-width:760px){.bc.bc-selit .sl-partner{aspect-ratio:3/2}.bc.bc-selit .sl-partner-inner{width:75%;gap:5%}.bc.bc-selit .sl-color-cycle{aspect-ratio:3/2}.bc.bc-selit .sl-type-item{grid-template-columns:1fr;gap:8px}.bc.bc-selit .sl-type-example{font-size:13px}.bc.bc-selit .sl-type-panel{padding:24px}}
 @media(prefers-reduced-motion:reduce){.bc.bc-selit .sl-cycle-layer:nth-child(n+2){opacity:0!important}.bc.bc-selit .sl-board svg *,.bc.bc-selit .sl-type-display{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}}
+
+.bd-pair,.bd-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:var(--space,60px)}
+.bd-pair>img,.bc.bc-blondy .bd-photos>figure,.bc.bc-blondy .bd-photos img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:auto;margin:0}
+.bd-photos{align-items:start}.bd-photos>figure:last-child:nth-child(odd){grid-column:1/-1}
+.bd-mark,.bd-cycle,.bd-line{display:grid;place-items:center;background:#231815;color:white;aspect-ratio:3/2}
+.bd-mark+div{background:#f5cf96;color:#231815}
+.bd-mark svg,.bd-cycle svg{width:33%}.bd-mark+div svg{width:27%}
+.bd-cycle{aspect-ratio:auto;background:#fdcf00}
+.bd-line{aspect-ratio:auto;align-content:center;padding:10% 0;background:#fdcf00;color:#231815;font:700 clamp(20px,3.4vw,52px)/1.08 Arial,sans-serif;letter-spacing:-.05em;margin-bottom:var(--space,60px)}
+.bd-colors{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.bc-blondy .bd-colors button{padding:10%;border:none;text-align:left;color:#231815;cursor:pointer;font-size:12px;transition:transform .3s}
+.bc-blondy .bd-colors button:last-child{color:white}.bd-colors strong{display:block;font-size:18px;margin:18% 0 5px}
+@media(max-width:700px){.bd-pair{grid-template-columns:1fr;gap:12px}.bd-colors{grid-template-columns:1fr 1fr}.bd-cycle{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:no-preference){
+.bd-on>.bd-mark svg{animation:bdWrite 4.6s ease-in-out infinite both}.bd-on>.bd-mark+div svg{animation-delay:.32s}
+.bd-on>.bd-cycle{animation:bdInk 7s infinite}
+.bd-on>span,.bd-on>img,.bd-on>button,.bd-on>figure{animation:bdRise .85s calc(var(--i,0)*.12s) backwards}
+.bd-on>span+span,.bd-on>img+img{--i:1}
+.bd-colors button:hover{transform:translateY(-6px)}
+.bc.bc-selit .sl-assemble.sl-active .sl-main{animation:bdWrite 4s ease-in-out infinite both}
+.bc.bc-selit :is(.sl-assemble,.sl-dot-motion).sl-active .sl-dot{transform-box:fill-box;transform-origin:center;animation:slLeap 4s infinite both}
+.bc.bc-selit .sl-gradient.sl-active .sl-orb{animation-duration:3.8s}
+.bc.bc-selit .sl-type-panel.sl-active .sl-type-display{animation:bdWrite 4.8s infinite}}
+@keyframes bdWrite{0%,100%{clip-path:inset(-20% 110% -20% -10%)}35%,84%{clip-path:inset(-20% -10% -20% -10%)}99%{clip-path:inset(-20% -10% -20% 110%)}}
+@keyframes bdInk{0%,100%{background:#fdcf00;color:white}25%{background:#231815;color:white}50%{background:#f5cf96;color:#231815}75%{background:#c39b62;color:#fdcf00}}
+@keyframes bdRise{from{opacity:0;transform:translateY(24px)}}
+@keyframes slLeap{0%,15%,100%{opacity:0;transform:translateY(-165%) scale(.4)}26%,40%,80%{opacity:1;transform:none}33%{transform:translateY(-60%)}65%{transform:scale(1.35)}91%{opacity:0;transform:translateY(-100%)}}

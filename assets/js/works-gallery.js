@@ -3140,6 +3140,7 @@
     'relim-branding': '/assets/images/relim/cover.svg',
     chapter: '/assets/images/chapter/cover.svg',
     '1plan': '/assets/images/1plan/cover.svg',
+    blondy:'/assets/images/blondy/cover.svg',
     selit: '/assets/images/selit/cover.svg?v=20261220.51',
     fulim: '/assets/images/fulim/cover.svg'
   };
@@ -3155,6 +3156,7 @@
     'relim-branding': 'https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/1c2d0d8d3c1e6.png',
     chapter: '/assets/images/chapter/bag-and-boxes.webp',
     '1plan': 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/d9d41269d7313.jpeg',
+    blondy:'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/54b3db912601b.png',
     selit: '/assets/images/selit/exterior-sign.webp',
     fulim: '/assets/images/fulim/store-interior.webp'
   };
@@ -4486,7 +4488,10 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(p.id==='selit' && window.nwSelitContent){
+    if(p.id==='blondy' && window.nwBlondyContent){
+      article.classList.add('bc-selit','bc-blondy');
+      window.nwBlondyContent(article,copy,Array.from(projectSections.querySelectorAll('figure')));
+    } else if(p.id==='selit' && window.nwSelitContent){
       article.classList.add('bc-selit');
       window.nwSelitContent(article,Array.from(projectSections.querySelectorAll('figure')));
     } else if(p.id==='fulim' && window.nwFulimContent){
@@ -4605,7 +4610,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);
