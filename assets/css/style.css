@@ -1262,3 +1262,11 @@ body:not(.admin-page):not(.proposal-page):not(.partners-page):not(.member-page) 
     transition:none!important;
   }
 }
+ 
+/* NINEWORKS image policy: no rounded image frames. */
+img, picture, figure, video,
+.portfolio-card__media, .portfolio-scroll-media, .portfolio-quickview__stage img,
+.major-subarchive-card__media, .major-subarchive-modal__stage img,
+.local-branding-detail-page .portfolio-scroll-media {
+  border-radius:0!important;
+}
