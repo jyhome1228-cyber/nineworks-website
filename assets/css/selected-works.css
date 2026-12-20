@@ -82,3 +82,5 @@
  .nw-selected-page .nw-selected-card .woo-selected-preview{transition:none}
  .nw-selected-page .nw-preview-visible.woo-preview-ready>.woo-selected-preview{opacity:0}
 }
+
+.nw-selected-page .nw-selected-card[data-selected-project="chapter"] .nw-logo-cover{background:#BC6E2E;--logo-scale:.8}
