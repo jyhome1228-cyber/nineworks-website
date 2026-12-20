@@ -5,6 +5,11 @@
   if (!root) return;
   const initialView = root.cloneNode(true);
   const hub = window.NW_PORTFOLIO_HUB;
+  // One cache-busting recovery per navigation; never bypass the visibility gate.
+  const retryKey = 'nw_load_retry';
+  const reloadFresh = () => { const url = new URL(location.href); url.searchParams.set(retryKey, String(Date.now())); location.replace(url.href); };
+  const recoverOnce = () => { if (new URL(location.href).searchParams.has(retryKey)) return false; reloadFresh(); return true; };
+  const clearRecovery = () => { const url = new URL(location.href); if(url.searchParams.has(retryKey)){url.searchParams.delete(retryKey);history.replaceState(history.state,'',url.href);} };
   let catalog = window.NW_PORTFOLIO_CATALOG;
   const INDEX_PATH = '/portfolio.html';
   const DETAIL_PATH = '/portfolio-detail.html';
@@ -3247,7 +3252,7 @@
       retry.disabled = true; retry.textContent = '연결 확인 중';
       try {
         if (hub?.retryPublic && hub.state.source === 'snapshot') { await hub.retryPublic(); await showCurrent(); }
-        else location.reload();
+        else reloadFresh();
       } catch (_) { failure('작업 목록에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.'); }
       finally { retry.disabled = false; retry.textContent = '다시 불러오기'; }
     });
@@ -3256,7 +3261,7 @@
     root.setAttribute('aria-busy', 'false');
     if (restoreFocus) retry.focus({ preventScroll: true });
   }
-  if (!hub) { failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+  if (!hub) { if (!recoverOnce()) failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
   function collection() {
     if (typeof hub.getWorks === 'function') return hub.getWorks().filter(allowed);
     const collections = hub.getCollections();
@@ -4663,7 +4668,7 @@
       try {
         // Failed legacy script loads are memoized by the hub, so a page reload
         // is the available recovery path for missing case material.
-        if (partial && !cached) { location.reload(); return; }
+        if (partial && !cached) { reloadFresh(); return; }
         await hub.retryPublic();
         await showCurrent();
       } catch (_) {
@@ -4696,6 +4701,7 @@
           indexController = renderIndex(items);
         }
         updateStatus();
+        clearRecovery();
         if (restoreFocus && [document.body, document.documentElement].includes(document.activeElement)) {
           const destination = root.querySelector('h1, [data-work-search]');
           if (destination?.tagName === 'H1') destination.tabIndex = -1;
@@ -4709,5 +4715,5 @@
     hubRevision++;
     if (started) showCurrent().catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
   });
-  hub.ready.then(showCurrent).catch(() => failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'));
+  hub.ready.then(showCurrent).catch(() => { if (!recoverOnce()) failure('프로젝트 자료를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
 })();
