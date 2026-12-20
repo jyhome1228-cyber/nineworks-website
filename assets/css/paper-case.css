@@ -1,0 +1,37 @@
+
+.paper-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cf-gap,20px);margin-bottom:var(--cf-gap,20px)}
+.paper-row>*:only-child{grid-column:1/-1}
+.bc.bc-paper .paper-row .nw-work-figure,.bc.bc-paper .paper-row .nw-work-figure :is(img,button,picture){width:100%;max-width:none;display:block;margin:0;padding:0;height:auto;aspect-ratio:auto;object-fit:contain}
+.paper-panel{background:#f6f7f5;color:#22793a;display:grid;place-items:center;position:relative;overflow:hidden;container-type:inline-size;min-width:0;aspect-ratio:3/2;width:100%}
+.paper-panel svg{width:34%;overflow:visible}
+.paper-en,.paper-text,.paper-year{background:#22793a;color:white}
+.paper-year{aspect-ratio:auto;min-height:clamp(200px,25vw,460px);align-content:center;grid-template-columns:1fr 1fr;row-gap:12px}
+.paper-year span{font-size:10cqw;font-weight:600;letter-spacing:-.06em}
+.paper-year b{font-size:clamp(13px,2.4cqw,18px);font-weight:500}
+.paper-year:after{content:'';position:absolute;top:46%;width:16%;height:1px;background:white}
+.paper-sheet i{position:absolute;inset:0;background:#22793a}
+.paper-sheet i:nth-child(2){background:#75c189}.paper-sheet i:nth-child(3){background:#fff}.paper-sheet svg{position:relative}
+.paper-sheet{box-shadow:0 0 0 1px #eee}
+.paper-spec svg{width:54%}.paper-text{justify-items:start;align-content:center;gap:3cqw;box-sizing:border-box;padding:0 9%;font-size:3cqw}
+.paper-text b{font-size:7cqw;margin-bottom:5cqw}.paper-text strong{font-size:4.2cqw}
+.paper-chips{display:grid;grid-template-columns:repeat(4,1fr)}
+.paper-chips button{font:inherit;font-size:13px;text-align:left;cursor:pointer;padding:9%;border:0;color:white;box-shadow:inset 0 0 0 1px #0001}
+.paper-chips button:nth-child(even){color:#111}.paper-chips strong{display:block;font-size:18px;margin:15% 0 6px}
+@media(max-width:700px){.paper-row{grid-template-columns:1fr;gap:12px}.paper-chips{grid-template-columns:1fr 1fr}.paper-year{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:no-preference){
+.paper-on .paper-en svg>g>g:first-child path,.paper-on .paper-ko svg,.paper-on .paper-text strong,.paper-on .paper-en svg>g>g:not(:first-child){transform-box:fill-box;transform-origin:left center;animation:paperWrite 5s ease-in-out infinite both}
+.paper-on .paper-en svg>g>g:first-child path:first-child{animation:paperCurl 5s infinite both}
+.paper-on .paper-en svg>g>g:first-child path:nth-child(n+3){animation-delay:.35s}
+.paper-on .paper-en svg>g>g:not(:first-child){animation-delay:.9s}
+.paper-on .paper-turn{animation:paperInk 7s infinite}
+.paper-on .paper-sheet i{animation:paperFold 5s ease-in-out infinite}
+.paper-on .paper-sheet i:nth-child(2){animation-delay:.24s}.paper-on .paper-sheet i:nth-child(3){animation-delay:.48s}
+.paper-on .paper-sheet svg{animation:paperWrite 5s .8s both infinite}
+.paper-on .paper-year:after{animation:paperWrite 4s infinite}
+.paper-on .paper-chips button,.paper-on figure,.paper-on .paper-year span{animation:paperUp .85s calc(.12s * var(--n,0)) backwards}
+.paper-on figure+figure,.paper-year span+span{--n:1}
+@keyframes paperWrite{0%,100%{clip-path:inset(-10% 110% -10% -10%)}26%,82%{clip-path:inset(-10%)}}
+@keyframes paperCurl{0%,100%{transform:scaleX(0) rotate(28deg)}16%{transform:scaleX(1) rotate(-9deg)}26%,82%{transform:none}}
+@keyframes paperInk{0%,100%{background:#fff;color:#22793a}33%{background:#22793a;color:white}68%{background:#75c189;color:#000}}
+@keyframes paperFold{0%,100%{transform:translateX(-110%) skewX(-9deg)}27%,70%{transform:none}94%{transform:translateX(110%) skewX(-9deg);opacity:1}94.1%,99.9%{opacity:0}}
+@keyframes paperUp{from{opacity:0;transform:translateY(22px)}}}
