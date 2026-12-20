@@ -34,7 +34,7 @@ window.nwShelf={bind,read,mount,key};
     ['About', '/about.html'],
     ['Designer', '/designer.html'],
     ['Disciplines', '/projects.html'],
-    ['Main Projects', '/selected-works.html'],
+    ['BRANDING', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Development Projects', '/development-projects.html'],
     ['Contact', '/contact.html']
@@ -61,7 +61,7 @@ window.nwShelf={bind,read,mount,key};
       </div>
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/">Home</a><a href="/about.html">About</a><a href="/designer.html">Designer</a>
-        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Main Projects</a>
+        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">BRANDING</a>
         <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Development Projects</a>
         <a href="/contact.html">Contact</a>
       </nav></div>
