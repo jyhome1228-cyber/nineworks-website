@@ -3790,7 +3790,7 @@
     const gallery = [...new Set([imageUrl(p), ...list(p.images).map(x => safeUrl(imageSource(x)))].filter(Boolean))];
     if (!gallery.length) return p;
     return {...p, detailGallery:gallery, detailInfo:{
-      id:p.id, shareable:true, brand:'GROW FARMERS', product:p.title,
+      id:p.id, shareable:true, storyTitle:'프로젝트 설명', brand:'GROW FARMERS', product:p.title,
       facts:[['프로젝트 파트너','GROW FARMERS'],['프로젝트 분야','로컬 푸드 브랜딩'],['디자인 범위','브랜드 비주얼 · 패키지 디자인'],['주요 적용','제품 패키지 · 선물세트']],
       description:['지역의 원물과 제품이 가진 고유한 특성을 분석하고, 소비자에게 전달되는 브랜드 이미지와 패키지 경험으로 연결했습니다.','제품의 특성과 판매 환경을 고려해 시각적 차별성과 상품성을 함께 설계했습니다.']
     }};
@@ -4300,12 +4300,12 @@
       specs.append(facts);
       if (!details.facts) specs.append(el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
       const story = el('section','nw-package-story');
-      story.append(el('h3','',details.facts ? '상세페이지 후킹 포인트' : '디자인 설명'));
+      story.append(el('h3','',details.storyTitle || (details.facts ? '상세페이지 후킹 포인트' : '디자인 설명')));
       for (const line of list(details.description)) story.append(el('p','',line));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
       if(details.id&&(details.palette?.length||details.shareable))packageTools(info,details);
-      if(details.saveItem)window.nwShelf?.mount(info,details.saveItem);
+      if(details.saveItem && !details.shareable)window.nwShelf?.mount(info,details.saveItem);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
