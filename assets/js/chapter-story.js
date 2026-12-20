@@ -16,7 +16,7 @@ window.nwChapterContent=(article,figures)=>{
  };
  const photo=(...names)=>pair(...names.map(n=>find(n)));
  const heading=article.querySelector('.bc-meta h1');if(heading)heading.textContent='CHAPTER';
- const hero=article.querySelector('.nw-work-hero');if(hero)hero.classList.add('ch-hero');
+ const hero=article.querySelector('.nw-work-hero');if(hero){hero.classList.add('ch-hero');const img=hero.querySelector('img');if(img&&img.getAttribute('src')?.includes('/chapter/cover.svg'))img.src=base+'cover.svg?v=20261220.41';}
  copy('Overview','매일의 장면을 한 장의 이야기로','CHAPTER는 커피와 베이커리를 통해 일상의 순간을 기록하고 간직하는 프리미엄 카페 베이커리 브랜드입니다. 책의 한 챕터처럼 하루의 장면마다 서로 다른 시간과 감정이 남는다는 관점에서 브랜드를 정의했습니다. 커피 한 잔과 빵 한 조각을 즐기는 평범한 시간을 하나의 의식으로 해석하고, 그 경험이 공간과 제품, 패키지에서도 일관되게 이어지도록 구성했습니다. 브라켓을 중심으로 로고, 색채, 타이포그래피와 그래픽의 관계를 정리했습니다.');
  photo('bag-and-boxes.webp');
  copy('Brand Goal','커피 한 잔이 하나의 기억으로 남도록','단순히 커피와 베이커리를 소비하는 공간이 아니라, 잠시 멈추어 오늘의 장면을 인식할 수 있는 브랜드 경험을 지향합니다. 브랜드의 이름이 담고 있는 기록과 연결의 개념을 복잡한 설명 대신 하나의 명확한 시각 언어로 전달하고자 했습니다. 제품을 고르고 포장을 열며 커피를 마시는 일련의 과정에서 통일된 인상을 경험하도록 시각 체계를 설계했습니다. 장식에 의존하기보다는 재료와 색의 관계, 여백을 중심으로 차분한 깊이를 더했습니다.');
@@ -32,10 +32,13 @@ window.nwChapterContent=(article,figures)=>{
  photo('type-guide.svg');
  photo('bread-berry.webp','bread-chocolate.webp');
  copy('Color System','커피의 온도와 기록의 깊이','원본 가이드의 Orange Brown(Pantone 471 C), Reddish Brown, Ivory White, Etoupe Brown, Deep Black Green을 중심으로 색채 체계를 구성합니다. 오렌지 브라운은 로스팅과 베이커리의 따뜻한 질감을 전달하고, 진한 녹색과 붉은 브라운은 브랜드의 깊이와 절제된 인상을 강조합니다. 아이보리와 토프 브라운은 재료 사이의 여백과 온도를 조율합니다. 컬러 표에서는 제공 SVG에 실제 적용된 디지털 색상과 원본 가이드에 기재된 RGB를 구분하여 표기했습니다.');
- pair(board('ch-motion ch-color ch-color-a',logo,'오렌지 브라운과 아이보리 컬러 전환'),board('ch-motion ch-color ch-color-b',logo,'딥 그린과 브라운 컬러 전환'));
+ 
  const palette=el('div','ch-palette');
  const colors=[['Orange Brown','#BB6A30','179, 89, 25','Pantone 471 C',true],['Reddish Brown','#7F382E','99, 30, 30','',true],['Ivory White','#EAE5DA','230, 230, 217','',false],['Etoupe Brown','#927F66','128, 128, 102','',false],['Deep Black Green','#1B241F','15, 26, 20','',true]];
- for(const [name,hex,rgb,pantone,dark] of colors){const b=el('button','ch-token');b.type='button';b.style.background=hex;b.style.color=dark?'white':'#171917';b.innerHTML='<span>'+name+' <small>Copy HEX</small></span><strong>'+hex+'</strong><span>Guide RGB '+rgb+'</span>'+(pantone?'<span>'+pantone+'</span>':'');b.setAttribute('aria-label',name+' '+hex+' 복사');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(hex);b.querySelector('small').textContent='Copied';setTimeout(()=>b.querySelector('small').textContent='Copy HEX',1200)}catch{b.querySelector('small').textContent='Copy unavailable'}});palette.append(b)}article.append(palette);
+ const symbol='<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ch-play-left" d="M65 28H45V92H65" fill="none" stroke="currentColor" stroke-width="9"/><path class="ch-play-right" d="M175 28H195V92H175" fill="none" stroke="currentColor" stroke-width="9"/><path class="ch-play-line" d="M51 60H189" fill="none" stroke="currentColor" stroke-width="7"/></svg>';
+ const colorSlides=colors.map(([name,hex,rgb,pantone,dark],i)=>'<div class="ch-color-slide" style="--i:'+i+';background:'+hex+';color:'+(dark?'#fff':'#171917')+'">'+logo+'<div class="ch-color-caption"><span>'+name+'</span><span>'+hex+'</span></div></div>').join('');
+ pair(board('ch-motion ch-color-cycle',colorSlides,'다섯 가지 브랜드 컬러와 HEX 전환 모션'),board('ch-motion ch-bracket-play',symbol,'대괄호가 열리고 연결되며 반복하는 모션'));
+ for(const [name,hex,rgb,pantone,dark] of colors){const b=el('button','ch-token');b.type='button';b.style.background=hex;b.style.color=dark?'white':'#171917';b.innerHTML='<span>'+name+' <small>Copy HEX</small></span><strong>'+hex+'</strong><span>Digital RGB '+hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+'</span><span class="ch-guide-rgb">Guide RGB '+rgb+'</span>'+(pantone?'<span>'+pantone+'</span>':'');b.setAttribute('aria-label',name+' '+hex+' 복사');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(hex);b.querySelector('small').textContent='Copied';setTimeout(()=>b.querySelector('small').textContent='Copy HEX',1200)}catch{b.querySelector('small').textContent='Copy unavailable'}});palette.append(b)}article.append(palette);
  photo('color-packages.webp','bread-box.webp');
  copy('Brand Applications','제품과 포장에 담긴 한 장의 챕터','베이커리 패키지의 브라운 바탕과 원본 워드마크, 브라켓 심볼은 제품을 담는 상자와 쇼핑백에서 하나의 체계로 연장됩니다. 서로 다른 베이커리의 질감과 색을 동일한 포장 구조 안에서 보여주며 제품군 간 시각적 일관성을 유지합니다. 커피잔, 트레이, 패키지 표면에서 반복되는 조형 요소는 일상의 식음 경험에 정돈된 인상을 더합니다. 이번에 제공된 패키지 이미지를 중심으로 브랜드의 적용 모습을 구성했습니다.');
  photo('bread-crumble.webp','bread-cocoa.webp');
@@ -44,7 +47,6 @@ window.nwChapterContent=(article,figures)=>{
  const old=figures.filter(f=>!article.contains(f));
  for(let i=0;i<old.length;i+=2)pair(...old.slice(i,i+2));
  pair(board('ch-amber ch-motion ch-build',logo,'CHAPTER 로고 반복 모션'));
- if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(x=>x.target.classList.toggle('ch-playing',x.isIntersecting)),{threshold:.12});article.querySelectorAll('.ch-motion').forEach(x=>obs.observe(x))}
- else article.querySelectorAll('.ch-motion').forEach(x=>x.classList.add('ch-playing'));
+ article.querySelectorAll('.ch-motion').forEach(x=>x.classList.add('ch-playing'));
 };
 })();
