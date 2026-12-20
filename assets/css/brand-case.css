@@ -417,3 +417,11 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 @keyframes wooFlipB{0%,56%,90%,100%{opacity:0}63%,83%{opacity:1}}
 @media(max-width:760px){.bc.bc-wooje-new>.woo-hero{margin-top:18px;aspect-ratio:3/2}.bc.bc-wooje-new .woo-row:not(.woo-full)>figure{aspect-ratio:auto}.bc.bc-wooje-new .woo-row:not(.woo-full)>figure>a{height:auto}.bc.bc-wooje-new .woo-row:not(.woo-full)>figure img{height:auto}.woo-token{min-height:155px}}
 @media(prefers-reduced-motion:reduce){.woo-color-motion>div:not(:first-child){opacity:0!important}.woo-emblem svg{clip-path:none!important}}
+
+/* Compact Wooje Stay color swatches; leave other brand cases unchanged. */
+.bc.bc-wooje-new .woo-token{min-height:0;gap:7px;padding:clamp(12px,1.2vw,18px);justify-content:flex-start}
+.bc.bc-wooje-new .woo-token>span:first-child{font-size:13px}
+.bc.bc-wooje-new .woo-token small{font-size:11px}
+.bc.bc-wooje-new .woo-token strong{font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.2;margin:2px 0}
+.bc.bc-wooje-new .woo-token>span:nth-last-child(2),.bc.bc-wooje-new .woo-token>span:last-child{font-size:11px;line-height:1.45}
+@media(max-width:760px){.bc.bc-wooje-new .woo-token{padding:12px;gap:6px}.bc.bc-wooje-new .woo-token strong{font-size:17px}}
