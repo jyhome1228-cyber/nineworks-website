@@ -60,3 +60,19 @@
  .nw-selected-page .nw-selected-next{padding:20px 0 25px}
  .nw-selected-page .nw-selected-next-inner{flex-direction:column;align-items:flex-start;gap:8px}
 }
+
+/* Branding list only — use WOOJE STAY's 50% lockup as the optical size reference.
+   The solid brand background fills the frame; only the logo-first cover is scaled. */
+.nw-selected-page .nw-selected-card[data-selected-project="cfinder"] .nw-logo-cover{background:#214ff2;--logo-scale:.79}
+.nw-selected-page .nw-selected-card[data-selected-project="pentagon"] .nw-logo-cover{background:#FE8424;--logo-scale:.72}
+.nw-selected-page .nw-selected-card[data-selected-project="ouga"] .nw-logo-cover{background:#295520;--logo-scale:.84}
+.nw-selected-page .nw-selected-card[data-selected-project="relim-branding"] .nw-logo-cover{background:#343E2C;--logo-scale:.91}
+.nw-selected-page .nw-selected-card .nw-logo-cover>[data-selected-cover],
+.nw-selected-page .nw-selected-card-link:hover .nw-logo-cover>[data-selected-cover]{transform:scale(var(--logo-scale,1));transition:none}
+.nw-selected-page .nw-selected-card .nw-logo-cover>.woo-selected-preview,
+.nw-selected-page .nw-selected-card-link:hover .nw-logo-cover>.woo-selected-preview{transform:none}
+@media(prefers-reduced-motion:no-preference){
+ .nw-selected-page .nw-auto-preview.woo-preview-ready>.woo-selected-preview{animation:nwBrandPreview 18s ease-in-out infinite;animation-delay:var(--preview-delay,0s)}
+ .nw-selected-page .nw-selected-card-link:is(:hover,:focus-visible) .nw-auto-preview.woo-preview-ready>.woo-selected-preview{animation:none!important;opacity:1}
+}
+@keyframes nwBrandPreview{0%,3%,38%,100%{opacity:0}9%,31%{opacity:1}}

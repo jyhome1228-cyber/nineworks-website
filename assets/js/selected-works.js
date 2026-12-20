@@ -1,7 +1,9 @@
 /* Keep the curated presentation while applying published CMS content and visibility. */
 (() => {
   'use strict';
-  const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"],"aesost-branding":["/assets/images/aesost/cover.svg","/assets/images/aesost/interior.webp"]};
+  const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"],"aesost-branding":["/assets/images/aesost/cover.svg","/assets/images/aesost/interior.webp"],"relim-branding":["/assets/images/relim/cover.svg","/assets/images/relim/pool-cafe.webp"]};
+  // Selected stills reveal independently, with staggered starts; other cards remain hover-only.
+  const autoPreview = {"cfinder":2,"ouga":8,"aesost-branding":13,"relim-branding":5,"somsomlike":10,"pajama-jam":15};
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
@@ -110,8 +112,17 @@
     if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
     attachImageFallback(image);
-    if (brandPresentation[view.id] && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      const preview = document.createElement('img'); preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true'); preview.onload=()=>media.classList.add('woo-preview-ready'); preview.onerror=()=>preview.remove(); preview.src=brandPresentation[view.id][1]; media.append(preview);
+    const presentation = brandPresentation[view.id];
+    const automatic = Object.prototype.hasOwnProperty.call(autoPreview, view.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (presentation) media.classList.add('nw-logo-cover');
+    if (presentation && (automatic || matchMedia('(hover:hover) and (pointer:fine)').matches)) {
+      const preview = document.createElement('img');
+      preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true');
+      preview.loading = index < firstRow ? 'eager' : 'lazy'; preview.decoding='async';
+      if (automatic) { media.classList.add('nw-auto-preview'); media.style.setProperty('--preview-delay', autoPreview[view.id]+'s'); }
+      preview.onload=()=>media.classList.add('woo-preview-ready');
+      preview.onerror=()=>{media.classList.remove('woo-preview-ready'); preview.remove();};
+      preview.src=presentation[1]; media.append(preview);
     }
     return card;
   }
