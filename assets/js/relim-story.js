@@ -7,12 +7,16 @@ const board=(c,markup)=>{const e=node('div','rl-board '+c);e.innerHTML=markup;re
 const row=(...items)=>{const list=items.filter(Boolean);if(!list.length)return;const r=node('div','rl-row'+(list.length===1?' rl-full':''));r.append(...list);article.append(r)};
 const archive=["e59fe4fd3e517.jpg","258b9e7237d16.jpg","64d751de4ea6b.png","900639136e6f5.png","f672aaf7d8dbc.png","0f694e43ce4ce.png","aebfb78b1895c.png","0b524c1ec4a58.png","00f0cae0134c6.png","9fdccf722bb72.png","260ba050c32f7.png","a48121a5332e5.png","6d346fa490f42.png","0de6f8a2c2fb3.png","2447d89f4ef80.png","69d15eaa67edb.png","9e8dfca6140c8.png","6c71e7f445f89.png","5eb1da87518a6.png","33b9fb7d13292.png","376f5d9d3a722.png","bf606d3b69b1a.png"].map(name=>figures.find(f=>f.querySelector('a')?.href.includes(name)||f.querySelector('img')?.src.includes(name)));
 const old=(...i)=>row(...i.map(j=>archive[j]));
+const fresh=["paper-logo.webp","pool-cafe.webp","stationery.webp","amenities.webp","exterior-sign.webp"].map(name=>figures.find(f=>f.querySelector('a')?.href.includes(name)||f.querySelector('img')?.src.includes(name)));
 const hero=board('rl-green rl-motion rl-hero rl-build',logo);
 const prev=article.querySelector('.nw-work-hero');if(prev)prev.replaceWith(hero);else article.prepend(hero);
 const heading=article.querySelector('.bc-meta h1');if(heading)heading.textContent='RE:LIM';
 copy('Overview','자연 속에 머무르는 시간을 디자인하다','RE:LIM은 수영과 바비큐, 카페, 쉘터 등 다양한 체류 경험이 하나의 공간에서 연결되는 레저·호스피탈리티 브랜드입니다. 일상의 속도를 잠시 늦추고 자연과 함께 쉬는 경험을 브랜드 아이덴티티의 출발점으로 삼았습니다. 로고와 컬러, 그래픽을 개별적인 시각 요소가 아니라 공간에서 경험하는 분위기를 연결하는 언어로 정리했습니다. 예약 전의 디지털 환경부터 현장의 사인과 운영 안내물까지 동일한 브랜드 인상이 이어지도록 구성했습니다.');
-old(0);
+row(fresh[1]);
 copy('Brand Goal','쉼의 경험을 하나의 브랜드로 연결하다','서로 다른 시설과 활동을 나열하기보다 방문의 전체 흐름을 하나의 경험으로 인식하도록 하는 데 초점을 두었습니다. 활동적인 레저 공간과 여유로운 휴식 공간의 성격이 공존할 수 있도록 차분하면서도 명확한 시각 질서를 마련했습니다. 복잡한 장식 대신 로고의 구조와 여백, 자연을 떠올리는 색채를 중심으로 접점 간 일관성을 높이고자 했습니다.');
+row(fresh[0],fresh[4]);
+row(fresh[2],fresh[3]);
+old(0);
 row(board('rl-white rl-motion rl-mark rl-build',symbol),archive[1]);old(2,3);
 copy('Visual Identity','숲의 리듬을 담은 구조적 심볼','높낮이가 다른 열 개의 세로 형태를 반복하여 숲에서 느껴지는 층위와 리듬을 연상시키는 심볼을 구성했습니다. 일정한 간격과 높이의 변화는 규칙적인 질서 속에서도 자연스러운 변화를 보여 줍니다. 간결한 영문 워드마크와 원본에 포함된 ALL SECOND GROWTH 문구를 함께 적용하여 브랜드의 차분하고 단정한 인상을 유지합니다. 심볼은 단독으로도 사용 가능한 형태로 제시했습니다.');
 row(board('rl-green rl-motion rl-mark rl-grow',symbol),board('rl-white rl-motion rl-word rl-reveal',word));old(4,5);old(6,7);
