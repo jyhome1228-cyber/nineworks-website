@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>BRAMER — Brand Guideline Automation | NINEWORKS</title>
+<meta name="description" content="BRAMER는 브랜드 아이덴티티 정보를 구조화하고 17개 항목의 BI 가이드를 자동 생성·관리하는 나인웍스의 자체 개발 서비스입니다.">
+<link rel="canonical" href="https://9works.kr/development-bramer.html">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261214">
+<link rel="stylesheet" href="/assets/css/site-shell.css?v=20261215.2">
+<link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<script defer src="/assets/js/site-shell.js?v=20261220.14"></script>
+<style>
+.nw-bramer{padding:56px 0 100px;letter-spacing:-.03em}
+.nw-bramer-breadcrumb{display:flex;gap:9px;align-items:center;margin:0 0 30px;font-size:12px;color:#777}
+.nw-bramer-breadcrumb a{color:inherit;text-decoration:none}
+.nw-bramer-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);gap:56px;align-items:center;padding:0 0 48px;border-bottom:1px solid #dcdcdc}
+.nw-bramer-kicker{font-size:11px;letter-spacing:.13em;font-weight:600;color:#666;margin:0 0 17px}
+.nw-bramer-title{font-size:clamp(30px,3.3vw,43px);line-height:1.18;letter-spacing:-.055em;font-weight:650;margin:0 0 13px}
+.nw-bramer-subtitle{font-size:17px;line-height:1.55;font-weight:550;margin:0 0 15px}
+.nw-bramer-lead{max-width:570px;font-size:14px;line-height:1.9;color:#555;margin:0}
+.nw-bramer-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:25px;padding-top:15px;border-top:1px solid #e5e5e5}
+.nw-bramer-meta div{font-size:11px;color:#666}.nw-bramer-meta strong{display:block;color:#171717;font-size:12px;font-weight:600;margin-bottom:4px}
+.nw-bramer-hero-visual{min-height:300px;background:#f2f3f5;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box}
+.nw-bramer-mark{width:100%;max-width:430px;background:#fff;border:1px solid #e2e3e6;box-shadow:0 16px 45px #1111;padding:24px}
+.nw-bramer-mark-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8e8e8;padding-bottom:14px}
+.nw-bramer-wordmark{font-size:27px;letter-spacing:-.075em;font-weight:750}
+.nw-bramer-mark-label{font-size:9px;letter-spacing:.12em;color:#777}
+.nw-bramer-mark-body{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.nw-bramer-mark-tile{min-height:66px;background:#f4f4f4;padding:11px;box-sizing:border-box}
+.nw-bramer-mark-tile small{display:block;font-size:9px;color:#777;margin-bottom:8px}
+.nw-bramer-mark-tile strong{font-size:13px;font-weight:600}
+.nw-bramer-mark-foot{display:flex;justify-content:space-between;margin-top:18px;font-size:9px;color:#888}
+.nw-bramer-section{padding:43px 0;border-bottom:1px solid #e1e1e1}
+.nw-bramer-section-head{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:36px;margin-bottom:24px;align-items:start}
+.nw-bramer-section-head h2{font-size:20px;line-height:1.4;font-weight:620;margin:0;letter-spacing:-.04em}
+.nw-bramer-section-head p{font-size:13px;line-height:1.85;color:#555;margin:0;max-width:690px}
+.nw-bramer-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ddd;border-left:1px solid #ddd}
+.nw-bramer-feature{min-height:115px;padding:15px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;box-sizing:border-box}
+.nw-bramer-feature b{display:block;font-size:12px;font-weight:620;margin-bottom:8px}
+.nw-bramer-feature p{font-size:11px;line-height:1.7;color:#666;margin:0}
+.nw-bramer-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nw-bramer-step{padding:17px 15px;border:1px solid #dedede;min-height:108px}
+.nw-bramer-step small{display:block;font-size:10px;color:#888;margin-bottom:14px}
+.nw-bramer-step strong{display:block;font-size:13px;font-weight:620;margin-bottom:6px}
+.nw-bramer-step p{font-size:11px;line-height:1.7;color:#666;margin:0}
+.nw-bramer-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 0 0}
+.nw-bramer-cta p{font-size:13px;line-height:1.8;color:#555;margin:0}
+.nw-bramer-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#171717;color:#fff;text-decoration:none;font-size:12px;white-space:nowrap}
+.nw-bramer-button:hover{background:#444}
+@media(max-width:800px){.nw-bramer-hero{grid-template-columns:1fr;gap:28px}.nw-bramer-hero-visual{min-height:250px}.nw-bramer-section-head{grid-template-columns:1fr;gap:10px}.nw-bramer-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-bramer-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nw-bramer{padding:38px 0 70px}.nw-bramer-hero{gap:22px;padding-bottom:32px}.nw-bramer-title{font-size:31px}.nw-bramer-subtitle{font-size:15px}.nw-bramer-hero-visual{min-height:220px;padding:18px}.nw-bramer-mark{padding:17px}.nw-bramer-wordmark{font-size:23px}.nw-bramer-section{padding:30px 0}.nw-bramer-feature{min-height:105px;padding:12px}.nw-bramer-cta{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body class="nw-bramer-page">
+<a class="nw-skip" href="#main">본문 바로가기</a>
+<header class="nw-header" data-nw-shell>
+<div class="nw-wrap nw-header-inner">
+<a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a>
+<button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
+<nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav>
+</div>
+</header>
+<main id="main" class="nw-wrap nw-bramer">
+<nav class="nw-bramer-breadcrumb" aria-label="현재 위치"><a href="/development-projects.html">Development Projects</a><span>/</span><span aria-current="page">BRAMER</span></nav>
+<section class="nw-bramer-hero">
+<div>
+<p class="nw-bramer-kicker">SAAS DEVELOPMENT · BRAND TECHNOLOGY</p>
+<h1 class="nw-bramer-title">BRAMER</h1>
+<p class="nw-bramer-subtitle">Brand Guideline Automation</p>
+<p class="nw-bramer-lead">브랜드 아이덴티티의 기준을 입력하고, 필요한 가이드 항목을 하나의 체계로 정리하는 BI 가이드 자동화 서비스입니다. 흩어져 있던 브랜드 규정을 구조화해 일관된 기준으로 확인하고 공유할 수 있도록 설계했습니다.</p>
+<div class="nw-bramer-meta">
+<div><strong>PROJECT TYPE</strong>In-house SaaS</div>
+<div><strong>CORE</strong>BI Guideline Automation</div>
+<div><strong>OUTPUT</strong>17 Guide Sections</div>
+<div><strong>PLATFORM</strong>Responsive Web</div>
+</div>
+</div>
+<div class="nw-bramer-hero-visual" aria-label="BRAMER 브랜드 가이드 서비스 구성 예시">
+<div class="nw-bramer-mark">
+<div class="nw-bramer-mark-head"><span class="nw-bramer-wordmark">BRAMER</span><span class="nw-bramer-mark-label">BRAND GUIDELINE SYSTEM</span></div>
+<div class="nw-bramer-mark-body">
+<div class="nw-bramer-mark-tile"><small>01 / IDENTITY</small><strong>Logo System</strong></div>
+<div class="nw-bramer-mark-tile"><small>02 / COLOR</small><strong>Color System</strong></div>
+<div class="nw-bramer-mark-tile"><small>03 / TYPE</small><strong>Typography</strong></div>
+<div class="nw-bramer-mark-tile"><small>04 / APPLICATION</small><strong>Brand Assets</strong></div>
+</div>
+<div class="nw-bramer-mark-foot"><span>GUIDELINE BUILDER</span><span>17 MODULES</span></div>
+</div>
+</div>
+</section>
+<section class="nw-bramer-section">
+<div class="nw-bramer-section-head"><h2>프로젝트 개요</h2><p>브랜드 가이드는 로고 파일을 전달하는 데서 끝나지 않습니다. 로고의 사용 규칙, 컬러와 서체, 그래픽 요소, 인쇄·디지털 응용 기준까지 함께 정리되어야 실제 업무에서 반복해 활용할 수 있습니다. BRAMER는 이 정보를 항목별로 구조화하고, 가이드 제작과 업데이트 과정을 더 효율적으로 관리하는 데 초점을 맞췄습니다.</p></div>
+</section>
+<section class="nw-bramer-section">
+<div class="nw-bramer-section-head"><h2>17개 항목의 가이드 체계</h2><p>브랜드의 기본 요소부터 실제 적용 규정까지 17개 항목을 하나의 흐름으로 구성합니다. 각 항목은 독립적으로 확인하면서도 전체 브랜드 기준 안에서 일관되게 관리할 수 있습니다.</p></div>
+<div class="nw-bramer-feature-grid">
+<div class="nw-bramer-feature"><b>Logo System</b><p>로고 구성과 기본 사용 기준</p></div>
+<div class="nw-bramer-feature"><b>Color System</b><p>브랜드 컬러와 색상 활용 기준</p></div>
+<div class="nw-bramer-feature"><b>Typography</b><p>서체와 타이포그래피 규정</p></div>
+<div class="nw-bramer-feature"><b>Minimum Size</b><p>로고 최소 사용 크기</p></div>
+<div class="nw-bramer-feature"><b>Incorrect Usage</b><p>잘못된 로고 사용 사례</p></div>
+<div class="nw-bramer-feature"><b>Icon System</b><p>브랜드 아이콘의 형태와 사용</p></div>
+<div class="nw-bramer-feature"><b>Graphic Motif</b><p>그래픽 모티프와 확장 규칙</p></div>
+<div class="nw-bramer-feature"><b>Applications</b><p>명함·봉투·서식 등 브랜드 응용</p></div>
+</div>
+</section>
+<section class="nw-bramer-section">
+<div class="nw-bramer-section-head"><h2>사용 흐름</h2><p>브랜드 정보를 입력하고, 필요한 항목을 정리한 뒤 가이드 결과를 확인하고 보관하는 방식으로 구성했습니다.</p></div>
+<div class="nw-bramer-flow">
+<div class="nw-bramer-step"><small>01 / INPUT</small><strong>브랜드 정보 입력</strong><p>브랜드 기본 정보와 시각 기준을 등록합니다.</p></div>
+<div class="nw-bramer-step"><small>02 / GENERATE</small><strong>가이드 자동 구성</strong><p>17개 항목을 기준으로 가이드 구조를 생성합니다.</p></div>
+<div class="nw-bramer-step"><small>03 / REVIEW</small><strong>내용 확인 및 정리</strong><p>항목별 브랜드 규정을 확인하고 관리합니다.</p></div>
+<div class="nw-bramer-step"><small>04 / SAVE</small><strong>저장 및 복원</strong><p>JSON 데이터로 작업 내용을 저장하고 다시 불러옵니다.</p></div>
+</div>
+</section>
+<section class="nw-bramer-section">
+<div class="nw-bramer-section-head"><h2>설계 및 구현</h2><p>브랜드 가이드의 정보 구조와 화면 흐름을 설계하고, 데스크톱과 모바일에서 같은 기준으로 확인할 수 있도록 반응형 웹 환경을 구성했습니다. 데이터 저장과 복원 기능을 통해 작업 내용을 이어서 관리할 수 있도록 구현했습니다.</p></div>
+<div class="nw-bramer-cta">
+<p>BRAMER는 나인웍스가 브랜드 디자인 경험을 디지털 제품으로 확장한 자체 개발 프로젝트입니다.</p>
+<a class="nw-bramer-button" href="https://bramer.cloud/" target="_blank" rel="noopener noreferrer">BRAMER 서비스 방문 ↗</a>
+</div>
+</section>
+</main>
+<footer class="nw-footer" data-nw-shell><div class="nw-wrap"><div class="nw-footer-main"><div class="nw-footer-brand"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="135"></a><p>BM DEVELOPER, NINEWORKS<br>기획, 디자인, 개발과 제작을 연결합니다.</p></div><div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴"></nav></div><div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact"><a href="mailto:info@9works.kr">info@9works.kr</a><a href="/contact.html">프로젝트 및 협업 문의</a></div></div></div><div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span></div></div></footer>
+<script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
+</body>
+</html>
