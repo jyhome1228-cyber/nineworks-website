@@ -3143,6 +3143,10 @@
     somsomlike: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/45fe5515a9c8b.png'
   };
   const labels = { all: '전체 작업', ...(catalog?.labels || {}) };
+  // Website and system implementation cases are being curated separately
+  // under Development Projects; keep their records and direct links intact.
+  delete labels.website;
+  delete labels.system;
   const featuredIds = catalog?.featuredIds || [];
   const featured = new Map(featuredIds.map((id, index) => [id, index]));
   // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
