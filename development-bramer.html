@@ -3,288 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>BRAMER. — Brand Guideline Automation | NINEWORKS</title>
-<meta name="description" content="BRAMER는 SVG 로고 시각정보 분석과 브랜드 데이터 구조화를 통해 17개 핵심 항목, 기본 26페이지의 BI 가이드라인을 생성하는 웹 기반 시스템입니다.">
-<link rel="canonical" href="https://9works.kr/development-bramer.html">
+<meta name="description" content="BRAMER — 브랜드 가이드라인 제작 과정을 체계화한 나인웍스의 자체 개발 시스템. 브랜드 전략, 아이덴티티, 디자인 시스템과 소프트웨어를 연결한 프로젝트.">
+<meta property="og:title" content="BRAMER — Brand Guideline Automation | NINEWORKS">
+<meta property="og:description" content="브랜드의 고유한 정체성은 유지하고, 가이드라인 제작 과정은 시스템화하다.">
+<title>BRAMER — Brand Guideline Automation | NINEWORKS</title>
 <link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261220.1">
-<link rel="stylesheet" href="/assets/css/site-shell.css?v=20261215.2">
-<link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=20260825-1">
+<link rel="stylesheet" href="/assets/css/portfolio-detail-refine.css?v=20260822-1">
+<link rel="stylesheet" href="/assets/css/portfolio-white-detail-20260817.css?v=20260817-1">
+<link rel="stylesheet" href="/assets/css/type-system-compact-20261123.css?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<script defer src="/assets/js/site-shell.js?v=20261220.18"></script>
 <style>
-.nw-bramer{padding:48px 0 112px;letter-spacing:-.03em;color:#171717}
-.nw-bramer a{color:inherit}
-.nw-bramer-breadcrumb{display:flex;align-items:center;gap:10px;margin:0 0 34px;font-size:11px;color:#777}
-.nw-bramer-breadcrumb a{text-decoration:none}
-.nw-bramer-breadcrumb a:hover{text-decoration:underline;text-underline-offset:3px}
-.nw-bramer-hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:52px;align-items:center;padding:0 0 48px;border-bottom:1px solid #222}
-.nw-bramer-kicker{font-size:10px;letter-spacing:.15em;font-weight:650;color:#777;margin:0 0 23px}
-.nw-bramer-wordmark{font-size:clamp(46px,6vw,78px);line-height:.95;letter-spacing:-.085em;font-weight:750;margin:0 0 17px}
-.nw-bramer-descriptor{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 16px}
-.nw-bramer-lead{font-size:13px;line-height:1.95;color:#555;max-width:470px;margin:0}
-.nw-bramer-facts{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;margin-top:30px;padding-top:17px;border-top:1px solid #e2e2e2}
-.nw-bramer-fact{font-size:11px;color:#666;line-height:1.6}
-.nw-bramer-fact b{display:block;color:#171717;font-size:10px;letter-spacing:.08em;font-weight:650;margin-bottom:3px}
-.nw-bramer-screen{display:block;width:100%;background:#f2f2f2;overflow:hidden}
-.nw-bramer-screen img{display:block;width:100%;height:auto}
-.nw-bramer-caption{font-size:10px;color:#777;line-height:1.6;margin-top:9px}
-.nw-bramer-section{padding:42px 0;border-bottom:1px solid #dedede}
-.nw-bramer-section-head{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);gap:38px;align-items:start;margin-bottom:25px}
-.nw-bramer-section-head h2{font-size:20px;line-height:1.45;font-weight:650;letter-spacing:-.045em;margin:0}
-.nw-bramer-section-head p{font-size:13px;line-height:1.9;color:#555;max-width:760px;margin:0}
-.nw-bramer-index{font-size:10px;letter-spacing:.12em;color:#888;margin-bottom:10px}
-.nw-bramer-statement{font-size:clamp(19px,2.3vw,27px);line-height:1.55;font-weight:600;letter-spacing:-.045em;max-width:900px;margin:0}
-.nw-bramer-statement span{color:#777}
-.nw-bramer-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #ddd;border-left:1px solid #ddd}
-.nw-bramer-research{padding:17px 16px;min-height:120px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
-.nw-bramer-research strong{display:block;font-size:24px;font-weight:650;letter-spacing:-.05em;margin-bottom:7px}
-.nw-bramer-research b{display:block;font-size:12px;font-weight:650;margin-bottom:6px}
-.nw-bramer-research p{font-size:11px;line-height:1.7;color:#666;margin:0}
-.nw-bramer-method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.nw-bramer-method article{border-top:1px solid #171717;padding:14px 12px 0 0;min-height:145px}
-.nw-bramer-method small{font-size:10px;color:#888;letter-spacing:.1em}
-.nw-bramer-method h3{font-size:14px;font-weight:650;margin:13px 0 8px}
-.nw-bramer-method p{font-size:11px;line-height:1.75;color:#666;margin:0}
-.nw-bramer-tech-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.nw-bramer-tech-card{background:#f5f5f5;padding:20px;min-height:145px}
-.nw-bramer-tech-card small{font-size:10px;letter-spacing:.1em;color:#777}
-.nw-bramer-tech-card h3{font-size:15px;font-weight:650;margin:12px 0 8px}
-.nw-bramer-tech-card p{font-size:12px;line-height:1.8;color:#555;margin:0}
-.nw-bramer-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.nw-bramer-step{border:1px solid #ddd;padding:14px 12px;min-height:140px}
-.nw-bramer-step small{font-size:10px;color:#888;letter-spacing:.1em}
-.nw-bramer-step b{display:block;font-size:13px;font-weight:650;margin:15px 0 7px}
-.nw-bramer-step p{font-size:11px;line-height:1.7;color:#666;margin:0}
-.nw-bramer-modules{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #ddd;border-left:1px solid #ddd}
-.nw-bramer-module{padding:13px 12px;min-height:77px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
-.nw-bramer-module small{display:block;font-size:9px;letter-spacing:.08em;color:#999;margin-bottom:7px}
-.nw-bramer-module b{font-size:11px;line-height:1.5;font-weight:600}
-.nw-bramer-output{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nw-bramer-output article{padding:17px;border-top:1px solid #171717;background:#fafafa}
-.nw-bramer-output b{display:block;font-size:13px;font-weight:650;margin-bottom:8px}
-.nw-bramer-output p{font-size:11px;line-height:1.75;color:#666;margin:0}
-.nw-bramer-principle{padding:22px 24px;background:#f5f5f5;font-size:12px;line-height:1.9;color:#555}
-.nw-bramer-principle strong{display:block;color:#171717;font-size:13px;margin-bottom:6px}
-.nw-bramer-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:25px}
-.nw-bramer-cta p{font-size:13px;line-height:1.8;color:#555;margin:0;max-width:660px}
-.nw-bramer-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;background:#171717;color:#fff!important;text-decoration:none;font-size:12px;white-space:nowrap}
-.nw-bramer-button:hover{background:#444}
-@media(max-width:900px){.nw-bramer-hero{grid-template-columns:1fr;gap:28px}.nw-bramer-method{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-bramer-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.nw-bramer-modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.nw-bramer{padding:36px 0 76px}.nw-bramer-breadcrumb{margin-bottom:25px}.nw-bramer-hero{gap:22px;padding-bottom:30px}.nw-bramer-wordmark{font-size:54px}.nw-bramer-section{padding:30px 0}.nw-bramer-section-head{grid-template-columns:1fr;gap:10px;margin-bottom:19px}.nw-bramer-research-grid{grid-template-columns:1fr}.nw-bramer-research{min-height:0}.nw-bramer-method{grid-template-columns:1fr 1fr}.nw-bramer-flow{grid-template-columns:1fr 1fr}.nw-bramer-step{min-height:125px}.nw-bramer-modules{grid-template-columns:1fr 1fr}.nw-bramer-tech-visual{grid-template-columns:1fr}.nw-bramer-output{grid-template-columns:1fr}.nw-bramer-cta{align-items:flex-start;flex-direction:column}}
-
-.nw-bramer-brand-system{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:stretch}
-.nw-bramer-brand-mark{background:#f5f5f2;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
-.nw-bramer-brand-wordmark{font-size:clamp(48px,7vw,82px);line-height:.9;letter-spacing:-.09em;font-weight:800;color:#171717;margin:0}
-.nw-bramer-brand-wordmark span{color:#c9f23b}
-.nw-bramer-brand-note{font-size:11px;line-height:1.7;color:#666;max-width:340px;margin:0}
-.nw-bramer-palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nw-bramer-swatch{min-height:118px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
-.nw-bramer-swatch b{font-size:12px;font-weight:650}
-.nw-bramer-swatch code{font-size:11px;font-family:inherit;opacity:.8}
-.nw-bramer-brand-copy{font-size:12px;line-height:1.9;color:#555;margin:18px 0 0}
-.nw-bramer-brand-copy strong{color:#171717}
-.nw-bramer-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #ddd;border-left:1px solid #ddd}
-.nw-bramer-need{padding:18px 17px;min-height:132px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
-.nw-bramer-need small{font-size:10px;letter-spacing:.1em;color:#888}
-.nw-bramer-need h3{font-size:14px;font-weight:650;margin:10px 0 7px}
-.nw-bramer-need p{font-size:11px;line-height:1.75;color:#666;margin:0}
-.nw-bramer-answer{margin-top:18px;padding:20px 22px;background:#171717;color:#fff;font-size:14px;line-height:1.8}
-.nw-bramer-answer strong{color:#c9f23b}
-@media(max-width:620px){.nw-bramer-brand-system{grid-template-columns:1fr;gap:12px}.nw-bramer-brand-mark{min-height:210px;padding:22px}.nw-bramer-needs{grid-template-columns:1fr}.nw-bramer-need{min-height:0}}
-
+.bramer-detail-page{--bramer-lime:#c9f23b;--bramer-ink:#171717}
+.bramer-detail-page .portfolio-detail-sidebar__top h1{letter-spacing:-.075em}
+.bramer-detail-page .portfolio-detail-live{display:inline-flex;gap:24px;align-items:center;margin-top:26px;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;text-decoration:none;font-size:11px;letter-spacing:.08em}
+.bramer-detail-page .portfolio-detail-index a{display:flex;gap:12px;align-items:center}
+.bramer-detail-page .portfolio-detail-index a span{color:#999;font-size:10px}
+.bramer-detail-page .portfolio-scroll-section{padding-bottom:12px}
+.bramer-detail-page .portfolio-scroll-section__head h2{max-width:23ch}
+.bramer-detail-page .portfolio-scroll-copy{max-width:780px}
+.bramer-detail-page .bramer-hero-visual{margin-bottom:76px}
+.bramer-detail-page .bramer-hero-visual img{width:100%;height:auto;display:block}
+.bramer-detail-page .bramer-statline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ddd;border-bottom:1px solid #ddd;margin:36px 0 0}
+.bramer-detail-page .bramer-stat{padding:18px 14px 18px 0}
+.bramer-detail-page .bramer-stat strong{display:block;font-size:28px;font-weight:520;letter-spacing:-.06em;margin-bottom:5px}
+.bramer-detail-page .bramer-stat span{font-size:11px;color:#777}
+.bramer-detail-page .bramer-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ddd;border-left:1px solid #ddd}
+.bramer-detail-page .bramer-need{padding:20px 18px;min-height:142px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+.bramer-detail-page .bramer-need small,.bramer-detail-page .bramer-color-label{font-size:10px;letter-spacing:.1em;color:#888}
+.bramer-detail-page .bramer-need h3{font-size:16px;font-weight:520;margin:12px 0 8px}
+.bramer-detail-page .bramer-need p{font-size:13px;line-height:1.75;color:#555;margin:0}
+.bramer-detail-page .bramer-brandboard{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px 0}
+.bramer-detail-page .bramer-wordmark{min-height:260px;background:#f4f4f1;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.bramer-detail-page .bramer-wordmark strong{font-size:clamp(46px,7vw,82px);font-weight:780;letter-spacing:-.09em;line-height:.9;color:#171717}
+.bramer-detail-page .bramer-wordmark strong span{color:var(--bramer-lime)}
+.bramer-detail-page .bramer-wordmark p{font-size:11px;line-height:1.7;color:#666;margin:0}
+.bramer-detail-page .bramer-colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bramer-detail-page .bramer-swatch{min-height:124px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.bramer-detail-page .bramer-swatch strong{font-size:12px;font-weight:600}
+.bramer-detail-page .bramer-swatch code{font:11px Pretendard,sans-serif}
+.bramer-detail-page .bramer-color-note{font-size:13px;line-height:1.8;color:#555;margin:16px 0 0}
+.bramer-detail-page .bramer-process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.bramer-detail-page .bramer-process article{border-top:1px solid #171717;padding:14px 10px 0 0;min-height:145px}
+.bramer-detail-page .bramer-process small{font-size:10px;color:#888;letter-spacing:.08em}
+.bramer-detail-page .bramer-process h3{font-size:14px;font-weight:600;margin:13px 0 8px}
+.bramer-detail-page .bramer-process p{font-size:12px;line-height:1.7;color:#666;margin:0}
+.bramer-detail-page .bramer-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ddd;border-left:1px solid #ddd}
+.bramer-detail-page .bramer-module{padding:16px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;min-height:86px}
+.bramer-detail-page .bramer-module small{display:block;font-size:10px;color:#999;margin-bottom:8px}
+.bramer-detail-page .bramer-module strong{font-size:13px;font-weight:550}
+.bramer-detail-page .bramer-output-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.bramer-detail-page .bramer-output-grid article{border-top:1px solid #171717;padding-top:14px}
+.bramer-detail-page .bramer-output-grid h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.bramer-detail-page .bramer-output-grid p{font-size:12px;line-height:1.75;color:#666;margin:0}
+.bramer-detail-page .bramer-principle{margin-top:28px;padding:24px;background:#171717;color:#fff;font-size:14px;line-height:1.8}
+.bramer-detail-page .bramer-principle strong{display:block;color:var(--bramer-lime);font-size:15px;margin-bottom:8px}
+.bramer-detail-page .bramer-service-link{display:inline-flex;align-items:center;gap:20px;margin-top:24px;padding:13px 0;border-bottom:1px solid #171717;text-decoration:none;font-size:12px;font-weight:600}
+.bramer-detail-page .bramer-app-screen{margin:32px 0 0}
+.bramer-detail-page .bramer-app-screen img{display:block;width:100%;height:auto}
+.bramer-detail-page .bramer-app-screen figcaption{margin-top:10px;font-size:11px;color:#777}
+@media(max-width:900px){.bramer-detail-page .bramer-statline{grid-template-columns:repeat(2,1fr)}.bramer-detail-page .bramer-process{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.bramer-detail-page .bramer-hero-visual{margin-bottom:54px}.bramer-detail-page .bramer-brandboard{grid-template-columns:1fr}.bramer-detail-page .bramer-needs{grid-template-columns:1fr}.bramer-detail-page .bramer-need{min-height:0}.bramer-detail-page .bramer-process{grid-template-columns:1fr 1fr}.bramer-detail-page .bramer-module-grid{grid-template-columns:1fr 1fr}.bramer-detail-page .bramer-output-grid{grid-template-columns:1fr}.bramer-detail-page .bramer-stat strong{font-size:24px}}
 </style>
 </head>
-<body class="nw-bramer-page">
-<a class="nw-skip" href="#main">본문 바로가기</a>
-<header class="nw-header" data-nw-shell>
-<div class="nw-wrap nw-header-inner">
-<a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a>
-<button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
-<nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav>
-</div>
+<body class="portfolio-detail-page bramer-detail-page">
+<div class="site-shell">
+<header class="site-header">
+<a class="site-logo" href="/" aria-label="NINEWORKS 홈">NINEWORKS</a>
+<button class="menu-trigger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-trigger><span></span></button>
 </header>
-<main id="main" class="nw-wrap nw-bramer">
-<nav class="nw-bramer-breadcrumb" aria-label="현재 위치"><a href="/development-projects.html">Development Projects</a><span>/</span><span aria-current="page">BRAMER.</span></nav>
-<section class="nw-bramer-hero">
+<aside class="menu-overlay" aria-hidden="true" data-menu-overlay></aside>
+<main class="portfolio-split-detail">
+<aside class="portfolio-detail-sidebar">
+<div class="portfolio-detail-sidebar__inner">
+<div class="portfolio-detail-sidebar__top">
+<p class="portfolio-detail-kicker">Development / Digital Product</p>
+<h1>BRAMER.</h1>
+<p class="portfolio-detail-scope">Brand Guideline Automation System</p>
+<a class="portfolio-detail-live" href="#project-overview"><span>VIEW CASE STUDY</span><span>↓</span></a>
+</div>
+<div class="portfolio-detail-story">
+<p class="portfolio-detail-story__lead">브랜드의 고유한 정체성은 유지하고, 가이드라인 제작 과정은 시스템화하다.</p>
+<p class="portfolio-detail-story__summary">BRAMER는 브랜드 정보와 SVG 로고 분석을 바탕으로 시각 규정을 구성하고, 브랜드 가이드라인을 편집·생성하는 나인웍스의 자체 개발 시스템입니다.</p>
+</div>
+<dl class="portfolio-detail-facts">
+<div><dt>Project</dt><dd>BRAMER Brand Guideline Automation</dd></div>
+<div><dt>Category</dt><dd>Digital Product · SaaS</dd></div>
+<div><dt>Scope</dt><dd>Brand Strategy · Identity · UX/UI · System Development</dd></div>
+<div><dt>Output</dt><dd>5 Areas · 17 Items · 26-page Guide</dd></div>
+<div><dt>Role</dt><dd>Planning · Design · Development / NINEWORKS</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+</dl>
+<nav class="portfolio-detail-index" aria-label="프로젝트 섹션">
+<a href="#project-overview"><span>01</span> Project Overview</a>
+<a href="#brand-needs"><span>02</span> Brand Needs</a>
+<a href="#brand-identity"><span>03</span> Brand Identity</a>
+<a href="#research"><span>04</span> Research &amp; Strategy</a>
+<a href="#system"><span>05</span> System Design</a>
+<a href="#product"><span>06</span> Product &amp; Output</a>
+</nav>
+<a class="portfolio-detail-back" href="/development-projects.html">← Back to Development</a>
+</div>
+</aside>
+<article class="portfolio-detail-scroll">
+<figure class="portfolio-scroll-media portfolio-scroll-media--hero bramer-hero-visual">
+<img src="/assets/images/bramer/bramer-editor.webp" alt="BRAMER 브랜드 가이드라인 편집 시스템의 전체 페이지 미리보기" width="960" height="500" loading="eager">
+</figure>
+<section class="portfolio-scroll-section" id="project-overview">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">01</span><span class="portfolio-scroll-section__label">Project Overview</span></div><h2>Turning brand standards into a working system.</h2></header>
+<div class="portfolio-scroll-copy"><p>브랜드 가이드라인은 로고를 정리하는 문서에 그치지 않습니다. 로고의 비례와 보호 공간, 최소 크기, 컬러와 서체, 그래픽 규칙, 응용 디자인까지 브랜드가 일관되게 사용되기 위한 기준을 담아야 합니다. BRAMER는 이 전문적인 제작 과정을 데이터와 시스템으로 연결해, 브랜드별 기준을 빠르고 일관되게 구성하고 관리할 수 있도록 기획했습니다.</p></div>
+<div class="bramer-statline">
+<div class="bramer-stat"><strong>22</strong><span>기업·브랜드 가이드라인 리서치</span></div>
+<div class="bramer-stat"><strong>5</strong><span>제작 영역</span></div>
+<div class="bramer-stat"><strong>17</strong><span>핵심 가이드 항목</span></div>
+<div class="bramer-stat"><strong>26</strong><span>기본 생성 페이지</span></div>
+</div>
+</section>
+<section class="portfolio-scroll-section" id="brand-needs">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">02</span><span class="portfolio-scroll-section__label">Brand Needs</span></div><h2>From fragmented manual work to a consistent brand process.</h2></header>
+<div class="portfolio-scroll-copy"><p>브랜드마다 다른 개성을 표현해야 하지만, 가이드라인을 만드는 과정은 많은 부분 반복됩니다. 프로젝트마다 자료를 다시 모으고, 규정을 정리하고, 문서의 위계를 맞추는 수작업을 줄이는 동시에 전문적인 검토 기준은 놓치지 않는 것이 핵심 과제였습니다.</p></div>
+<div class="bramer-needs">
+<article class="bramer-need"><small>NEED 01</small><h3>반복 제작 업무의 축소</h3><p>로고 규정과 컬러·서체·응용 항목을 매번 새로 편집하는 과정을 구조화할 필요가 있었습니다.</p></article>
+<article class="bramer-need"><small>NEED 02</small><h3>브랜드별 일관성 확보</h3><p>작업자와 프로젝트가 달라져도 핵심 규정과 문서의 정보 위계가 일정하게 유지되어야 했습니다.</p></article>
+<article class="bramer-need"><small>NEED 03</small><h3>전문 규정의 체계화</h3><p>보호 공간, 최소 크기, 오사용, 컬러 대비처럼 빠뜨리기 쉬운 항목을 구조적으로 점검할 수 있어야 했습니다.</p></article>
+<article class="bramer-need"><small>NEED 04</small><h3>수정과 재사용이 가능한 결과물</h3><p>일회성 PDF가 아니라 항목별 편집과 프로젝트 데이터 저장·복원으로 이어지는 환경이 필요했습니다.</p></article>
+</div>
+</section>
+<section class="portfolio-scroll-section" id="brand-identity">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">03</span><span class="portfolio-scroll-section__label">Brand Identity</span></div><h2>A distinctive identity for a brand system.</h2></header>
+<div class="portfolio-scroll-copy"><p>BRAMER의 아이덴티티는 브랜드 가이드라인을 다루는 제품의 성격에 맞춰 명확한 워드마크와 선명한 라임 포인트 컬러를 중심으로 구성했습니다. 차콜과 화이트를 기반으로 정보의 위계를 정리하고, 라임은 주요 강조와 상태 표현에 사용해 제품 전반에서 일관된 인상을 만듭니다.</p></div>
+<div class="bramer-brandboard">
+<div class="bramer-wordmark"><span class="bramer-color-label">BRAMER / WORDMARK</span><strong>BRAMER<span>.</span></strong><p>Brand Guideline Automation System<br>Clear rules. Consistent identity.</p></div>
 <div>
-<p class="nw-bramer-kicker">NINEWORKS · IN-HOUSE SAAS DEVELOPMENT</p>
-<h1 class="nw-bramer-wordmark">BRAMER.</h1>
-<p class="nw-bramer-descriptor">Brand Guideline Automation System</p>
-<p class="nw-bramer-lead">브랜드 가이드라인 제작에 필요한 반복 작업을 구조화하고 자동화하는 웹 기반 시스템입니다. SVG 로고의 시각정보를 분석해 사용 규정의 초기 권장값을 제안하고, 브랜드 정보와 디자인 기준을 바탕으로 17개 핵심 항목과 기본 26페이지의 가이드라인을 생성합니다.</p>
-<div class="nw-bramer-facts">
-<div class="nw-bramer-fact"><b>PROJECT</b>In-house Product · SaaS</div>
-<div class="nw-bramer-fact"><b>SYSTEM</b>Brand Guideline Generator</div>
-<div class="nw-bramer-fact"><b>STRUCTURE</b>5 Production Areas · 17 Items</div>
-<div class="nw-bramer-fact"><b>DOCUMENT</b>A4 Landscape · 26 Pages</div>
+<div class="bramer-colors" aria-label="BRAMER product color palette">
+<div class="bramer-swatch" style="background:#c9f23b;color:#171717"><strong>Signature Lime</strong><code>#C9F23B</code></div>
+<div class="bramer-swatch" style="background:#171717;color:#fff"><strong>Deep Charcoal</strong><code>#171717</code></div>
+<div class="bramer-swatch" style="background:#fff;color:#171717;border:1px solid #e5e5e5"><strong>Pure White</strong><code>#FFFFFF</code></div>
+<div class="bramer-swatch" style="background:#f2f2ef;color:#171717"><strong>Soft Neutral</strong><code>#F2F2EF</code></div>
 </div>
-</div>
-<div>
-<figure class="nw-bramer-screen"><img src="/assets/images/bramer/bramer-editor.webp" alt="BRAMER 실제 편집 화면. 26페이지 브랜드 가이드라인 전체 미리보기와 왼쪽 항목 탐색, 오른쪽 페이지 설정 패널" width="2048" height="1299" loading="eager" decoding="async"></figure>
-<p class="nw-bramer-caption">BRAMER · 26페이지 가이드라인 편집 및 전체 페이지 미리보기 화면</p>
-</div>
-</section>
-
-
-<section class="nw-bramer-section" aria-labelledby="bramer-brand-title">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">BRAND IDENTITY</p><h2 id="bramer-brand-title">BRAMER의 시각 아이덴티티</h2></div>
-<p>BRAMER는 브랜드 가이드라인을 만드는 제품인 만큼, 제품 자체의 시각 언어도 하나의 기준으로 설계했습니다. 기존 워드마크의 간결한 타이포그래피를 중심으로, 제품 인터페이스에서 사용하는 시그니처 라임을 핵심 포인트 컬러로 적용했습니다. 로고를 새로 해석하거나 임의로 변형하지 않고, 기존 브랜드 인상을 제품 화면과 소개 자료까지 일관되게 연결하는 방향입니다.</p>
-</div>
-<div class="nw-bramer-brand-system">
-<div>
-<div class="nw-bramer-brand-mark">
-<p class="nw-bramer-index">BRAMER. / WORDMARK</p>
-<p class="nw-bramer-brand-wordmark">BRAMER<span>.</span></p>
-<p class="nw-bramer-brand-note">Brand Guideline Automation System<br>Clear rules. Consistent identity.</p>
-</div>
-<p class="nw-bramer-brand-copy"><strong>로고 디자인 방향</strong><br>대문자 워드마크의 단단한 인상과 짧은 조형을 유지하고, 포인트 컬러는 로고 전체를 장식하기보다 브랜드를 식별하는 작은 신호로 사용합니다. 제품 UI와 문서에서는 가독성과 정보 위계를 우선합니다.</p>
-</div>
-<div>
-<div class="nw-bramer-palette" aria-label="BRAMER 컬러 시스템">
-<div class="nw-bramer-swatch" style="background:#c9f23b;color:#171717"><b>Signature Lime</b><code>#C9F23B</code></div>
-<div class="nw-bramer-swatch" style="background:#171717;color:#fff"><b>Deep Charcoal</b><code>#171717</code></div>
-<div class="nw-bramer-swatch" style="background:#fff;color:#171717;border:1px solid #e5e5e5"><b>Pure White</b><code>#FFFFFF</code></div>
-<div class="nw-bramer-swatch" style="background:#f2f2ef;color:#171717"><b>Soft Neutral</b><code>#F2F2EF</code></div>
-</div>
-<p class="nw-bramer-brand-copy"><strong>컬러 운용 원칙</strong><br>라임은 선택·강조·진행 상태와 핵심 정보에 제한적으로 사용하고, 차콜은 본문과 주요 인터페이스, 화이트와 뉴트럴은 작업 영역과 문서의 바탕으로 사용합니다. 강한 포인트 컬러가 정보 가독성을 해치지 않도록 면적과 대비를 통제합니다.</p>
+<p class="bramer-color-note">라임은 브랜드를 식별하는 핵심 포인트로, 차콜은 타이포그래피와 인터페이스의 기준색으로 사용합니다. 화이트와 뉴트럴은 편집 화면과 문서의 가독성을 유지하는 바탕색입니다.</p>
 </div>
 </div>
 </section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">PROJECT BACKGROUND</p><h2>프로젝트 배경</h2></div>
-<p>브랜드 가이드라인은 로고 파일을 정리하는 것만으로 완성되지 않습니다. 로고의 비례와 보호 공간, 최소 크기, 오사용 규정부터 컬러 조합, 서체, 브랜드 메시지와 응용 디자인까지 여러 정보를 일관된 문서로 편집해야 합니다. 이 과정은 브랜드마다 반복되지만, 자료 수집과 규칙 정리, 페이지 구성은 여전히 수작업에 의존하는 경우가 많습니다.</p>
-</div>
-<p class="nw-bramer-statement">브랜드마다 다른 시각 정체성은 유지하면서, <span>가이드라인을 만드는 정보 구조와 제작 과정은 체계화할 수 없을까?</span></p>
-
-<div class="nw-bramer-needs">
-<article class="nw-bramer-need"><small>NEED 01</small><h3>반복 제작 업무의 축소</h3><p>로고 규정과 컬러·서체·응용 항목을 매번 새로 편집하는 시간을 줄이고, 반복 가능한 제작 구조가 필요했습니다.</p></article>
-<article class="nw-bramer-need"><small>NEED 02</small><h3>브랜드별 일관성 확보</h3><p>작업자와 프로젝트가 달라져도 핵심 규정과 문서의 정보 위계가 일정하게 유지되어야 했습니다.</p></article>
-<article class="nw-bramer-need"><small>NEED 03</small><h3>전문 규정의 체계화</h3><p>보호 공간, 최소 크기, 오사용, 컬러 대비처럼 빠뜨리기 쉬운 항목을 구조적으로 점검할 수 있어야 했습니다.</p></article>
-<article class="nw-bramer-need"><small>NEED 04</small><h3>수정과 재사용이 가능한 결과물</h3><p>한 번 생성하고 끝나는 PDF가 아니라, 항목별 편집과 프로젝트 데이터 저장·복원으로 이어지는 작업 환경이 필요했습니다.</p></article>
-</div>
-<div class="nw-bramer-answer"><strong>BRAMER의 해법</strong><br>브랜드의 고유한 시각 정체성은 유지하고, 정보 수집부터 규정 구성·문서 편집·출력까지 반복되는 과정을 하나의 시스템으로 연결했습니다.</div>
-</section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">RESEARCH &amp; FRAMEWORK</p><h2>연구와 제작 기준</h2></div>
-<p>국내 22개 기업·브랜드의 공개 가이드라인을 8개 산업 범주와 8개 구성요소 범주로 분석했습니다. 공개 자료에서 반복적으로 확인되는 항목과 산업별로 달라지는 항목을 구분하고, 공통성·디자인 활용성·구현 가능성을 기준으로 BRAMER의 제작 구조를 정의했습니다.</p>
-</div>
-<div class="nw-bramer-research-grid">
-<article class="nw-bramer-research"><strong>22</strong><b>기업·브랜드 자료</b><p>공개된 브랜드 아이덴티티 가이드라인을 분석 대상으로 수집</p></article>
-<article class="nw-bramer-research"><strong>8</strong><b>산업 범주</b><p>업종에 따라 달라지는 규정과 응용 범위 검토</p></article>
-<article class="nw-bramer-research"><strong>8</strong><b>구성요소 범주</b><p>브랜드 개요, 로고, 컬러, 타이포그래피, 그래픽·모션, 사진, 언어, 응용</p></article>
+<section class="portfolio-scroll-section" id="research">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">04</span><span class="portfolio-scroll-section__label">Research &amp; Strategy</span></div><h2>Researching how brand guidelines work in practice.</h2></header>
+<div class="portfolio-scroll-copy"><p>국내 22개 기업·브랜드의 공개 가이드라인을 8개 산업 범주와 8개 구성요소 범주로 분석했습니다. 공통적으로 반복되는 규정과 산업별로 달라지는 적용 항목을 구분하고, 공통성·디자인 활용성·구현 가능성을 기준으로 시스템의 제작 구조를 정의했습니다.</p></div>
+<div class="bramer-output-grid">
+<article><h3>22 Brand References</h3><p>기업·브랜드의 공개 가이드라인을 수집해 구성과 표현 방식, 적용 범위를 비교했습니다.</p></article>
+<article><h3>8 Industry Groups</h3><p>산업별 브랜드 운영 환경에 따라 달라지는 규정과 응용 범위를 살폈습니다.</p></article>
+<article><h3>8 Guideline Categories</h3><p>브랜드 개요, 로고, 컬러, 타이포그래피, 그래픽, 사진, 언어, 응용 요소를 구조화했습니다.</p></article>
 </div>
 </section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">SYSTEM ARCHITECTURE</p><h2>시스템 설계</h2></div>
-<p>BRAMER는 브랜드 정보 입력, SVG 분석, 규정 제안, 가이드라인 렌더링을 분리한 모듈형 구조로 설계했습니다. 분석 결과는 브랜드 데이터 모델에 정규화해 저장하고, 각 가이드 항목은 독립된 모듈로 구성해 사용자 수정과 페이지별 출력 선택이 가능하도록 했습니다.</p>
-</div>
-<div class="nw-bramer-method">
-<article><small>01 / INPUT</small><h3>Brand Data</h3><p>브랜드명, 소개, 업종, 로고, 컬러, 서체 등 제작에 필요한 기초 정보 입력</p></article>
-<article><small>02 / ANALYSIS</small><h3>SVG Analysis</h3><p>로고의 비율, 시각 영역, 구조와 색상 속성을 추출하고 분석 데이터로 변환</p></article>
-<article><small>03 / RULES</small><h3>Guideline Logic</h3><p>공통 17개 항목과 산업별 권장 기준을 바탕으로 초기 규정 구성</p></article>
-<article><small>04 / RENDER</small><h3>Document Engine</h3><p>브랜드 데이터와 편집 내용을 반영해 26페이지 문서를 동적으로 생성</p></article>
+<section class="portfolio-scroll-section" id="system">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">05</span><span class="portfolio-scroll-section__label">System Design</span></div><h2>From logo data to editable brand standards.</h2></header>
+<div class="portfolio-scroll-copy"><p>BRAMER는 브랜드 정보 입력, SVG 구조 분석, 규정 권장값 구성, 문서 렌더링을 하나의 흐름으로 연결합니다. SVG 파일을 단순 이미지로 취급하지 않고 XML 기반 벡터 구조로 파싱해 viewBox, 실제 그래픽 영역, 요소 속성과 색상 정보를 추출합니다. 분석 결과는 보호 공간과 최소 사용 크기 등 규정의 초기값을 구성하는 데 활용되며, 최종 기준은 디자이너가 브랜드 맥락에 맞게 검토하고 수정합니다.</p></div>
+<div class="bramer-process">
+<article><small>STEP 01</small><h3>Brand Data</h3><p>브랜드명, 소개, 업종, 로고와 기본 정보 입력</p></article>
+<article><small>STEP 02</small><h3>SVG Analysis</h3><p>벡터 구조, 비율, 그래픽 영역과 컬러 추출</p></article>
+<article><small>STEP 03</small><h3>Rule Setup</h3><p>공통 항목과 산업별 권장 기준 구성</p></article>
+<article><small>STEP 04</small><h3>Guide Editor</h3><p>페이지별 규정과 콘텐츠 검토·편집</p></article>
+<article><small>STEP 05</small><h3>Document Output</h3><p>가이드라인 출력 및 프로젝트 데이터 저장</p></article>
 </div>
 </section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">SVG ANALYSIS</p><h2>SVG 로고 분석 엔진</h2></div>
-<p>SVG 파일을 단순 이미지로 취급하지 않고 XML 기반 벡터 구조로 읽어 제작에 필요한 시각정보를 추출합니다. 분석은 로고의 디자인 우수성이나 브랜드 의미를 판정하기 위한 것이 아니라, 비례와 사용 규정을 구성하는 기초 데이터를 정리하기 위한 과정입니다.</p>
+<section class="portfolio-scroll-section" id="product">
+<header class="portfolio-scroll-section__head"><div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">06</span><span class="portfolio-scroll-section__label">Product &amp; Output</span></div><h2>A complete guideline, ready to review and refine.</h2></header>
+<div class="portfolio-scroll-copy"><p>5개 제작 영역의 17개 핵심 항목을 바탕으로 A4 가로형 기본 26페이지 가이드라인을 생성합니다. 전체 페이지 미리보기, 개별 항목 편집, 출력 페이지 선택을 지원하며 프로젝트 데이터는 JSON으로 저장·복원할 수 있습니다.</p></div>
+<figure class="portfolio-scroll-media bramer-app-screen"><img src="/assets/images/bramer/bramer-editor.webp" alt="BRAMER 실제 편집 화면과 생성된 브랜드 가이드라인 페이지" loading="lazy"><figcaption>BRAMER · 전체 페이지 미리보기와 개별 페이지 편집 화면</figcaption></figure>
+<div class="bramer-module-grid">
+<div class="bramer-module"><small>LOGO 01–06</small><strong>로고 기본형 · 그리드 · 보호 공간 · 최소 크기 · 오사용 · 단색</strong></div>
+<div class="bramer-module"><small>COLOR 07–09</small><strong>브랜드 컬러 · 컬러 조합 · 명도와 대비</strong></div>
+<div class="bramer-module"><small>TYPE 10–11</small><strong>타이틀 타이포그래피 · 본문 타이포그래피</strong></div>
+<div class="bramer-module"><small>BRAND 12–13</small><strong>브랜드 개요 · 브랜드 메시지</strong></div>
+<div class="bramer-module"><small>APPLICATION 14–17</small><strong>명함 · 로고 스티커 · 레터헤드 · 봉투</strong></div>
+<div class="bramer-module"><small>DATA &amp; EXPORT</small><strong>PDF 출력 · SVG 활용 · JSON 저장 및 복원</strong></div>
 </div>
-<div class="nw-bramer-tech-visual">
-<article class="nw-bramer-tech-card"><small>GEOMETRY · STRUCTURE</small><h3>형태와 시각 영역 분석</h3><p>DOMParser로 SVG 문서를 파싱하고 viewBox, getBBox, CTM을 활용해 전체 비율과 실제 그래픽 경계, 요소 배치 정보를 추정합니다. 패스와 그룹, 경로 명령 및 작은 요소의 비율을 구조 분석에 활용합니다.</p></article>
-<article class="nw-bramer-tech-card"><small>COLOR · NORMALIZATION</small><h3>색상 정보 추출</h3><p>fill, stroke, style과 그라데이션에 포함된 색상 속성을 수집합니다. 다양한 색상 표기를 HEX 기반 값으로 정규화하고 중복 색상을 정리해 브랜드 컬러 구성에 활용합니다.</p></article>
-<article class="nw-bramer-tech-card"><small>RECOMMENDATION</small><h3>사용 규정 초기값 제안</h3><p>로고의 추정 시각 영역과 비례 정보를 바탕으로 보호 공간과 최소 사용 너비의 초기 권장값을 산출합니다. 사용자는 제안값을 확인하고 실제 브랜드 상황에 맞게 검토·수정할 수 있습니다.</p></article>
-<article class="nw-bramer-tech-card"><small>STRUCTURAL COMPLEXITY</small><h3>구조 복잡도 참고 지표</h3><p>패스 수, 그래픽 요소, 경로 명령, 감지 색상과 작은 요소의 비율을 활용해 구조 복잡도를 참고 지표로 계산합니다. 이는 제작을 돕기 위한 경험적 규칙이며 디자인 품질을 평가하는 표준 점수는 아닙니다.</p></article>
-</div>
+<div class="bramer-principle"><strong>Systematize the process, not the identity.</strong>브랜드의 개성과 시각적 판단은 유지하고, 반복되는 분석·정리·편집·출력 과정을 시스템으로 지원합니다. 자동 분석 결과와 권장 규정은 최종 디자인 판단을 대체하지 않는 검토 가능한 출발점으로 제공합니다.</div>
+<a class="bramer-service-link" href="https://bramer.cloud/" target="_blank" rel="noopener noreferrer">BRAMER 서비스 방문 <span>↗</span></a>
 </section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">GUIDELINE SYSTEM</p><h2>5개 제작 영역과 17개 항목</h2></div>
-<p>연구를 통해 도출한 17개 핵심 항목을 5개 제작 영역으로 구성했습니다. 기본 항목은 공통 구조로 유지하고, 산업별 차이는 권장 기준과 검토 사항에 반영합니다. 각 항목은 문서 페이지와 연결되어 개별 확인·수정·출력이 가능합니다.</p>
-</div>
-<div class="nw-bramer-modules">
-<div class="nw-bramer-module"><small>LOGO 01</small><b>Primary Logo</b></div>
-<div class="nw-bramer-module"><small>LOGO 02</small><b>Logo Grid System</b></div>
-<div class="nw-bramer-module"><small>LOGO 03</small><b>Clear Space</b></div>
-<div class="nw-bramer-module"><small>LOGO 04</small><b>Minimum Size</b></div>
-<div class="nw-bramer-module"><small>LOGO 05</small><b>Incorrect Usage</b></div>
-<div class="nw-bramer-module"><small>LOGO 06</small><b>Monochromatic</b></div>
-<div class="nw-bramer-module"><small>COLOR 07</small><b>Brand Colors</b></div>
-<div class="nw-bramer-module"><small>COLOR 08</small><b>Color Combinations</b></div>
-<div class="nw-bramer-module"><small>COLOR 09</small><b>Color Contrast</b></div>
-<div class="nw-bramer-module"><small>TYPE 10</small><b>Title Typography</b></div>
-<div class="nw-bramer-module"><small>TYPE 11</small><b>Body Typography</b></div>
-<div class="nw-bramer-module"><small>BRAND 12</small><b>Brand Overview</b></div>
-<div class="nw-bramer-module"><small>BRAND 13</small><b>Brand Message</b></div>
-<div class="nw-bramer-module"><small>APPLICATION 14</small><b>Business Card</b></div>
-<div class="nw-bramer-module"><small>APPLICATION 15</small><b>Logo Sticker</b></div>
-<div class="nw-bramer-module"><small>APPLICATION 16</small><b>Letterhead</b></div>
-<div class="nw-bramer-module"><small>APPLICATION 17</small><b>Envelope</b></div>
-</div>
+<section class="portfolio-scroll-credit">
+<p>Project Credit</p>
+<dl>
+<div><dt>Project</dt><dd>BRAMER — Brand Guideline Automation</dd></div>
+<div><dt>Scope</dt><dd>Brand Strategy · Identity · UX/UI · System Development</dd></div>
+<div><dt>Category</dt><dd>Digital Product · SaaS</dd></div>
+<div><dt>Role</dt><dd>NINEWORKS</dd></div>
+</dl>
 </section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">USER EXPERIENCE</p><h2>5단계 제작 프로세스</h2></div>
-<p>브랜드 가이드 제작 경험이 많지 않은 사용자도 입력 정보와 생성 결과의 관계를 이해할 수 있도록 단계를 분리했습니다. 단계별 안내와 입력 예시, 전문 용어 도움말을 제공하고, 오류가 발생하면 수정이 필요한 단계와 항목을 확인할 수 있도록 구성했습니다.</p>
-</div>
-<div class="nw-bramer-flow">
-<article class="nw-bramer-step"><small>STEP 01</small><b>브랜드 정보</b><p>브랜드명, 소개, 슬로건과 제작 연도 등 기본 정보 입력</p></article>
-<article class="nw-bramer-step"><small>STEP 02</small><b>산업 범주</b><p>업종에 맞는 권장 기준과 검토 항목 확인</p></article>
-<article class="nw-bramer-step"><small>STEP 03</small><b>SVG 로고 분석</b><p>로고 등록 후 비율, 시각 영역, 구조와 컬러 분석 결과 확인</p></article>
-<article class="nw-bramer-step"><small>STEP 04</small><b>컬러와 서체</b><p>브랜드 컬러 및 제목·본문 타이포그래피 설정</p></article>
-<article class="nw-bramer-step"><small>STEP 05</small><b>규정과 응용</b><p>보호 공간, 최소 크기, 명함과 서식 등 응용 정보 설정</p></article>
-</div>
-</section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">DOCUMENT GENERATION</p><h2>26페이지 가이드라인 생성</h2></div>
-<p>입력한 브랜드 데이터와 검토된 규정을 바탕으로 A4 가로형 기본 26페이지 문서를 구성합니다. 표지와 목차, 영역 구분 페이지, 17개 세부 항목을 하나의 편집 체계로 연결하고 전체 미리보기와 개별 페이지 편집, 출력 페이지 선택을 지원합니다.</p>
-</div>
-<div class="nw-bramer-output">
-<article><b>전체 페이지 미리보기</b><p>생성된 문서의 전체 흐름과 페이지별 구성을 한 화면에서 확인합니다.</p></article>
-<article><b>항목별 편집</b><p>개별 페이지의 텍스트와 규정 값을 확인하고 수정하거나 출력 대상에서 제외할 수 있습니다.</p></article>
-<article><b>응용 디자인</b><p>명함, 로고 스티커, 레터헤드와 봉투 등 기본 브랜드 응용 디자인을 문서에 연결합니다.</p></article>
-</div>
-</section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">DEVELOPMENT &amp; OUTPUT</p><h2>개발 환경과 데이터 출력</h2></div>
-<p>프론트엔드는 컴포넌트 기반으로 구성하고, 브랜드 정보와 SVG 분석 데이터를 타입 기반으로 구조화했습니다. 분석 결과와 사용자 입력을 동일한 데이터 모델에 연결해 가이드 페이지를 동적으로 렌더링하고, 생성된 결과를 다양한 업무 환경에서 이어서 활용할 수 있도록 출력과 백업 기능을 구현했습니다.</p>
-</div>
-<div class="nw-bramer-tech-visual">
-<article class="nw-bramer-tech-card"><small>FRONT-END</small><h3>React · TypeScript · Vite</h3><p>브랜드 정보 입력, SVG 업로드, 분석 결과와 가이드라인 편집 화면을 컴포넌트 기반으로 구성하고 데이터 구조를 타입으로 관리합니다.</p></article>
-<article class="nw-bramer-tech-card"><small>SVG PROCESSING</small><h3>DOMParser · SVG Geometry</h3><p>SVG XML 구조와 요소 속성을 파싱하고 viewBox, getBBox, CTM을 이용해 기하학적 정보를 추출합니다.</p></article>
-<article class="nw-bramer-tech-card"><small>DOCUMENT OUTPUT</small><h3>PDF · SVG</h3><p>완성된 가이드라인을 PDF로 내보내고, 응용 디자인과 벡터 요소는 SVG 형식으로 출력합니다.</p></article>
-<article class="nw-bramer-tech-card"><small>PROJECT DATA</small><h3>Save · Restore · JSON</h3><p>작업 중인 브랜드 데이터를 브라우저에서 저장하고 JSON 백업 및 복원으로 프로젝트 정보를 이어서 관리합니다.</p></article>
-</div>
-</section>
-
-<section class="nw-bramer-section">
-<div class="nw-bramer-section-head">
-<div><p class="nw-bramer-index">DESIGN PRINCIPLE</p><h2>디자인 판단을 대체하지 않는 자동화</h2></div>
-<p>BRAMER의 목적은 모든 브랜드를 같은 형태로 만드는 것이 아닙니다. 브랜드마다 다른 시각 정체성은 유지하면서, 반복되는 가이드라인 제작의 정보 구조와 문서 생성 과정을 체계화하는 데 있습니다. SVG 분석 결과와 규정 권장값은 제작을 돕는 초기 기준이며, 최종 사용 규정은 디자이너가 브랜드 맥락과 실제 적용 환경을 검토해 결정합니다.</p>
-</div>
-<div class="nw-bramer-principle"><strong>Systematize the process, not the identity.</strong>브랜드의 개성과 시각적 판단은 유지하고, 반복되는 분석·정리·편집·출력 과정을 시스템으로 지원합니다. 자동화된 결과는 검토와 수정이 가능한 작업 기준으로 제공합니다.</div>
-<div class="nw-bramer-cta">
-<p>브랜드 디자인 경험을 실제 작동하는 디지털 제품으로 확장한 나인웍스의 자체 개발 프로젝트입니다.</p>
-<a class="nw-bramer-button" href="https://bramer.cloud/" target="_blank" rel="noopener noreferrer">BRAMER 서비스 방문 ↗</a>
-</div>
-</section>
+</article>
 </main>
-<footer class="nw-footer" data-nw-shell><div class="nw-wrap"><div class="nw-footer-main"><div class="nw-footer-brand"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="135"></a><p>BM DEVELOPER, NINEWORKS<br>기획, 디자인, 개발과 제작을 연결합니다.</p></div><div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴"></nav></div><div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact"><a href="mailto:info@9works.kr">info@9works.kr</a><a href="/contact.html">프로젝트 및 협업 문의</a></div></div></div><div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span></div></div></footer>
-<script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
+<footer class="site-footer container"></footer>
+</div>
+<script src="/assets/js/main.js?v=20260922-2"></script>
+<script>document.querySelectorAll('.reveal').forEach((item)=>item.classList.add('is-visible'));</script>
 </body>
 </html>
