@@ -6,7 +6,18 @@ function read(){
 function bind(btn,item){
  const note=document.createElement('span');note.setAttribute('role','status');note.style.cssText='display:block;font:400 14px/1.6 Pretendard,sans-serif';
  btn.after(note);
- const sync=()=>{const active=read().some(i=>i.url===item.url);btn.textContent=active?'저장 취소':item.kind+' 담기';btn.setAttribute('aria-pressed',String(active))};
+ const sync=()=>{
+  const saved=read(),existing=saved.find(i=>i.url===item.url);
+  if(existing&&item.image&&!existing.image){
+    try{
+      const raw=JSON.parse(localStorage.getItem(key)||'[]');
+      const index=raw.findIndex(i=>i.url===item.url);
+      if(index>=0){raw[index]={...raw[index],image:item.image,title:item.title||raw[index].title,kind:item.kind||raw[index].kind};localStorage.setItem(key,JSON.stringify(raw))}
+    }catch{}
+  }
+  const active=!!existing;
+  btn.textContent=active?'저장 취소':item.kind+' 담기';btn.setAttribute('aria-pressed',String(active))
+};
  sync();
  btn.onclick=()=>{
  const all=read(),next=all.filter(i=>i.url!==item.url),adding=next.length===all.length;
