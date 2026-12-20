@@ -74,6 +74,7 @@
        box.className='nw-five';box.style.cssText='display:block;width:100%';box.dataset.reverse=reverse?'yes':'no';
        box.setAttribute('role','img');box.setAttribute('aria-label',n.alt);
        box.innerHTML=boards[Number(reverse)];box.firstChild.style.cssText='display:block;width:100%;height:auto';
+       const frame=n.closest('figure');if(frame){frame.style.aspectRatio='3 / 2';frame.style.border='0'}
        n.replaceWith(box);n=box;
      }
      io.observe(n);
