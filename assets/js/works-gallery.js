@@ -3197,8 +3197,11 @@
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
   const coverSource = p => p.id === 'wooje-stay' ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
+  // Case rendering must use the source taxonomy, not the navigation's visible tabs.
+  const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
+  const isBrandCase = p => ['cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
-  const categoryText = p => visibleFilters(p).slice(0, 3).map(key => labels[key]).join(' · ');
+  const categoryText = p => projectCategories(p).filter(key => key !== 'all' && catalog?.labels?.[key]).slice(0, 3).map(key => catalog.labels[key]).join(' · ');
   function contextParams() {
     const current = new URLSearchParams(location.search), result = new URLSearchParams();
     ['filter', 'q', 'page'].forEach(key => { if (current.get(key)) result.set(key, current.get(key)); });
@@ -3225,7 +3228,7 @@
     const source = params.get('from');
     const guide = source === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, params.get('type')) ? projectGuides[params.get('type')] : null;
     if (guide) return guide.title + (full ? ' 안내로 돌아가기' : ' 안내');
-    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['메이저 포트폴리오', '메이저 포트폴리오로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
+    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['브랜딩', '브랜딩으로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
     return (names[source] || ['서브 포트폴리오', '서브 포트폴리오로 돌아가기'])[full ? 1 : 0];
   }
   function contactHref(project) {
@@ -3829,7 +3832,7 @@
       picture.height = 600;
       picture.addEventListener('error', fallback, { once: true });
       media.append(picture);
-      if (!packageMode && (filters.includes('branding') || filters.includes('localbranding'))) {
+      if (!packageMode && isBrandCase(p)) {
         const hoverSrc = safeUrl(p.id === 'wooje-stay' ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
         if (hoverSrc && hoverSrc !== src && matchMedia('(hover:hover) and (pointer:fine)').matches) {
           const preview = image('', '', 'lazy');
@@ -4535,7 +4538,8 @@
     setMeta('name', 'twitter:image', previewImage);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     const top = el('nav', 'nw-work-back', null); top.setAttribute('aria-label', '포트폴리오 이동');
-    top.append(link(backLabel(), backHref(p.id)), link('프로젝트 문의', contactHref(p)));
+    const brandBack = isBrandCase(p) && !contextParams().get('from');
+    top.append(link(brandBack ? '브랜딩' : backLabel(), brandBack ? '/selected-works.html#work-' + encodeURIComponent(p.id) : backHref(p.id)), link('프로젝트 문의', contactHref(p)));
     const intro = el('header', 'nw-work-intro');
     intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
     const saveBottom = window.nwShelf?.bind ? el('div', 'nw-work-save-bottom') : null;
@@ -4637,10 +4641,10 @@
     if (implementation) navigation.append(link('구현 내용', '#project-implementation', ''));
     const related = el('section', 'nw-work-related'); related.id = 'related-works';
     const relatedHead = el('div', 'nw-work-related-heading');
-    relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', INDEX_PATH)); related.append(relatedHead);
+    relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', isBrandCase(p) ? '/selected-works.html' : INDEX_PATH)); related.append(relatedHead);
     const matching = items.filter(item => item.id !== p.id && !isWebsiteWork(item)).map((item, index) => ({ item, index, score:
       (norm(item.client || item.title) === norm(p.client || p.title) ? 10 : 0) +
-      list(item.filters).filter(filter => visibleFilters(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
+      projectCategories(item).filter(filter => projectCategories(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
     })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
     const grid = el('div', 'nw-grid nw-work-grid'); matching.forEach(({ item }, index) => grid.append(card(item, index)));
     if (grid.childElementCount) { related.append(grid); navigation.append(link('관련 작업', '#related-works', '')); } else related.hidden = true;
@@ -4655,7 +4659,7 @@
     if (navigation.childElementCount) sidebarInner.append(navigation);
     sidebar.append(sidebarInner);
     layout.append(sidebar, story);
-    const brand = p.id==='wooje-stay' || visibleFilters(p).includes('branding') || visibleFilters(p).includes('localbranding');
+    const brand = isBrandCase(p);
     root.closest('main')?.classList.toggle('bc-main',brand);
     if(brand){
       const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom});

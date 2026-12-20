@@ -1,6 +1,7 @@
 /* Keep the curated presentation while applying published CMS content and visibility. */
 (() => {
   'use strict';
+  const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"]};
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
@@ -109,8 +110,8 @@
     if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
     attachImageFallback(image);
-    if (view.id === 'wooje-stay' && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      const preview = document.createElement('img'); preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true'); preview.onload=()=>media.classList.add('woo-preview-ready'); preview.onerror=()=>preview.remove(); preview.src='/assets/images/wooje-stay/lobby.webp'; media.append(preview);
+    if (brandPresentation[view.id] && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      const preview = document.createElement('img'); preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true'); preview.onload=()=>media.classList.add('woo-preview-ready'); preview.onerror=()=>preview.remove(); preview.src=brandPresentation[view.id][1]; media.append(preview);
     }
     return card;
   }
@@ -122,7 +123,7 @@
     const focusedId = focusedCard?.dataset.selectedProject;
     const base = new Map(context.base.map(work => [work.id, work]));
     const views = works.map(work => window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)));
-    for (const view of views) if (view.id === 'wooje-stay') { view.thumbnail = '/assets/images/wooje-stay/cover.svg'; view.coverFit = 'cover'; view.coverPosition = 'center'; }
+    for (const view of views) if (brandPresentation[view.id]) { view.thumbnail = brandPresentation[view.id][0]; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
     grid.replaceChildren(...cards);
     updateMetadata(views);
@@ -144,7 +145,7 @@
     sync.connect({
       root, target: grid, flag: 'featured', includeAll: true,
       order: ['cfinder', 'pentagon', 'wooje-stay', 'ouga', 'aesost-branding', 'taepyung-branding', 'relim-branding', 'hollys', 'cocos-matcha'],
-      filter: work => work.primaryCategory === 'branding',
+      filter: work => work.primaryCategory === 'branding' || work.primaryCategory === 'localbranding' || (work.filters || []).includes('branding') || (work.categories || []).includes('branding'),
       emptyText: '대표 브랜딩 프로젝트를 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
