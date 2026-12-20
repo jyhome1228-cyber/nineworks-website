@@ -3,7 +3,7 @@
   'use strict';
   const text = value => typeof value === 'string' ? value.trim() : Array.isArray(value) ? value.filter(Boolean).join(' · ') : '';
   // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
-  const isWebsiteWork = work => [work?.primaryCategory, ...(Array.isArray(work?.categories) ? work.categories : []), ...(Array.isArray(work?.filters) ? work.filters : [])].some(category => category === 'website' || category === 'develop');
+  const isWebsiteWork = work => ['website', 'develop'].includes(work?.primaryCategory);
   const own = (value, key) => Object.prototype.hasOwnProperty.call(value || {}, key);
   const same = (a, b) => JSON.stringify(a ?? '') === JSON.stringify(b ?? '');
   const safeImage = value => {
@@ -33,7 +33,7 @@
     return { id: work.id, title, scope, field, lead, thumbnail: image, imageAlt, coverFit, coverPosition };
   };
   function connect(options) {
-    const { root, target, flag, order = [], render, suspend = () => {}, filter = null } = options;
+    const { root, target, flag, order = [], render, suspend = () => {}, filter = null, includeAll = false } = options;
     if (!root || !target || typeof render !== 'function') return null;
     const notice = document.createElement('div');
     notice.className = 'nw-featured-notice';
@@ -69,7 +69,7 @@
       if (trusted) {
         try {
           base = api.getSnapshotWorks();
-          works = api.mergePublic(base, result.records).filter(work => work[flag] === true && !isWebsiteWork(work) && (typeof filter !== 'function' || filter(work)));
+          works = api.mergePublic(base, result.records).filter(work => (includeAll || work[flag] === true) && !isWebsiteWork(work) && (typeof filter !== 'function' || filter(work)));
           const sourceOrder = new Map(works.map((work, index) => [work.id, index]));
           const number = value => Number.isFinite(Number(value)) && value !== '' && value != null ? Number(value) : 1000;
           works.sort((a, b) => number(a.sortOrder) - number(b.sortOrder)
