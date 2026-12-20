@@ -6,24 +6,44 @@ function mark(symbol=false){return '<svg viewBox="'+(symbol?'85 155 132 114':'85
 function content(article,figures){
  const photo=key=>figures.find(f=>f.querySelector('img')?.getAttribute('src')?.includes('/wooje-stay/'+key+'.webp') || f.querySelector('a')?.href.includes('/wooje-stay/'+key+'.webp'));
  function copy(label,title,body){const section=make('section','bc-copy'),words=make('div','bc-text');if(title)words.append(make('h3','',title));words.append(make('p','',body));section.append(make('h2','',label),words);article.append(section)}
- function row(...items){const r=make('div','woo-row'+(items.length===1?' woo-full':''));r.append(...items.filter(Boolean));if(r.childElementCount)article.append(r)}
+ const archive=(["12f3c9f6011ab.png","bbdb275b13045.png","203a087a37949.png","6347383c26e76.png","b6b49c413a3cd.jpeg","17c1a798c3527.jpeg","9b77ed2d366c4.jpeg","038dbff9e3330.jpeg","ec23cbf9aa6e3.png","b49854ec88f04.jpeg","00349aa507d26.jpeg","abb37f78b45f6.png","27af68185bc38.jpeg","b11f3f6bcfa24.jpeg","163d152ed9337.png"]).map(key=>figures.find(f=>f.querySelector('a')?.href.includes(key)));
+ function row(...items){const valid=items.filter(Boolean);const r=make('div','woo-row'+(valid.length===1?' woo-full':''));r.append(...valid);if(r.childElementCount)article.append(r);return r}
+ function oldRow(...indices){const r=row(...indices.map(i=>archive[i]));r.classList.add('woo-archive');return r}
+ function board(type,html){const b=make('div','woo-board '+type);b.innerHTML=html;return b}
  function motion(type,html){const b=make('div','woo-board woo-motion '+type);b.innerHTML=html;return b}
  const obs='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('woo-playing',e.isIntersecting)),{threshold:.12}):null;
+ const hero=article.querySelector('.nw-work-hero');
+ const lead=motion('woo-hero',mark());
+ if(hero)hero.replaceWith(lead);else article.prepend(lead);
  copy('Overview','수안보의 밤, 온천에서 보내는 하루의 끝','충북 충주 수안보에 자리한 온천 호텔 우제스테이는 따뜻한 물에 몸을 담그고 하루를 천천히 마무리하는 휴식의 경험을 중심으로 합니다. 온천이 주는 온기와 편안함을 공간에 머무는 시간까지 연결하는 것이 이번 아이덴티티의 출발점입니다. 호텔의 첫인상을 만드는 로비 사인부터 객실 안내, 유니폼과 손에 닿는 어메니티까지 하나의 시각 언어로 정리했습니다. 차분한 브라운 계열과 절제된 조형을 바탕으로 과장하지 않으면서도 오래 기억되는 숙박 브랜드의 인상을 구현하고자 했습니다.');
  row(photo('lobby'));
+ oldRow(0,14);
  copy('Brand Goal','머무르는 시간이 기억되는 호텔','수안보라는 지역의 온천 경험을 넘어 우제스테이만의 이름과 분위기를 기억할 수 있도록 하는 것이 브랜드의 목표입니다. 체크인 전후로 변화하는 투숙객의 시선과 행동에 맞춰 필요한 정보는 명확하게, 감성적인 요소는 조용하게 전달하는 방향을 설정했습니다. 멀리서는 또렷하게 읽히는 호텔 이름을, 가까이에서는 심볼과 재질의 섬세한 디테일을 통해 일관된 인상을 형성합니다. 공간과 서비스 접점 전반에 걸쳐 안정감과 환대의 감각을 전달하는 아이덴티티를 지향합니다.');
  row(motion('woo-symbol',mark(true)),photo('uniform'));
+ oldRow(1,2);
  copy('Design Values','고요함, 온기, 휴식','고요함은 로고 주변의 충분한 여백과 절제된 정보 구성에서 출발합니다. 온기는 나무와 금속, 직물 등 서로 다른 소재의 깊이와 부드러운 색채에서 표현합니다. 휴식은 손님이 사용하는 물건마다 불필요한 장식을 덜고 필요한 표현에 집중하는 태도를 뜻합니다. 세 가지 가치를 균형 있게 적용하여 숙박 경험의 모든 장면에서 자연스럽고 안정적인 브랜드 인상을 유지하도록 디자인했습니다.');
  row(photo('room-door'),photo('amenities'));
+ oldRow(3,4);
  copy('Visual Identity','온천의 여운을 담은 상징','심볼은 각진 선이 맞물리는 중심 조형과 양 끝이 가늘어지는 초승달 형태의 외곽을 결합합니다. 중심부의 구조적인 선은 피어오르는 온천의 기운을 연상시키며, 이를 감싸는 외곽은 고요한 공간의 인상을 더합니다. 영문 워드마크와 한글 명칭을 함께 배치하여 지역을 찾는 방문객이 호텔의 이름을 명확히 인식할 수 있도록 했습니다. 원본 로고의 형태를 유지하며 독립적인 심볼과 가로 조합의 적용 가능성을 비교하고, 정지된 아이덴티티를 차분한 모션으로 확장했습니다.');
+ row(motion('woo-study','<div class="woo-study-guides"><span></span><span></span></div>'+mark(true)));
+ oldRow(5,6);
  row(motion('woo-lockup',mark()));
+ copy('Motion Identity','고요한 시간의 흐름을 표현하는 모션','초승달을 닮은 외곽과 중앙의 온천 기호가 차례로 모습을 드러내며, 분리된 조형이 하나의 브랜드로 완성되는 과정을 표현했습니다. 로고의 등장과 전환은 짧고 부드러운 움직임으로 구성해 호텔의 조용한 인상과 여백을 유지합니다. 각각의 모션은 별도의 영상 플레이어 없이 화면에 들어올 때 독립적으로 반복되며, 로고의 원본 형태와 비례는 유지합니다.');
+ row(motion('woo-emblem',mark(true)),motion('woo-reverse','<div>'+mark()+'</div><div>'+mark()+'</div>'));
+ oldRow(7,8);
  copy('Typography','정제된 레터링과 읽기 쉬운 정보','영문 워드마크의 정갈한 획과 열린 자간을 고려해 디지털 및 인쇄물 보조 서체로 Marcellus를 제안합니다. 고전적인 조형의 영문은 공간의 깊이와 안정감을 살리며, 한글 정보에는 명확한 형태의 Pretendard를 활용하는 방향을 설정했습니다. 객실 번호, 시설 안내 및 요청 문구에서는 서로 다른 위계를 활용해 정보의 전달력을 확보합니다. 아래 서체는 원본 로고를 대체하는 것이 아닌 활용을 위한 제안입니다.');
- const spec=make('div','woo-type');spec.innerHTML='<div><small>Marcellus · Latin / Proposal</small><strong class="woo-aa">Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div><div><small>Pretendard · Korean / Proposal</small><strong class="woo-room">305</strong><b>쉬고 있습니다</b><p>Do not disturb</p></div>';article.append(spec);
+ row(motion('woo-type-motion','<div class="woo-type-live"><small>Marcellus / Pretendard</small><strong>Aa</strong><span>WOOJE STAY</span><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>0123456789</span></div>'));
+ const spec=make('div','woo-type');spec.innerHTML='<div><small>Marcellus · Latin / Proposal</small><strong class="woo-aa">Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div><div><small>Pretendard · Korean / Proposal</small><strong class="woo-room">305</strong><div class="woo-weight"><b>쉬고 있습니다</b><span>Bold 700</span></div><div class="woo-weight"><b style="font-weight:500">쉬고 있습니다</b><span>Medium 500</span></div><div class="woo-weight"><b style="font-weight:400">쉬고 있습니다</b><span>Regular 400</span></div></div>';article.append(spec);
  copy('Color System','브라운의 깊이와 따뜻한 금속의 온도','제공된 원본 로고의 브라운 그레이를 핵심 컬러로 정리하고, 공간 이미지에서 읽히는 월넛과 은은한 금속 색을 보조 색으로 제안했습니다. 깊이 있는 색은 사인과 로고에 안정감을 더하고, 화이트는 정보가 명확하게 읽힐 수 있는 배경과 여백을 제공합니다. 보조 색은 공간과 소재에 따라 제한적으로 사용하도록 구성합니다. 원본 색상과 추가 활용 제안 색상을 구분하여 매체 전반의 일관성을 유지할 수 있도록 했습니다.');
+ row(motion('woo-color-motion','<div>'+mark()+'</div><div>'+mark()+'</div><div>'+mark()+'</div>'));
+ row(board('woo-color-sample woo-color-brown',mark()+'<span>Wooje Brown</span><strong>#47433F</strong>'),board('woo-color-sample woo-color-white',mark()+'<span>White</span><strong>#FFFFFF</strong>'));
  const palette=make('div','woo-palette');
- for(const [name,hex,role,ink] of [['Wooje Brown','#47433F','원본 SVG 기본색','#FFF'],['Walnut','#594037','공간 보조색 제안','#FFF'],['Warm Brass','#B89980','소재 포인트 제안','#30231F'],['White','#FFFFFF','배경 및 반전 제안','#47433F']]){const b=make('button','woo-token');b.type='button';b.style.background=hex;b.style.color=ink;b.innerHTML='<span>'+name+' <small>Copy HEX</small></span><strong>'+hex+'</strong><span>'+role+'</span>';b.setAttribute('aria-label',name+' '+hex+' 복사');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(hex);b.querySelector('small').textContent='Copied';setTimeout(()=>b.querySelector('small').textContent='Copy HEX',1600)}catch{b.querySelector('small').textContent='Copy unavailable'}});palette.append(b)}article.append(palette);
- row(motion('woo-reverse','<div>'+mark()+'</div><div>'+mark()+'</div>'),photo('stationery'));
+ for(const [name,hex,role,ink] of [['Wooje Brown','#47433F','원본 SVG 기본색','#FFF'],['Walnut','#594037','공간 보조색 제안','#FFF'],['Warm Brass','#B89980','소재 포인트 제안','#30231F'],['White','#FFFFFF','배경 및 반전 제안','#47433F']]){const b=make('button','woo-token');b.type='button';b.style.background=hex;b.style.color=ink;b.innerHTML='<span>'+name+' <small>Copy HEX</small></span><strong>'+hex+'</strong><span>RGB '+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ')+'</span><span>'+role+'</span>';b.setAttribute('aria-label',name+' '+hex+' 복사');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(hex);b.querySelector('small').textContent='Copied';setTimeout(()=>b.querySelector('small').textContent='Copy HEX',1600)}catch{b.querySelector('small').textContent='Copy unavailable'}});palette.append(b)}article.append(palette);
+ oldRow(9,10);
  copy('Brand Applications','공간과 손에 닿는 물건으로 이어지는 아이덴티티','로비의 입체 사인에서는 조명과 금속이 브랜드의 깊이를 형성하고, 유니폼의 작은 배지는 공간에서 직원에게 시선을 연결합니다. 객실에서는 문고리 안내물과 어메니티, 타월 등 사용자의 행동에 맞춰 로고의 크기와 배치를 조정합니다. 명함과 인쇄물은 단정한 여백과 색채 대비를 중심으로 서로 다른 종이와 촉감을 같은 브랜드 경험으로 묶습니다. 제공된 응용 이미지들을 통해 원본 아이덴티티가 다양한 재질과 거리에서도 자연스럽게 이어지는 모습을 보여줍니다.');
+ row(photo('stationery'));
+ oldRow(11,12);
+ oldRow(13);
  article.querySelectorAll('.woo-motion').forEach(b=>obs?obs.observe(b):b.classList.add('woo-playing'));
 }
 window.nwWoojeContent=content;
