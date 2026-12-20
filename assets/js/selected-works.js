@@ -139,8 +139,9 @@
   if (sync?.connect) {
     sync.connect({
       root, target: grid, flag: 'featured',
-      order: ['hollys', 'wooje-stay', 'recelleclore', 'fineb', 'centellian-24', 'ouga', 'relim', 'kekomi', 'gong-cha', 'myungwon-museum'],
-      emptyText: '메이저 포트폴리오에 소개할 작업을 준비하고 있습니다.',
+      order: ['wooje-stay', 'ouga', 'relim-branding', 'aesost-branding', 'taepyung-branding', 'hollys', 'recelleclore'],
+      filter: work => work.primaryCategory === 'branding' || (Array.isArray(work.categories) && work.categories.includes('branding')),
+      emptyText: '대표 브랜딩 프로젝트를 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
   } else {
