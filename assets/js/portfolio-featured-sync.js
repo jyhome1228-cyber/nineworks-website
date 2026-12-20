@@ -33,7 +33,7 @@
     return { id: work.id, title, scope, field, lead, thumbnail: image, imageAlt, coverFit, coverPosition };
   };
   function connect(options) {
-    const { root, target, flag, order = [], render, suspend = () => {} } = options;
+    const { root, target, flag, order = [], render, suspend = () => {}, filter = null } = options;
     if (!root || !target || typeof render !== 'function') return null;
     const notice = document.createElement('div');
     notice.className = 'nw-featured-notice';
@@ -69,7 +69,7 @@
       if (trusted) {
         try {
           base = api.getSnapshotWorks();
-          works = api.mergePublic(base, result.records).filter(work => work[flag] === true && !isWebsiteWork(work));
+          works = api.mergePublic(base, result.records).filter(work => work[flag] === true && !isWebsiteWork(work) && (typeof filter !== 'function' || filter(work)));
           const sourceOrder = new Map(works.map((work, index) => [work.id, index]));
           const number = value => Number.isFinite(Number(value)) && value !== '' && value != null ? Number(value) : 1000;
           works.sort((a, b) => number(a.sortOrder) - number(b.sortOrder)
