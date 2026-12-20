@@ -119,6 +119,7 @@
   };
 
   const EXTRA_PROJECTS = [
+    {"id":"privion","title":"PRIVION","client":"Privion","subtitle":"레이더 장비와 기술 문서, 운송 패키지에 적용한 프리비온 브랜드 아이덴티티.","scope":"Brand Identity · Visual System · Applications","year":"2025","filters":["branding"],"thumbnail":"/assets/images/privion/cover.svg","keywords":["PRIVION","프리비온","RADAR"],"canonicalId":"privion","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/privion-story.js","aliases":[],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"레이더와 센싱 기술을 다루는 프리비온의 브랜드 아이덴티티입니다.","sidebarExecution":"심볼과 워드마크, 전용 색상과 서체를 정하고 장비와 문서, 패키지에 적용했습니다."},
     {"id":"selit","title":"SELIT","client":"SELIT","subtitle":"유연한 필기형 로고와 퍼플·라임 컬러로 기술적 신뢰감과 일관된 브랜드 경험을 표현했습니다.","scope":"Brand Identity · Visual System · Motion Identity","year":"2026","filters":["branding"],"thumbnail":"/assets/images/selit/cover.svg","keywords":["SELIT","셀릿","BRAND IDENTITY","MOTION IDENTITY"],"canonicalId":"selit","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/selit-story.js","aliases":[],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"셀릿의 브랜드 아이덴티티와 시각 체계를 정립했습니다.","sidebarExecution":"로고, 컬러, 서체, 아이콘 적용 기준과 모션 아이덴티티를 구성했습니다."},
     {
       "id": "pentagon",
@@ -322,7 +323,7 @@
     if (usable()) return;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const version = path.includes('snapshot') ? '20261220.48' : '20261214.12';
+        const version = path.includes('snapshot') ? '20261220.61' : '20261214.12';
         await loadScript(path + '?bootVersion=' + version + (attempt ? '&retry=' + Date.now() : ''));
         if (usable()) { state.errors = state.errors.filter(item => !item.startsWith(path + '?bootVersion=')); return; }
       } catch (_) { /* Retry a missing or interrupted boot dependency. */ }

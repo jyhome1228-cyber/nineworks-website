@@ -1,0 +1,30 @@
+
+.pv-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cf-gap,20px);margin-bottom:var(--cf-gap,20px)}
+.pv-row>*:only-child{grid-column:1/-1}
+.bc.bc-privion .pv-row .nw-work-figure,.bc.bc-privion .pv-row .nw-work-figure :is(img,button,picture),.pv-panel{display:block;width:100%;height:auto;max-width:none;margin:0;padding:0;aspect-ratio:3/2;object-fit:contain}
+.pv-row .pv-panel{display:grid;place-items:center;overflow:hidden;background:#f7f7f7;color:#0d0d0d;container-type:inline-size}
+.pv-panel svg{width:36%;overflow:visible}
+.pv-row .pv-lock,.pv-row .pv-en{background:#6a6a6a;color:white}
+.pv-symbol svg{width:17%}.pv-stack svg{width:24%}
+.pv-row .pv-bars{place-items:stretch;background:white}
+.pv-bars span{display:flex;align-items:center;justify-content:center;font-size:13px}
+.pv-bars span:first-child{color:white}
+.pv-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pv-palette button{font:inherit;font-size:12px;padding:10%;color:#0d0d0d;border:0;box-shadow:inset 0 0 0 1px #0001;text-align:left;cursor:pointer}
+.pv-palette button:is(:first-child,:last-child){color:white}
+.pv-palette strong{display:block;font-size:clamp(15px,1.3vw,19px);margin:21% 0 4px}
+.pv-row .pv-type{align-content:center;justify-items:start;gap:4cqw;box-sizing:border-box;padding:10%;font-size:clamp(12px,2.4cqw,17px)}
+.pv-type strong{font-size:10cqw;line-height:1.25}.pv-en{font-family:MicrogrammaExtD-Med,Microgramma,Arial,sans-serif}.pv-en strong{transform:scaleX(1.22);transform-origin:left}
+@media(max-width:700px){.pv-row{grid-template-columns:1fr;gap:12px}.pv-palette{grid-template-columns:repeat(2,1fr)}.pv-palette button:last-child{grid-column:1/-1;padding:5%}.pv-palette button:last-child strong{margin-top:6%}}
+@media(prefers-reduced-motion:no-preference){
+.pv-on .pv-symbol path{transform-box:fill-box;transform-origin:center;animation:pvAssemble 4.8s cubic-bezier(.22,.8,.24,1) infinite}
+.pv-symbol path:nth-child(1){--x:-140%;--y:100%}.pv-symbol path:nth-child(2){--x:-140%;--y:-100%}.pv-symbol path:nth-child(3){--x:140%;--y:-100%}.pv-symbol path:nth-child(4){--x:140%;--y:100%}
+.pv-on .pv-tone{animation:pvTone 6s infinite}
+.pv-on .pv-lock svg,.pv-on .pv-stack svg,.pv-on .pv-type strong{animation:pvLoop 5s ease-in-out infinite}.pv-on .pv-stack svg{animation-delay:.35s}
+.pv-on .pv-bars span,.pv-on .pv-palette button{animation:pvScan 1.45s calc(var(--i)*.1s) backwards}
+.pv-on figure{animation:pvIn .85s ease-out backwards}.pv-on figure+figure{animation-delay:.12s}
+@keyframes pvAssemble{0%,100%{transform:translate(var(--x),var(--y)) rotate(90deg);opacity:0}27%,76%{transform:none;opacity:1}}
+@keyframes pvTone{0%,100%{background:#f7f7f7;color:#0d0d0d}35%{background:#6a6a6a;color:white}68%{background:#0d0d0d;color:white}}
+@keyframes pvLoop{0%,100%{clip-path:inset(0 100% 0 0)}30%,80%{clip-path:inset(0)}}
+@keyframes pvScan{0%{clip-path:inset(0 100% 0 0)}28%,100%{clip-path:inset(0)}}
+@keyframes pvIn{from{opacity:0;transform:translateY(18px)}}}
