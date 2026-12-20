@@ -115,6 +115,24 @@
     }
     return card;
   }
+  const brandNameOverrides = {
+    'hollys': 'HOLLYS',
+    'gong-cha': 'GONG CHA',
+    'relim-branding': 'RE:LIM',
+    'west-bromwich-albion': 'West Bromwich Albion',
+    'aesost-branding': 'AESOST',
+    'coventry-city-fc': 'Coventry City',
+    'laff': 'LAFF',
+    'taepyung-branding': 'TAEPYUNG PAPER',
+    'tythonic-industries': 'TYTHONIC INDUSTRIES',
+    'pentagon': 'PENTAGON'
+  };
+  function brandingDisplayName(work) {
+    if (brandNameOverrides[work.id]) return brandNameOverrides[work.id];
+    const client = typeof work.client === 'string' ? work.client.trim() : '';
+    if (client) return client.split('/')[0].trim();
+    return (work.title || work.id).replace(/\\s+(브랜드 아이덴티티|기업 브랜딩|기업브랜딩|콘셉트)$/,'').trim();
+  }
   function renderWorks(works, context) {
     const focusedCard = document.activeElement?.closest?.('[data-selected-project]');
     const hadFocus = focusedCard && grid.contains(focusedCard);
@@ -122,7 +140,7 @@
     const previousIndex = Math.max(0, previousCards.indexOf(focusedCard));
     const focusedId = focusedCard?.dataset.selectedProject;
     const base = new Map(context.base.map(work => [work.id, work]));
-    const views = works.map(work => window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)));
+    const views = works.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work) }));
     for (const view of views) if (brandPresentation[view.id]) { view.thumbnail = brandPresentation[view.id][0]; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
     grid.replaceChildren(...cards);
