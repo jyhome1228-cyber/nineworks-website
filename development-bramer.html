@@ -8,6 +8,8 @@
 <meta property="og:description" content="브랜드의 고유한 정체성은 유지하고, 가이드라인 제작 과정은 시스템화하다.">
 <title>BRAMER — Brand Guideline Automation | NINEWORKS</title>
 <link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261220.1">
+<link rel="stylesheet" href="/assets/css/site-shell.css?v=20261220.6">
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="stylesheet" href="/assets/css/portfolio.css?v=20260825-1">
 <link rel="stylesheet" href="/assets/css/portfolio-detail-refine.css?v=20260822-1">
@@ -69,11 +71,15 @@
 </head>
 <body class="portfolio-detail-page bramer-detail-page">
 <div class="site-shell">
-<header class="site-header">
-<a class="site-logo" href="/" aria-label="NINEWORKS 홈">NINEWORKS</a>
-<button class="menu-trigger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-trigger><span></span></button>
-</header>
-<aside class="menu-overlay" aria-hidden="true" data-menu-overlay></aside>
+<header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴">
+<a class="nw-nav-top" href="/">Home</a>
+<a class="nw-nav-top" href="/about.html">About</a>
+<a class="nw-nav-top" href="/projects.html">Projects</a>
+<a class="nw-nav-top" href="/selected-works.html">Main Projects</a>
+<a class="nw-nav-top" href="/portfolio.html">Sub Portfolio</a>
+<a class="nw-nav-top" href="/news.html">News</a>
+<a class="nw-nav-top" href="/contact.html">Contact</a>
+</nav></div></header>
 <main class="portfolio-split-detail">
 <aside class="portfolio-detail-sidebar">
 <div class="portfolio-detail-sidebar__inner">
@@ -194,6 +200,7 @@
 </main>
 <footer class="site-footer container"></footer>
 </div>
+<script defer src="/assets/js/site-shell.js?v=20261220.18"></script>
 <script src="/assets/js/main.js?v=20260922-2"></script>
 <script>document.querySelectorAll('.reveal').forEach((item)=>item.classList.add('is-visible'));</script>
 </body>
