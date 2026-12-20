@@ -4603,7 +4603,7 @@
     if (saveBottom) {
       const save = el('button', 'nw-work-save-button'); save.type = 'button';
       saveBottom.append(save);
-      window.nwShelf.bind(save, {kind:'포트폴리오',title:data.title,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
+      window.nwShelf.bind(save, {kind:'포트폴리오',title:data.title,image:previewImage,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
     }
     appendCopy(intro, data.subtitle, 'nw-work-subtitle');
     if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
