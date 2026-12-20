@@ -2,8 +2,9 @@
 (() => {
   'use strict';
   const brandPresentation = {"cfinder":["/assets/images/cfinder/cover-clean.svg","/assets/images/cfinder/characters-display.webp"],"pentagon":["/assets/images/pentagon/cover-orange.svg","/assets/images/pentagon/symbol-board-white.svg"],"ouga":["/assets/images/ouga/cover-green.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"],"somsomlike":["/assets/images/somsomlike/cover-blue.svg","https://cdn.imweb.me/upload/S2023030963558ef55ba8e/e6fadd1e58467.png"],"pajama-jam":["/assets/images/pajama-jam/cover-purple.svg","/assets/images/pajama-jam/logo-sign.webp"],"wooje-stay":["/assets/images/wooje-stay/cover.svg","/assets/images/wooje-stay/lobby.webp"],"aesost-branding":["/assets/images/aesost/cover.svg","/assets/images/aesost/interior.webp"],"relim-branding":["/assets/images/relim/cover.svg","/assets/images/relim/pool-cafe.webp"]};
-  // Selected stills reveal independently, with staggered starts; other cards remain hover-only.
-  const autoPreview = {"cfinder":2,"ouga":8,"aesost-branding":13,"relim-branding":5,"somsomlike":10,"pajama-jam":15};
+  // Alternate each available brand cover and preview every five seconds.
+  // Offset the first switch so the grid never changes all at once.
+  const autoPreview = {"cfinder":0,"pentagon":1.25,"wooje-stay":2.5,"ouga":3.75,"aesost-branding":0.75,"relim-branding":2,"somsomlike":3.25,"pajama-jam":4.5};
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
@@ -115,14 +116,14 @@
     const presentation = brandPresentation[view.id];
     const automatic = Object.prototype.hasOwnProperty.call(autoPreview, view.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (presentation) media.classList.add('nw-logo-cover');
-    if (presentation && (automatic || matchMedia('(hover:hover) and (pointer:fine)').matches)) {
+    if (presentation) {
       const preview = document.createElement('img');
       preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true');
       preview.loading = index < firstRow ? 'eager' : 'lazy'; preview.decoding='async';
-      if (automatic) { media.classList.add('nw-auto-preview'); media.style.setProperty('--preview-delay', autoPreview[view.id]+'s'); }
-      preview.onload=()=>media.classList.add('woo-preview-ready');
+      if (automatic) { media.classList.add('nw-auto-preview'); media.dataset.previewOffset = autoPreview[view.id]; }
+      preview.onload=()=>{media.classList.add('woo-preview-ready'); media.dataset.previewStart = Date.now();};
       preview.onerror=()=>{media.classList.remove('woo-preview-ready'); preview.remove();};
-      preview.src=presentation[1]; media.append(preview);
+      preview.src=presentation[1]; media.append(preview); if(preview.complete && preview.naturalWidth) preview.onload();
     }
     return card;
   }
@@ -162,6 +163,19 @@
     }
     restoreAnchor();
   }
+  // Transition the class rather than canceling an opacity animation on hover.
+  // This keeps pointer entry and exit smooth even during an automatic fade.
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  window.setInterval(() => {
+    if (document.hidden || grid.hidden) return;
+    const now=Date.now();
+    for(const media of grid.querySelectorAll('.nw-auto-preview.woo-preview-ready')){
+      const elapsed=now-Number(media.dataset.previewStart);
+      const offset=Number(media.dataset.previewOffset)*1000;
+      const show=!reducedMotion.matches && elapsed>=0 && Math.floor(Math.max(0,elapsed-offset)/5000)%2===1;
+      media.classList.toggle('nw-preview-visible',show);
+    }
+  },100);
   function suspendWorks() {
     cancelAnimationFrame(anchorFrame);
     grid.replaceChildren();

@@ -71,8 +71,14 @@
 .nw-selected-page .nw-selected-card-link:hover .nw-logo-cover>[data-selected-cover]{transform:scale(var(--logo-scale,1));transition:none}
 .nw-selected-page .nw-selected-card .nw-logo-cover>.woo-selected-preview,
 .nw-selected-page .nw-selected-card-link:hover .nw-logo-cover>.woo-selected-preview{transform:none}
-@media(prefers-reduced-motion:no-preference){
- .nw-selected-page .nw-auto-preview.woo-preview-ready>.woo-selected-preview{animation:nwBrandPreview 18s ease-in-out infinite;animation-delay:var(--preview-delay,0s)}
- .nw-selected-page .nw-selected-card-link:is(:hover,:focus-visible) .nw-auto-preview.woo-preview-ready>.woo-selected-preview{animation:none!important;opacity:1}
+/* A single opacity transition handles both automated and pointer-driven changes. */
+.nw-selected-page .nw-selected-card .woo-selected-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s cubic-bezier(.2,.65,.3,1)}
+.nw-selected-page .nw-preview-visible.woo-preview-ready>.woo-selected-preview,
+.nw-selected-page .nw-selected-card-link:focus-visible .woo-preview-ready>.woo-selected-preview{opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .nw-selected-page .nw-selected-card-link:hover .woo-preview-ready>.woo-selected-preview{opacity:1}
 }
-@keyframes nwBrandPreview{0%,3%,38%,100%{opacity:0}9%,31%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .nw-selected-page .nw-selected-card .woo-selected-preview{transition:none}
+ .nw-selected-page .nw-preview-visible.woo-preview-ready>.woo-selected-preview{opacity:0}
+}

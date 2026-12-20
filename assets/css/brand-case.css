@@ -537,3 +537,16 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 @keyframes rlColorWipe{0%,24%,100%{clip-path:inset(0 100% 0 0)}39%,76%{clip-path:inset(0 0 0 0)}91%{clip-path:inset(0 100% 0 0)}}
 @keyframes rlColorWipeRight{0%,24%,100%{clip-path:inset(0 0 0 100%)}39%,76%{clip-path:inset(0 0 0 0)}91%{clip-path:inset(0 0 0 100%)}}
 @media(prefers-reduced-motion:reduce){.bc.bc-relim .rl-color-motion .rl-color-next{display:none}}
+
+/* The original SOMSOM LIKE poster is portrait (1122 × 1402). Keep the entire
+   original composition visible without enlarging it to the landscape page width. */
+.bc.bc-somsomlike .som-original-cover .som-photo-full>figure>a{
+ display:flex;justify-content:center;align-items:center;width:100%;height:auto;overflow:visible;
+}
+.bc.bc-somsomlike .som-original-cover .som-photo-full>figure img{
+ position:static;display:block;width:auto;height:auto;max-width:100%;max-height:78vh;
+ max-height:78svh;aspect-ratio:auto;object-fit:contain;object-position:center;margin:0 auto;
+}
+@media(max-width:760px){
+ .bc.bc-somsomlike .som-original-cover .som-photo-full>figure img{max-height:none;width:100%;height:auto}
+}
