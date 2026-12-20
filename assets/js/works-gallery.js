@@ -3789,8 +3789,8 @@
     if (!gallery.length) return p;
     return {...p, detailGallery:gallery, detailInfo:{
       id:p.id, shareable:true, brand:'GROW FARMERS', product:p.title,
-      facts:[['파트너','GROW FARMERS'],['작업 분야','로컬 브랜딩'],['수행 범위',p.scope || '로컬 브랜딩 · 패키지 디자인'],['이미지',gallery.length+'장']],
-      description:[p.title, '지역의 원물과 제품 특성이 소비자에게 명확하게 전달되도록 브랜드와 패키지의 시각 언어를 정리한 프로젝트입니다.']
+      facts:[['프로젝트 파트너','GROW FARMERS'],['프로젝트 분야','로컬 푸드 브랜딩'],['디자인 범위','브랜드 비주얼 · 패키지 디자인'],['주요 적용','제품 패키지 · 선물세트']],
+      description:['지역의 원물과 제품이 가진 고유한 특성을 분석하고, 소비자에게 전달되는 브랜드 이미지와 패키지 경험으로 연결했습니다.','제품의 특성과 판매 환경을 고려해 시각적 차별성과 상품성을 함께 설계했습니다.']
     }};
   }
   function detailPreview(p) {
