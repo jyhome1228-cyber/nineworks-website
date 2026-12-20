@@ -34,7 +34,7 @@ window.nwShelf={bind,read,mount,key};
     ['About', '/about.html'],
     ['Designer', '/designer.html'],
     ['Disciplines', '/projects.html'],
-    ['BRANDING', '/selected-works.html'],
+    ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Development Projects', '/development-projects.html'],
     ['Contact', '/contact.html']
