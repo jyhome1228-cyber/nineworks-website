@@ -73,6 +73,27 @@
 .nw-bramer-button:hover{background:#444}
 @media(max-width:900px){.nw-bramer-hero{grid-template-columns:1fr;gap:28px}.nw-bramer-method{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-bramer-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.nw-bramer-modules{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.nw-bramer{padding:36px 0 76px}.nw-bramer-breadcrumb{margin-bottom:25px}.nw-bramer-hero{gap:22px;padding-bottom:30px}.nw-bramer-wordmark{font-size:54px}.nw-bramer-section{padding:30px 0}.nw-bramer-section-head{grid-template-columns:1fr;gap:10px;margin-bottom:19px}.nw-bramer-research-grid{grid-template-columns:1fr}.nw-bramer-research{min-height:0}.nw-bramer-method{grid-template-columns:1fr 1fr}.nw-bramer-flow{grid-template-columns:1fr 1fr}.nw-bramer-step{min-height:125px}.nw-bramer-modules{grid-template-columns:1fr 1fr}.nw-bramer-tech-visual{grid-template-columns:1fr}.nw-bramer-output{grid-template-columns:1fr}.nw-bramer-cta{align-items:flex-start;flex-direction:column}}
+
+.nw-bramer-brand-system{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:stretch}
+.nw-bramer-brand-mark{background:#f5f5f2;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.nw-bramer-brand-wordmark{font-size:clamp(48px,7vw,82px);line-height:.9;letter-spacing:-.09em;font-weight:800;color:#171717;margin:0}
+.nw-bramer-brand-wordmark span{color:#c9f23b}
+.nw-bramer-brand-note{font-size:11px;line-height:1.7;color:#666;max-width:340px;margin:0}
+.nw-bramer-palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nw-bramer-swatch{min-height:118px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.nw-bramer-swatch b{font-size:12px;font-weight:650}
+.nw-bramer-swatch code{font-size:11px;font-family:inherit;opacity:.8}
+.nw-bramer-brand-copy{font-size:12px;line-height:1.9;color:#555;margin:18px 0 0}
+.nw-bramer-brand-copy strong{color:#171717}
+.nw-bramer-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #ddd;border-left:1px solid #ddd}
+.nw-bramer-need{padding:18px 17px;min-height:132px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+.nw-bramer-need small{font-size:10px;letter-spacing:.1em;color:#888}
+.nw-bramer-need h3{font-size:14px;font-weight:650;margin:10px 0 7px}
+.nw-bramer-need p{font-size:11px;line-height:1.75;color:#666;margin:0}
+.nw-bramer-answer{margin-top:18px;padding:20px 22px;background:#171717;color:#fff;font-size:14px;line-height:1.8}
+.nw-bramer-answer strong{color:#c9f23b}
+@media(max-width:620px){.nw-bramer-brand-system{grid-template-columns:1fr;gap:12px}.nw-bramer-brand-mark{min-height:210px;padding:22px}.nw-bramer-needs{grid-template-columns:1fr}.nw-bramer-need{min-height:0}}
+
 </style>
 </head>
 <body class="nw-bramer-page">
@@ -105,12 +126,47 @@
 </div>
 </section>
 
+
+<section class="nw-bramer-section" aria-labelledby="bramer-brand-title">
+<div class="nw-bramer-section-head">
+<div><p class="nw-bramer-index">BRAND IDENTITY</p><h2 id="bramer-brand-title">BRAMER의 시각 아이덴티티</h2></div>
+<p>BRAMER는 브랜드 가이드라인을 만드는 제품인 만큼, 제품 자체의 시각 언어도 하나의 기준으로 설계했습니다. 기존 워드마크의 간결한 타이포그래피를 중심으로, 제품 인터페이스에서 사용하는 시그니처 라임을 핵심 포인트 컬러로 적용했습니다. 로고를 새로 해석하거나 임의로 변형하지 않고, 기존 브랜드 인상을 제품 화면과 소개 자료까지 일관되게 연결하는 방향입니다.</p>
+</div>
+<div class="nw-bramer-brand-system">
+<div>
+<div class="nw-bramer-brand-mark">
+<p class="nw-bramer-index">BRAMER. / WORDMARK</p>
+<p class="nw-bramer-brand-wordmark">BRAMER<span>.</span></p>
+<p class="nw-bramer-brand-note">Brand Guideline Automation System<br>Clear rules. Consistent identity.</p>
+</div>
+<p class="nw-bramer-brand-copy"><strong>로고 디자인 방향</strong><br>대문자 워드마크의 단단한 인상과 짧은 조형을 유지하고, 포인트 컬러는 로고 전체를 장식하기보다 브랜드를 식별하는 작은 신호로 사용합니다. 제품 UI와 문서에서는 가독성과 정보 위계를 우선합니다.</p>
+</div>
+<div>
+<div class="nw-bramer-palette" aria-label="BRAMER 컬러 시스템">
+<div class="nw-bramer-swatch" style="background:#c9f23b;color:#171717"><b>Signature Lime</b><code>#C9F23B</code></div>
+<div class="nw-bramer-swatch" style="background:#171717;color:#fff"><b>Deep Charcoal</b><code>#171717</code></div>
+<div class="nw-bramer-swatch" style="background:#fff;color:#171717;border:1px solid #e5e5e5"><b>Pure White</b><code>#FFFFFF</code></div>
+<div class="nw-bramer-swatch" style="background:#f2f2ef;color:#171717"><b>Soft Neutral</b><code>#F2F2EF</code></div>
+</div>
+<p class="nw-bramer-brand-copy"><strong>컬러 운용 원칙</strong><br>라임은 선택·강조·진행 상태와 핵심 정보에 제한적으로 사용하고, 차콜은 본문과 주요 인터페이스, 화이트와 뉴트럴은 작업 영역과 문서의 바탕으로 사용합니다. 강한 포인트 컬러가 정보 가독성을 해치지 않도록 면적과 대비를 통제합니다.</p>
+</div>
+</div>
+</section>
+
 <section class="nw-bramer-section">
 <div class="nw-bramer-section-head">
 <div><p class="nw-bramer-index">PROJECT BACKGROUND</p><h2>프로젝트 배경</h2></div>
 <p>브랜드 가이드라인은 로고 파일을 정리하는 것만으로 완성되지 않습니다. 로고의 비례와 보호 공간, 최소 크기, 오사용 규정부터 컬러 조합, 서체, 브랜드 메시지와 응용 디자인까지 여러 정보를 일관된 문서로 편집해야 합니다. 이 과정은 브랜드마다 반복되지만, 자료 수집과 규칙 정리, 페이지 구성은 여전히 수작업에 의존하는 경우가 많습니다.</p>
 </div>
 <p class="nw-bramer-statement">브랜드마다 다른 시각 정체성은 유지하면서, <span>가이드라인을 만드는 정보 구조와 제작 과정은 체계화할 수 없을까?</span></p>
+
+<div class="nw-bramer-needs">
+<article class="nw-bramer-need"><small>NEED 01</small><h3>반복 제작 업무의 축소</h3><p>로고 규정과 컬러·서체·응용 항목을 매번 새로 편집하는 시간을 줄이고, 반복 가능한 제작 구조가 필요했습니다.</p></article>
+<article class="nw-bramer-need"><small>NEED 02</small><h3>브랜드별 일관성 확보</h3><p>작업자와 프로젝트가 달라져도 핵심 규정과 문서의 정보 위계가 일정하게 유지되어야 했습니다.</p></article>
+<article class="nw-bramer-need"><small>NEED 03</small><h3>전문 규정의 체계화</h3><p>보호 공간, 최소 크기, 오사용, 컬러 대비처럼 빠뜨리기 쉬운 항목을 구조적으로 점검할 수 있어야 했습니다.</p></article>
+<article class="nw-bramer-need"><small>NEED 04</small><h3>수정과 재사용이 가능한 결과물</h3><p>한 번 생성하고 끝나는 PDF가 아니라, 항목별 편집과 프로젝트 데이터 저장·복원으로 이어지는 작업 환경이 필요했습니다.</p></article>
+</div>
+<div class="nw-bramer-answer"><strong>BRAMER의 해법</strong><br>브랜드의 고유한 시각 정체성은 유지하고, 정보 수집부터 규정 구성·문서 편집·출력까지 반복되는 과정을 하나의 시스템으로 연결했습니다.</div>
 </section>
 
 <section class="nw-bramer-section">
