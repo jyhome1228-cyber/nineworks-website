@@ -279,7 +279,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.6' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.searchParams.get('bootVersion') || sourceUrl.pathname.endsWith('/works/somsomlike.js') ? '20261220.13' : sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261220.6' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11');
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
@@ -314,6 +314,18 @@
     });
     loadedScripts.set(path, promise);
     return promise;
+  };
+
+  const loadRequired = async (path, usable) => {
+    if (usable()) return;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const version = path.includes('snapshot') ? '20261220.6' : '20261214.12';
+        await loadScript(path + '?bootVersion=' + version + (attempt ? '&retry=' + Date.now() : ''));
+        if (usable()) { state.errors = state.errors.filter(item => !item.startsWith(path + '?bootVersion=')); return; }
+      } catch (_) { /* Retry a missing or interrupted boot dependency. */ }
+    }
+    throw new Error('Unable to initialize ' + path);
   };
 
   const canonicalId = (id) => ID_ALIASES[String(id || '').trim().toLowerCase()] || String(id || '').trim().toLowerCase();
@@ -660,7 +672,7 @@
 
   api.ready = (async () => {
     if (!catalog) {
-      await loadScript('portfolio-catalog.js?v=20261214.12');
+      await loadRequired('portfolio-catalog.js', () => window.NW_PORTFOLIO_CATALOG);
       catalog = window.NW_PORTFOLIO_CATALOG;
     }
     if (!catalog) throw new Error('Portfolio catalog is unavailable');
@@ -675,7 +687,7 @@
       state.source = 'legacy';
       api.publicReady = Promise.resolve(api);
     } else {
-      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT) await loadScript('portfolio-catalog-snapshot.js?v=20261214.12');
+      if (!window.NW_PORTFOLIO_CATALOG_SNAPSHOT || !Array.isArray(window.NW_PORTFOLIO_CATALOG_SNAPSHOT.projects)) await loadRequired('portfolio-catalog-snapshot.js', () => Array.isArray(window.NW_PORTFOLIO_CATALOG_SNAPSHOT?.projects));
       snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT;
       if (!snapshot || !Array.isArray(snapshot.projects)) throw new Error('Portfolio snapshot is unavailable');
       baseWorks = catalog.getSnapshotWorks();
