@@ -156,7 +156,7 @@ window.nwShelf={bind,read,mount,key};
   else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/development-projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
-  nav.querySelectorAll('a.nw-nav-top').forEach(anchor => {
+  nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {
     const path = new URL(anchor.href).pathname;
     const active = path === current || (path === '/about.html' && current === '/designer.html');
     anchor.classList.toggle('is-current', active);
