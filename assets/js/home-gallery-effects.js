@@ -7,12 +7,33 @@
   const cards=[...root.querySelectorAll('.nw-home-project')];
   if(!cards.length)return;
   const records=[];
+  const brandRecords=[];
+  // Match the Branding archive: one representative preview, 5-second alternation, staggered starts.
+  const brandingOffsets={'cfinder':0,'pentagon':1.25,'wooje-stay':2.5,'ouga':3.75,'aesost-branding':.75,'relim-branding':2,'somsomlike':3.25,'pajama-jam':4.5,'chapter':2.75};
+  function setupBrand(card,frame,primary,url,index){
+    const id=new URL(card.querySelector('a').href).searchParams.get('work');
+    card.dataset.homeBrand=id;
+    if(!url)return;
+    const preview=document.createElement('img');
+    preview.className='nw-home-brand-preview';preview.alt='';preview.setAttribute('aria-hidden','true');
+    preview.loading=index<3?'eager':'lazy';preview.decoding='async';
+    const record={frame,start:0,offset:(brandingOffsets[id]??0)*1000};
+    const ready=()=>{record.start=Date.now();frame.classList.add('nw-brand-preview-ready')};
+    preview.addEventListener('load',ready,{once:true});
+    preview.addEventListener('error',()=>{frame.classList.remove('nw-brand-preview-ready','nw-brand-preview-visible');preview.remove();record.start=0},{once:true});
+    frame.append(preview);preview.src=url.startsWith('http')||url.startsWith('/')?url:'/assets/images/'+url;
+    if(preview.complete&&preview.naturalWidth&&!record.start)ready();
+    brandRecords.push(record);
+  }
   const visible=new Set();
   function setup(card,index){
     const frame=card.querySelector('.nw-home-project-image');
     const primary=frame?.querySelector('img');
     if(!frame||!primary)return;
     const urls=(primary.dataset.homeFrames||primary.dataset.homeAlternate||'').split('|').map(x=>x.trim()).filter(Boolean);
+    if(card.closest('[data-home-branding]')){
+      setupBrand(card,frame,primary,urls[0],index);return;
+    }
     if(!urls.length){
       frame.classList.add('nw-home-image-drift');
       return;
@@ -74,7 +95,15 @@
   },{threshold:.08}):null;
   if(observer)cards.forEach(card=>observer.observe(card));else cards.forEach(card=>visible.add(card));
   const timer=window.setInterval(rotate,4200);
+  const brandTimer=window.setInterval(()=>{
+    if(document.hidden)return;
+    const now=Date.now();
+    brandRecords.forEach(({frame,start,offset})=>{
+      const show=!!start&&!reduced.matches&&Math.floor(Math.max(0,now-start-offset)/5000)%2===1;
+      frame.classList.toggle('nw-brand-preview-visible',show);
+    });
+  },100);
   document.addEventListener('visibilitychange',rotate);
   reduced.addEventListener?.('change',rotate);
-  window.addEventListener('pagehide',()=>{active=false;window.clearInterval(timer);observer?.disconnect()},{once:true});
+  window.addEventListener('pagehide',()=>{active=false;window.clearInterval(timer);window.clearInterval(brandTimer);observer?.disconnect()},{once:true});
 })();
