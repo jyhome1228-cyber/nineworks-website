@@ -4812,6 +4812,11 @@
     const summary = hasCMSField('summary') ? text(p.cmsData.summary) : completeSummary(work.summary) || completeSummary(bundle?.summaryData?.[1]);
     const sidebarOverview = hasCMSField('sidebarOverview') ? text(p.cmsData.sidebarOverview) : text(p.sidebarOverview);
     const sidebarExecution = hasCMSField('sidebarExecution') ? text(p.cmsData.sidebarExecution) : text(p.sidebarExecution);
+    if (isBrandCase(p) && !isConceptWork(p)) {
+      const names = {'aesost-branding':'AESOST','relim-branding':'RE:LIM','taepyung-branding':'TAEPYUNG PAPER','quest-school':'QUEST SCHOOL',chapter:'CHAPTER',pentagon:'PENTAGON',somsomlike:'SOMSOMLIKE'};
+      const clean = data.title.replace(/\s+(?:브랜드\s*아이덴티티|기업\s*브랜딩|브랜딩|brand identity|corporate branding|branding)\s*$/i,'').trim();
+      data.title = names[p.id] || clean || data.title;
+    }
     document.title = data.title + ' | NINEWORKS';
     const description = (sidebarOverview || lead || text(p.subtitle) || categoryText(p)).replace(/\s+/g, ' ');
     const canonical = location.origin + DETAIL_PATH + '?work=' + encodeURIComponent(p.id);
