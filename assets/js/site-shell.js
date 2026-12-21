@@ -137,8 +137,20 @@ window.nwShelf={bind,read,mount,key};
       else element.style.removeProperty('overflow');
     });
   }
+  // In-app browsers can expose a smaller visual viewport than 100vh, especially in landscape.
+  function sizeOpenNav() {
+    if (!nav.classList.contains('open')) return;
+    const viewport = window.visualViewport;
+    const bottom = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
+    const top = nav.getBoundingClientRect().top;
+    nav.style.setProperty('--nw-menu-available', Math.max(0, Math.floor(bottom - top)) + 'px');
+  }
+  window.addEventListener('resize', sizeOpenNav);
+  window.visualViewport?.addEventListener('resize', sizeOpenNav);
+  window.visualViewport?.addEventListener('scroll', sizeOpenNav);
   function closeNav(restoreFocus = false) {
     nav.classList.remove('open');
+    nav.style.removeProperty('--nw-menu-available');
     header.classList.remove('has-open-menu');
     backdrop.hidden = true;
     restoreMenuScroll?.();
@@ -154,6 +166,8 @@ window.nwShelf={bind,read,mount,key};
     header.classList.add('has-open-menu');
     backdrop.hidden = false;
     restoreMenuScroll = lockMenuScroll();
+    nav.scrollTop = 0;
+    sizeOpenNav();
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', '메뉴 닫기');
   });
@@ -168,7 +182,8 @@ window.nwShelf={bind,read,mount,key};
     }
   });
   header.addEventListener('focusout', event => {
-    if (!header.contains(event.relatedTarget)) closeNav();
+    // A touch gesture or browser chrome interaction may report no related target.
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) closeNav();
   });
   desktop.addEventListener?.('change', () => closeNav());
   window.addEventListener('pagehide', () => closeNav());
