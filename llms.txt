@@ -1,0 +1,30 @@
+# NINEWORKS 나인웍스
+
+> 나인웍스는 브랜드 전략, 시각디자인, 디지털 서비스와 운영 시스템을 연결하는 비즈니스모델 고도화 전문 에이전시입니다. 한국어 공식 웹사이트: https://9works.kr/
+
+이 문서는 공개 서비스 정보의 공식 출처를 찾기 위한 안내입니다. 작업 범위, 비용, 기간과 제작·운영 지원은 프로젝트별 협의 사항입니다. 각 페이지의 최신 본문과 사례를 기준으로 확인해 주세요.
+
+## 공식 서비스 페이지
+
+- [브랜딩 디자인 (Brand Strategy & Identity)](https://9works.kr/branding-projects.html): 브랜드 전략, 네이밍, BI·CI 로고 디자인, 브랜드 아이덴티티와 브랜드 가이드 제작. 나인웍스는 신규 브랜드 개발과 리브랜딩을 지원합니다.
+- [컴퍼니 빌드 (Business & Corporate Branding)](https://9works.kr/company-build-projects.html): 스타트업과 중소기업의 비즈니스모델 고도화, 기업 CI, 회사소개서·영업 자료와 운영 체계를 기획부터 제작까지 연결합니다.
+- [서비스 크리에이팅 (Service Planning & UX/UI)](https://9works.kr/service-creation-projects.html): 신규 서비스 기획, 사용자 경험(UX) 설계, 웹서비스 개발과 출시 준비까지. 고객의 이용 흐름과 기업의 운영 방식을 함께 설계합니다.
+- [패키지 디자인 (Packaging Design)](https://9works.kr/package-projects.html): 식품·제품 패키지 디자인, 포장 그래픽, 소재·구조 설계, 샘플과 인쇄·양산 준비. 실제 판매 환경에 맞는 브랜드 패키지를 제작합니다.
+- [기업 홈페이지·커머스 (Website & E-commerce)](https://9works.kr/website-projects.html): 기업 홈페이지 제작, 브랜드 웹사이트 디자인, UX/UI 설계와 쇼핑몰 구축. 반응형 웹과 콘텐츠·관리 기능을 함께 설계합니다.
+- [업무 자동화·시스템 (Business Process Automation)](https://9works.kr/system-projects.html): 견적·예약·문의 관리, 고객 데이터 및 관리자 페이지 개발. 반복 업무를 줄이기 위한 기업 맞춤형 업무 자동화 시스템을 설계합니다.
+- [편집·IR 디자인 (Editorial & IR Design)](https://9works.kr/editorial-projects.html): 기업 회사소개서, IR 발표자료·PPT, 제품 카탈로그와 브로슈어 편집 디자인. 목적에 맞춘 정보 구성, 디자인과 인쇄 파일 제작을 지원합니다.
+- [상세페이지·콘텐츠 (Product Detail & Content Design)](https://9works.kr/content-projects.html): 제품 상세페이지 기획·디자인, SNS 콘텐츠, 광고 배너와 프로모션 비주얼 제작. 제품의 정보와 브랜드 메시지를 구매 흐름에 맞게 설계합니다.
+- [전시·공간 그래픽 (Exhibition & Environmental Graphics)](https://9works.kr/exhibition-projects.html): 전시·팝업스토어·브랜드 행사 디자인, 키비주얼, 부스·공간 그래픽과 사인 제작. 관람 흐름과 실제 설치 조건을 고려해 설계합니다.
+
+## 회사와 작업 사례
+
+- [회사 소개](https://9works.kr/about.html): 나인웍스의 미션과 운영 방향.
+- [업무 분야](https://9works.kr/projects.html): 9개 서비스 분야 안내.
+- [주요 브랜딩 프로젝트](https://9works.kr/selected-works.html): 브랜드 정체성 및 디자인 사례.
+- [디자인 포트폴리오](https://9works.kr/portfolio.html): 패키지, 상세페이지, 콘텐츠 및 편집 디자인 사례.
+- [프로젝트 문의](https://9works.kr/contact.html): 공식 상담 및 협업 문의.
+
+## 참고
+
+- [사이트맵](https://9works.kr/sitemap.xml)
+- [서비스 사이트맵](https://9works.kr/sitemap-services.xml)
