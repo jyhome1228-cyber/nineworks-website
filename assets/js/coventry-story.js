@@ -231,6 +231,19 @@
     }
     article.append(tr('p','cov-disclaimer',T.disclaimer));
     const anchors=top.querySelectorAll('a');
+    const inquiry=node('section','bc-copy cov-inquiry'),inquiryWords=node('div','bc-text');
+    inquiry.append(tr('h2','',pair('Football Club Inquiries','구단 협업 및 제안 문의')),inquiryWords);
+    inquiryWords.append(
+      tr('h3','',pair('An open invitation to Coventry City and football clubs worldwide.','코번트리 시티와 전 세계 축구 구단 관계자 여러분께.')),
+      tr('p','',pair('If you represent Coventry City Football Club, or are responsible for its brand, communications or commercial development, we would be delighted to share the complete design concept and detailed proposal materials upon request. We welcome your feedback and the opportunity to discuss how the identity could be developed further with the club.','코번트리 시티 FC 및 구단의 브랜드, 커뮤니케이션, 사업 개발을 담당하시는 관계자분께서는 언제든 편하게 연락해 주세요. 요청해 주시면 본 프로젝트의 전체 디자인 콘셉트와 상세 제안 자료를 전달드리고, 구단과 함께 발전시켜 나갈 방향을 논의하고 싶습니다.')),
+      tr('p','',pair('We also welcome inquiries from representatives of other football clubs. From crest renewal and club identity to matchday graphics, kits, merchandise and stadium environments, NINEWORKS can develop a tailored design proposal that respects the heritage and ambitions of your club. Feel free to contact us at any time.','다른 축구 구단의 관계자분들께도 제안과 협업의 기회는 열려 있습니다. 크레스트 리뉴얼과 클럽 아이덴티티부터 매치데이 그래픽, 유니폼, 굿즈, 경기장 공간까지 각 구단의 역사와 지향점에 맞는 디자인 제안을 준비해 드릴 수 있습니다. 언제든 나인웍스에 문의해 주세요.'))
+    );
+    const inquiryLinks=node('div','cov-inquiry-links');
+    const proposal=tr('a','cov-inquiry-proposal',pair('Request a proposal','제안 자료 요청'));
+    proposal.href=anchors[1]?.href||'/contact.html?projectType=branding&work=coventry-city-fc';
+    const email=node('a','cov-inquiry-email');email.href='mailto:info@9works.kr';email.textContent='info@9works.kr';
+    email.setAttribute('aria-label','Email NINEWORKS: info@9works.kr');
+    inquiryLinks.append(proposal,email);inquiryWords.append(inquiryLinks);article.append(inquiry);
     if(anchors[0]){anchors[0].href='/concept.html';translated(anchors[0],T.back)}
     if(anchors[1])translated(anchors[1],T.contact);
     translated(top,T.nav,'aria-label');

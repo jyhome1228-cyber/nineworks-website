@@ -44,6 +44,13 @@ body.nw-work-page #main .bc.bc-coventry>.cov-cover{margin:0 0 var(--space)!impor
 .bc-coventry .cov-composition .cov-large{background:#fff;border:1px solid #d9d9d9}
 .bc-coventry .cov-composition .cov-large img{width:42%}
 .bc-coventry .cov-disclaimer{font-size:14px;border-top:1px solid #dedbd7;margin:0;padding:22px 0;color:#444}
+.bc-coventry .cov-inquiry .bc-text h3{color:var(--cov-navy)}
+.bc-coventry .cov-inquiry-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin-top:26px}
+.bc-coventry .cov-inquiry-links a{font:600 15px/1.5 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--cov-navy);text-decoration:none;overflow-wrap:anywhere}
+.bc-coventry .cov-inquiry-links a:focus-visible{outline:2px solid var(--cov-navy);outline-offset:3px}
+.bc-coventry .cov-inquiry-proposal{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--cov-navy);padding:10px 18px}
+.bc-coventry .cov-inquiry-proposal:hover,.bc-coventry .cov-inquiry-proposal:focus-visible{background:var(--cov-navy);color:#fff}
+.bc-coventry .cov-inquiry-email{border-bottom:1px solid currentColor;padding:3px 0}
 @media(max-width:760px){
  .bc-main .bc.bc-coventry{width:calc(100% - 32px);--space:36px}
  .bc-coventry .cov-language{margin-top:12px}
