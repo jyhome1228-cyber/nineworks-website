@@ -51,6 +51,7 @@ window.nwShelf={bind,read,mount,key};
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Development Projects', '/development-projects.html'],
+    ['Magazine', '/magazine.html'],
     ['Contact', '/contact.html']
   ].map(item => typeof item === 'string' ? item : '<a class="nw-nav-top" href="' + item[1] + '">' + item[0] + '</a>').join('');
   const account=document.createElement('a');
@@ -77,7 +78,7 @@ window.nwShelf={bind,read,mount,key};
         <a href="/about.html">About</a>
         <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Branding</a>
         <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Development Projects</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/magazine.html">Magazine</a><a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
         <a href="/performance.html">기업현황</a><a href="/recruit.html">채용 안내</a>
@@ -162,7 +163,8 @@ window.nwShelf={bind,read,mount,key};
     const origin = new URLSearchParams(location.search).get('from');
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
       : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
-  } else if (current === '/development-bramer.html') current = '/development-projects.html';
+  } else if (current === '/magazine-detail.html') current = '/magazine.html';
+  else if (current === '/development-bramer.html') current = '/development-projects.html';
   else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
   else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/development-projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
