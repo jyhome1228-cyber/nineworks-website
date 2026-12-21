@@ -201,18 +201,51 @@ const inquiryRowHTML = (item, showStatus = true) => {
   const company = item.company || item.projectName || '회사명 미입력';
   const contact = item.contactName || '담당자 미입력';
   const detail = item.details || item.message || '상세 내용 없음';
-  return `<article class="admin-inquiry-row">
+  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}">
     <div class="admin-inquiry-row__top">
       <div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDateTime(item.createdAt))}</span></div>
       <div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(meta.label)}</span><span>${escapeHTML(item.source || '-')}</span></div>
       <div class="admin-inquiry-row__contact">${escapeHTML(item.email || '-')}<br>${escapeHTML(item.phone || '-')}</div>
-      ${showStatus ? `<select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}" aria-label="문의 상태"><option value="new"${status === 'new' ? ' selected' : ''}>NEW / 신규</option><option value="open"${status === 'open' ? ' selected' : ''}>OPEN / 진행</option><option value="done"${status === 'done' ? ' selected' : ''}>DONE / 완료</option></select>` : `<span class="admin-service-badge">${status.toUpperCase()}</span>`}
+      ${showStatus ? `<select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}" aria-label="문의 상태"><option value="new"${status === 'new' ? ' selected' : ''}>신규</option><option value="open"${status === 'open' ? ' selected' : ''}>진행 중</option><option value="done"${status === 'done' ? ' selected' : ''}>완료</option></select>` : `<span class="admin-service-badge">${({new:"신규",open:"진행 중",done:"완료"})[status]}</span>`}
     </div>
-    <details><summary>문의 상세 내용 보기</summary><pre>${escapeHTML(detail)}</pre></details>
+    <details class="nw-inquiry-detail"><summary>상세 보기 · 프로젝트 관리</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source || '-')}</p></details>
   </article>`;
 };
 
+let trendDays=7, visitorMetricState='loading', inquiryMetricState='loading';
+const makeBars=(keys,counts,kind)=>{
+  const values=keys.map(key=>Math.max(0,Number(counts[key])||0));
+  const max=Math.max(1,...values);
+  const unit=kind==='visitors'?'명':'건';
+  return '<div class="nw-bars" style="--days:'+keys.length+'">'+keys.map((key,i)=>{
+    const v=values[i], label=key.slice(5).replace('-','.');
+    return '<div class="nw-bar-item" title="'+key+' '+v+unit+'" aria-label="'+key+' '+v+unit+'"><div class="nw-bar-track"><span class="nw-bar-fill" style="height:'+((v/max)*100)+'%"><b>'+v+'</b></span></div><span class="nw-bar-date">'+label+'</span></div>';
+  }).join('')+'</div>';
+};
+const visitorCounts=()=>visitorCache.reduce((acc,item)=>{const key=String(item.date||'');acc[key]=(acc[key]||0)+1;return acc;},{});
+const inquiryCounts=()=> {
+  if(window.NW_ADMIN_CRM_READY&&window.NW_ADMIN_INQUIRY_DAILY)return window.NW_ADMIN_INQUIRY_DAILY;
+  return inquiryCache.reduce((acc,item)=>{const value=item.createdAt;const date=value?.toDate?value.toDate():new Date(value||0);if(value&&!Number.isNaN(date.getTime())){const key=koreaDateKey(date);acc[key]=(acc[key]||0)+1;}return acc;},{});
+};
+const renderDailyTrends=()=>{
+  const keys=recentDateKeys(trendDays);
+  for(const [kind,counts,state] of [['visitors',visitorCounts(),visitorMetricState],['inquiries',inquiryCounts(),window.NW_ADMIN_CRM_READY?'ready':inquiryMetricState]]){
+    const chart=document.querySelector('[data-trend-chart="'+kind+'"]'),total=document.querySelector('[data-trend-total="'+kind+'"]');
+    if(!chart||!total)continue;
+    if(state!=='ready'){chart.textContent=state==='error'?'기록을 불러오지 못했습니다.':'기록 연결 중';total.textContent='—';continue;}
+    total.textContent=keys.reduce((sum,key)=>sum+(Number(counts[key])||0),0).toLocaleString('ko-KR');
+    chart.innerHTML=makeBars(keys,counts,kind);
+  }
+};
+document.querySelectorAll('[data-trend-days]').forEach(button=>button.addEventListener('click',()=>{
+  trendDays=Number(button.dataset.trendDays);
+  document.querySelectorAll('[data-trend-days]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  renderDailyTrends();
+}));
+window.addEventListener('nw-admin-inquiry-metrics',renderDailyTrends);
+
 const renderDashboard = () => {
+  renderDailyTrends();
   const today = koreaDateKey();
   const sevenKeys = recentDateKeys(7);
   const daily = visitorCache.reduce((acc, item) => {
@@ -229,8 +262,9 @@ const renderDashboard = () => {
   };
   Object.entries(values).forEach(([key, value]) => {
     const node = document.querySelector(`[data-stat="${key}"]`);
-    if (node) node.textContent = String(value);
+    if (node && (!window.NW_ADMIN_CRM_READY || !key.includes('inquir'))) node.textContent = (key.includes('visitors')&&visitorMetricState!=='ready')?'—':(key.includes('inquir')&&inquiryMetricState!=='ready')?'—':String(value);
   });
+  if(window.NW_ADMIN_CRM_READY)return;
 
   const categoryGrid = document.querySelector('[data-dashboard-categories]');
   if (categoryGrid) {
@@ -250,7 +284,7 @@ const renderDashboard = () => {
   const recent = document.querySelector('[data-dashboard-recent]');
   const recentCount = document.querySelector('[data-dashboard-recent-count]');
   const items = inquiryCache.slice(0, 5);
-  if (recentCount) recentCount.textContent = `${items.length} ITEMS`;
+  if (recentCount) recentCount.textContent = `${items.length}건`;
   if (recent) {
     recent.innerHTML = items.length
       ? items.map((item) => inquiryRowHTML(item, false)).join('')
@@ -266,7 +300,8 @@ const renderStatusSummary = () => {
   document.querySelectorAll('[data-status-summary]').forEach((card) => {
     const key = card.dataset.statusSummary;
     const strong = card.querySelector('strong');
-    if (strong) strong.textContent = String(counts[key] || 0);
+    if (strong) strong.textContent = String(key === 'all' ? inquiryCache.length : counts[key] || 0);
+    card.setAttribute('aria-pressed', String(key === activeStatus));
   });
 };
 
@@ -274,7 +309,7 @@ const renderServiceFilters = () => {
   const container = document.querySelector('[data-inquiry-service-filters]');
   if (!container) return;
   const counts = countByService();
-  const available = SERVICE_META.filter(([key]) => (counts.get(key)?.total || 0) > 0 || !['PROJECT', 'OTHER'].includes(key));
+  const available = SERVICE_META.filter(([key]) => (counts.get(key)?.total || 0) > 0 || activeService === key);
   container.innerHTML = [
     `<button type="button" class="${activeService === 'ALL' ? 'is-active' : ''}" data-inquiry-service-filter="ALL">전체 <b>${inquiryCache.length}</b></button>`,
     ...available.map(([key, label]) => `<button type="button" class="${activeService === key ? 'is-active' : ''}" data-inquiry-service-filter="${escapeHTML(key)}">${escapeHTML(label)} <b>${counts.get(key)?.total || 0}</b></button>`)
@@ -296,6 +331,7 @@ const filteredInquiries = () => inquiryCache.filter((item) => {
 });
 
 const renderInquiryList = () => {
+  if(window.NW_ADMIN_CRM_READY)return;
   renderStatusSummary();
   renderServiceFilters();
   document.querySelectorAll('[data-inquiry-status-filter]').forEach((button) => {
@@ -304,11 +340,13 @@ const renderInquiryList = () => {
   const items = filteredInquiries();
   const total = document.querySelector('[data-inquiry-filter-total]');
   const list = document.querySelector('[data-inquiry-list]');
-  if (total) total.textContent = `${items.length} ITEMS`;
+  if (total) total.textContent = `${items.length}건`;
   if (list) {
+    const opened = new Set([...list.querySelectorAll('details[open]')].map(d=>d.closest('[data-inquiry-id]')?.dataset.inquiryId));
     list.innerHTML = items.length
       ? items.map((item) => inquiryRowHTML(item, true)).join('')
       : '<div class="admin-empty-live">조건에 맞는 문의가 없습니다.</div>';
+    list.querySelectorAll('[data-inquiry-id]').forEach(row=>{if(opened.has(row.dataset.inquiryId))row.querySelector('details').open=true;});
   }
 };
 
@@ -340,7 +378,7 @@ const renderVisitors = () => {
 
   const days = document.querySelector('[data-visitor-days]');
   if (days) {
-    days.innerHTML = keys30.map((key) => `<div class="admin-visitor-day"><span>${key.slice(5).replace('-', '.')}</span><strong>${daily[key] || 0}</strong></div>`).join('');
+    days.innerHTML = visitorMetricState==='ready'?makeBars(keys30,daily,'visitors'):'기록 연결 중';
   }
 
   const paths = new Map();
@@ -417,11 +455,13 @@ const startAdminData = () => {
 
   const inquiriesQuery = query(collection(db, 'inquiries'), orderBy('createdAt', 'desc'));
   unsubscribers.push(onSnapshot(inquiriesQuery, (snapshot) => {
+    inquiryMetricState='ready';
     inquiryCache = snapshot.docs
       .map((item) => ({ id: item.id, ...item.data() }))
       .filter((item) => !isMemberSignupFallback(item) && !isTrashed(item) && !isRecruit(item) && !isPortfolioView(item));
     renderAll();
   }, (error) => {
+    inquiryMetricState='error';renderDailyTrends();
     console.error('[NINEWORKS Admin] inquiry stream failed', error);
     const list = document.querySelector('[data-inquiry-list]');
     if (list) list.innerHTML = '<div class="admin-empty-live">문의 데이터를 불러오지 못했습니다.</div>';
@@ -430,10 +470,11 @@ const startAdminData = () => {
   const startDate = recentDateKeys(30)[0];
   const visitorsQuery = query(collection(db, 'dailyVisitors'), where('date', '>=', startDate), orderBy('date', 'desc'));
   unsubscribers.push(onSnapshot(visitorsQuery, (snapshot) => {
+    visitorMetricState='ready';
     visitorCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
     renderDashboard();
     renderVisitors();
-  }, (error) => console.error('[NINEWORKS Admin] visitor stream failed', error)));
+  }, (error) => { visitorMetricState='error';renderDailyTrends();console.error('[NINEWORKS Admin] visitor stream failed', error); }));
 };
 
 bindControls();
@@ -465,7 +506,7 @@ if (!firebaseConfigReady || firebaseInitError || !auth || !db) {
 
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
-      cleanup();
+      cleanup();visitorMetricState='loading';inquiryMetricState='loading';window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;renderDailyTrends();
       setTopStatus('LOGIN REQUIRED');
       showGateMessage('');
       return;
