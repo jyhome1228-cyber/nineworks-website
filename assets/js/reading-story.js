@@ -14,13 +14,19 @@
     const bar=N('div','reading-language');bar.setAttribute('role','group');bar.setAttribute('aria-label','Language / 언어');
     for(const [code,label] of [['en','English'],['ko','한국어']]){const b=N('button');b.type='button';b.lang=code;b.textContent=label;b.addEventListener('click',()=>apply(code,true));bar.append(b);buttons[code]=b}
     function figure(file,cap,cls='',eager=false){
-      const photo=file.endsWith('.webp'),f=N('figure','reading-figure '+cls+(photo?' reading-photo':'')),i=N('img'),frame=N('div','reading-frame');
+      const photo=file.endsWith('.webp'),f=N('figure','reading-figure '+cls+(photo?' reading-photo':' reading-crest')),i=N('img'),frame=N('div','reading-frame');
       i.src=base+file;i.decoding='async';i.loading=eager?'eager':'lazy';if(eager)i.fetchPriority='high';
-      if(photo){i.width=1248;i.height=832}
+      i.width=photo?1248:1200;i.height=photo?832:800;
       bind(i,cap,'alt');frame.append(i);f.append(frame);if(!eager)f.append(T('figcaption','',cap));return f
     }
     const photo=(file,en,ko,cls='')=>figure(file,P(en,ko),cls);
-    const cover=figure('cover.svg',P('Reading FC primary navy and white crest','레딩 FC 네이비·화이트 대표 크레스트'),'nw-work-hero reading-cover',true);
+    const cover=N('figure','nw-work-hero reading-cover');
+    const stage=N('div','reading-hero-stage'),front=N('img','reading-hero-primary'),reverse=N('div','reading-hero-reverse'),back=N('img'),replay=T('button','reading-replay',P('Replay motion','모션 다시 보기'));
+    front.src=base+'signature-plate.svg';front.width=1200;front.height=800;front.fetchPriority='high';bind(front,P('Reading FC primary signature','레딩 FC 대표 시그니처'),'alt');
+    back.src=base+'reverse-plate.svg';back.width=1200;back.height=800;back.alt='';reverse.setAttribute('aria-hidden','true');reverse.append(back);
+    stage.append(front,reverse);replay.type='button';cover.append(stage,replay);
+    const replayHero=()=>{stage.classList.remove('reading-play');void stage.offsetWidth;stage.classList.add('reading-play')};
+    replay.addEventListener('click',replayHero);
     hero?.remove();meta.before(bar,cover);
     const facts=N('dl','bc-facts');
     for(const [k,v] of [[P('Subject','연구 대상'),P('Reading Football Club · Berkshire, England','Reading Football Club · 잉글랜드 버크셔')],[P('Project Type','프로젝트 유형'),P('Independent rebranding concept','독립 리브랜딩 콘셉트')],[P('Scope','작업 범위'),P('Heritage Research · Brand Strategy · Crest · Visual Identity · Applications','헤리티지 연구 · 브랜드 전략 · 크레스트 · 비주얼 아이덴티티 · 응용 디자인')],[P('Year','연구 연도'),P('2026','2026')]])facts.append(T('dt','',k),T('dd','',v));
@@ -46,14 +52,18 @@
     copy(P('Symbol','핵심 심벌'),P('A lion with a local story.','레딩만의 이야기를 가진 사자.'),
       P('The Maiwand Lion is a recognisable landmark in Forbury Gardens, created by George Blackall Simonds and unveiled in 1886 as a memorial. The proposed lion draws on the standing, four-legged profile and raised head of the sculpture, rather than using a generic crowned lion or a football mascot.','마이완드 사자는 조각가 조지 블랙올 시먼즈가 제작하여 1886년 포버리 가든에 세운 추모 조각상으로, 레딩을 대표하는 도시의 상징입니다. 제안 심벌은 일반적인 왕관을 쓴 사자나 스포츠 마스코트 대신, 네 발로 지면을 딛고 고개를 들어 올린 조각상의 자세에서 출발합니다.'),
       P('The silhouette, mane, body and base are organised to read as a single emblem. The crowns refer to Berkshire, the hoops preserve the football tradition, and the surrounding wordmark and 1871 anchor the badge in the club’s history.','사자의 실루엣과 갈기, 몸체, 받침을 하나의 심벌로 인지할 수 있도록 구성했습니다. 왕관은 버크셔를, 스트라이프는 구단의 전통을 계승하며, 외곽 구단명과 1871은 정체성의 역사적 기준점으로 기능합니다.'));
-    grid(figure('signature.svg',P('Primary signature · Navy on white','대표 시그니처 · 화이트 배경')),figure('reverse.svg',P('Reversed signature · White on blue','반전 시그니처 · 블루 배경')));
+    
     copy(P('Crest System','크레스트 시스템'),P('One identity, multiple colour expressions.','하나의 아이덴티티, 다양한 컬러 표현.'),
       P('Navy and white form the primary signature, chosen for its strong contrast and clarity. The existing red is preserved in the full-colour heritage variant, while a blue-ring alternative offers a more saturated visual expression. The supplied vectors are the master artwork for this study.','대표 시그니처는 대비와 명료성이 높은 네이비·화이트 버전으로 설정했습니다. 기존 레드는 풀컬러 헤리티지 변형에 남겨두며, 블루 링 변형은 보다 강한 컬러 인상을 전달하는 대안으로 설정했습니다. 전달된 벡터 원본을 본 연구의 기준 시안으로 사용합니다.'),
       P('The intended rule is that the lion remains recognisable across every variant. Before any production use, the colour variants should be checked against the primary silhouette and tested in embroidery and small digital sizes.','모든 변형에서 동일한 사자의 조형적 특징이 유지되는 것이 핵심 원칙입니다. 실제 제작 전에는 컬러별 사자 형태를 대표 시그니처와 대조하고, 자수 및 디지털 축소 적용에서 가독성을 검증해야 합니다.'));
-    grid(figure('full-colour.svg',P('Full-colour heritage crest','풀컬러 헤리티지 크레스트')),figure('blue-ring.svg',P('Royal blue ring variant','로열 블루 링 변형')));
+    grid(figure('signature-plate.svg',P('Primary signature · Navy on white','대표 시그니처 · 네이비 / 화이트')),figure('reverse-plate.svg',P('Reversed signature · White on blue','반전 시그니처 · 화이트 / 블루')),figure('full-colour-plate.svg',P('Full-colour heritage crest','풀컬러 헤리티지 크레스트')),figure('blue-ring-plate.svg',P('Royal blue ring variant','로열 블루 링 변형')));
     copy(P('Colour & Graphic Language','컬러와 그래픽 모티프'),P('From the hoops to the wider experience.','유니폼의 수평 스트라이프를 브랜드 전체로.'),
       P('The palette draws its values from the submitted vector artwork. Navy provides the formal signature, royal blue carries the club’s sporting energy, white gives clarity, and red acts as a heritage accent. Horizontal hoops become a repeatable graphic device for flags, scarves, matchday layouts and signage.','제공된 벡터 시안에서 컬러 기준값을 가져왔습니다. 네이비는 절제된 대표 시그니처를, 로열 블루는 구단의 활기를, 화이트는 명료성을 전달하며 레드는 헤리티지 강조색으로 활용됩니다. 수평 스트라이프는 플래그, 머플러, 경기일 그래픽, 공간 사인으로 반복 확장됩니다.'));
     const palette=N('div','reading-palette');for(const [hex,name] of [['#08214F',P('Signature Navy','시그니처 네이비')],['#024295',P('Royal Blue','로열 블루')],['#FFFFFF',P('White','화이트')],['#D40C26',P('Heritage Red','헤리티지 레드')]]){const a=N('div');a.style.backgroundColor=hex;a.style.color=hex==='#FFFFFF'?'#08214F':'#fff';a.append(T('strong','',name),N('span'));a.lastChild.textContent=hex;palette.append(a)}article.append(palette);
+    const motif=N('figure','reading-motif'),bands=N('div','reading-bands');
+    bands.setAttribute('aria-hidden','true');
+    for(let j=0;j<4;j++)bands.append(N('span'));
+    motif.append(bands,T('figcaption','',P('Graphic motif · Blue-and-white hoops','그래픽 모티프 · 블루·화이트 수평 스트라이프')));article.append(motif);
     copy(P('Applications','응용 디자인'),P('Built around the matchday experience.','경기일의 경험으로 확장하는 아이덴티티.'),
       P('The proposed identity is intended to be experienced wherever the club meets its supporters, not only on the badge. The following studies explore how the same visual principles can connect apparel, spatial design, signage, transport and club communications.','제안한 아이덴티티는 배지에 머무르지 않고 서포터가 구단을 만나는 모든 접점으로 확장됩니다. 유니폼, 공간 디자인, 사인, 이동 수단, 인쇄물에서 동일한 시각 원칙이 어떻게 작동할 수 있는지 탐색했습니다.'),
       P('The following images are AI-assisted concept mockups, not photographs of an implemented identity. The vector crests above remain the reference artwork; visual differences in the mockups would be resolved during production development.','아래 이미지는 AI를 활용한 콘셉트 목업이며 실제 적용 사진이 아닙니다. 위 벡터 크레스트가 제안의 기준이며, 목업에 나타난 세부 형태 차이는 실제 제작 단계에서 조정할 수 있습니다.'));
@@ -62,9 +72,9 @@
     grid(photo('kit-crest.webp','Embroidered heritage crest on the hooped shirt','수평 스트라이프 유니폼의 풀컬러 자수 크레스트'),photo('kit-collar.webp','Collar detail · The Royals and founding year','유니폼 옷깃 · 로열스와 창단 연도'));
     copy(P('Stadium & Environment','경기장 공간 아이덴티티'),P('The club identity as a place.','공간 전체가 하나의 구단으로 인지되도록.'),
       P('The tunnel, stands, pitch flag and dressing room translate the circular crest, blue-and-white hoops and founding year into architectural graphics and physical details. The visual language helps shape a continuous matchday journey from the players’ spaces to the supporters’ seats.','선수 입장 통로와 관중석, 코너 플래그, 라커룸까지 원형 크레스트와 블루·화이트 스트라이프, 창단 연도를 공간 그래픽과 시설 디테일로 전개했습니다. 선수의 공간에서 관중석까지 경기일의 경험이 일관된 인상으로 이어지도록 구상했습니다.'));
-    article.append(photo('player-tunnel.webp','Players’ tunnel · Heritage graphics and hoops','선수 입장 통로 · 헤리티지 그래픽과 스트라이프','reading-wide'));
+    grid(photo('player-tunnel.webp','Players’ tunnel · Heritage graphics and hoops','선수 입장 통로 · 헤리티지 그래픽과 스트라이프'),photo('dressing-room.webp','Dressing room · Spatial identity and team heritage','라커룸 · 공간 아이덴티티와 팀 헤리티지'));
     grid(photo('stadium-seats.webp','Stadium seating · Reversed signature','경기장 좌석 · 반전 시그니처'),photo('corner-flag.webp','Corner flag · Royal blue signature','코너 플래그 · 로열 블루 시그니처'));
-    article.append(photo('dressing-room.webp','Dressing room · Spatial identity and team heritage','라커룸 · 공간 아이덴티티와 팀 헤리티지','reading-wide'));
+    
     copy(P('Mobility & Communication','이동수단 및 커뮤니케이션'),P('A consistent presence beyond the stadium.','경기장 밖에서도 이어지는 브랜드 경험.'),
       P('The team coach becomes a travelling expression of the identity. Programmes, envelopes and membership materials extend the signature into the club’s regular communications, with options for formal and full-colour applications.','선수단 버스는 이동하는 구단의 아이덴티티가 되고, 프로그램과 봉투, 멤버십 관련 인쇄물은 구단의 일상적인 커뮤니케이션으로 확장됩니다. 사용 목적에 따라 단색 대표 시그니처와 풀컬러 변형을 적용할 수 있습니다.'));
     grid(photo('team-bus.webp','Team coach · Proposed vehicle graphics','선수단 버스 · 차량 그래픽'),photo('stationery.webp','Club stationery and matchday communications','구단 인쇄물과 매치데이 커뮤니케이션'));
@@ -82,23 +92,24 @@
     function refresh(){const r=article.closest('[data-works-root]')?.querySelector('.nw-work-related-heading');if(r){const h=r.querySelector('h2'),a=r.querySelector('a');if(h)h.textContent=P('Related concept studies','함께 살펴볼 콘셉트')[lang];if(a)a.textContent=P('All concepts','전체 콘셉트')[lang]}}
     function apply(next,write){lang=next;article.lang=lang;bindings.forEach(([e,v,attr])=>attr?e.setAttribute(attr,v[lang]):e.textContent=v[lang]);Object.entries(buttons).forEach(([code,b])=>b.setAttribute('aria-pressed',String(code===lang)));document.title='Reading FC | NINEWORKS';if(write){const u=new URL(location.href);if(lang==='ko')u.searchParams.set('lang','ko');else u.searchParams.delete('lang');history.replaceState(history.state,'',u)}refresh()}
     apply(lang,false);requestAnimationFrame(refresh);
-    // Progressive enhancement: animate once as work enters the viewport; keep content visible without JS or when motion is reduced.
+    // Native motion: one intentional brand wipe; images, palette and timeline reveal once in view.
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const ready=()=>{if(!motion.matches)replayHero()};
+    if(!motion.matches){
+      if(document.getElementById('nw-brand-entry')){
+        const intro=new MutationObserver(()=>{if(!document.getElementById('nw-brand-entry')){intro.disconnect();ready()}});
+        intro.observe(document.body,{childList:true});setTimeout(()=>{intro.disconnect();if(!stage.classList.contains('reading-play'))ready()},4300);
+      }else requestAnimationFrame(()=>requestAnimationFrame(ready));
+    }
     if('IntersectionObserver' in window && !motion.matches){
-      const items=[...article.querySelectorAll('.reading-figure:not(.reading-cover), .bc-copy, .reading-timeline, .reading-palette, .bc-meta')];
+      const items=[...article.querySelectorAll('.reading-figure, .reading-timeline, .reading-palette, .reading-motif')];
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
         if(!entry.isIntersecting)return;
         entry.target.classList.add('reading-inview');observer.unobserve(entry.target);
-      }),{threshold:0.01,rootMargin:'180px 0px 240px 0px'});
-      items.forEach(item=>{item.classList.add('reading-reveal');observer.observe(item)});
-      const animateHero=()=>cover.classList.add('reading-cover-ready');
-      if(document.getElementById('nw-brand-entry')){
-        const intro=new MutationObserver(()=>{if(!document.getElementById('nw-brand-entry')){intro.disconnect();animateHero()}});
-        intro.observe(document.body,{childList:true});setTimeout(()=>{intro.disconnect();animateHero()},4300);
-      }else requestAnimationFrame(()=>requestAnimationFrame(animateHero));
-      const stop=()=>{observer.disconnect();items.forEach(item=>item.classList.add('reading-inview'));animateHero()};
-      motion.addEventListener?.('change',e=>{if(e.matches)stop()},{once:true});
-      window.addEventListener('pagehide',stop,{once:true});
+      }),{threshold:.12,rootMargin:'0px 0px -3% 0px'});
+      items.forEach(item=>observer.observe(item));
+      motion.addEventListener?.('change',e=>{if(e.matches){observer.disconnect();stage.classList.remove('reading-play')}});
+      window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
     }
   };
 })();
