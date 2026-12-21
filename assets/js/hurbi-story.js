@@ -22,6 +22,21 @@ window.nwHurbi=(article,copy)=>{
 @keyframes hbMark{from{opacity:0;transform:translateX(-28px)}}
 @keyframes hbDrop{0%{opacity:0;transform:translateY(-110px)}60%{transform:translateY(0)}78%{transform:translateY(-16px)}}
 }`;
+ style.textContent+=`
+.hb-summary{display:none}
+.hb-layout{display:contents}.hb-content{display:contents}
+@media(min-width:960px){
+.bc.bc-hurbi .hb-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:4%;align-items:start;padding-top:32px}
+.bc.bc-hurbi .hb-content{display:block;min-width:0;grid-area:2/2}
+.bc.bc-hurbi .hb-layout>.bc-meta{grid-area:1/1/3/2;position:sticky;top:calc(var(--nw-header-height,72px) + 32px);border:0;padding:0;margin:0;display:block;max-height:calc(100dvh - var(--nw-header-height,72px) - 56px);overflow:auto}
+.bc.bc-hurbi .hb-layout .nw-work-hero{grid-area:1/2;margin-top:0}
+.bc.bc-hurbi .bc-meta h1{font-size:24px;margin-bottom:24px}
+.bc.bc-hurbi .bc-meta .bc-facts{grid-template-columns:60px 1fr;font-size:14px;row-gap:5px;line-height:1.6}
+.bc.bc-hurbi .hb-summary{display:block;margin:26px 0 0;padding-top:22px;border-top:1px solid #ddd;font-size:15px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.bc.bc-hurbi .bc-copy{grid-template-columns:22% minmax(0,1fr);gap:4%;padding-block:clamp(36px,4vw,60px)}
+.bc.bc-hurbi .bc-copy :is(h2,h3){font-size:18px}
+.bc.bc-hurbi .bc-text p{font-size:16px}
+}`;
  article.append(style);
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('hb-show');io.unobserve(e.target)}}));
  const panel=html=>{const d=document.createElement('div');d.className='hb-panel';d.innerHTML=html;article.append(d);io.observe(d);return d};
@@ -39,4 +54,16 @@ window.nwHurbi=(article,copy)=>{
  panel(photo(2)+photo(4));
  copy('Signature','종이 위의 선을 입체로 옮기면','종이에 로고를 눌러 찍으면 획의 가장자리에 얇은 그림자가 생깁니다.\n입체 글자에서는 그 그림자가 핀 안쪽의 빈 공간과 글자 사이로 길게 이어집니다.\n같은 로고가 빛을 받는 방향과 소재에 따라 어떻게 달라지는지 두 장면에 담았습니다.');
  panel(photo(5));
+ const layout=document.createElement('div'),content=document.createElement('div'),meta=article.querySelector('.bc-meta');
+ layout.className='hb-layout';content.className='hb-content';
+ const summary=document.createElement('p');
+ summary.className='hb-summary';
+ summary.textContent='허비는 집을 찾는 사람과 공인중개사를 연결하는 부동산 플랫폼입니다.';
+ summary.append(document.createElement('br'),'지도 위의 위치 핀을 출발점으로 화면과 거리에서 알아볼 수 있는 심볼을 만들었습니다.');
+ meta.append(summary);
+ const hero=article.querySelector('.nw-work-hero');
+ if(hero)layout.append(hero);
+ layout.append(meta,content);
+ content.append(...Array.from(article.children).filter(x=>x!==style));
+ article.append(layout);
 }
