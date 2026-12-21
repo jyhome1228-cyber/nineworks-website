@@ -3130,7 +3130,7 @@
     });
     return [...curated, ...remaining];
   }
-  const presentationCovers = {mohb:'/assets/images/mohb/card.svg',aromachemi:'/assets/images/aromachemi/card.svg','blackpool-fc':'/assets/images/blackpool-fc/cover.svg','reading-fc':'/assets/images/reading-fc/cover.svg?v=reading6','west-bromwich-albion':'/assets/images/west-bromwich-albion/cover.svg?v=vector2','tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
+  const presentationCovers = {mohb:'/assets/images/mohb/card.svg?v=2',aromachemi:'/assets/images/aromachemi/card.svg','blackpool-fc':'/assets/images/blackpool-fc/cover.svg','reading-fc':'/assets/images/reading-fc/cover.svg?v=reading6','west-bromwich-albion':'/assets/images/west-bromwich-albion/cover.svg?v=vector2','tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
@@ -3842,7 +3842,7 @@
       });
     } else anchor.addEventListener('click', () => { anchor.href = detailHref(p); });
     const media = el('div', 'nw-image nw-work-thumbnail');
-    const filters = visibleFilters(p), src = imageUrl(p);
+    const filters = visibleFilters(p), src = ['mohb','aromachemi'].includes(p.id) ? `/assets/images/${p.id}/thumbnail.svg` : imageUrl(p);
     if (filters.includes('detailpage')) media.classList.add('is-detail-preview');
     else if (p.kind === 'archive') media.classList.add('is-contained');
     else if (filters.includes('website')) media.classList.add('is-web-preview');
@@ -4604,7 +4604,7 @@
       if(!isMohb){const fig=el('figure','');fig.style.cssText='margin:0;width:100%';const im=image('/assets/images/aromachemi/symbol.svg','AROMACHEMI 모노그램');im.style.cssText='display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain';fig.append(im);article.append(fig);}
       copy('Color System',isMohb?'골드 옐로우와 차콜':'딥 브라운과 화이트','');
       const palette=el('div','');palette.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%';
-      for(const [name,hex,ink] of isMohb?[['Gold Yellow','#DBA74D','#2E2E2E'],['Charcoal','#2E2E2E','#FFFFFF']]:[['Deep Brown','#4F3733','#FFFFFF'],['White','#FFFFFF','#4F3733']]){
+      for(const [name,hex,ink] of isMohb?[['Gold Yellow','#E2A53A','#2E2E2E'],['Charcoal','#2E2E2E','#FFFFFF']]:[['Deep Brown','#4F3733','#FFFFFF'],['White','#FFFFFF','#4F3733']]){
         const swatch=el('div','');swatch.style.cssText='min-height:clamp(100px,15vw,180px);padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px #0001;background:'+hex+';color:'+ink;swatch.append(el('strong','',name),el('span','',hex));palette.append(swatch);
       }article.append(palette);
     } else if(p.id==='geongangmi' && window.nwGgm){window.nwGgm(article,copy)} else if(p.id==='toylub' && window.nwToylub){window.nwToylub(article,copy)} else if(p.id==='jewood' && window.nwJewood){window.nwJewood(article,copy)} else if(p.id==='eat' && window.nwEat){window.nwEat(article,copy)} else if(p.id==='hurbi' && window.nwHurbi){window.nwHurbi(article,copy)} else if(p.id==='we-bring' && window.nwWeBring){window.nwWeBring(article,copy)} else if(p.id==='chajang' && window.nwChajang){window.nwChajang(article,copy)} else if(p.id==='seolgadang' && window.nwSeol){window.nwSeol(article,copy)} else if(p.id==='breeze-coffee' && window.nwBreeze){window.nwBreeze(article,copy,projectSections)} else if(p.id==='botanical' && window.nwBotanicalContent){window.nwBotanicalContent(article,copy)} else if(p.id==='greedy-scent' && window.nwGreedyContent){window.nwGreedyContent(article,copy)} else if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy)} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
@@ -4674,7 +4674,7 @@
     });
     top.className='bc-end';article.append(top);
     const profiles={
- "mohb":["Coffee & Bakery","Coffee · Roast · Bake","DBA74D 2E2E2E E5D9BF","모브는 커피와 베이커리를 중심으로 전개하는 브랜드입니다.\n커피라는 감각적 경험을 골드 옐로우와 정제된 워드마크로 표현합니다."],
+ "mohb":["Coffee & Bakery","Coffee · Roast · Bake","E2A53A 2E2E2E E5D9BF","모브는 커피와 베이커리를 중심으로 전개하는 브랜드입니다.\n커피라는 감각적 경험을 골드 옐로우와 정제된 워드마크로 표현합니다."],
  "aromachemi":["","Wordmark · Monogram · Identity","4F3733 FFFFFF","아로마케미의 워드마크와 모노그램을 중심으로 구성한 브랜드 아이덴티티입니다.\n차분한 브라운 컬러와 밝은 배경으로 로고의 곡선과 조형을 강조합니다."],
  "geongangmi":["Spa & Aesthetic","회복 · 순환 · 라인 · 유지","667F89 F3EFE8 3F4B60 C7B6A2","건강미는 바디 케어와 스파를 전문으로 하는 에스테틱 브랜드입니다.\n체중 변화에 집중하던 소개 문구를 회복과 일상적인 관리 중심으로 다듬었습니다.\n사진의 빛과 색, 문장의 길이와 배치를 정해 새 콘텐츠에도 같은 인상이 이어지도록 했습니다."],
  "toylub":["Family Skincare","Bubble · Block · Care","90B4DB A6C6E5 FFFFFF","토일럽은 온 가족이 함께 쓰는 스킨케어 브랜드입니다.\n장난감 블록처럼 그린 글자에 작은 거품을 띄웠습니다.\n여섯 글자를 흩어 상자와 스티커의 패턴으로 만들었습니다."],
