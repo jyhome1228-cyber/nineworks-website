@@ -4186,9 +4186,18 @@
       destroy() { disposed = true; bar.remove(); savedButton.remove();window.removeEventListener("storage",onStorage); packageLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
+  function copyParagraph(value, cls = '') {
+    const paragraph = el('p', cls);
+    const lines = value.split(/(?<=[가-힣0-9][.!?。])\s+|(?<=[가-힣][.!?。][”’"'])\s+|(?<=[가-힣]\.)(?=[가-힣A-Z])/u);
+    lines.forEach((line, i) => {
+      if (i) paragraph.append(document.createElement('br'));
+      paragraph.append(line);
+    });
+    return paragraph;
+  }
   function appendCopy(parent, value, cls = '') {
     if (!text(value)) return;
-    value.split(/\n\s*\n/).filter(text).forEach(paragraph => parent.append(el('p', cls, paragraph)));
+    value.split(/\n\s*\n/).filter(text).forEach(paragraph => parent.append(copyParagraph(paragraph, cls)));
   }
   function completeSummary(value) {
     const copy = text(value);
@@ -4303,7 +4312,7 @@
       if (!details.facts) specs.append(el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
       const story = el('section','nw-package-story');
       story.append(el('h3','',details.storyTitle || (details.facts ? '상세페이지 후킹 포인트' : '디자인 설명')));
-      for (const line of list(details.description)) story.append(el('p','',line));
+      for (const line of list(details.description)) story.append(copyParagraph(String(line)));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
       if(details.id&&(details.palette?.length||details.shareable))packageTools(info,details);
