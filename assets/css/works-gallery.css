@@ -221,3 +221,30 @@
 .nw-work-thumbnail > .nw-work-hover-preview{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;opacity:0;pointer-events:none;transition:opacity .35s ease;transform:none;background:#fff}
 @media(hover:hover) and (pointer:fine){.nw-work-card-link:is(:hover,:focus-visible) .nw-work-thumbnail.is-hover-preview-ready > .nw-work-hover-preview{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nw-work-thumbnail > .nw-work-hover-preview{transition:none}}
+
+
+/* Portfolio archive: match the fluid full-width canvas used by Branding. */
+body.nw-works-page>main#main.nw-wrap{
+  width:calc(100% - 48px)!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body.nw-works-page>main#main.nw-wrap>.nw-works-intro,
+body.nw-works-page>main#main.nw-wrap>[data-works-root]{
+  width:100%;
+  max-width:none;
+}
+body.nw-works-page .nw-work-grid{
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(28px,2.2vw,42px) clamp(14px,1.2vw,24px);
+}
+@media(max-width:900px){
+  body.nw-works-page>main#main.nw-wrap{width:calc(100% - 40px)!important}
+  body.nw-works-page .nw-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body.nw-works-page>main#main.nw-wrap{width:calc(100% - 32px)!important}
+  body.nw-works-page .nw-work-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}
+}
