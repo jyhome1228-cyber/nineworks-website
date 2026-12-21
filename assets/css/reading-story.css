@@ -106,3 +106,44 @@ body.nw-work-page #main .bc-reading .reading-motion-art{position:absolute;inset:
 @keyframes reading-build-crown-left{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
 @keyframes reading-build-crown-right{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.bc-reading .reading-motion-art *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+
+
+/* Heritage-led motion system: editorial sections, timelines and hero transitions. */
+.bc-reading>.bc-copy{opacity:1}
+.bc-reading>.bc-copy.reading-inview .bc-text{animation:reading-copy-enter .82s cubic-bezier(.18,.73,.2,1) both}
+.bc-reading>.bc-copy.reading-inview h2{animation:reading-label-enter .62s cubic-bezier(.18,.73,.2,1) both}
+@keyframes reading-copy-enter{from{opacity:.35;transform:translateY(24px);clip-path:inset(0 0 12% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@keyframes reading-label-enter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.bc-reading .reading-timeline{isolation:isolate;border-top:0;padding-top:2px}
+.bc-reading .reading-timeline::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--reading-blue);transform:scaleX(0);transform-origin:left center}
+.bc-reading .reading-timeline.reading-inview::before{animation:reading-timeline-draw 1.25s cubic-bezier(.18,.73,.2,1) both}
+@keyframes reading-timeline-draw{to{transform:scaleX(1)}}
+.bc-reading .reading-timeline>div{position:relative;padding-top:20px}
+.bc-reading .reading-timeline>div::before{content:"";position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:50%;background:var(--reading-blue);transform:scale(0);box-shadow:0 0 0 4px #fff}
+.bc-reading .reading-timeline.reading-inview>div::before{animation:reading-timeline-dot .42s cubic-bezier(.18,.73,.2,1) both}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(2)::before{animation-delay:.12s}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(3)::before{animation-delay:.24s}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(4)::before{animation-delay:.36s}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(5)::before{animation-delay:.48s}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(6)::before{animation-delay:.60s}
+.bc-reading .reading-timeline.reading-inview>div:nth-child(7)::before{animation-delay:.72s}
+@keyframes reading-timeline-dot{0%{transform:scale(0)}70%{transform:scale(1.45)}100%{transform:scale(1)}}
+.bc-reading .reading-hero-stage::after{content:"";position:absolute;z-index:4;inset:-10% auto -10% -35%;width:22%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-18deg) translateX(0);opacity:0}
+.bc-reading .reading-hero-stage.reading-play::after{animation:reading-hero-glint 1.1s ease 2.65s both}
+@keyframes reading-hero-glint{0%{opacity:0;transform:skewX(-18deg) translateX(0)}20%{opacity:1}100%{opacity:0;transform:skewX(-18deg) translateX(760%)}}
+.bc-reading .reading-figure figcaption{transition:color .35s ease,transform .45s cubic-bezier(.18,.73,.2,1)}
+.bc-reading .reading-figure.reading-inview figcaption{animation:reading-caption-enter .65s .12s both}
+@keyframes reading-caption-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){
+ .bc-reading .reading-photo .reading-frame img{will-change:transform}
+ .bc-reading .reading-figure:hover figcaption{color:var(--reading-blue);transform:translateX(3px)}
+ .bc-reading .reading-timeline>div:hover strong{letter-spacing:.015em}
+}
+@media(max-width:760px){
+ .bc-reading .reading-timeline.reading-timeline-long{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bc-reading .reading-timeline.reading-timeline-long>div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--reading-blue) 22%,white)}
+ .bc-reading .reading-timeline.reading-timeline-long>div::before{top:-5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bc-reading>.bc-copy.reading-inview .bc-text,.bc-reading>.bc-copy.reading-inview h2,.bc-reading .reading-timeline.reading-inview::before,.bc-reading .reading-timeline.reading-inview>div::before,.bc-reading .reading-hero-stage.reading-play::after,.bc-reading .reading-figure.reading-inview figcaption{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+}

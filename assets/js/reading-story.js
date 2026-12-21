@@ -40,13 +40,17 @@
       P('The proposed system begins with the crest and extends to apparel, stadium signage, supporter flags and digital media. It balances the sense of permanence expected from a historic club with the practical needs of contemporary communication.','크레스트에서 출발하여 유니폼, 경기장 사인, 서포터 플래그, 디지털 환경으로 확장되는 시각 체계를 구상했습니다. 역사 깊은 클럽의 무게감과 오늘날의 커뮤니케이션에 필요한 실용성을 함께 고려합니다.'));
     article.append(photo('stadium-exterior.webp','Stadium exterior · Proposed identity application','콘셉트 목업 · 경기장 외관 아이덴티티','reading-wide'));
     const hist=copy(P('Heritage','역사와 헤리티지'),P('A town, a royal county, a football club.','도시와 왕실의 전통, 그리고 축구 클럽.'),
-      P('Reading began in the winter of 1871. Its earlier nickname, the Biscuitmen, reflected the town’s biscuit-making industry; in 1976 the club became known as the Royals, an association with Royal Berkshire. The new stadium era in 1998 introduced a circular crest bringing together the lion, crown and club colours.','레딩 FC는 1871년 겨울에 시작되었습니다. 과거의 별칭인 비스킷맨은 지역의 비스킷 산업을 반영했으며, 1976년부터 왕실의 버크셔를 상징하는 로열스라는 별칭을 사용했습니다. 1998년 새 경기장으로 이전하는 시기에 사자, 왕관과 구단의 컬러를 결합한 원형 크레스트가 등장했습니다.'));
+      P('Reading began in the winter of 1871. Its earlier nickname, the Biscuitmen, reflected the town’s biscuit-making industry; in 1976 the club became known as the Royals, an association with Royal Berkshire. The new stadium era in 1998 introduced a circular crest bringing together the lion, crown and club colours.','레딩 FC는 1871년 겨울에 시작되었습니다. 과거의 별칭인 비스킷맨은 지역의 비스킷 산업을 반영했으며, 1976년부터 왕실의 버크셔를 상징하는 로열스라는 별칭을 사용했습니다. 1998년 새 경기장으로 이전하는 시기에 사자, 왕관과 구단의 컬러를 결합한 원형 크레스트가 등장했습니다.'),
+      P('The club’s first recorded colours were navy and white hoops, and blue has remained a constant through changes in shade and shirt design. Reading entered the Football League in 1920. The town’s football story is also tied to Huntley & Palmers, the biscuit maker whose industry gave the club its earlier nickname.','구단이 처음 사용한 유니폼은 네이비와 화이트의 수평 스트라이프였으며, 파란색은 셔츠 디자인과 명도의 변화 속에서도 이어져 온 상징입니다. 레딩은 1920년 풋볼 리그에 합류했습니다. 지역의 비스킷 제조업체 헌틀리 앤드 파머스는 도시의 산업사를 대표하며, 구단의 옛 별칭에도 흔적을 남겼습니다.'),
+      P('The Maiwand Lion needs its own context. It is a memorial sculpture in Forbury Gardens, unveiled in 1886 to commemorate soldiers of the Berkshire Regiment who died in the Second Anglo-Afghan War. Its presence in the proposed crest connects the club to a recognisable landmark in the town, while respecting that the sculpture’s original purpose is commemorative.','마이완드 사자는 별도의 역사적 맥락을 지닌 상징입니다. 1886년 포버리 가든에 세워진 이 조각상은 제2차 영국-아프가니스탄 전쟁에서 전사한 버크셔 연대 병사들을 기리는 추모물입니다. 이번 크레스트에서는 지역을 대표하는 랜드마크와 구단을 연결하되, 조각상의 본래 목적이 추모에 있다는 사실을 존중합니다.'));
     const timeline=N('div','reading-timeline');
     for(const [date,head,body] of [
       ['1871',P('Foundation','창단'),P('The club is established in Reading.','레딩을 연고로 축구 클럽이 시작됩니다.')],
-      ['1886',P('Maiwand Lion','마이완드 사자'),P('The local memorial sculpture is unveiled in Forbury Gardens.','포버리 가든에 지역의 추모 조각상이 세워집니다.')],
-      ['1976',P('The Royals','로열스'),P('The nickname connects the club to Royal Berkshire.','버크셔의 왕실 전통을 반영한 별칭으로 변경합니다.')],
-      ['1998',P('A new crest','새 크레스트'),P('The stadium move brings a new chapter in club identity.','새 경기장 이전과 함께 새로운 아이덴티티가 등장합니다.')]]){const item=N('div');item.append(N('strong'),T('h4','',head),T('p','',body));item.firstChild.textContent=date;timeline.append(item)}
+      ['1886',P('Maiwand Lion','마이완드 사자'),P('The memorial sculpture is unveiled in Forbury Gardens.','포버리 가든에 마이완드 추모 조각상이 세워집니다.')],
+      ['1920',P('Football League','풋볼 리그'),P('Reading joins the Football League.','레딩이 풋볼 리그에 합류합니다.')],
+      ['1976',P('The Royals','로열스'),P('The nickname connects the club to Royal Berkshire.','버크셔의 왕실 전통을 반영한 별칭을 사용합니다.')],
+      ['1998',P('Crest & stadium era','크레스트와 새 경기장'),P('A new stadium era brings the lion-and-crown identity.','새 경기장 시대와 함께 사자·왕관을 담은 아이덴티티가 등장합니다.')],
+      ['2006',P('First top flight','첫 1부 리그 진출'),P('Reading wins promotion to the Premier League for the first time.','레딩이 구단 역사상 처음으로 프리미어리그에 진출합니다.')]]){const item=N('div');item.append(N('strong'),T('h4','',head),T('p','',body));item.firstChild.textContent=date;timeline.append(item)}
     article.append(timeline);
     copy(P('Design Rationale','리뉴얼 배경'),P('Recognition before ornament.','장식보다 먼저 인지되는 상징.'),
       P('The established badge contains meaningful references, but the lion, crown, football, coloured panels and lettering compete for attention within a compact circle. At small reproduction sizes, this density can make individual elements harder to distinguish. This is a design assessment, not a measured performance claim.','기존 엠블럼에는 의미 있는 상징이 다수 존재합니다. 그러나 작은 원 안의 사자, 왕관, 축구공, 여러 색면과 문자가 동시에 강조되어 상징 간 위계가 분산됩니다. 축소 적용 시 각각의 요소가 구분되기 어려울 수 있다는 시각적 분석을 바탕으로 리뉴얼 방향을 설정했습니다.'),
@@ -119,7 +123,7 @@
     motion.addEventListener?.('change',e=>{if(e.matches){heroObserver?.disconnect();stage.classList.remove('reading-play')}});
     window.addEventListener('pagehide',()=>heroObserver?.disconnect(),{once:true});
     if('IntersectionObserver' in window && !motion.matches){
-      const items=[...article.querySelectorAll('.reading-figure, .reading-timeline, .reading-palette, .reading-motif')];
+      const items=[...article.querySelectorAll('.bc-copy, .reading-figure, .reading-timeline, .reading-palette, .reading-motif')];
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
         if(!entry.isIntersecting)return;
         const el=entry.target,img=el.querySelector('.reading-frame img');

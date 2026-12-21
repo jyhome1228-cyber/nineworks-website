@@ -9,3 +9,21 @@
 .bc-blackpool .blackpool-source{display:inline-block;font-size:13px;line-height:1.5;margin-top:12px;color:#454545;text-decoration:underline;text-underline-offset:3px}
 body #main .bc.bc-blackpool .blackpool-wordmark .reading-frame img{position:absolute;inset:0;width:82%;height:82%;margin:auto;aspect-ratio:auto;object-fit:contain}
 @media(max-width:760px){.bc-blackpool .reading-timeline>div:nth-child(n+3){border-color:#e8e8e8}}
+
+
+/* Blackpool-specific motion: the tangerine signature lands before the colour crest reveal. */
+.bc-blackpool .reading-hero-stage{background:#f87307;border:0}
+.bc-blackpool .reading-hero-primary{transform-origin:center;will-change:transform,opacity}
+.bc-blackpool .reading-hero-stage.reading-play .reading-hero-primary{animation:blackpool-signature-land 1.12s cubic-bezier(.16,.78,.18,1) both}
+.bc-blackpool .reading-hero-stage.reading-play .reading-hero-reverse{animation:reading-wipe 1.55s cubic-bezier(.72,0,.16,1) .58s both}
+.bc-blackpool .reading-hero-stage::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent)}
+@keyframes blackpool-signature-land{0%{opacity:0;transform:translateY(24px) scale(.86)}65%{opacity:1;transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.bc-blackpool .reading-timeline{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bc-blackpool .reading-timeline>div{padding-right:10px}
+.bc-blackpool .reading-timeline strong{font-size:clamp(17px,1.65vw,24px)}
+.bc-blackpool .reading-timeline h4{font-size:14px}
+.bc-blackpool .reading-timeline p{font-size:13px}
+.bc-blackpool .reading-timeline::before{background:#f87307}
+.bc-blackpool .reading-timeline>div::before{background:#f87307}
+@media(max-width:760px){.bc-blackpool .reading-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-blackpool .reading-timeline>div{padding:14px 10px 16px 0}.bc-blackpool .reading-timeline>div:nth-child(n+3){border-top:1px solid #f2d7c8}}
+@media(prefers-reduced-motion:reduce){.bc-blackpool .reading-hero-stage.reading-play .reading-hero-primary{animation:none!important;opacity:1!important;transform:none!important}}
