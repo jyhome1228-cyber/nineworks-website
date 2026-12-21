@@ -58,3 +58,60 @@
  .magazine-detail-end{grid-template-columns:1fr;gap:28px}
  .magazine-detail-end a:last-child{text-align:left}
 }
+
+
+/* Fix legacy global img{width:100%} rule leaking into shared header/footer logos. */
+.magazine-detail-page .nw-header[data-nw-shell] .nw-brand{
+  display:flex;
+  align-items:center;
+  flex:none;
+  width:auto;
+  max-width:none;
+}
+.magazine-detail-page .nw-header[data-nw-shell] .nw-brand img{
+  display:block;
+  width:138px!important;
+  max-width:138px!important;
+  height:auto!important;
+  object-fit:contain;
+}
+.magazine-detail-page .nw-footer[data-nw-shell] .nw-footer-brand .nw-brand{
+  display:inline-flex;
+  width:auto;
+  max-width:none;
+}
+.magazine-detail-page .nw-footer[data-nw-shell] .nw-footer-brand .nw-brand img{
+  display:block;
+  width:135px!important;
+  max-width:135px!important;
+  height:auto!important;
+  object-fit:contain;
+}
+.magazine-detail-page .nw-header[data-nw-shell] .nw-header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:calc(100% - clamp(36px,6vw,120px))!important;
+  max-width:none!important;
+  margin-inline:auto;
+}
+.magazine-detail-page .nw-header[data-nw-shell] .nw-nav{
+  width:auto;
+  max-width:none;
+}
+.magazine-detail-page .portfolio-split-detail{
+  min-width:0;
+  width:100%;
+}
+.magazine-detail-page .portfolio-detail-sidebar,
+.magazine-detail-page .portfolio-detail-scroll{
+  min-width:0;
+}
+.magazine-detail-page .portfolio-detail-sidebar__inner{
+  overflow-wrap:anywhere;
+}
+@media(max-width:900px){
+  .magazine-detail-page .nw-header[data-nw-shell] .nw-header-inner{
+    width:calc(100% - 32px)!important;
+  }
+}
