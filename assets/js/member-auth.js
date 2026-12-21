@@ -77,46 +77,11 @@
   };
 
   const ensureNavigation = () => {
-    const desktopNav = document.querySelector('.site-primary-nav');
-    if (desktopNav && !desktopNav.querySelector('[data-nav-key="resources"]')) {
-      const link = document.createElement('a');
-      link.href = 'resources.html';
-      link.dataset.navKey = 'resources';
-      link.textContent = 'RESOURCES';
-      const magazine = desktopNav.querySelector('[data-nav-key="magazine"]');
-      if (magazine) magazine.insertAdjacentElement('afterend', link);
-      else desktopNav.appendChild(link);
-    }
-
-    const mobileNav = document.querySelector('.menu-nav');
-    if (mobileNav && !mobileNav.querySelector('[data-member-mobile-resources]')) {
-      const resources = document.createElement('a');
-      resources.className = 'menu-nav__main';
-      resources.href = 'resources.html';
-      resources.textContent = 'RESOURCES';
-      resources.dataset.memberMobileResources = 'true';
-      const magazine = Array.from(mobileNav.querySelectorAll('a')).find((item) => item.textContent.trim() === 'MAGAZINE');
-      if (magazine) magazine.insertAdjacentElement('afterend', resources);
-      else mobileNav.appendChild(resources);
-    }
-
-    document.querySelectorAll('.site-footer__links').forEach((footerNav) => {
-      if (footerNav.querySelector('[data-member-footer-resources]')) return;
-      const resources = document.createElement('a');
-      resources.href = 'resources.html';
-      resources.textContent = 'Resources';
-      resources.dataset.memberFooterResources = 'true';
-      const privacy = footerNav.querySelector('a[href="privacy.html"]');
-      if (privacy) footerNav.insertBefore(resources, privacy);
-      else footerNav.appendChild(resources);
+    // Retired sections must not be added back by legacy member navigation.
+    document.querySelectorAll('.site-primary-nav a,.menu-nav a,.site-footer__links a').forEach(link => {
+      const path = new URL(link.getAttribute('href') || '', location.href).pathname;
+      if (/\/(?:resources(?:\.html)?|news(?:\.html|\/.*)?)\/?$/i.test(path)) link.remove();
     });
-
-    if (document.body.classList.contains('resources-page')) {
-      document.querySelectorAll('[data-nav-key="resources"]').forEach((link) => {
-        link.classList.add('is-current');
-        link.setAttribute('aria-current', 'page');
-      });
-    }
   };
 
   const syncMemberAction = (user) => {

@@ -17,7 +17,7 @@ function draw(){
  const box=$('#items');if(!box)return;
  let ids=[];try{ids=JSON.parse(localStorage.getItem(packageKey)||'[]');if(!Array.isArray(ids))ids=[]}catch{}
  const pk=ids.map(id=>window.nwPackages?.find(p=>p.id===id)).filter(Boolean).reverse().map(p=>({...p,kind:'포트폴리오',url:'/portfolio.html?filter=package&package='+encodeURIComponent(p.id)}));
- const other=window.nwShelf?.read?.()||[],all=[...pk,...other];
+ const other=window.nwShelf?.read?.()||[],all=[...pk,...other].filter(item=>item.kind!=='뉴스'&&!/^\/news(?:[./?#]|$)/i.test(item.url||''));
  for(const tab of document.querySelectorAll('#tabs button')){
  const kind=tab.dataset.kind||tab.textContent;tab.dataset.kind=kind;
  tab.textContent=kind+' '+all.filter(x=>kind==='전체'||x.kind===kind).length;
@@ -129,7 +129,7 @@ ready.then(([{auth,db},a,d])=>{
  const request=$('#request');
  a.onAuthStateChanged(auth,async user=>{
  $('#guest').hidden=!!user;$('#logout').hidden=!user;$('#signin').hidden=!!user;request.hidden=!user;
- $('#identity').textContent=user?user.email:'로그인하면 매거진 전문과 회원 자료실을 이용할 수 있습니다.';
+ $('#identity').textContent=user?user.email:'로그인하면 매거진 전문을 읽고 구독을 관리할 수 있습니다.';
  $('#member').textContent=user?(user.displayName||'나인웍스 회원'):'나인웍스 회원';
  $('#receipt').textContent='';request.reset();
  if($('#subscriptionControl'))initSubscription(user,auth,db,a,d);
