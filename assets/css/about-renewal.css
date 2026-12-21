@@ -1,0 +1,77 @@
+/* NINEWORKS About renewal — editorial agency profile */
+.nw-about-renewal{--nwa-ink:#171717;--nwa-muted:#666;--nwa-line:#dedede;--nwa-gutter:clamp(24px,5.2vw,88px);width:100%;color:var(--nwa-ink);background:#fff;letter-spacing:-.035em}
+.nw-about-renewal *{box-sizing:border-box}
+.nw-about-renewal .nwa-wrap{width:calc(100% - var(--nwa-gutter)*2);max-width:none;margin-inline:auto}
+.nw-about-renewal .nwa-eyebrow{font-size:10px;line-height:1.5;font-weight:600;letter-spacing:.13em;color:#858585;margin:0 0 20px}
+.nw-about-renewal .nwa-hero{padding:clamp(64px,8vw,124px) 0 30px}
+.nw-about-renewal .nwa-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:clamp(36px,7vw,110px);align-items:center}
+.nw-about-renewal .nwa-hero-copy h1{font-size:clamp(34px,5.1vw,72px);line-height:1.18;letter-spacing:-.075em;font-weight:550;margin:0}
+.nw-about-renewal .nwa-hero-copy h1 span{color:#8b8b8b}
+.nw-about-renewal .nwa-hero-lead{font-size:clamp(14px,1.25vw,17px);line-height:1.9;color:#555;margin:26px 0 0}
+.nw-about-renewal .nwa-hero-mark{width:min(100%,330px);justify-self:end;text-align:center}
+.nw-about-renewal .nwa-hero-mark svg{display:block;width:100%;height:auto}
+.nw-about-renewal .nwa-hero-mark span{display:block;margin-top:13px;font-size:11px;letter-spacing:.12em;font-weight:600}
+.nw-about-renewal .nwa-hero-bottom{display:flex;gap:clamp(18px,4vw,56px);padding-top:clamp(42px,6vw,78px);margin-top:clamp(42px,6vw,78px);border-top:1px solid var(--nwa-line)}
+.nw-about-renewal .nwa-hero-bottom span{font-size:10px;letter-spacing:.14em;color:#777}
+.nw-about-renewal .nwa-split{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:clamp(28px,7vw,110px)}
+.nw-about-renewal .nwa-section-label{font-size:10px;font-weight:600;letter-spacing:.1em;color:#777}
+.nw-about-renewal .nwa-section-label span{display:block;color:#aaa;margin-bottom:12px}
+.nw-about-renewal .nwa-philosophy,.nw-about-renewal .nwa-disciplines,.nw-about-renewal .nwa-method,.nw-about-renewal .nwa-proof,.nw-about-renewal .nwa-partnership{border-top:1px solid var(--nwa-line);padding:clamp(58px,7vw,104px) 0}
+.nw-about-renewal .nwa-philosophy-copy h2,.nw-about-renewal .nwa-section-head h2,.nw-about-renewal .nwa-proof-copy h2,.nw-about-renewal .nwa-partnership h2{font-size:clamp(25px,3vw,42px);line-height:1.35;letter-spacing:-.065em;font-weight:550;margin:0}
+.nw-about-renewal .nwa-philosophy-copy p,.nw-about-renewal .nwa-proof-copy>p:not(.nwa-eyebrow),.nw-about-renewal .nwa-partnership p{font-size:14px;line-height:1.95;color:#555;max-width:760px;margin:22px 0 0}
+.nw-about-renewal .nwa-core{background:#fff;color:#171717;padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--nwa-line);border-bottom:1px solid var(--nwa-line);transition:background .65s cubic-bezier(.2,.7,.2,1),color .65s cubic-bezier(.2,.7,.2,1)}
+.nw-about-renewal .nwa-core-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.nw-about-renewal .nwa-core-top h2{font-size:clamp(25px,3vw,40px);font-weight:550;letter-spacing:-.06em;margin:0}
+.nw-about-renewal .nwa-core-top p:not(.nwa-eyebrow){font-size:13px;color:#777;margin:10px 0 0}
+.nw-about-renewal .nwa-core-trigger{display:flex;align-items:center;gap:30px;background:transparent;color:inherit;border:1px solid currentColor;padding:15px 18px;min-width:188px;justify-content:space-between;font:600 10px/1.2 Pretendard,sans-serif;letter-spacing:.12em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.nw-about-renewal .nwa-core-trigger b{font-size:20px;font-weight:300;line-height:10px}
+.nw-about-renewal .nwa-core-trigger:hover{background:#171717;color:#fff}
+.nw-about-renewal .nwa-core-panel{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(35px,7vw,110px);padding-top:clamp(44px,6vw,82px);animation:nwa-core-in .7s cubic-bezier(.2,.7,.2,1) both}
+.nw-about-renewal .nwa-core-panel[hidden]{display:none}
+.nw-about-renewal .nwa-core-statement>span,.nw-about-renewal .nwa-core-grid article>span{font-size:10px;letter-spacing:.12em;color:#999}
+.nw-about-renewal .nwa-core-statement h3{font-size:clamp(34px,4.5vw,62px);line-height:1.05;letter-spacing:-.07em;font-weight:500;margin:22px 0}
+.nw-about-renewal .nwa-core-statement p{font-size:14px;line-height:1.9;color:#bbb;max-width:390px}
+.nw-about-renewal .nwa-core-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #414141}
+.nw-about-renewal .nwa-core-grid article{padding:22px 22px 25px 0;border-bottom:1px solid #414141;min-height:160px}
+.nw-about-renewal .nwa-core-grid article:nth-child(even){border-left:1px solid #414141;padding-left:22px}
+.nw-about-renewal .nwa-core-grid h4{font-size:16px;line-height:1.5;font-weight:550;margin:18px 0 8px}
+.nw-about-renewal .nwa-core-grid p{font-size:12px;line-height:1.85;color:#b8b8b8;margin:0}
+.nw-about-renewal .nwa-core-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid #414141}
+.nw-about-renewal .nwa-core-bottom span{font-size:9px;letter-spacing:.12em;color:#999}
+.nw-about-renewal .nwa-core-bottom a{font-size:12px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.nw-about-renewal .nwa-core.is-open{background:#111;color:#fff;border-color:#111}
+.nw-about-renewal .nwa-core.is-open .nwa-eyebrow,.nw-about-renewal .nwa-core.is-open .nwa-core-top p:not(.nwa-eyebrow){color:#aaa}
+.nw-about-renewal .nwa-core.is-open .nwa-core-trigger{border-color:#666}
+.nw-about-renewal .nwa-core.is-open .nwa-core-trigger:hover{background:#fff;color:#111}
+.nw-about-renewal .nwa-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px}
+.nw-about-renewal .nwa-section-head>div{max-width:700px}
+.nw-about-renewal .nwa-section-head .nwa-eyebrow{margin-bottom:16px}
+.nw-about-renewal .nwa-section-head>p{font-size:13px;line-height:1.9;color:#666;max-width:430px;margin:0}
+.nw-about-renewal .nwa-discipline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #171717;border-left:1px solid var(--nwa-line)}
+.nw-about-renewal .nwa-discipline-grid>a{position:relative;display:block;min-height:190px;padding:22px 24px 24px;border-right:1px solid var(--nwa-line);border-bottom:1px solid var(--nwa-line);transition:background .3s,color .3s}
+.nw-about-renewal .nwa-discipline-grid>a>span{font-size:10px;letter-spacing:.1em;color:#999}
+.nw-about-renewal .nwa-discipline-grid h3{font-size:19px;font-weight:550;letter-spacing:-.045em;margin:31px 0 8px}
+.nw-about-renewal .nwa-discipline-grid p{font-size:12px;line-height:1.8;color:#666;margin:0;padding-right:22px}
+.nw-about-renewal .nwa-discipline-grid i{position:absolute;right:22px;bottom:22px;font-style:normal;font-size:16px;transition:transform .3s}
+.nw-about-renewal .nwa-discipline-grid>a:hover{background:#171717;color:#fff}
+.nw-about-renewal .nwa-discipline-grid>a:hover span,.nw-about-renewal .nwa-discipline-grid>a:hover p{color:#aaa}
+.nw-about-renewal .nwa-discipline-grid>a:hover i{transform:translate(3px,-3px)}
+.nw-about-renewal .nwa-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #171717}
+.nw-about-renewal .nwa-method-grid article{padding:22px 20px 0 0;min-height:170px}
+.nw-about-renewal .nwa-method-grid article+article{border-left:1px solid var(--nwa-line);padding-left:20px}
+.nw-about-renewal .nwa-method-grid span{font-size:10px;color:#999;letter-spacing:.1em}
+.nw-about-renewal .nwa-method-grid h3{font-size:18px;font-weight:550;margin:25px 0 9px}
+.nw-about-renewal .nwa-method-grid p{font-size:12px;line-height:1.85;color:#666;margin:0}
+.nw-about-renewal .nwa-proof-copy .nwa-eyebrow{margin-bottom:18px}
+.nw-about-renewal .nwa-proof-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px}
+.nw-about-renewal .nwa-proof-links a{font-size:12px;text-decoration:underline;text-underline-offset:5px}
+.nw-about-renewal .nwa-partnership{background:#f6f6f4}
+.nw-about-renewal .nwa-partnership-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.nw-about-renewal .nwa-partnership-inner>div{max-width:760px}
+.nw-about-renewal .nwa-partnership .nwa-eyebrow{margin-bottom:18px}
+.nw-about-renewal .nwa-partnership-inner>a{display:flex;align-items:center;justify-content:space-between;gap:35px;min-width:190px;padding:16px 18px;background:#171717;color:#fff;font-size:13px}
+.nw-about-renewal .nwa-partnership-inner>a span{font-size:17px}
+@keyframes nwa-core-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){.nw-about-renewal .nwa-hero-grid{grid-template-columns:minmax(0,1fr) minmax(190px,.5fr)}.nw-about-renewal .nwa-discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-about-renewal .nwa-core-panel{grid-template-columns:1fr}.nw-about-renewal .nwa-core-statement h3 br{display:none}}
+@media(max-width:760px){.nw-about-renewal{--nwa-gutter:18px}.nw-about-renewal .nwa-hero{padding:48px 0 24px}.nw-about-renewal .nwa-hero-grid{grid-template-columns:1fr;gap:28px}.nw-about-renewal .nwa-hero-copy h1{font-size:clamp(32px,9vw,48px)}.nw-about-renewal .nwa-hero-lead{font-size:13px;margin-top:18px}.nw-about-renewal .nwa-hero-mark{width:180px;justify-self:start}.nw-about-renewal .nwa-hero-mark span{font-size:9px}.nw-about-renewal .nwa-hero-bottom{gap:12px 20px;flex-wrap:wrap;padding-top:25px;margin-top:30px}.nw-about-renewal .nwa-hero-bottom span{font-size:9px}.nw-about-renewal .nwa-split{grid-template-columns:1fr;gap:18px}.nw-about-renewal .nwa-philosophy,.nw-about-renewal .nwa-disciplines,.nw-about-renewal .nwa-method,.nw-about-renewal .nwa-proof,.nw-about-renewal .nwa-partnership{padding:44px 0}.nw-about-renewal .nwa-philosophy-copy h2,.nw-about-renewal .nwa-section-head h2,.nw-about-renewal .nwa-proof-copy h2,.nw-about-renewal .nwa-partnership h2{font-size:26px}.nw-about-renewal .nwa-philosophy-copy p,.nw-about-renewal .nwa-proof-copy>p:not(.nwa-eyebrow),.nw-about-renewal .nwa-partnership p{font-size:13px;margin-top:16px}.nw-about-renewal .nwa-core{padding:26px 0}.nw-about-renewal .nwa-core-top{align-items:flex-start;flex-direction:column;gap:22px}.nw-about-renewal .nwa-core-top h2{font-size:26px}.nw-about-renewal .nwa-core-trigger{width:100%;min-height:50px}.nw-about-renewal .nwa-core-panel{padding-top:34px;gap:28px}.nw-about-renewal .nwa-core-statement h3{font-size:39px}.nw-about-renewal .nwa-core-grid{grid-template-columns:1fr}.nw-about-renewal .nwa-core-grid article{min-height:0;padding:18px 0}.nw-about-renewal .nwa-core-grid article:nth-child(even){border-left:0;padding-left:0}.nw-about-renewal .nwa-core-grid h4{margin:12px 0 7px}.nw-about-renewal .nwa-core-bottom{flex-direction:column}.nw-about-renewal .nwa-section-head{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:24px}.nw-about-renewal .nwa-section-head>p{font-size:12px}.nw-about-renewal .nwa-discipline-grid{grid-template-columns:1fr}.nw-about-renewal .nwa-discipline-grid>a{min-height:145px;padding:18px}.nw-about-renewal .nwa-discipline-grid h3{font-size:17px;margin:20px 0 6px}.nw-about-renewal .nwa-method-grid{grid-template-columns:1fr 1fr}.nw-about-renewal .nwa-method-grid article{min-height:160px;padding:18px 12px 18px 0;border-bottom:1px solid var(--nwa-line)}.nw-about-renewal .nwa-method-grid article+article{padding-left:12px}.nw-about-renewal .nwa-method-grid h3{font-size:16px;margin:20px 0 8px}.nw-about-renewal .nwa-partnership-inner{align-items:flex-start;flex-direction:column}.nw-about-renewal .nwa-partnership-inner>a{width:100%}}
+@media(prefers-reduced-motion:reduce){.nw-about-renewal *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
