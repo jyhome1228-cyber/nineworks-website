@@ -92,3 +92,23 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav>a[aria-label="마이페이지"]{margin-left:auto!important}
  html body.magazine-detail-page .site-shell{padding-top:60px!important}
 }
+
+
+/* Final alignment with the main site's 44px desktop gutter and stronger navigation weight. */
+@media(min-width:901px){
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{
+  width:calc(100% - 88px)!important;
+  max-width:none!important;
+ }
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-top{
+  font-family:Pretendard,Arial,sans-serif!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  letter-spacing:-.025em!important;
+  color:#171717!important;
+  opacity:1!important;
+ }
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav>a[aria-label="마이페이지"] svg{
+  width:20px!important;height:20px!important;
+ }
+}
