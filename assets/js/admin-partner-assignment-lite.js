@@ -174,22 +174,22 @@ const decorateInquiryRows = () => {
     if (!holder) {
       holder = document.createElement('div');
       holder.className = 'admin-partner-lite-assign';
-      row.appendChild(holder);
+      (row.querySelector('.nw-inquiry-detail') || row).appendChild(holder);
     }
     if (holder.dataset.signature === signature) return;
     holder.dataset.signature = signature;
 
     const savedProposal = normalizeUrl(item.partnerProposalUrl);
     holder.innerHTML = `
-      <div><label>PARTNER</label><select data-partner-lite-assign="${escapeHTML(id)}" class="${item.assignedPartnerEmail ? 'is-assigned' : ''}">${partnerOptions(item.assignedPartnerEmail)}</select></div>
+      <div><label>파트너 지정</label><select data-partner-lite-assign="${escapeHTML(id)}" class="${item.assignedPartnerEmail ? 'is-assigned' : ''}">${partnerOptions(item.assignedPartnerEmail)}</select></div>
       <div><label>지정 금액</label><select data-partner-fee="${escapeHTML(id)}">${amountOptions(item.partnerFeeAmount)}</select></div>
       <div><label>프로젝트 단계</label><select data-partner-stage="${escapeHTML(id)}"><option value="preliminary"${normalizeStage(item.partnerProjectStage) === 'preliminary' ? ' selected' : ''}>예비</option><option value="active"${normalizeStage(item.partnerProjectStage) === 'active' ? ' selected' : ''}>진행</option></select></div>
       <div class="admin-partner-lite-proposal">
         <label>제안서 링크</label>
         <div class="admin-partner-lite-proposal__control">
           <input type="url" data-partner-proposal="${escapeHTML(id)}" placeholder="https://9works.kr/rpbio/" value="${escapeHTML(item.partnerProposalUrl || '')}">
-          <button type="button" data-partner-proposal-save="${escapeHTML(id)}">SAVE</button>
-          ${savedProposal ? `<a href="${escapeHTML(savedProposal)}" target="_blank" rel="noopener">OPEN ↗</a>` : ''}
+          <button type="button" data-partner-proposal-save="${escapeHTML(id)}">저장</button>
+          ${savedProposal ? `<a href="${escapeHTML(savedProposal)}" target="_blank" rel="noopener">제안서 열기</a>` : ''}
         </div>
         <small>나인웍스 제안서 URL이나 외부 http/https 링크를 입력할 수 있습니다.</small>
       </div>`;
@@ -276,7 +276,7 @@ const saveProposal = async (inquiryId, input) => {
     input.disabled = false;
     if (button) {
       button.disabled = false;
-      button.textContent = 'SAVE';
+      button.textContent = '저장';
     }
   }
 };
