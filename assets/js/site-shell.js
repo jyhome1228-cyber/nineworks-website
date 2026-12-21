@@ -1,5 +1,5 @@
 /* Independently initiated case studies, separate from commissioned work. */
-window.NW_CONCEPT_PROJECT_IDS = Object.freeze(["west-bromwich-albion","coventry-city-fc","tythonic-industries"]);
+window.NW_CONCEPT_PROJECT_IDS = Object.freeze(["reading-fc","west-bromwich-albion","coventry-city-fc","tythonic-industries"]);
 window.nwIsConceptWork = work => {
   if (window.NW_CONCEPT_PROJECT_IDS.includes(typeof work === 'string' ? work : work?.id)) return true;
   if (!work || typeof work !== 'object') return false;
