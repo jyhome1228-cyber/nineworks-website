@@ -182,7 +182,7 @@
       subtitle: '클럽의 기존 상징을 재해석한 독립 리브랜딩 콘셉트 연구입니다.',
       scope: 'Research · Strategy · Crest Renewal · Secondary Mark · Club Applications',
       filters: ['branding'],
-      thumbnail: 'https://cdn.imweb.me/upload/S202410251a294b3f442b0/6cfe41ee066de.jpg',
+      thumbnail: '/assets/images/west-bromwich-albion/cover.svg',
       detailUrl: 'portfolio-west-bromwich-albion.html',
       sourcePath: 'portfolio-west-bromwich-albion.html'
     },

@@ -3130,7 +3130,7 @@
     });
     return [...curated, ...remaining];
   }
-  const presentationCovers = {'tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
+  const presentationCovers = {'west-bromwich-albion':'/assets/images/west-bromwich-albion/cover.svg','tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
@@ -3147,7 +3147,7 @@
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
-  const presentationPreviews = {'tythonic-industries':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/10c910299ace5.png','coventry-city-fc':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/517bd95e4a6e8.jpg',botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
+  const presentationPreviews = {'west-bromwich-albion':'https://cdn.imweb.me/upload/S202410251a294b3f442b0/c4bc2d79767f9.png','tythonic-industries':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/10c910299ace5.png','coventry-city-fc':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/517bd95e4a6e8.jpg',botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
@@ -3213,12 +3213,12 @@
     return node;
   }
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
-  const coverSource = p => p.id==='tythonic-industries'?presentationCovers[p.id]: p.id==='hurbi'?'/assets/images/hurbi/cover.svg':p.id==='we-bring'?'/assets/images/we-bring/signature.svg':p.id==='chajang'?'/assets/images/chajang/card.svg':p.id==='seolgadang'?'/assets/images/seolgadang/seol-card.svg':p.id==='breeze-coffee'?'/assets/images/breeze-coffee/card.svg':p.id==='botanical'?'/assets/images/botanical/card.svg':['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
+  const coverSource = p => p.id==='west-bromwich-albion'?presentationCovers[p.id]: p.id==='tythonic-industries'?presentationCovers[p.id]: p.id==='hurbi'?'/assets/images/hurbi/cover.svg':p.id==='we-bring'?'/assets/images/we-bring/signature.svg':p.id==='chajang'?'/assets/images/chajang/card.svg':p.id==='seolgadang'?'/assets/images/seolgadang/seol-card.svg':p.id==='breeze-coffee'?'/assets/images/breeze-coffee/card.svg':p.id==='botanical'?'/assets/images/botanical/card.svg':['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
   const isConceptWork = p => window.nwIsConceptWork?.(p) === true;
-  const isBrandCase = p => ['hurbi','tythonic-industries','coventry-city-fc','cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
+  const isBrandCase = p => ['west-bromwich-albion','hurbi','tythonic-industries','coventry-city-fc','cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => projectCategories(p).filter(key => key !== 'all' && catalog?.labels?.[key]).slice(0, 3).map(key => catalog.labels[key]).join(' · ');
   function contextParams() {
@@ -4475,6 +4475,7 @@
   }
   function brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom}) {
     const article=el('article','bc');
+    if(p.id==='west-bromwich-albion')article.classList.add('bc-wba');
     const woo=p.id==='wooje-stay';
     const hero=story.querySelector('.nw-work-hero');
     if(hero) article.append(hero);
@@ -4858,7 +4859,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.id==='tythonic-industries'?presentationCovers[p.id]:p.id==='hurbi'?'/assets/images/hurbi/cover.svg':p.id==='we-bring'?'/assets/images/we-bring/signature.svg':p.id==='chajang'?'/assets/images/chajang/card.svg':p.id==='seolgadang'?'/assets/images/seolgadang/seol-card.svg':['greedy-scent','quest-school','botanical'].includes(p.id)?presentationCovers[p.id]:p.id==='mayer'?presentationCovers.mayer:p.id==='taepyung-branding'?'/assets/images/taepyung/identity.svg':p.id==='privion'?'/assets/images/privion/cover.svg':p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.id==='west-bromwich-albion'?presentationCovers[p.id]:p.id==='tythonic-industries'?presentationCovers[p.id]:p.id==='hurbi'?'/assets/images/hurbi/cover.svg':p.id==='we-bring'?'/assets/images/we-bring/signature.svg':p.id==='chajang'?'/assets/images/chajang/card.svg':p.id==='seolgadang'?'/assets/images/seolgadang/seol-card.svg':['greedy-scent','quest-school','botanical'].includes(p.id)?presentationCovers[p.id]:p.id==='mayer'?presentationCovers.mayer:p.id==='taepyung-branding'?'/assets/images/taepyung/identity.svg':p.id==='privion'?'/assets/images/privion/cover.svg':p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen);
