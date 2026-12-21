@@ -147,3 +147,6 @@ body.nw-work-page #main .bc-reading .reading-motion-art{position:absolute;inset:
 @media(prefers-reduced-motion:reduce){
  .bc-reading>.bc-copy.reading-inview .bc-text,.bc-reading>.bc-copy.reading-inview h2,.bc-reading .reading-timeline.reading-inview::before,.bc-reading .reading-timeline.reading-inview>div::before,.bc-reading .reading-hero-stage.reading-play::after,.bc-reading .reading-figure.reading-inview figcaption{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
 }
+
+@media(min-width:761px){.bc-reading .reading-timeline.reading-timeline-long{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1050px){.bc-reading .reading-timeline.reading-timeline-long{grid-template-columns:repeat(3,minmax(0,1fr))}}
