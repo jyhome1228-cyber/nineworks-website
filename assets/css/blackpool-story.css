@@ -27,3 +27,13 @@ body #main .bc.bc-blackpool .blackpool-wordmark .reading-frame img{position:abso
 .bc-blackpool .reading-timeline>div::before{background:#f87307}
 @media(max-width:760px){.bc-blackpool .reading-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-blackpool .reading-timeline>div{padding:14px 10px 16px 0}.bc-blackpool .reading-timeline>div:nth-child(n+3){border-top:1px solid #f2d7c8}}
 @media(prefers-reduced-motion:reduce){.bc-blackpool .reading-hero-stage.reading-play .reading-hero-primary{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* The Blackpool wordmark is optically smaller than the crest plate. */
+body.nw-work-page #main .bc.bc-blackpool .blackpool-wordmark .reading-frame img{
+  position:absolute!important;inset:15%!important;width:70%!important;height:70%!important;
+  max-width:70%!important;max-height:70%!important;object-fit:contain!important;
+}
+.bc.bc-blackpool .reading-hero-stage .reading-hero-primary{object-fit:contain; transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .bc.bc-blackpool .reading-hero-stage.reading-play .reading-hero-primary{animation:blackpool-signature-land 1.12s cubic-bezier(.16,.78,.18,1) both}
+}

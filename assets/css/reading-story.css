@@ -150,3 +150,15 @@ body.nw-work-page #main .bc-reading .reading-motion-art{position:absolute;inset:
 
 @media(min-width:761px){.bc-reading .reading-timeline.reading-timeline-long{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1050px){.bc-reading .reading-timeline.reading-timeline-long{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Reduce oversized crest and wordmark artwork inside presentation plates. */
+body.nw-work-page #main .bc.bc-reading .reading-figure.reading-crest .reading-frame{display:grid;place-items:center}
+body.nw-work-page #main .bc.bc-reading .reading-figure.reading-crest .reading-frame img{
+  position:absolute!important;inset:9%!important;width:82%!important;height:82%!important;
+  max-width:82%!important;max-height:82%!important;object-fit:contain!important;
+}
+@media(max-width:760px){
+  body.nw-work-page #main .bc.bc-reading .reading-figure.reading-crest .reading-frame img{
+    inset:11%!important;width:78%!important;height:78%!important;max-width:78%!important;max-height:78%!important;
+  }
+}
