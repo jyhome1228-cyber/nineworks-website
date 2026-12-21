@@ -26,6 +26,10 @@
         '코번트리 시티의 비주얼 아이덴티티는 축구 클럽의 이름을 넘어 도시의 기억, 시민의 상징, 서포터의 공동 경험을 하나의 크레스트에 담고 있습니다. 이 독립 연구는 기존 배지가 지닌 상징적 이야기를 유지하면서 현대적인 하나의 아이덴티티 체계로 정리하는 방법을 탐구합니다.',
         '엠블럼 자체의 개선을 넘어 클럽 커뮤니케이션, 경기일 환경, 서포터를 위한 응용 디자인까지 전개했습니다. 유니폼, 경기장 그래픽, 작은 디지털 화면 등 다양한 접점에서 동일한 클럽으로 인식되는 것을 목표로 합니다.'
       ]),
+      featured:[
+        ['coventry-01.webp',pair('Stadium flag · Proposed crest application','경기장 깃발 · 제안 크레스트 응용')],
+        ['coventry-03.webp',pair('Illuminated crest · Stadium environment concept','조명 크레스트 · 경기장 공간 콘셉트')]
+      ],
       images:[['d44670aaf7d49.jpg',pair('Heritage crest · Before the proposal','기존 헤리티지 크레스트')],['83b26e9fb819f.jpg',pair('Existing identity application','기존 아이덴티티 적용 사례')]]
     },{
       label:pair('Brand Goal','브랜드 목표'),
@@ -108,7 +112,11 @@
         '스카이블루는 아이덴티티의 넓고 인식하기 쉬운 바탕입니다. 딥 네이비는 구조와 윤곽, 대비를 제공하며 흰색은 크레스트와 커뮤니케이션에 필요한 여백을 확보합니다.',
         '제공된 크레스트의 앰버와 레드는 메인 브랜드 컬러와 동등하게 사용하기보다 상징의 작은 디테일에 활용합니다. 아래 색상 값은 벡터 작업물에서 직접 확인한 디지털 콘셉트 팔레트이며 인쇄 또는 직물 컬러 인증을 의미하지 않습니다.'
       ]),
-      palette:true
+      palette:true,
+      featured:[
+        ['coventry-02.webp',pair('Home kit concept · Sky blue and navy','홈 유니폼 콘셉트 · 스카이블루와 네이비')],
+        ['coventry-04.webp',pair('Supporter scarf · Colour and embroidered crest study','서포터 머플러 · 컬러 및 자수 크레스트 연구')]
+      ]
     },{
       label:pair('Graphic Motif','그래픽 모티프'),
       title:pair('One geometry, many compositions.','하나의 구성 원리, 다양한 그래픽 구성.'),
@@ -130,6 +138,7 @@
         '클럽 어패럴, 경기일 그래픽, 서포터 상품, 공간 접점으로 비주얼 아이덴티티를 확장했습니다. 크레스트의 역할은 매체에 따라 메인 시그니처, 작은 식별 요소 또는 더 큰 구성의 일부로 변화합니다.',
         '일관된 컬러 체계와 질서 있는 배치가 다양한 스케일을 연결합니다. 응용 사례는 제안한 아이덴티티의 활용 가능성을 보여주는 디자인 콘셉트이며 실제 도입, 공식 제품 판매 또는 상업적 성과를 의미하지 않습니다.'
       ]),
+      featured:[['coventry-05.webp',pair('Matchday programme, ticket and credential · Application concept','매치데이 프로그램·티켓·출입증 · 응용 콘셉트')]],
       images:[
         ['517bd95e4a6e8.jpg',pair('Club application','클럽 응용')],['1fbbd230d2c39.jpg',pair('Identity application','아이덴티티 응용')],
         ['32b614c4cb4aa.jpg',pair('Identity application','아이덴티티 응용')],['14f44559a7a03.jpg',pair('Matchday and club experience','경기일 및 클럽 경험')],
@@ -160,7 +169,7 @@
     };
     const gallery=(imgs)=>{
       const grid=node('div','cov-gallery');
-      for(const [jpg,caption] of imgs)grid.append(figure(cdn+jpg,caption));
+      for(const [file,caption] of imgs)grid.append(figure((/^coventry-\d{2}\.webp$/.test(file)?base:cdn)+file,caption));
       article.append(grid);
     };
     const bar=node('div','cov-language'),buttons={};
@@ -217,6 +226,7 @@
         const grid=node('div','cov-composition');
         ['cov-compact','cov-large'].forEach((cls,i)=>{const f=node('figure'),panel=node('div',cls),img=node('img');img.src=base+'crest.svg';img.alt='';img.width=89;img.height=89;panel.append(img);f.append(panel,tr('figcaption','',i?pair('Prominent signature','강조형 시그니처'):pair('Compact signature','축소형 시그니처')));grid.append(f)});article.append(grid);
       }
+      if(c.featured)gallery(c.featured);
       if(c.images)gallery(c.images);
     }
     article.append(tr('p','cov-disclaimer',T.disclaimer));
