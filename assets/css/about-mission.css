@@ -1,0 +1,23 @@
+/* NINEWORKS About — single centered mission statement */
+.nw-about-mission{
+  min-height:min(720px,calc(100svh - 72px));
+  display:grid;
+  place-items:center;
+  padding:clamp(90px,14vh,170px) 24px;
+  background:#fff;
+  color:#171717;
+  text-align:center;
+}
+.nw-about-mission-inner{width:min(100%,920px);margin:0 auto}
+.nw-about-mission-label{margin:0 0 34px;font-size:10px;line-height:1.5;font-weight:600;letter-spacing:.16em;color:#999}
+.nw-about-mission h1{margin:0;font-size:clamp(32px,4.6vw,58px);line-height:1.32;letter-spacing:-.075em;font-weight:550;word-break:keep-all}
+.nw-about-mission h1 span{color:#888}
+.nw-about-mission-copy{max-width:600px;margin:27px auto 0;font-size:14px;line-height:1.9;color:#777;word-break:keep-all}
+.nw-about-mission-rule{width:34px;height:1px;background:#171717;margin:38px auto 0}
+@media(max-width:760px){
+ .nw-about-mission{min-height:calc(78svh - 60px);padding:80px 22px}
+ .nw-about-mission-label{margin-bottom:24px;font-size:9px}
+ .nw-about-mission h1{font-size:clamp(29px,8vw,40px);line-height:1.38}
+ .nw-about-mission-copy{font-size:12px;margin-top:20px}
+ .nw-about-mission-rule{margin-top:28px}
+}
