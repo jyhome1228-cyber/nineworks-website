@@ -1,15 +1,16 @@
 (() => {
   const panelLabels = {
-    dashboard: 'Dashboard',
-    inquiry: 'Inquiries',
+    dashboard: '대시보드',
+    inquiry: '문의 관리',
     preregistration: '2027 프로젝트 사전 등록',
-    clients: 'Clients',
-    members: 'Members',
-    partners: 'Partners',
-    proposals: 'Proposals',
-    visitors: 'Visitors',
-    'portfolio-views': 'Portfolio Views',
-    trash: 'Trash'
+    clients: '클라이언트',
+    members: '회원 관리',
+    partners: '협력사',
+    proposals: '제안서',
+    visitors: '방문 통계',
+    applications: '신청 관리',
+    'portfolio-views': '포트폴리오 조회',
+    trash: '휴지통'
   };
 
   const DEFAULT_PANEL = 'dashboard';
@@ -53,6 +54,7 @@
 
     document.querySelectorAll('[data-admin-tab]').forEach((tab) => {
       tab.classList.toggle('is-active', tab.dataset.adminTab === requested);
+      if (tab.dataset.adminTab === requested) tab.setAttribute('aria-current','page'); else tab.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-admin-panel]').forEach((panel) => {
       panel.classList.toggle('is-active', panel.dataset.adminPanel === requested);
