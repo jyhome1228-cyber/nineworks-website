@@ -282,7 +282,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const sourceUrl = new URL(path, legacyBase);
-      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.searchParams.get('bootVersion') || (sourceUrl.pathname.endsWith('/works/pajama-jam.js') ? '20261220.20' : sourceUrl.pathname.endsWith('/works/somsomlike.js') ? '20261220.17' : sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261221.1' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11'));
+      if (sourceUrl.origin === legacyBase.origin && sourceUrl.pathname.startsWith('/assets/js/')) sourceUrl.searchParams.set('v', sourceUrl.searchParams.get('bootVersion') || (sourceUrl.pathname.endsWith('/works/pajama-jam.js') ? '20261220.20' : sourceUrl.pathname.endsWith('/works/somsomlike.js') ? '20261220.17' : sourceUrl.pathname.endsWith('/works/ouga.js') ? '20261220.9' : sourceUrl.pathname.endsWith('/works/pentagon.js') ? '20261221.2' : sourceUrl.pathname.endsWith('/works/cfinder.js') ? '20261220.3' : '20261214.11'));
       script.src = sourceUrl.href;
       script.async = false;
       script.dataset.nwDataHubSource = path;
