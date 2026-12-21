@@ -65,13 +65,17 @@ window.nwShelf={bind,read,mount,key};
     ['Magazine', '/magazine.html'],
     ['Contact', '/contact.html']
   ].map(item => typeof item === 'string' ? item : '<a class="nw-nav-top" href="' + item[1] + '">' + item[0] + '</a>').join('');
-  const account=document.createElement('a');
-  account.href='/my.html';account.title='마이페이지';account.setAttribute('aria-label','마이페이지');
-  account.style.cssText='display:flex;align-items:center;justify-content:center;width:32px;height:40px;flex:none;color:inherit';
-  account.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.2" r="4"/><path d="M4 21v-1a8 6.3 0 0 1 16 0v1"/></svg>';
+  const account=document.createElement('div');
+  account.className='nw-account-links';account.setAttribute('aria-label','회원 메뉴');
+  const guestMenu='<a href="/join.html">로그인</a><a href="/register.html">회원가입</a>';
+  account.innerHTML=guestMenu;
   const wide=matchMedia('(min-width:901px)');
-  function place(){if(wide.matches){nav.append(account);account.style.marginLeft='-6px';toggle.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto';toggle.style.marginLeft='-10px'}}
+  function place(){if(wide.matches){nav.append(account);account.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto'}}
   place();wide.addEventListener('change',place);
+  Promise.all([import('/assets/js/firebase-client.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js')]).then(([{auth},a])=>{
+    if(!auth)return;
+    a.onAuthStateChanged(auth,user=>{account.innerHTML=user?'<a href="/my.html">마이페이지</a>':guestMenu;});
+  }).catch(()=>{});
   const footer = document.querySelector('.nw-footer[data-nw-shell]');
   if (footer) {
     const main = footer.querySelector('.nw-footer-main');
