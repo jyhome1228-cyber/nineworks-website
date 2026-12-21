@@ -42,15 +42,20 @@
     const link=card.querySelector('a');
     link?.addEventListener('pointerenter',()=>{
       record.hovered=true;
-      show(0);
-      frame.classList.add('is-hover-preview');
+      if(record.hoverFirst){show(0);frame.classList.add('is-hover-preview');}
     });
     link?.addEventListener('pointerleave',()=>{
       record.hovered=false;
       frame.classList.remove('is-hover-preview');
     });
-    link?.addEventListener('focusin',()=>{record.hovered=true;show(0);frame.classList.add('is-hover-preview')});
-    link?.addEventListener('focusout',()=>{record.hovered=false;frame.classList.remove('is-hover-preview')});
+    link?.addEventListener('focusin',()=>{
+      record.hovered=true;
+      if(record.hoverFirst){show(0);frame.classList.add('is-hover-preview');}
+    });
+    link?.addEventListener('focusout',()=>{
+      record.hovered=false;
+      frame.classList.remove('is-hover-preview');
+    });
     frame.dataset.sequenceOrder=String(index);
   }
   cards.forEach(setup);
