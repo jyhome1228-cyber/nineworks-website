@@ -4555,6 +4555,12 @@
     if(p.id==='pajama-jam' && window.nwPajamaCase)window.nwPajamaCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     if(saveBottom)article.append(saveBottom);
+    article.querySelectorAll('.bc-copy p').forEach(paragraph => {
+      if (!paragraph.childElementCount) {
+        const formatted = copyParagraph(paragraph.textContent);
+        if (formatted.childElementCount) paragraph.replaceChildren(...formatted.childNodes);
+      }
+    });
     top.className='bc-end';article.append(top);
     return article;
   }
