@@ -257,3 +257,23 @@ img, picture, figure, video,
 .nw-home-page .nw-footer[data-nw-shell]{width:100%}
 .nw-home-page .nw-footer[data-nw-shell] .nw-footer-main,
 .nw-home-page .nw-footer[data-nw-shell] .nw-footer-bottom{width:100%}
+
+
+/* Homepage: coordinated hover zoom and staggered automatic project-image previews. */
+.nw-home-project-image{position:relative;isolation:isolate}
+.nw-home-project-image>img:first-child{position:relative;z-index:0;transform:scale(1);transition:transform .72s cubic-bezier(.2,.7,.2,1)}
+.nw-home-project-image>.nw-home-project-preview{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;transition:opacity .72s cubic-bezier(.2,.65,.3,1)}
+.nw-home-project-image.has-preview.is-preview-visible>.nw-home-project-preview{opacity:1}
+.nw-home-project-image.nw-home-image-drift>img:first-child{transform:scale(1);transition:transform 5.2s ease-in-out}
+.nw-home-project-image.nw-home-image-drift.is-drifted>img:first-child{transform:scale(1.07) translate3d(-1.2%,.6%,0)}
+@media(hover:hover) and (pointer:fine){
+ .nw-home-project>a:hover .nw-home-project-image>img:first-child,
+ .nw-home-project>a:focus-visible .nw-home-project-image>img:first-child{transform:scale(1.055)}
+ .nw-home-project>a:hover .nw-home-project-image.has-preview>.nw-home-project-preview,
+ .nw-home-project>a:focus-visible .nw-home-project-image.has-preview>.nw-home-project-preview{opacity:1}
+ .nw-home-project>a:hover .nw-home-project-image.nw-home-image-drift>img:first-child{transform:scale(1.075)}
+}
+@media(prefers-reduced-motion:reduce){
+ .nw-home-project-image>img:first-child,.nw-home-project-image>.nw-home-project-preview{transition:none!important}
+ .nw-home-project-image.nw-home-image-drift.is-drifted>img:first-child{transform:none}
+}
