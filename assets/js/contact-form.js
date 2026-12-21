@@ -51,8 +51,9 @@
       visual: { title: '제품·브랜드 비주얼', values: ['제품 이미징'] }
     };
     const params = new URLSearchParams(location.search);
-    const code = params.get('projectType');
-    const preset = Object.prototype.hasOwnProperty.call(presets, code) ? presets[code] : null;
+    const selectedCodes = [...new Set(params.getAll('projectType'))];
+    const selectedPresets = selectedCodes.filter(code => Object.prototype.hasOwnProperty.call(presets, code)).map(code => presets[code]);
+    const preset = selectedPresets.length ? { title: selectedPresets.map(item => item.title).join(' · '), values: [...new Set(selectedPresets.flatMap(item => item.values))] } : null;
     const work = params.get('work') || '';
     const validWork = /^[a-z0-9][a-z0-9_-]{0,159}$/i.test(work);
     const box = form.querySelector('[data-contact-context]');
