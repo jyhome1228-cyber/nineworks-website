@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 const origin='https://9works.kr/', key='8529d3a3bd0385ed7d8fc20e5aa54a94';
-const bootstrap=["","branding-projects.html","company-build-projects.html","service-creation-projects.html","package-projects.html","website-projects.html","system-projects.html","editorial-projects.html","content-projects.html","exhibition-projects.html","projects.html","portfolio.html","selected-works.html","ability.html","development-projects.html","magazine.html"].map(p=>origin+p);
+const bootstrap=["","branding-projects.html","company-build-projects.html","service-creation-projects.html","package-projects.html","website-projects.html","system-projects.html","editorial-projects.html","content-projects.html","exhibition-projects.html","projects.html","portfolio.html","selected-works.html","ability.html","development-projects.html","magazine.html","design-agency-en.html"].map(p=>origin+p);
 const sitemapFiles=['sitemap.xml','sitemap-services.xml'];
 const locs=s=>[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));
 const byFile=Object.fromEntries(sitemapFiles.map(p=>[p,locs(fs.readFileSync(p,'utf8'))]));
@@ -28,7 +28,7 @@ assert.equal((await req(origin+key+'.txt')).trim(),key,'public key');
 for(const p of sitemapFiles)assert.deepEqual(locs(await req(origin+p)).sort(),[...byFile[p]].sort(),p);
 const robots=await req(origin+'robots.txt');for(const p of sitemapFiles)assert.ok(robots.includes('Sitemap: '+origin+p));
 assert.ok((await req(origin+'llms.txt')).includes('NINEWORKS'));
-for(const u of [...new Set([...urls,...faqPaths])]){if(!eligible.includes(u))continue;const local=fs.readFileSync(pathFor(u),'utf8'),html=await req(u);assert.equal(canonical(html),u,u);assert.equal(html.match(/<title>([\s\S]*?)<\/title>/)?.[1],local.match(/<title>([\s\S]*?)<\/title>/)?.[1],u+' title');const faq=local.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?)<\/script>/)?.[1];if(faq){assert.ok(html.includes(faq),u+' FAQ');assert.ok(html.includes('id="project-faq-title"'),u+' visible FAQ');}}
+for(const u of [...new Set([...urls,...faqPaths])]){if(!eligible.includes(u))continue;const local=fs.readFileSync(pathFor(u),'utf8'),html=await req(u);assert.equal(canonical(html),u,u);assert.equal(html.match(/<title>([\s\S]*?)<\/title>/)?.[1],local.match(/<title>([\s\S]*?)<\/title>/)?.[1],u+' title');const faq=local.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?)<\/script>/)?.[1];if(faq){assert.ok(html.includes(faq),u+' FAQ');assert.ok(html.includes('id="project-faq-title"'),u+' visible FAQ');}const cases=local.match(/<section\b[^>]*aria-labelledby="(?:project-case-title|cases-title)"[^>]*>[\s\S]*?<\/section>/)?.[0];if(cases){assert.ok(html.includes(cases),u+' portfolio case markup');}}
 console.log('Verified production key, both sitemaps, robots, llms, selected canonical pages and current FAQ markup.');
 }
 for(let i=1;;i++){try{await ready();break;}catch(e){if(i===12)throw e;console.log('Waiting for production deployment '+i+'/12: '+e.message);await new Promise(r=>setTimeout(r,30000));}}
