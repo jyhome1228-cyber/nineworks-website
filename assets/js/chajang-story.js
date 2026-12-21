@@ -3,6 +3,35 @@ window.nwChajang=(a,copy)=>{
  const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;a.append(d);return d};
  const style=document.createElement('style');
  style.textContent=`
+@font-face{font-family:CJAnemone;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Cafe24Ohsquare.woff) format('woff');font-weight:700;font-display:swap}
+.bc-cj .cj-type{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(24px,4vw,60px);padding:clamp(22px,3vw,48px);color:var(--ink);background:#f6f5f8;min-width:0}
+.bc-cj .cj-type:first-child{background:var(--cj);color:white}
+.bc-cj .cj-type small,.bc-cj .cj-icon small{font:500 14px/1.5 Pretendard,sans-serif;letter-spacing:-.02em}
+.bc-cj .cj-type strong{font:700 clamp(25px,3.15vw,48px)/1.28 CJAnemone,sans-serif;letter-spacing:-.03em}
+.bc-cj .cj-type span{font:400 clamp(15px,1.35vw,20px)/1.65 'Noto Sans KR',sans-serif;letter-spacing:-.03em;word-break:keep-all}
+.bc-cj .cj-type b{font:600 clamp(22px,2.65vw,40px)/1.25 Montserrat,sans-serif;letter-spacing:-.04em}
+.bc-cj .cj-type>div{display:grid;gap:12px}
+.bc-cj .cj-type i{display:block;font-style:normal}
+.bc.bc-cj>.cj-block.cj-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#f6f5f8;padding:clamp(32px,6vw,95px) 0;box-sizing:border-box}
+.bc-cj .cj-icon{display:grid;justify-items:center;gap:clamp(14px,2vw,28px);color:var(--ink)}
+.cj-icon svg{width:clamp(52px,6.6vw,100px);stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.cj-icon .accent{stroke:var(--cj)}
+.cj-hand{transform-origin:40px 40px}
+@media(max-width:700px){.bc-cj .cj-icon small{font-size:12px}.bc-cj .cj-type strong{font-size:clamp(25px,7vw,36px)}}
+@media(prefers-reduced-motion:no-preference){
+.cj-on .cj-type i,.cj-on .cj-type span,.cj-on .cj-type b{animation:cj-letter .8s cubic-bezier(.2,.8,.23,1) both}
+.cj-on .cj-type i+i,.cj-on .cj-type b{animation-delay:.16s}
+.cj-on .cj-type span{animation-delay:.3s}
+.cj-on .cj-pin{animation:cj-drop 4.2s infinite}
+.cj-on .cj-hand{animation:cj-clock 4.2s ease-in-out infinite}
+.cj-on .cj-check{animation:cj-check 4.2s infinite}
+.cj-on .cj-auto{animation:cj-drive 4.2s infinite}
+@keyframes cj-letter{from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 100%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes cj-drop{0%,32%,100%{transform:none}12%{transform:translateY(-8px)}22%{transform:translateY(2px)}}
+@keyframes cj-clock{0%,18%{transform:rotate(0)}58%,100%{transform:rotate(360deg)}}
+@keyframes cj-drive{0%,36%,68%,100%{transform:none}48%{transform:translateY(-6px)}}
+@keyframes cj-check{0%,48%,100%{stroke-dashoffset:1}69%,94%{stroke-dashoffset:0}}
+}
 .bc.bc-cj{max-width:1440px;margin-inline:auto;--cj:#8e42c8;--ink:#3c4e58;--gap:clamp(12px,1.5vw,24px)}
 .bc-cj>.cj-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:0 0 var(--gap);width:100%}
 .bc-cj .cj-block img{display:block;width:100%;height:auto;border-radius:0}
@@ -43,10 +72,20 @@ window.nwChajang=(a,copy)=>{
  const tones=add('cj-block',['Purple|#8E42C8','Black|#3C4E58'].map(s=>{let [name,hex]=s.split('|');return '<button class="cj-tone" type="button" data-color="'+hex+'">'+name+'<small aria-live="polite">'+hex+'</small></button>'}).join(''));
  for(const b of tones.children)b.onclick=async()=>{const h=b.dataset.color;try{await navigator.clipboard.writeText(h);b.lastChild.textContent='복사 완료';setTimeout(()=>b.lastChild.textContent=h,1300)}catch{window.prompt('색상 값 복사',h)}};
  copy('Typography','장소를 찾을 때와 정보를 읽을 때','카페24 아네모네의 굵은 획은 짧은 제목에 무게를 실어 줍니다.\n주소와 이용 조건처럼 여러 줄을 비교해야 하는 정보에는 노토 산스를, 영문에는 몬트세라트를 지정했습니다.\n지도에서 한 곳을 고른 뒤 사진과 안내 문구를 차례로 읽는 과정에 맞춰 제목과 본문의 크기를 달리했습니다.');
+ const fontLink=document.createElement('link');
+ fontLink.rel='stylesheet';fontLink.href='https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Noto+Sans+KR:wght@400&display=swap&text=%EA%B0%80%EA%B9%8C%EC%9A%B4%20%EC%A3%BC%EC%B0%A8%EC%9E%A5%EC%9D%84%20%EC%B0%BE%EC%95%98%EC%96%B4%EC%9A%94.%EC%9D%B4%EC%9A%A9%20%EA%B0%80%EB%8A%A5%20%EC%8B%9C%EA%B0%84%EB%B6%84%EA%B1%B0%EB%A6%ACParking%20lot0123456789%3A%E2%80%93';
+ if(!document.querySelector('link[data-cj-font]')){fontLink.dataset.cjFont='';document.head.append(fontLink)}
+ add('cj-block','<div class="cj-type"><small>카페24 아네모네</small><strong><i>가까운 주차장을</i><i>찾았어요.</i></strong></div><div class="cj-type"><small>노토 산스 KR · Regular</small><div><span>가까운 주차장을 찾았어요.<br>이용 가능 시간 09:00 – 18:00</span></div><div><small>Montserrat · SemiBold</small><b>Parking lot<br>0123456789</b></div></div>');
  photo([1,'지도와 주차장 상세 정보가 담긴 모바일 화면']);
  copy('Application','낮에 본 지도와 밤에 보는 지도','밝은 화면에서는 지도 위에 주차 위치를 표시하고, 아래에서 올라오는 정보 영역에 주차장 사진과 이용 정보를 모았습니다.\n어두운 화면에서는 배경과 글자의 명도를 바꾸면서도 주요 버튼에 같은 보라색을 남겼습니다.');
  photo([9,'야간 지도와 주차 공간 선택 화면']);
  photo([12,'주차면 사이 보라색 차량'],[13,'주차장과 모바일 이용 화면']);
+ copy('Icon Motion','위치를 찾고, 시간을 확인하고, 주차를 마치기','P 심볼의 둥근 선과 보라색 점을 세 가지 동작으로 풀었습니다.\n지도의 핀이 내려앉고 시곗바늘이 한 바퀴 돌면, 마지막으로 차 위에 체크 표시가 그려집니다.');
+ const icon=(title,paths)=>'<div class="cj-icon"><svg aria-hidden="true" viewBox="0 0 80 80">'+paths+'</svg><small>'+title+'</small></div>';
+ add('cj-block cj-icons',
+ icon('위치 찾기','<path d="M24 69h32"/><g class="cj-pin"><path d="M40 61S19 42 19 29a21 21 0 1 1 42 0c0 13-21 32-21 32Z"/><circle class="accent" cx="40" cy="29" r="7"/></g>')+
+ icon('시간 확인','<circle cx="40" cy="40" r="28"/><path d="M40 40l11 7"/><path class="accent cj-hand" d="M40 40V22"/>')+
+ icon('주차 완료','<g class="cj-auto"><rect x="13" y="42" width="54" height="20" rx="6"/><path d="m18 42 4-11q1-3 5-3h26q4 0 5 3l4 11M21 62v6m38-6v6M22 52h5m26 0h5"/></g><path class="accent cj-check" pathLength="1" stroke-dasharray="1" d="m32 13 6 6L50 7"/>'));
  copy('Signage','휴대폰을 내려놓은 뒤에도 보이는 표식','주차장 입구에서는 건물 벽에 붙은 돌출 간판으로 먼저 위치를 알립니다.\n진입한 운전자의 시선이 바닥으로 옮겨가면 주차면 위에 다시 같은 P가 보입니다.\n멀리서 볼 때와 차 안에서 내려다볼 때를 고려해 표식을 놓는 방향과 크기를 달리했습니다.');
  photo([2,'주차장 진입로 돌출 간판'],[16,'주차면 바닥 그래픽과 안내판']);
  copy('Exhibition','부스 앞에서 시작하는 첫 이용','전시 부스에는 지도를 펼친 휴대폰을 크게 배치해 지나가는 사람도 서비스의 쓰임을 짐작할 수 있게 했습니다.\n가까이 다가온 방문자에게는 주차 공간을 찾는 사람과 공유하는 사람이 각각 어떤 순서로 참여하는지 보여 줍니다.');
