@@ -95,3 +95,8 @@
  .nw-project-guide-page .nw-field-detail-bottom{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.nw-project-guide-page .nw-field-card>a,.nw-project-guide-page .nw-field-symbol,.nw-project-guide-page .nw-field-detail{transition:none!important}}
+
+
+/* Expanded content occupies a full grid row immediately below the selected discipline. */
+.nw-project-guide-page .nw-fields-grid>.nw-field-detail{grid-column:1/-1;display:block;width:100%;min-width:0;list-style:none}
+.nw-project-guide-page .nw-fields-grid>.nw-field-detail[hidden]{display:none}
