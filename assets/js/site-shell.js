@@ -47,10 +47,11 @@ window.nwShelf={bind,read,mount,key};
         '<a class="nw-nav-sub" href="/designer.html">Designer</a>' +
       '</div>' +
     '</div>',
-    ['Disciplines', '/projects.html'],
+    ['Services', '/projects.html'],
+    ['Ability', '/ability.html'],
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
-    ['Development Projects', '/development-projects.html'],
+    ['Develop', '/development-projects.html'],
     ['Magazine', '/magazine.html'],
     ['Contact', '/contact.html']
   ].map(item => typeof item === 'string' ? item : '<a class="nw-nav-top" href="' + item[1] + '">' + item[0] + '</a>').join('');
@@ -76,8 +77,8 @@ window.nwShelf={bind,read,mount,key};
       </div>
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/about.html">About</a>
-        <a href="/projects.html">Disciplines</a><a href="/selected-works.html">Branding</a>
-        <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Development Projects</a>
+        <a href="/projects.html">Services</a><a href="/ability.html">Ability</a><a href="/selected-works.html">Branding</a>
+        <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Develop</a>
         <a href="/magazine.html">Magazine</a><a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
@@ -162,11 +163,11 @@ window.nwShelf={bind,read,mount,key};
   if (current === '/portfolio-detail.html') {
     const origin = new URLSearchParams(location.search).get('from');
     current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
-      : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
+      : origin === 'development' ? '/development-projects.html' : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current === '/magazine-detail.html') current = '/magazine.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
   else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
-  else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/development-projects.html';
+  else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {

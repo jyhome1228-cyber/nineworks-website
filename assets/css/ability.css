@@ -1,0 +1,11 @@
+.nw-ability-page .nw-ability-main{width:calc(100% - clamp(36px,6vw,120px));max-width:1440px;margin-inline:auto}
+.nw-ability-page .pg-index-intro{padding-bottom:38px}
+.nw-ability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.nw-ability-card{display:flex;flex-direction:column;min-width:0;border-top:1px solid #dedede;padding:29px 0 34px;gap:14px}
+.nw-ability-card h2{font-size:19px;font-weight:600;line-height:1.55;letter-spacing:-.03em;word-break:keep-all;text-wrap:pretty}
+.nw-ability-card p{font-size:15px;line-height:1.8;color:#333;word-break:keep-all;overflow-wrap:anywhere}
+.nw-ability-related{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:auto;padding-top:12px}
+.nw-ability-related a{font-size:13px;line-height:1.7;color:#333;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa;padding:2px 0;word-break:keep-all}
+.nw-ability-related a:hover{color:#111;text-decoration-color:currentColor}
+@media(max-width:900px){.nw-ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}}
+@media(max-width:600px){.nw-ability-page .nw-ability-main{width:calc(100% - 32px)}.nw-ability-page .pg-index-intro{padding-bottom:26px}.nw-ability-grid{grid-template-columns:1fr}.nw-ability-card{padding:24px 0;gap:10px}.nw-ability-card h2{font-size:18px}.nw-ability-card p{font-size:14px}.nw-ability-related{margin-top:0;padding-top:4px}}
