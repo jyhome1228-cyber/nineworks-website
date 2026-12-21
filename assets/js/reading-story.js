@@ -89,7 +89,7 @@
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
         if(!entry.isIntersecting)return;
         entry.target.classList.add('reading-inview');observer.unobserve(entry.target);
-      }),{threshold:0.06,rootMargin:'0px 0px 40px 0px'});
+      }),{threshold:0.01,rootMargin:'180px 0px 240px 0px'});
       items.forEach(item=>{item.classList.add('reading-reveal');observer.observe(item)});
       const animateHero=()=>cover.classList.add('reading-cover-ready');
       if(document.getElementById('nw-brand-entry')){
