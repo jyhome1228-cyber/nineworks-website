@@ -47,6 +47,45 @@
 <link rel="stylesheet" href="/assets/css/agency-ui-unified.css?v=20261214.1">
 </head>
 <body class="nw-home-page">
+<style>
+#nw-opening{all:initial;box-sizing:border-box;position:fixed;inset:0;width:100%;height:100%;z-index:2147483647;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;animation:nwo-out .5s 2.5s cubic-bezier(.76,0,.24,1) forwards}
+#nw-opening .nwo-copy{display:block;white-space:nowrap;text-align:left;font:400 min(7.9vw,14vh,68px)/1.13 Pretendard,Arial,sans-serif;letter-spacing:-.05em;animation:nwo-in .5s cubic-bezier(.2,.8,.2,1) both}
+#nw-opening .nwo-slot{display:inline-grid;overflow:hidden;vertical-align:bottom;margin-right:.21em}
+#nw-opening .nwo-slot b{grid-area:1/1;font:inherit;font-weight:700;letter-spacing:inherit;animation:nwo-roll .65s var(--at) cubic-bezier(.65,0,.25,1) both}
+#nw-opening .nwo-slot b:first-child{animation-duration:.325s;animation-name:nwo-first}
+#nw-opening .nwo-slot b:last-child{animation-duration:.325s;animation-name:nwo-last}
+#nw-opening strong{font:inherit;font-weight:650;letter-spacing:inherit}
+#nw-opening i{display:inline-block;font:inherit;animation:nwo-in .32s 1.93s both}
+@keyframes nwo-in{from{opacity:0;transform:translateY(.45em)}}
+@keyframes nwo-first{to{transform:translateY(-105%)}}
+@keyframes nwo-roll{0%{transform:translateY(105%)}38%,50%{transform:translateY(0)}88%,100%{transform:translateY(-105%)}}
+@keyframes nwo-last{from{transform:translateY(105%)}}
+@keyframes nwo-out{to{transform:translateY(-101%);visibility:hidden}}
+</style>
+<script>
+(()=>{
+ const key='nineworks.opening.v1';
+ try{
+   if(sessionStorage.getItem(key))return;
+   sessionStorage.setItem(key,'1');
+ }catch{}
+ if(location.hash||document.referrer.startsWith(location.origin+'/')||
+    performance.getEntriesByType('navigation')[0]?.type==='back_forward'||
+    matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const panel=document.createElement('button');
+ panel.type='button';panel.id='nw-opening';
+ panel.setAttribute('aria-label','CREATE your brand with NINEWORKS. 인트로 건너뛰기');
+ panel.innerHTML='<span class="nwo-copy"><span class="nwo-slot"><b style="--at:.5s">DEFINE</b><b style="--at:.5s">DESIGN</b><b style="--at:.825s">BUILD</b><b style="--at:1.15s">GROW</b><b style="--at:1.475s">CREATE</b></span>your brand<br>with <strong>NINEWORKS<i>.</i></strong></span>';
+ const done=()=>{panel.remove();document.removeEventListener('keydown',skip);window.removeEventListener('pagehide',done)};
+ function skip(e){if(['Escape','Tab','Enter',' '].includes(e.key)){if(e.key!=='Tab')e.preventDefault();done()}}
+ panel.onclick=done;
+ panel.onanimationend=e=>{if(e.animationName==='nwo-out')done()};
+ document.addEventListener('keydown',skip);
+ window.addEventListener('pagehide',done);
+ document.body.prepend(panel);
+ setTimeout(done,3400);
+})();
+</script>
 <a class="nw-skip" href="#main">본문 바로가기</a>
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"><a class="nw-nav-top" href="/about.html">About</a><a class="nw-nav-top" href="/projects.html">Services</a><a class="nw-nav-top" href="/ability.html">Ability</a><a class="nw-nav-top" href="/selected-works.html">Branding</a><a class="nw-nav-top" href="/portfolio.html">Portfolio</a><a class="nw-nav-top" href="/concept.html">Concept</a><a class="nw-nav-top" href="/development-projects.html">Develop</a><a class="nw-nav-top" href="/magazine.html">Magazine</a><a class="nw-nav-top" href="/contact.html">Contact</a></nav></div></header>
 <main id="main">
