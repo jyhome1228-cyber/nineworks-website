@@ -12,6 +12,11 @@ window.nwBreeze=(a,copy,sections)=>{
 .br-grid .br-air{aspect-ratio:3769/2663}.br-panel svg{width:29%;overflow:visible}
 .br-grid img,.bc-breeze .br-gallery img{width:100%!important;height:auto!important;display:block;aspect-ratio:auto!important;object-fit:contain!important}
 .br-gallery img:only-child{grid-column:1/-1}
+.bc.bc-breeze>.br-gallery:has(+.br-gallery){margin-bottom:var(--gapB)}
+@media(min-width:761px){
+ .bc-breeze .br-gallery>img:not(:only-child){aspect-ratio:10/7!important;object-fit:cover!important;object-position:center;min-width:0;min-height:0}
+ .bc-breeze .br-grid:has(>.br-air)>img{aspect-ratio:3769/2663!important;object-fit:cover!important}
+}
 .bc-breeze>.br-grid:has(+.br-colors){margin-bottom:var(--gapB)}
 .br-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gapB)}
 .br-colors button{border:0;text-align:left;font:inherit;font-size:14px;padding:clamp(12px,2.2vw,32px);cursor:pointer;border-radius:0}
