@@ -24,7 +24,7 @@ oldRow(5,6);
 copy('Motion Identity','형태가 연결되는 순간','심볼의 등장, 레터링의 순차적인 결합과 컬러 반전으로 정적인 아이덴티티에 시간의 흐름을 더했습니다. 원본 비례를 유지하면서 조형이 정돈되는 모습을 전달하고, 각 모션은 독립된 HTML·SVG 애니메이션으로 반복됩니다. 과도한 장식보다 형태와 색채 자체의 인지에 집중했습니다.');
 row(board('ae-purple ae-motion ae-assemble',logo));
 row(board('ae-white ae-motion ae-reverse','<div>'+logo+'</div><div>'+logo+'</div>'),by('/posters.webp'));
-oldRow(7,8);oldRow(9);
+oldRow(7);oldRow(9);
 copy('Typography','둥근 기하학과 정돈된 정보 위계','워드마크의 둥근 구조와 균형을 보완하는 영문 활용 서체로 Manrope를 제안합니다. 기하학적 산세리프의 단정한 획과 열린 자폭은 제목과 짧은 문장에 적합하며, 한글 본문은 Pretendard로 읽기 편한 위계를 구성합니다. 서체 견본은 원본 로고의 지정 폰트가 아닌 디지털 및 인쇄 커뮤니케이션을 위한 활용 제안입니다.');
 row(board('ae-purple ae-motion ae-type-motion','<div class="ae-type-live"><small>Manrope</small><strong>Aa</strong><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>abcdefghijklmnopqrstuvwxyz</span><span>0123456789</span></div>'));
 const spec=node('div','ae-spec');spec.innerHTML='<div><small>Manrope · Latin</small><strong>Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div><div><small>Pretendard · Korean</small><strong>가나다</strong><p style="font-weight:700">새로운 관점의 발견 · Bold 700</p><p style="font-weight:500">새로운 관점의 발견 · Medium 500</p><p>새로운 관점의 발견 · Regular 400</p></div>';article.append(spec);
