@@ -14,7 +14,7 @@
     for(const [code,label] of [['en','English'],['ko','한국어']]){const b=N('button');b.type='button';b.lang=code;b.textContent=label;b.addEventListener('click',()=>apply(code,true));bar.append(b);buttons[code]=b}
     function figure(file,cap,cls=''){
       const photo=file.endsWith('.webp'),f=N('figure','reading-figure '+cls+(photo?' reading-photo':' reading-crest')),i=N('img'),frame=N('div','reading-frame');
-      i.src=base+file;i.decoding='async';i.loading='lazy';i.fetchPriority='low';i.width=photo?1248:1200;i.height=photo?832:800;
+      i.src=base+file;i.decoding='async';i.loading='eager';i.fetchPriority=photo?'low':'auto';i.width=photo?1248:1200;i.height=photo?832:800;
       bind(i,cap,'alt');frame.append(i);f.append(frame,T('figcaption','',cap));return f
     }
     const photo=(file,en,ko,cls='')=>figure(file,P(en,ko),cls);
