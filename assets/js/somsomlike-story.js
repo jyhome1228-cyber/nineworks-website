@@ -22,9 +22,14 @@
     const first=galleryAfter(goal);
     if(first?.matches('.bc-gallery')){
       const rejected=first.querySelector('img[src*="938222428a0a0.png"]')?.closest('figure');if(rejected)rejected.remove();
-      const preferred=first.querySelector('img[src*="e6fadd1e58467.png"]')?.closest('figure')||first.firstElementChild;
-      if(preferred){const full=document.createElement('div');full.className='bc-gallery som-original-cover';full.append(preferred);overview.after(full);}
-      if(!first.children.length)first.remove();
+    }
+    // Use the third landscape application image as the case-study lead visual.
+    // It replaces the narrow vertical poster previously used as the hero.
+    const appGrid=galleryAfter(applications);
+    const leadFigure=appGrid?.querySelector('img[src*="ee20915f90ae8.png"]')?.closest('figure');
+    if(leadFigure){
+      const full=document.createElement('div');full.className='bc-gallery som-original-cover';
+      full.append(leadFigure);overview.after(full);
     }
     const values=copyAfter(galleryAfter(goal),'Design Values','가벼움, 친근함, 함께하는 즐거움','가벼움은 솜처럼 부드러운 브랜드 이름과 여유로운 곡선, 산뜻한 색채에서 시작합니다. 친근함은 스마일 심볼을 통해 별도의 설명 없이도 편안한 인상을 전달하는 방식으로 구현했습니다. 함께하는 즐거움은 제품을 사용하는 사람들의 관계와 주말 풍경을 중심으로 표현했습니다. 세 가지 가치를 바탕으로 일상에 가까운 아이덴티티를 구축하고, 다양한 제품과 매체에서도 동일한 브랜드의 기분이 이어지도록 구성했습니다.');
     const smileBoard=board('som-blue som-motion som-smile',svg('126 174 118 56',shape(11,'som-smile-path'),'SOMSOM LIKE 스마일 심볼'),'스마일 심볼 반복 모션');values.after(smileBoard);
@@ -55,7 +60,6 @@
     const motto=copyAfter(mottoAnchor,'Brand Slogan','솜처럼 가볍게, 함께하는 즐거움','“The joy of being together, as light as cotton”은 솜솜라이크가 전하고자 하는 감정의 중심입니다. 함께 있는 시간이 더 가볍고 편안하게 기억되도록 피크닉이라는 일상의 경험을 해석했습니다. 슬로건의 간결한 언어와 밝은 컬러, 부드러운 스마일 심볼은 같은 방향으로 연결됩니다. 제품뿐 아니라 브랜드를 만나는 순간에도 이러한 정서가 자연스럽게 전해지도록 구성했습니다.');
     const sloganBoard=board('som-blue som-motion som-motto',svg('130 176 110 52',shape(11,'som-motto-smile'),'스마일 심볼')+svg('80 254 205 14',slogan(),'The joy of being together, as light as cotton'),'원본 슬로건 반복 모션');motto.after(sloganBoard);
     // Split the long application gallery, and keep the original order.
-    const appGrid=galleryAfter(applications);
     if(appGrid?.matches('.bc-gallery')&&appGrid.children.length>6){
       const tail=document.createElement('div');tail.className='bc-gallery';while(appGrid.children.length>6)tail.append(appGrid.children[6]);
       const motionCopy=copyAfter(appGrid,'Motion Identity','스마일에 가벼운 리듬을 더하다','고정된 스마일과 로고의 형태는 바꾸지 않고, 부드러운 등장과 작은 움직임으로 브랜드의 경쾌한 인상을 확장했습니다. 모션은 독립적인 반복 구조로 구성해 각각의 그래픽을 자연스럽게 감상할 수 있도록 했습니다. 반복의 속도를 여유롭게 조절해 주말의 편안한 분위기를 방해하지 않는 시각적 흐름을 지향합니다.');
