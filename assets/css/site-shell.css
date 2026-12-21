@@ -98,3 +98,27 @@ main[tabindex="-1"]:focus{outline:none}
  .nw-header[data-nw-shell] .nw-nav-sub{min-height:42px;padding:10px 12px;border-left:1px solid #d8d8d8;font-size:14px}
  .nw-header[data-nw-shell] .nw-nav-group:has(.nw-nav-top.is-current)>.nw-nav-top{box-shadow:none;font-weight:650}
 }
+
+
+/* Global header canvas: edge-to-edge header with responsive inner gutters on every page. */
+html body .nw-header[data-nw-shell] .nw-header-inner,
+html body .nw-header[data-nw-shell] .nw-header-inner.nw-wrap,
+html body .nw-header[data-nw-shell]>.nw-wrap{
+  width:calc(100% - clamp(36px,6vw,120px))!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+html body .nw-header[data-nw-shell]{
+  width:100%!important;
+  max-width:none!important;
+  left:0;
+  right:0;
+}
+@media(max-width:760px){
+ html body .nw-header[data-nw-shell] .nw-header-inner,
+ html body .nw-header[data-nw-shell] .nw-header-inner.nw-wrap,
+ html body .nw-header[data-nw-shell]>.nw-wrap{
+  width:calc(100% - 32px)!important;
+ }
+}
