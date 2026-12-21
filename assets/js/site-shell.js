@@ -1,3 +1,12 @@
+/* Independently initiated case studies, separate from commissioned work. */
+window.NW_CONCEPT_PROJECT_IDS = Object.freeze(["west-bromwich-albion","coventry-city-fc","tythonic-industries"]);
+window.nwIsConceptWork = work => {
+  if (window.NW_CONCEPT_PROJECT_IDS.includes(typeof work === 'string' ? work : work?.id)) return true;
+  if (!work || typeof work !== 'object') return false;
+  // New cases can be classified without editing this list when explicitly identified as independent studies.
+  return /\bIndependent (?:Concept|Design Study|Rebranding Study|Project)\b|\bSelf[- ]initiated (?:Concept|Design Study|Project)\b/i.test(String(work.client || '')) ||
+    /독립\s*(?:디자인|리브랜딩|아이덴티티|콘셉트)\s*(?:연구|스터디|프로젝트)|가상\s*(?:기업|브랜드).{0,60}독립\s*(?:디자인|콘셉트)/.test(String(work.subtitle || ''));
+};
 (()=>{
 const key='nw.reading.v1';
 function read(){
@@ -51,6 +60,7 @@ window.nwShelf={bind,read,mount,key};
     ['Ability', '/ability.html'],
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
+    ['Concept', '/concept.html'],
     ['Develop', '/development-projects.html'],
     ['Magazine', '/magazine.html'],
     ['Contact', '/contact.html']
@@ -78,7 +88,7 @@ window.nwShelf={bind,read,mount,key};
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/about.html">About</a>
         <a href="/projects.html">Services</a><a href="/ability.html">Ability</a><a href="/selected-works.html">Branding</a>
-        <a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Develop</a>
+        <a href="/portfolio.html">Portfolio</a><a href="/concept.html">Concept</a><a href="/development-projects.html">Develop</a>
         <a href="/magazine.html">Magazine</a><a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
@@ -161,10 +171,12 @@ window.nwShelf={bind,read,mount,key};
   window.addEventListener('pageshow', event => { if (event.persisted) closeNav(); });
   let current = location.pathname === '/index.html' ? '/' : location.pathname;
   if (current === '/portfolio-detail.html') {
-    const origin = new URLSearchParams(location.search).get('from');
-    current = origin === 'selected' || origin === 'home' ? '/selected-works.html'
+    const params = new URLSearchParams(location.search);
+    const origin = params.get('from');
+    current = window.nwIsConceptWork(params.get('work')) || origin === 'concept' ? '/concept.html' : origin === 'selected' || origin === 'home' ? '/selected-works.html'
       : origin === 'development' ? '/development-projects.html' : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current === '/magazine-detail.html') current = '/magazine.html';
+  else if (['/portfolio-west-bromwich-albion.html','/portfolio-coventry-city.html','/portfolio-tythonic-industries.html','/portfolio-tythonic-industries-en.html'].includes(current)) current = '/concept.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
   else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
   else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/projects.html';

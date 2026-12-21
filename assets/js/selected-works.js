@@ -8,6 +8,9 @@
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
+  const conceptPage = document.body.classList.contains('nw-concept-page');
+  const isConcept = work => window.nwIsConceptWork?.(work) === true;
+  const origin = conceptPage ? 'concept' : 'selected';
   let anchorPending = Boolean(location.hash), anchorFrame = 0, waitingModal = null;
   function afterModalClose() { waitingModal = null; restoreAnchor(); }
   function restoreAnchor() {
@@ -93,7 +96,7 @@
     scope.id = 'selected-scope-' + view.id;
     scope.textContent = view.scope;
     scope.hidden = !view.scope;
-    link.href = window.NW_FEATURED_SYNC.detailHref(view.id, 'selected');
+    link.href = window.NW_FEATURED_SYNC.detailHref(view.id, origin);
     link.setAttribute('aria-labelledby', title.id);
     if (view.scope) link.setAttribute('aria-describedby', scope.id);
     else link.removeAttribute('aria-describedby');
@@ -133,7 +136,7 @@
     'relim-branding': 'RE:LIM',
     'west-bromwich-albion': 'West Bromwich Albion',
     'aesost-branding': 'AESOST',
-    'coventry-city-fc': 'Coventry City',
+    'coventry-city-fc': 'Coventry City FC',
     'laff': 'LAFF',
     'taepyung-branding': 'TAEPYUNG PAPER',
     'tythonic-industries': 'TYTHONIC INDUSTRIES',
@@ -192,9 +195,9 @@
   if (sync?.connect) {
     sync.connect({
       root, target: grid, flag: 'featured', includeAll: true,
-      order: ['cfinder', 'pentagon', 'wooje-stay', 'ouga', 'aesost-branding', 'taepyung-branding', 'relim-branding', 'hollys', 'cocos-matcha'],
-      filter: work => work.primaryCategory === 'branding' || work.primaryCategory === 'localbranding' || (work.filters || []).includes('branding') || (work.categories || []).includes('branding'),
-      emptyText: '대표 브랜딩 프로젝트를 준비하고 있습니다.',
+      order: conceptPage ? window.NW_CONCEPT_PROJECT_IDS : ['cfinder', 'pentagon', 'wooje-stay', 'ouga', 'aesost-branding', 'taepyung-branding', 'relim-branding', 'hollys', 'cocos-matcha'],
+      filter: work => conceptPage ? isConcept(work) : !isConcept(work) && (work.primaryCategory === 'branding' || work.primaryCategory === 'localbranding' || (work.filters || []).includes('branding') || (work.categories || []).includes('branding')),
+      emptyText: conceptPage ? '공개된 콘셉트 프로젝트를 준비하고 있습니다.' : '대표 브랜딩 프로젝트를 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
   } else {

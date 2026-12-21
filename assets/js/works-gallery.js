@@ -3217,19 +3217,22 @@
   const imageUrl = p => safeUrl(coverSource(p));
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
+  const isConceptWork = p => window.nwIsConceptWork?.(p) === true;
   const isBrandCase = p => ['cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => projectCategories(p).filter(key => key !== 'all' && catalog?.labels?.[key]).slice(0, 3).map(key => catalog.labels[key]).join(' · ');
   function contextParams() {
     const current = new URLSearchParams(location.search), result = new URLSearchParams();
     ['filter', 'q', 'page'].forEach(key => { if (current.get(key)) result.set(key, current.get(key)); });
-    if (['home', 'selected', 'projects', 'about', 'lab'].includes(current.get('from'))) result.set('from', current.get('from'));
+    if (['home', 'selected', 'projects', 'about', 'lab', 'development', 'concept'].includes(current.get('from'))) result.set('from', current.get('from'));
+    if (isConceptWork(current.get('work'))) { result.set('from', 'concept'); ['filter','q','page'].forEach(key => result.delete(key)); }
     if (result.get('from') === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, current.get('type'))) result.set('type', current.get('type'));
     return result;
   }
   function detailHref(p) {
     const params = contextParams();
     params.set('work', p.id);
+    if (isConceptWork(p)) params.set('from', 'concept');
     return DETAIL_PATH + '?' + params.toString();
   }
   function backHref(id) {
@@ -3237,6 +3240,8 @@
     if (params.get('from') === 'home') return '/';
     if (params.get('from') === 'about') return '/about.html';
     if (params.get('from') === 'lab') return '/lab.html';
+    if (params.get('from') === 'concept' || isConceptWork(id)) return '/concept.html' + (id ? '#work-' + encodeURIComponent(id) : '');
+    if (params.get('from') === 'development') return '/development-projects.html';
     if (params.get('from') === 'selected') return '/selected-works.html' + (id ? '#work-' + encodeURIComponent(id) : '');
     if (params.get('from') === 'projects') return projectGuides[params.get('type')]?.href || '/projects.html';
     return INDEX_PATH + (params.toString() ? '?' + params.toString() : '') + (id ? '#work-' + encodeURIComponent(id) : '');
@@ -3246,7 +3251,7 @@
     const source = params.get('from');
     const guide = source === 'projects' && Object.prototype.hasOwnProperty.call(projectGuides, params.get('type')) ? projectGuides[params.get('type')] : null;
     if (guide) return guide.title + (full ? ' 안내로 돌아가기' : ' 안내');
-    const names = {home: ['메인', '메인으로 돌아가기'], selected: ['브랜딩', '브랜딩으로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
+    const names = {concept: ['콘셉트', '콘셉트로 돌아가기'], development: ['Develop', 'Develop로 돌아가기'], home: ['메인', '메인으로 돌아가기'], selected: ['브랜딩', '브랜딩으로 돌아가기'], projects: ['프로젝트 안내', '프로젝트 안내로 돌아가기'], about: ['나인웍스 소개', '나인웍스 소개로 돌아가기'], lab: ['NINEWORKS LAB', 'NINEWORKS LAB으로 돌아가기']};
     return (names[source] || ['서브 포트폴리오', '서브 포트폴리오로 돌아가기'])[full ? 1 : 0];
   }
   function contactHref(project) {
@@ -4006,7 +4011,7 @@
       return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,refresh:()=>{syncSaved();if(savedOnly)render();},saveItem:{kind:'포트폴리오',title:p.title,url:packageUrl(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
     }
     function indexRecords(next) {
-      records = orderItems(next.filter(p => !isWebsiteWork(p)).map(detailPreview).map(localBrandingPreview));
+      records = orderItems(next.filter(p => !isWebsiteWork(p) && !isConceptWork(p)).map(detailPreview).map(localBrandingPreview));
       collectibleIds = new Set([...packageIds, ...records.filter(p => list(p.filters).includes('localbranding')).map(p => p.id)]);
       renewalRecords = orderItems(packagePortfolio(records));
       searchIndex = new Map([...records,...renewalRecords].map(p => [p.id, norm([
@@ -4423,7 +4428,8 @@
   }
   function projectFacts(p, data) {
     const facts = el('dl', 'nw-work-facts');
-    const rows = [['클라이언트', data.client], ['수행 분야', categoryText(p)], ['수행 범위', data.scope], ['진행 연도', String(data.year || '')]];
+    const rows = [[isConceptWork(p) ? '대상' : '클라이언트', isConceptWork(p) ? text(data.client).split('/')[0].trim() : data.client], ['수행 분야', categoryText(p)], ['수행 범위', data.scope], ['진행 연도', String(data.year || '')]];
+    if (isConceptWork(p)) rows.splice(1, 0, ['프로젝트 유형', '독립 콘셉트 연구 (비의뢰)']);
     if (data.role && norm(data.role) !== norm(data.scope)) rows.push(['담당 업무', data.role]);
     rows.forEach(([label, value]) => {
       if (!text(value)) return;
@@ -4475,7 +4481,7 @@
     const meta=el('header','bc-meta');
     meta.append(el('h1','',data.title));
     const facts=el('dl','bc-facts');
-    for(const [key,value] of [['Client',text(data.client)||data.title],['Scope',woo?'Brand Identity, Signage, Applications':text(data.scope)||'Brand Identity'],['Location',woo?'Suanbo, Chungju':text(data.location)],['Year',text(String(data.year||''))]]){
+    for(const [key,value] of [[isConceptWork(p)?'Subject':'Client',isConceptWork(p)?(text(data.client).split('/')[0].trim()||data.title):(text(data.client)||data.title)],...(isConceptWork(p)?[['Type','Independent Concept Study (비의뢰 프로젝트)']]:[]),['Scope',woo?'Brand Identity, Signage, Applications':text(data.scope)||'Brand Identity'],['Location',woo?'Suanbo, Chungju':text(data.location)],['Year',text(String(data.year||''))]]){
       if(value) facts.append(el('dt','',key),el('dd','',value));
     }
     if(live) facts.append(el('dt','','Website'),externalLink('Visit Website',live));
@@ -4709,8 +4715,8 @@
     if (implementation) navigation.append(link('구현 내용', '#project-implementation', ''));
     const related = el('section', 'nw-work-related'); related.id = 'related-works';
     const relatedHead = el('div', 'nw-work-related-heading');
-    relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', isBrandCase(p) ? '/selected-works.html' : INDEX_PATH)); related.append(relatedHead);
-    const matching = items.filter(item => item.id !== p.id && !isWebsiteWork(item)).map((item, index) => ({ item, index, score:
+    relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', isConceptWork(p) ? '/concept.html' : isBrandCase(p) ? '/selected-works.html' : INDEX_PATH)); related.append(relatedHead);
+    const matching = items.filter(item => item.id !== p.id && !isWebsiteWork(item) && isConceptWork(item) === isConceptWork(p)).map((item, index) => ({ item, index, score:
       (norm(item.client || item.title) === norm(p.client || p.title) ? 10 : 0) +
       projectCategories(item).filter(filter => projectCategories(p).includes(filter)).length * 2 + (item.kind === p.kind ? 1 : 0)
     })).filter(entry => entry.score > 1).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3);
