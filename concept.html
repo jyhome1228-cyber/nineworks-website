@@ -34,11 +34,12 @@
 <style>
 #nw-brand-entry{position:fixed;inset:0;z-index:2147483646;overflow:hidden;pointer-events:none}
 #nw-brand-entry img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(41vw,44vh,268px) / var(--mark));max-width:none;height:auto;clip-path:inset(2%)}
+#nw-brand-entry img[src*="/blackpool-fc/reverse.svg"]{clip-path:none;max-height:56vh;object-fit:contain}
 </style>
 <script>
 (()=>{
   const covers={
-    "blackpool-fc":["/assets/images/blackpool-fc/reverse.svg","#f87307",1],
+    "blackpool-fc":["/assets/images/blackpool-fc/reverse.svg?v=2","#f87307",1],
     "reading-fc":["/assets/images/reading-fc/reverse-plate.svg","#033381",0.43],
     "west-bromwich-albion":["/assets/images/west-bromwich-albion/crest.svg?v=vector2","#091453",0.949],
     "tythonic-industries":["/assets/images/tythonic/lockup-reverse.svg","#204FAB",0.949],
