@@ -200,9 +200,9 @@ const startStreams = () => {
   if (unsubscribeMembers || !db) return;
   unsubscribeMembers = onSnapshot(collection(db, 'members'), (snapshot) => {
     memberCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() })).sort(memberSort);
-    renderMembers();
+    magazineMembersReady=true;renderMembers();renderMagazine();
   }, (error) => {
-    console.error('[NINEWORKS Admin Members] member stream failed', error);
+    magazineMembersReady=false;renderMagazine();console.error('[NINEWORKS Admin Members] member stream failed', error);
     renderLoadError('회원 데이터를 불러오지 못했습니다. Firebase Rules 배포 상태를 확인해 주세요.');
   });
 
@@ -292,6 +292,30 @@ const bindControls = () => {
   });
 };
 
+let magazineUnsub=null,magazineRows=[],magazineReady=false,magazineMembersReady=false;
+const eligibleMagazine=()=>magazineRows.filter(x=>x.state==='subscribed'&&x.consentVersion==='monthly-magazine-v1'&&x.email&&memberCache.some(m=>m.id===x.uid&&String(m.email).toLowerCase()===String(x.email).toLowerCase()&&m.status!=='blocked'));
+function renderMagazine(){
+ const count=document.querySelector('[data-magazine-count]'),button=document.querySelector('[data-magazine-export]');
+ if(!count||!button)return;
+ const active=eligibleMagazine();
+ const pending=magazineRows.filter(x=>x.state==='requested').length;
+ count.textContent=magazineReady&&magazineMembersReady?'구독 동의 완료 '+active.length+'명 · 이메일 인증 대기 '+pending+'명':'구독 정보를 불러오지 못했거나 연결 중입니다.';
+ button.disabled=!magazineReady||!magazineMembersReady||!active.length;
+}
+function startMagazine(){
+ if(magazineUnsub)return;
+ magazineUnsub=onSnapshot(collection(db,'magazineSubscriptions'),snap=>{magazineRows=snap.docs.map(x=>x.data());magazineReady=true;renderMagazine()},()=>{magazineRows=[];magazineReady=false;renderMagazine()});
+}
+function stopMagazine(){magazineUnsub?.();magazineUnsub=null;magazineReady=false;magazineMembersReady=false;magazineRows=[];renderMagazine();}
+document.querySelector('[data-magazine-export]')?.addEventListener('click',()=>{
+ if(!magazineReady||!magazineMembersReady||String(auth?.currentUser?.email||'').toLowerCase()!==ADMIN_EMAIL)return;
+ const active=eligibleMagazine();
+ const cell=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replace(/"/g,'""')+'"';
+ const lines=[['이메일','수신 동의 변경일'],...active.map(x=>[x.email,x.updatedAt?.toDate?.().toISOString()||''])];
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='nineworks-magazine-subscribers.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
 bindControls();
 
 if (!firebaseConfigReady || firebaseInitError || !auth || !db) {
@@ -299,7 +323,7 @@ if (!firebaseConfigReady || firebaseInitError || !auth || !db) {
 } else {
   onAuthStateChanged(auth, (user) => {
     const isAdmin = String(user?.email || '').toLowerCase() === ADMIN_EMAIL;
-    if (isAdmin) startStreams();
-    else stopStreams();
+    if (isAdmin) {startStreams();startMagazine();}
+    else {stopStreams();stopMagazine();}
   });
 }
