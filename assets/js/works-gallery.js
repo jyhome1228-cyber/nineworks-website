@@ -4565,7 +4565,153 @@
       }
     });
     top.className='bc-end';article.append(top);
-    if (["hurbi","we-bring","chajang","seolgadang","breeze-coffee","botanical","greedy-scent","quest-school","mayer","taepyung-branding","privion","blondy","selit","fulim","cfinder","pentagon","ouga","somsomlike","pajama-jam","wooje-stay","aesost-branding","relim-branding","chapter","1plan"].includes(p.id) && article.contains(meta)) {
+    const profiles={
+ "hurbi": [
+  "Real Estate",
+  "Location · Search · Connection",
+  "5244F6 7D72F9 998EFC BCB4FE DDD9FE F8F8FA",
+  "허비는 부동산 중개 플랫폼입니다. 집을 찾는 사람과 공인중개사를 잇습니다. 위치 핀에 두 고리를 담았습니다."
+ ],
+ "we-bring": [
+  "Mobility",
+  "Access · Guidance · Mobility",
+  "FEA924 323232 FFFFFF",
+  "위브링은 국내 거주 외국인을 위한 차량 서비스입니다. 구독부터 구매까지 돕습니다. 앱과 인도 장소를 주황색으로 연결했습니다."
+ ],
+ "chajang": [
+  "Parking Services",
+  "Sharing · Parking · Navigation",
+  "8E42C8 3C4E58",
+  "차장은 빈 주차면을 공유하는 서비스입니다. 가까운 주차 공간을 찾는 운전자를 돕습니다. 이름에 괄호를 더해 ‘(주)차장’을 만들었습니다."
+ ],
+ "seolgadang": [
+  "Café",
+  "Snow · Stillness · Coffee",
+  "4E6577 FFFFFF E5DFD5 253747",
+  "설가당은 커피와 디저트를 즐기는 카페입니다. 눈 내린 거리의 색을 간판에 담았습니다. 촘촘한 세로선 사이로 이름이 드러납니다."
+ ],
+ "breeze-coffee": [
+  "Coffee Salon",
+  "Alley · Flight · Day & Night",
+  "4A1122 F2E1C7 372F29",
+  "열정도 구옥에 자리한 커피 살롱입니다. 커피콩을 실은 열기구가 컵 위를 떠다닙니다. 두 가지 색으로 골목의 낮과 밤을 그렸습니다."
+ ],
+ "botanical": [
+  "Skincare",
+  "Botany · Texture · Clarity",
+  "66662D B8B994 E4E1CB 0C0C0C FFFFFF",
+  "식물성 원료를 쓰는 스킨케어 브랜드입니다. 잎의 색과 젤의 투명함에 주목했습니다. 용기와 상자에 같은 워드마크를 썼습니다."
+ ],
+ "greedy-scent": [
+  "Fragrance",
+  "Scent · Blending · Record",
+  "000000 FFFFFF",
+  "내 취향대로 향을 만드는 브랜드입니다. 향료 36가지 중 여섯 가지를 고릅니다. 시향 기록이 나만의 라벨로 이어집니다."
+ ],
+ "quest-school": [
+  "Career Education",
+  "Curiosity · Dialogue · Character",
+  "ED7700 FBC600 403F42",
+  "학생들을 위한 교내 진로 상담 서비스입니다. 세 캐릭터가 먼저 말을 건넵니다. 좋아하는 일을 묻는 질문으로 시작합니다."
+ ],
+ "mayer": [
+  "Home Care",
+  "Routine · Warmth · Layers",
+  "904216 DA8A4A C3ADA3 393330",
+  "세제와 생활 섬유를 다루는 브랜드입니다. 갓 세탁한 침구의 온기를 떠올렸습니다. 매일 쌓이는 감정을 색의 층으로 담았습니다."
+ ],
+ "taepyung-branding": [
+  "Paper Manufacturing",
+  "Paper · Heritage · Production",
+  "22793A 75C189 000000 FFFFFF",
+  "1977년 화장지 생산을 시작한 기업입니다. 제품 상자와 공장 간판을 함께 살폈습니다. 녹색과 흰 글자로 이름을 또렷이 남겼습니다."
+ ],
+ "privion": [
+  "Radar & Sensing",
+  "Precision · Signal · Detection",
+  "6A6A6A 858585 979797 FFFFFF 0D0D0D",
+  "레이더와 센싱 기술을 다루는 브랜드입니다. 장비에서는 이름이 먼저 읽힙니다. 멀리서는 네 조각의 심볼이 눈에 띕니다."
+ ],
+ "blondy": [
+  "Household Paper",
+  "Family · Softness · Daily Care",
+  "FDCF00 F5CF96 C39B62 231815",
+  "가족이 매일 쓰는 위생용품 브랜드입니다. 식탁에 꺼내 둔 티슈에서 출발했습니다. 노랑과 갈색을 포장에 함께 썼습니다."
+ ],
+ "selit": [
+  "Digital Services",
+  "Flow · Contrast · Motion",
+  "7A5BCE D2FF3D F5F5F5 09090A",
+  "손글씨의 흐름을 살린 디지털 브랜드입니다. 이어지는 획에 라임색 점을 찍었습니다. 작은 아이콘에도 이 점이 남습니다."
+ ],
+ "fulim": [
+  "Skincare",
+  "Forest · Relief · Ritual",
+  "A7A255 888A53 F3EAD5 A66C44",
+  "숲과 휴식에서 출발한 스킨케어 브랜드입니다. 이름에 긴장이 풀리는 순간을 담았습니다. 비누와 포장에 숲의 색을 입혔습니다."
+ ],
+ "cfinder": [
+  "Career Assessment",
+  "Discovery · Vision · Growth",
+  "214FF2 FFFFFF",
+  "중·고등학생을 위한 통합 진로검사입니다. 관심사를 발견하는 순간을 눈에 담았습니다. 첫 글자 C 속의 두 눈이 깜빡입니다."
+ ],
+ "pentagon": [
+  "Professional Services",
+  "Expertise · Integration · Structure",
+  "FE8424 FFB500 FFFFFF",
+  "다섯 분야의 전문가를 잇는 서비스입니다. 한 의뢰에 여러 전문가가 함께 답합니다. 다섯 조각이 하나의 오각형을 이룹니다."
+ ],
+ "ouga": [
+  "Bakery Café",
+  "Hanok · Nature · Baking",
+  "295520 FFFFFF",
+  "한옥에서 빵과 커피를 즐기는 카페입니다. 한글 이름 위에 처마선을 얹었습니다. 지붕 너머로 작은 달이 떠오릅니다."
+ ],
+ "somsomlike": [
+  "Picnic Goods",
+  "Lightness · Picnic · Together",
+  "6F9FE9 142948 FFFFFF",
+  "돗자리와 보냉백을 만드는 브랜드입니다. 함께 누워 바라보는 하늘을 떠올렸습니다. 이름 아래에 작은 미소를 그렸습니다."
+ ],
+ "pajama-jam": [
+  "Music Platform",
+  "Rhythm · Play · Collaboration",
+  "B063FF 180147 E4CBFF FDC808",
+  "함께 곡을 만드는 음악 플랫폼입니다. 서로 다른 소리가 한 곡에 모입니다. 글자마다 다른 박자로 그 과정을 보여줍니다."
+ ],
+ "wooje-stay": [
+  "Hospitality",
+  "Hot Spring · Night · Rest",
+  "47433F 594037 B89980 FFFFFF",
+  "충주 수안보에 자리한 온천 호텔입니다. 온천에서 하루를 마치는 밤을 그렸습니다. 겹겹의 선과 갈색으로 온기를 담았습니다."
+ ],
+ "aesost-branding": [
+  "Education",
+  "Learning · Perspective · Expansion",
+  "6F58FE FFFFFF 252525",
+  "배움과 관점의 확장을 다룬 프로젝트입니다. 다른 방향으로 뻗은 선을 곡선으로 이었습니다. 보라색 심볼을 포스터와 가방에 담았습니다."
+ ],
+ "relim-branding": [
+  "Leisure & Hospitality",
+  "Forest · Shelter · Renewal",
+  "343E2C FFFFFF 87947B 152419",
+  "숲에서 수영과 바비큐를 즐기는 공간입니다. 나무 사이로 드는 빛을 세로선으로 그렸습니다. 짙은 녹색이 곳곳의 사인을 잇습니다."
+ ],
+ "chapter": [
+  "Café & Bakery",
+  "Pages · Pause · Memory",
+  "BB6A30 7F382E EAE5DA 927F66 1B241F",
+  "하루를 책의 한 장에 비유한 카페입니다. 이름의 H를 두 대괄호로 펼쳤습니다. 그 사이에 오늘의 장면을 담습니다."
+ ],
+ "1plan": [
+  "Health & Wellness",
+  "Planning · Care · Smile",
+  "3B4558 FFFFFF",
+  "건강관리 제품과 상담을 잇는 브랜드입니다. 한 사람의 계획을 숫자 1로 표현했습니다. 이름 아래에는 미소를 더했습니다."
+ ]
+};
+    if(Object.hasOwn(profiles,p.id)&&article.contains(meta)){
       const shell=el('div','brand-split'), rail=el('aside','brand-info');
       const css=el('style');
       css.textContent=`
@@ -4589,14 +4735,47 @@
 }`;
       const anchor=document.createComment('project details');
       meta.before(anchor);
-      rail.append(el('p','',p.id==='hurbi'?'허비는 집을 찾는 사람과 공인중개사를 연결하는 부동산 플랫폼입니다.\n지도 위의 위치 핀을 출발점으로 화면과 거리에서 알아볼 수 있는 심볼을 만들었습니다.':sidebarOverview||text(data.subtitle)||lead));
+      const [industry,keywords,colors,description]=profiles[p.id];
+      const scope=[...facts.querySelectorAll('dt')].find(n=>n.textContent==='Scope');
+      if(scope)scope.before(el('dt','','Industry'),el('dd','',industry));
+      const info=el('section','project-brief'),chips=el('div','brief-chips'),status=el('span','brief-status');
+      status.setAttribute('role','status');
+      const label=el('h2','','Color System');
+      label.append(status);
+      let reset;
+      for(const code of colors.split(' ')){
+        const chip=el('button',''),hex='#'+code;
+        chip.type='button';chip.title=hex+' 복사';chip.setAttribute('aria-label',hex+' 복사');
+        chip.style.backgroundColor=hex;
+        chip.onclick=async()=>{
+          clearTimeout(reset);
+          try{await navigator.clipboard.writeText(hex);status.textContent=hex+' 복사됨'}
+          catch{status.textContent=hex}
+          reset=setTimeout(()=>status.textContent='',2300);
+        };
+        chips.append(chip);
+      }
+      info.append(el('h2','','Project Overview'),el('div','brief-copy',description.replaceAll('. ','.\n')),el('h2','','Keywords'),el('div','brief-tags',keywords),label,chips,link('프로젝트 문의하기','/contact.html','brief-link'));
+      css.textContent+=`
+#main .brand-split .project-brief{border-top:1px solid #ddd;padding:20px 0 6px;margin:22px 0 0;display:block;width:100%;font:400 15px/1.72 Pretendard,sans-serif;color:#181818;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#main .project-brief h2{font:600 14px/1.5 Pretendard,sans-serif;letter-spacing:-.02em;margin:20px 0 6px}
+#main .project-brief h2:first-child{margin-top:0}
+#main .brief-copy{white-space:pre-line;text-wrap:pretty}
+#main .brief-tags{font-size:14px}
+#main .brief-chips{display:flex;gap:5px}
+#main .brief-chips button{border:0;box-shadow:inset 0 0 0 1px #0001;flex:1;min-width:0;cursor:pointer;border-radius:0;height:32px;transition:transform .2s}
+#main .brief-chips button:is(:hover,:focus-visible){transform:translateY(-2px);outline:1px solid #555;outline-offset:1px}
+#main .brief-status{float:right;font-size:12px;font-weight:400}
+#main .brief-link{display:inline-block;margin-top:22px;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:959px){#main .brand-split .project-brief{margin:0 0 32px}#main .brief-chips button{height:42px}#main .brand-split .bc-meta{padding-bottom:24px}}
+`;
       shell.append(css,rail,article);
       const mq=matchMedia('(min-width:960px)');
       const cover=Array.from(article.children).find(x=>x!==meta&&!x.matches('style,script,template,[hidden]'));
       const original=cover?.style.getPropertyValue('margin-top')||'';
       const priority=cover?.style.getPropertyPriority('margin-top')||'';
       const sync=()=>{
-        if(mq.matches)rail.prepend(meta);else anchor.after(meta);
+        if(mq.matches)rail.append(meta,info);else anchor.after(meta,info);
         cover?.style.setProperty('margin-top',mq.matches?'0px':original,mq.matches?'important':priority);
       };
       sync();mq.addEventListener('change',sync);
