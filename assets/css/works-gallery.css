@@ -291,3 +291,26 @@ body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-rolling[open
 @keyframes nw-social-fade{from{opacity:.4}to{opacity:1}}
 @media(max-width:760px){body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-rolling[open]{width:min(calc(100% - 24px),calc((92dvh - 94px) * .8));max-height:92dvh}.nw-social-rolling-footer{flex-wrap:wrap;gap:8px;padding:12px}.nw-social-rolling-footer .nw-social-popup-title{font-size:15px;flex:1 1 100%}.nw-social-rolling-controls{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.nw-social-rolling-stage img{animation:none}}
+
+/* SNS viewer — minimal gallery navigation, pointer drag and touch swipe. */
+body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{width:min(530px,calc((90dvh - 84px) * .8),calc(100% - 132px));max-height:90dvh;overflow:visible}
+.nw-social-sleek .nw-social-rolling-stage{cursor:grab;touch-action:pan-y;user-select:none;position:relative;isolation:isolate}
+.nw-social-sleek .nw-social-rolling-stage:focus-visible{outline:2px solid #aaa;outline-offset:-2px}
+.nw-social-sleek .nw-social-rolling-stage.is-dragging{cursor:grabbing}
+.nw-social-sleek .nw-social-rolling-stage img{pointer-events:none;user-select:none;-webkit-user-drag:none;animation:nw-social-slide-in .28s cubic-bezier(.2,.7,.2,1) both;transition:transform .22s ease;will-change:transform}
+.nw-social-sleek .nw-social-rolling-stage.is-dragging img{animation:none;transition:none}
+@keyframes nw-social-slide-in{from{opacity:.25;translate:var(--nw-social-offset,0px) 0}to{opacity:1;translate:0 0}}
+.nw-social-sleek .nw-social-rolling-footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:12px 16px 14px;text-align:center}
+.nw-social-sleek .nw-social-popup-title{font-size:16px;font-weight:600;line-height:1.4;margin:0;letter-spacing:-.03em}
+.nw-social-dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;max-width:100%;min-height:12px}
+.nw-social-dots[hidden],.nw-social-arrow[hidden]{display:none!important}
+.nw-social-dot{background:none;border:0;padding:0;display:grid;place-items:center;width:16px;height:17px;cursor:pointer;color:#ccc;border-radius:0}
+.nw-social-dot::after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:currentColor;transition:color .2s,transform .2s}
+.nw-social-dot[aria-current=true]{color:#171717}.nw-social-dot[aria-current=true]::after{transform:scale(1.35)}.nw-social-dot:hover{color:#555}
+.nw-social-dot:focus-visible,.nw-social-arrow:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+.nw-social-arrow{position:absolute;top:calc((100% - 64px)/2);transform:translateY(-50%);width:48px;height:64px;display:grid;place-items:center;border:0;background:transparent;color:#fff;cursor:pointer;z-index:5;padding:0;border-radius:0;transition:opacity .2s;opacity:.8}
+.nw-social-arrow:hover{opacity:1}.nw-social-arrow::after{content:'';display:block;width:17px;height:17px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg)}
+.nw-social-arrow-prev{right:calc(100% + 7px)}.nw-social-arrow-prev::after{transform:rotate(-135deg)}.nw-social-arrow-next{left:calc(100% + 7px)}
+body.nw-works-page .nw-social-sleek .nw-package-close{left:calc(100% + 8px);right:auto;top:0;background:transparent;color:#fff;font-size:28px;font-weight:300;opacity:.85}
+@media(max-width:760px){body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{width:min(calc(100% - 24px),calc((92dvh - 94px) * .8))}.nw-social-sleek .nw-social-rolling-footer{padding:10px 8px;gap:7px}.nw-social-sleek .nw-social-popup-title{font-size:15px}.nw-social-dot{width:14px;height:16px}.nw-social-arrow{width:36px;height:54px;background:#1114;opacity:.95}.nw-social-arrow::after{width:12px;height:12px}.nw-social-arrow-prev{right:auto;left:0}.nw-social-arrow-next{left:auto;right:0}body.nw-works-page .nw-social-sleek .nw-package-close{left:auto;right:4px;top:4px;background:#1115}}
+@media(prefers-reduced-motion:reduce){.nw-social-sleek .nw-social-rolling-stage img{animation:none;transition:none}}
