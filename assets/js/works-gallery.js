@@ -4565,6 +4565,43 @@
       }
     });
     top.className='bc-end';article.append(top);
+    if (["hurbi","we-bring","chajang","seolgadang","breeze-coffee","botanical","greedy-scent","quest-school","mayer","taepyung-branding","privion","blondy","selit","fulim","cfinder","pentagon","ouga","somsomlike","pajama-jam","wooje-stay","aesost-branding","relim-branding","chapter","1plan"].includes(p.id) && article.contains(meta)) {
+      const shell=el('div','brand-split'), rail=el('aside','brand-info');
+      const css=el('style');
+      css.textContent=`
+.brand-split{display:contents}
+.brand-info{display:none}
+@media(min-width:960px){
+#main.bc-main:has(.brand-split){width:min(calc(100% - 88px),1440px)!important;max-width:1440px!important;margin-inline:auto!important;padding-inline:0!important}
+#main .brand-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4%;align-items:start;padding-top:32px}
+#main .brand-split>.bc{min-width:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;--space:clamp(36px,4vw,60px)}
+#main .brand-split>.bc>:is(.nw-work-hero,:first-child,.sl-hero){margin-top:0!important}
+#main .brand-split>.bc>.bc-copy{grid-template-columns:22% minmax(0,1fr);gap:4%}
+#main .brand-split .bc-copy :is(h2,h3){font-size:clamp(16px,1.25vw,18px)}
+#main .brand-split .bc-text p{font-size:clamp(15px,1.12vw,16px)}
+#main .brand-info{display:block;position:sticky;top:calc(var(--nw-header-height,72px) + 32px);max-height:calc(100dvh - var(--nw-header-height,72px) - 56px);overflow:auto;color:#181818;font:400 15px/1.8 Pretendard,sans-serif;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#main .brand-info .bc-meta{display:block;margin:0;padding:0;border:0;width:100%}
+#main .brand-info h1{margin:0 0 24px;font-size:24px;line-height:1.25;letter-spacing:-.03em}
+#main .brand-info dl{display:grid;grid-template-columns:60px 1fr;font-size:14px;row-gap:5px;line-height:1.6;margin:0}
+#main .brand-info dt{font-weight:600}
+#main .brand-info dd{margin:0}
+#main .brand-info p{margin:26px 0 0;border-top:1px solid #ddd;padding-top:22px;white-space:pre-line}
+}`;
+      const anchor=document.createComment('project details');
+      meta.before(anchor);
+      rail.append(el('p','',p.id==='hurbi'?'허비는 집을 찾는 사람과 공인중개사를 연결하는 부동산 플랫폼입니다.\n지도 위의 위치 핀을 출발점으로 화면과 거리에서 알아볼 수 있는 심볼을 만들었습니다.':sidebarOverview||text(data.subtitle)||lead));
+      shell.append(css,rail,article);
+      const mq=matchMedia('(min-width:960px)');
+      const cover=Array.from(article.children).find(x=>x!==meta&&!x.matches('style,script,template,[hidden]'));
+      const original=cover?.style.getPropertyValue('margin-top')||'';
+      const priority=cover?.style.getPropertyPriority('margin-top')||'';
+      const sync=()=>{
+        if(mq.matches)rail.prepend(meta);else anchor.after(meta);
+        cover?.style.setProperty('margin-top',mq.matches?'0px':original,mq.matches?'important':priority);
+      };
+      sync();mq.addEventListener('change',sync);
+      return shell;
+    }
     return article;
   }
   async function renderDetail(items, revision) {
