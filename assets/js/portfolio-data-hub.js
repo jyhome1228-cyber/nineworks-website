@@ -97,6 +97,7 @@
   };
 
   const PROJECT_ALIASES = {
+    'blackpool-fc':['블랙풀 FC','블랙풀','Blackpool Football Club'],
     'reading-fc':['레딩 FC','리딩 FC','Reading Football Club'],
     hollys: ['할리스', '할리스커피', '할리스 커피', 'hollys coffee'],
     'hollys-coffee': ['할리스', '할리스커피', '할리스 커피'],
@@ -120,6 +121,7 @@
   };
 
   const EXTRA_PROJECTS = [
+    {"id":"blackpool-fc","title":"Blackpool FC","client":"Blackpool Football Club / Independent Concept","subtitle":"블랙풀의 해안 도시 헤리티지와 탠저린 아이덴티티를 현대적으로 정리한 독립 리브랜딩 콘셉트 연구입니다.","scope":"Football Club Identity · Independent Concept","year":"2026","filters":["branding"],"thumbnail":"/assets/images/blackpool-fc/cover.svg","keywords":["Blackpool FC","블랙풀 FC","Tangerine","Heritage","Football Club Identity","Crest Renewal"],"canonicalId":"blackpool-fc","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/blackpool-story.js","aliases":["블랙풀 FC","블랙풀","Blackpool Football Club"],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"1887년 창단한 블랙풀 FC의 해안 도시 헤리티지를 현대적인 문장과 워드마크로 재해석했습니다.","sidebarExecution":"탠저린·블랙·화이트를 중심으로 시그니처의 다양한 컬러 조합과 유니폼, 경기장, 플래그, 리테일 및 굿즈 콘셉트 목업을 구성했습니다."},
     {"id":"reading-fc","title":"Reading FC","client":"Reading Football Club / Independent Concept","subtitle":"레딩의 도시 상징과 구단 헤리티지를 현대적으로 재구성한 독립 리브랜딩 콘셉트 연구입니다.","scope":"Football Club Identity · Independent Concept","year":"2026","filters":["branding"],"thumbnail":"/assets/images/reading-fc/cover.svg","keywords":["Reading FC","레딩 FC","Maiwand Lion","The Royals","Football Club Identity","Crest Renewal"],"canonicalId":"reading-fc","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/reading-story.js","aliases":["레딩 FC","리딩 FC","Reading Football Club"],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"1871년 창단한 레딩 FC의 도시와 구단의 헤리티지를 연구했습니다.\n마이완드 사자, 왕관, 블루·화이트 스트라이프를 새로운 크레스트로 정리했습니다.","sidebarExecution":"네이비·화이트 대표 시그니처와 레드를 보존한 풀컬러 변형을 제안했습니다.\n유니폼, 플래그, 경기장과 굿즈를 위한 콘셉트 목업으로 응용 방향을 탐색했습니다."},
     {"id":"geongangmi","title":"GEONGANGMI","client":"건강미","subtitle":"브랜드 리뉴얼 · 콘텐츠 디자인","scope":"Brand Renewal · Art Direction · Content System","year":"","filters":["branding"],"thumbnail":"/assets/images/geongangmi/card.svg","keywords":["건강미","GEONGANGMI","Spa & Aesthetic"],"canonicalId":"geongangmi","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/geongangmi-story.js","aliases":[],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"건강미는 바디 케어와 스파를 전문으로 하는 에스테틱 브랜드입니다.","sidebarExecution":"체중 변화에 집중하던 소개 문구를 회복과 일상적인 관리 중심으로 다듬었습니다.\n사진의 빛과 색, 문장의 길이와 배치를 정해 새 콘텐츠에도 같은 인상이 이어지도록 했습니다."},{"id":"privion","title":"PRIVION","client":"Privion","subtitle":"레이더 장비와 기술 문서, 운송 패키지에 적용한 프리비온 브랜드 아이덴티티.","scope":"Brand Identity · Visual System · Applications","year":"2025","filters":["branding"],"thumbnail":"/assets/images/privion/cover.svg","keywords":["PRIVION","프리비온","RADAR"],"canonicalId":"privion","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/privion-story.js","aliases":[],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"레이더와 센싱 기술을 다루는 프리비온의 브랜드 아이덴티티입니다.","sidebarExecution":"심볼과 워드마크, 전용 색상과 서체를 정하고 장비와 문서, 패키지에 적용했습니다."},
     {"id":"selit","title":"SELIT","client":"SELIT","subtitle":"유연한 필기형 로고와 퍼플·라임 컬러로 기술적 신뢰감과 일관된 브랜드 경험을 표현했습니다.","scope":"Brand Identity · Visual System · Motion Identity","year":"2026","filters":["branding"],"thumbnail":"/assets/images/selit/cover.svg","keywords":["SELIT","셀릿","BRAND IDENTITY","MOTION IDENTITY"],"canonicalId":"selit","sourcePath":"assets/js/portfolio-data-hub.js","detailSource":"assets/js/selit-story.js","aliases":[],"kind":"project","primaryCategory":"branding","categories":["branding"],"featured":false,"homeFeatured":false,"sortOrder":1000,"sidebarOverview":"셀릿의 브랜드 아이덴티티와 시각 체계를 정립했습니다.","sidebarExecution":"로고, 컬러, 서체, 아이콘 적용 기준과 모션 아이덴티티를 구성했습니다."},
@@ -325,7 +327,7 @@
     if (usable()) return;
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const version = path.includes('snapshot') ? '20261221.gg1' : '20261214.12';
+        const version = path.includes('snapshot') ? '20261221.blackpool1' : '20261214.12';
         await loadScript(path + '?bootVersion=' + version + (attempt ? '&retry=' + Date.now() : ''));
         if (usable()) { state.errors = state.errors.filter(item => !item.startsWith(path + '?bootVersion=')); return; }
       } catch (_) { /* Retry a missing or interrupted boot dependency. */ }

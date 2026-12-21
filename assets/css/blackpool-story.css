@@ -1,0 +1,11 @@
+/* Blackpool FC extends the established concept case grid without altering other projects. */
+.bc.bc-blackpool{--reading-navy:#13171a;--reading-blue:#f87307}
+.bc-blackpool .reading-hero-reverse{background:#fff}
+.bc-blackpool .reading-replay{color:#13171a}
+.bc-blackpool .reading-timeline{border-color:#f87307}
+.bc-blackpool .reading-timeline strong{color:#13171a}
+.bc-blackpool .reading-request{background:#13171a}
+.bc-blackpool .reading-request:hover{background:#a43409}
+.bc-blackpool .blackpool-source{display:inline-block;font-size:13px;line-height:1.5;margin-top:12px;color:#454545;text-decoration:underline;text-underline-offset:3px}
+body #main .bc.bc-blackpool .blackpool-wordmark .reading-frame img{position:absolute;inset:0;width:82%;height:82%;margin:auto;aspect-ratio:auto;object-fit:contain}
+@media(max-width:760px){.bc-blackpool .reading-timeline>div:nth-child(n+3){border-color:#e8e8e8}}
