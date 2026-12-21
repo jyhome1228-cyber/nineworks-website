@@ -2,6 +2,24 @@ window.nwWeBring=(a,copy)=>{
  a.classList.add('bc-selit','bc-wb');
  const style=document.createElement('style');
  style.textContent=`
+.wb-journey{background:#fea924;color:#242424;padding:5%;word-break:keep-all;min-width:0}
+.wb-journey button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;letter-spacing:-.03em}
+.wb-journey .wb-play{font-size:13px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.wb-track{position:relative;margin:4% 12.5% 0;padding-bottom:12px;border-bottom:2px solid #242424}
+.wb-track svg{display:block;width:clamp(50px,13%,133px);margin-left:var(--stop);transform:translateX(-50%);transition:margin-left .9s cubic-bezier(.45,0,.14,1)}
+.wb-stops{display:grid;grid-template-columns:repeat(4,1fr)}
+.wb-stops button{position:relative;font-size:clamp(13px,1.4vw,19px);padding:17px 0}
+.wb-stops button:before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%);background:#fea924;border:2px solid;box-sizing:border-box;border-radius:100%;transition:.35s}
+.wb-stops button[aria-pressed=true]{font-weight:700}
+.wb-stops button[aria-pressed=true]:before{background:#242424;transform:translateX(-50%) scale(1.4)}
+.wb-answer{margin:5% auto 0;text-align:center;font-size:clamp(14px,1.25vw,18px);line-height:1.65;min-height:7em}
+.wb-answer strong{display:block;font-size:clamp(19px,2.2vw,32px);margin-bottom:.45em;letter-spacing:-.04em}
+.wb-clock{height:2px;background:#24242433;margin-top:2%}
+.wb-clock i{display:block;height:100%;background:#242424;transform-origin:left;transform:scaleX(0)}
+.wb-run .wb-auto .wb-clock i{animation:wbTick 5s linear infinite}
+@keyframes wbTick{to{transform:scaleX(1)}}
+@media(max-width:600px){.wb-answer{min-height:9em}.wb-track{margin-top:10%}}
+@media(prefers-reduced-motion:reduce){.wb-track svg,.wb-stops button:before{transition:none}}
 .bc.bc-wb{width:100%;max-width:1440px;margin-inline:auto;--wb-gap:clamp(12px,1.5vw,24px)}
 .bc-wb>.wb-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wb-gap);margin:0 0 var(--wb-gap);width:100%;box-sizing:border-box}
 .wb-row>:only-child{grid-column:1/-1}
@@ -51,13 +69,52 @@ window.nwWeBring=(a,copy)=>{
    }
  };
  pair([2,'오렌지색 종이에 눌러 찍은 위브링 로고'],[6,'흰색 입체 심볼과 그림자']);
+ copy('Brand Strategy','처음 보는 간판도 익숙하게 느껴지도록','한국에 온 지 얼마 되지 않은 사람이 휴대폰으로 차량을 예약하고, 며칠 뒤 낯선 장소에서 차를 받는 장면을 떠올렸습니다.\n그때 가장 먼저 찾게 되는 단서는 화면에서 여러 번 본 색과 이름입니다.\n앱에서 본 두 원을 직원의 사원증과 차량에도 이어 쓴 이유입니다.\n언어가 바뀌고 안내 문장의 길이가 달라져도 이 두 가지 단서는 그대로 남습니다.');
  copy('Color System','멀리서 보이는 오렌지, 가까이서 읽는 차콜','오렌지는 멀리서도 알아보기 쉽도록 부스 상단과 간판에 넓게 사용했습니다.\n화면 안에서는 차량 사진과 조건을 먼저 살펴볼 수 있게 흰 여백을 두고, 다음 단계로 넘어가는 버튼에 오렌지를 모았습니다.\n차량 정보와 계약 조건은 차콜로 또렷하게 구분했습니다.');
  const palette=row('<button class="wb-color" type="button" title="색상 코드 복사">Orange<small>#FEA924</small></button><button class="wb-color" type="button" title="색상 코드 복사">Charcoal<small>#323232</small></button>');
  for(const b of palette.children){const code=b.lastChild.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(code);b.lastChild.textContent='복사 완료';setTimeout(()=>b.lastChild.textContent=code,1200)}catch{window.prompt('색상 코드 복사',code)}}}
- copy('Service Design','차량을 비교하는 기준','차량 목록에서는 사진과 가격을 같은 자리에 두어 여러 대를 빠르게 비교할 수 있도록 했습니다.\n한 대를 선택하면 연식과 주행거리, 세부 사양을 차례로 확인할 수 있습니다.');
+ copy('Service Design','차량을 비교하는 기준','차량 목록에서는 사진과 가격을 같은 자리에 두어 여러 대를 빠르게 비교할 수 있도록 했습니다.\n한 대를 선택하면 연식과 주행거리, 세부 사양을 차례로 확인할 수 있습니다.\n같은 차종이라도 등록한 해와 달린 거리에 따라 선택이 달라집니다.\n그래서 목록에서 눈여겨본 차를 상세 화면에서도 바로 알아보도록 사진과 차명을 먼저 보여 주고, 그 아래에 비교할 항목을 모았습니다.');
  photo([3,'차량 선택과 계약 정보를 담은 위브링 앱']);
  copy('User Journey','차를 고르기 전, 먼저 확인하고 싶은 것들','한국에서 처음 차를 빌릴 때는 필요한 서류의 이름부터 낯설 수 있습니다.\n위브링은 사용자가 익숙한 언어로 안내를 읽고, 휴대폰으로 서류를 제출해 심사를 받을 수 있는 과정을 제안했습니다.\n심사 결과를 확인한 뒤에는 카드를 등록해 결제하고 차량 인도까지 이어지도록 구성했습니다.');
  photo([13,'앱에서 차량을 탐색하는 과정'],[14,'이용 신청과 정보 확인 화면']);
+ const steps=[
+ ['서류 제출','한국어 서류 이름이 낯설다면?','익숙한 언어로 안내를 읽고 필요한 서류를 확인합니다.','준비한 서류는 휴대폰에서 바로 제출합니다.'],
+ ['심사','서류를 보낸 뒤에는요?','제출한 서류의 심사 결과를 확인합니다.','이용이 승인되면 결제 단계로 넘어갑니다.'],
+ ['결제','어떤 차에 얼마를 내게 될까요?','선택한 차량과 이용 기간, 결제 금액을 다시 살펴봅니다.','조건을 확인한 뒤 신용카드를 등록해 결제합니다.'],
+ ['차량 인도','언제 어디서 차를 받을까요?','차를 받을 날짜와 장소를 정합니다.','약속한 곳에서 주황색 위브링 표식을 찾으면 됩니다.']
+ ];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const journey=row(`<div class="wb-journey" role="group" aria-label="차량 이용 과정">
+ <div style="display:flex;align-items:center;justify-content:space-between"><b>We bring your car</b><button type="button" class="wb-play"></button></div>
+ <div class="wb-track"><svg aria-hidden="true" viewBox="0 0 112 58" fill="#242424">
+ <g class="wb-body"><path d="M5 38Q5 30 12 28L19 14Q21 9 29 9H58Q66 9 71 15L82 27 99 30Q107 32 107 40V46H5Z"/>
+ <path fill="#fff" d="M26 15H44V27H20ZM49 15H59Q64 15 67 19L74 27H49Z"/><rect x="96" y="34" width="10" height="4" rx="2" fill="white"/></g>
+ <g stroke="#fea924" stroke-width="2"><circle cx="26" cy="47" r="10"/><circle cx="84" cy="47" r="10"/></g><g fill="white"><circle cx="26" cy="47" r="4"/><circle cx="84" cy="47" r="4"/></g></svg></div>
+ <div class="wb-stops">${steps.map(x=>'<button type="button">'+x[0]+'</button>').join('')}</div>
+ <div class="wb-answer"></div><div class="wb-clock"><i></i></div></div>`).firstElementChild;
+ const play=journey.querySelector('.wb-play'),answer=journey.querySelector('.wb-answer'),stops=[...journey.querySelectorAll('.wb-stops button')];
+ let current=0;
+ function auto(on){
+   journey.classList.toggle('wb-auto',on);
+   play.textContent=on?'일시정지':'자동 재생';
+   answer.setAttribute('aria-live',on?'off':'polite');
+ }
+ function showStep(i){
+   current=i;
+   journey.style.setProperty('--stop',i*100/3+'%');
+   stops.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+   const [,q,line,end]=steps[i];
+   answer.innerHTML='<strong>'+q+'</strong>'+line+'<br>'+end;
+   if(!motion.matches){
+     answer.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:570,easing:'ease-out'});
+     journey.querySelector('.wb-body').animate([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],{duration:370,iterations:2});
+   }
+ }
+ stops.forEach((b,i)=>b.onclick=()=>{auto(false);showStep(i)});
+ play.onclick=()=>auto(!journey.classList.contains('wb-auto'));
+ journey.querySelector('.wb-clock i').onanimationiteration=()=>showStep((current+1)%4);
+ motion.addEventListener('change',()=>auto(!motion.matches));
+ auto(!motion.matches);showStep(0);
  copy('Application','열쇠와 서류를 한자리에서','차량을 건네받는 날에는 작은 열쇠와 여러 장의 안내문이 함께 오갑니다.\n보관할 서류는 한 묶음으로 정리하고, 봉투와 안내 카드에 같은 색과 로고를 반복했습니다.\n휴대폰을 내려놓은 뒤에도 앱에서 보던 이름을 손에 든 물건에서 다시 찾을 수 있습니다.');
  pair([1,'봉투와 명함, 투명 서류 파일로 구성한 위브링 인도 키트'],[4,'we 심볼 키링과 차량 열쇠']);
  copy('Vehicle Identity','차를 건네는 사람과 차를 찾는 사람','약속한 장소에 도착하면 가장 먼저 담당자와 차량을 찾아야 합니다.\n직원의 재킷에는 가슴 높이에 로고를 작게 놓고, 멀리서도 눈에 띄는 오렌지색 끈에 사원증을 달았습니다.\n차량 옆면과 인도 장소의 안내판에도 같은 색을 써서 두 표식을 한눈에 연결할 수 있게 했습니다.');
