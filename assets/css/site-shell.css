@@ -122,3 +122,30 @@ html body .nw-header[data-nw-shell]{
   width:calc(100% - 32px)!important;
  }
 }
+
+
+/* Shared footer follows the exact same full-width content gutter as the global header. */
+html body .nw-footer[data-nw-shell]{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .nw-footer[data-nw-shell]>.nw-wrap,
+html body .nw-footer[data-nw-shell] .nw-wrap{
+  width:calc(100% - clamp(36px,6vw,120px))!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+html body .nw-footer[data-nw-shell] .nw-footer-main,
+html body .nw-footer[data-nw-shell] .nw-footer-bottom{
+  width:100%!important;
+  max-width:none!important;
+}
+@media(max-width:760px){
+  html body .nw-footer[data-nw-shell]>.nw-wrap,
+  html body .nw-footer[data-nw-shell] .nw-wrap{
+    width:calc(100% - 32px)!important;
+  }
+}
