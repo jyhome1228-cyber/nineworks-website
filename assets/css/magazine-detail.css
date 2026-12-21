@@ -142,3 +142,42 @@ body.magazine-detail-page .site-shell{padding-top:72px!important}
  body.magazine-detail-page .nw-header[data-nw-shell] .nw-nav>a[aria-label="마이페이지"]{margin-left:auto!important}
  body.magazine-detail-page .site-shell{padding-top:60px!important}
 }
+
+
+/* Desktop magazine reading: keep the left article index in view while the right article scrolls. */
+@media(min-width:901px){
+ body.magazine-detail-page .portfolio-split-detail{
+  display:grid!important;
+  grid-template-columns:minmax(440px,46vw) minmax(0,1fr)!important;
+  align-items:stretch!important;
+ }
+ body.magazine-detail-page .portfolio-detail-sidebar{
+  position:relative!important;
+  align-self:stretch!important;
+  min-width:0!important;
+ }
+ body.magazine-detail-page .portfolio-detail-sidebar__inner{
+  position:sticky!important;
+  top:72px!important;
+  height:calc(100vh - 72px)!important;
+  min-height:0!important;
+  max-height:calc(100vh - 72px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#c7c7c7 transparent;
+  padding-top:clamp(34px,3vw,48px)!important;
+  padding-bottom:24px!important;
+ }
+ body.magazine-detail-page .portfolio-detail-scroll{
+  min-width:0!important;
+  max-width:none!important;
+ }
+}
+@media(max-width:900px){
+ body.magazine-detail-page .portfolio-split-detail{align-items:start!important}
+ body.magazine-detail-page .portfolio-detail-sidebar__inner{
+  position:relative!important;top:auto!important;height:auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+ }
+}
