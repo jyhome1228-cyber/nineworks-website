@@ -54,3 +54,44 @@
 @media(prefers-reduced-motion:reduce){
  .nw-project-guide-page .nw-field-card>a,.nw-project-guide-page .nw-field-symbol,.nw-project-guide-page .nw-field-detail{transition:none!important}
 }
+
+
+/* Refined NINEWORKS disciplines: white accordion, black only for selected symbol/text accent. */
+.nw-project-guide-page .nw-field-card>a{min-height:190px;padding:22px 18px 18px;border-top:1px solid #dedede;background:#fff;transition:border-color .25s,background .25s}
+.nw-project-guide-page .nw-field-symbol{width:46px;height:46px;margin-bottom:18px;transition:transform .35s ease}
+.nw-project-guide-page .nw-field-card>a:after{content:'＋';font-size:15px;letter-spacing:0;opacity:0;transform:none;margin-top:auto;padding-top:14px;color:#111}
+@media(hover:hover) and (pointer:fine){.nw-project-guide-page .nw-field-card>a:hover{background:#fafafa}.nw-project-guide-page .nw-field-card>a:hover .nw-field-symbol{transform:translateY(-3px)}}
+.nw-project-guide-page .nw-field-card.is-selected>a{background:#fff;color:#111;border-top:2px solid #111}
+.nw-project-guide-page .nw-field-card.is-selected .nw-field-description{color:#555}
+.nw-project-guide-page .nw-field-card.is-selected .nw-field-scope{color:#777}
+.nw-project-guide-page .nw-field-card.is-selected .nw-field-symbol{filter:none;transform:translateY(-2px)}
+.nw-project-guide-page .nw-field-card.is-selected>a:after{content:'−';opacity:1;color:#111}
+.nw-project-guide-page .nw-field-detail{margin-top:4px;padding:30px 0 28px;background:#fff;color:#171717;border-top:1px solid #171717;border-bottom:1px solid #dedede;opacity:0;transform:translateY(8px);transition:opacity .24s ease,transform .24s ease}
+.nw-project-guide-page .nw-field-detail.is-open{opacity:1;transform:translateY(0)}
+.nw-project-guide-page .nw-field-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:28px}
+.nw-project-guide-page .nw-field-detail-copy{max-width:860px}
+.nw-project-guide-page .nw-field-detail-eyebrow,.nw-project-guide-page .nw-field-detail-label{font-size:9px;line-height:1.5;font-weight:600;letter-spacing:.13em;color:#888;margin:0 0 12px}
+.nw-project-guide-page .nw-field-detail-copy h3{font-size:clamp(19px,2vw,26px);line-height:1.5;letter-spacing:-.045em;font-weight:550;margin:0}
+.nw-project-guide-page .nw-field-detail-description{font-size:13px;line-height:1.85;color:#666;max-width:760px;margin:10px 0 0}
+.nw-project-guide-page .nw-field-detail-close{width:32px;height:32px;border:1px solid #ccc;background:#fff;color:#222;font-size:19px;font-weight:300;cursor:pointer}
+.nw-project-guide-page .nw-field-detail-close:hover{background:#111;color:#fff;border-color:#111}
+.nw-project-guide-page .nw-field-detail-lower{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:26px;padding-top:20px;border-top:1px solid #e5e5e5}
+.nw-project-guide-page .nw-field-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px;list-style:none;margin:0;padding:0}
+.nw-project-guide-page .nw-field-detail-list li,.nw-project-guide-page .nw-field-detail-output{font-size:12px;line-height:1.8;color:#444;margin:0}
+.nw-project-guide-page .nw-field-detail-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:24px;padding-top:16px;border-top:1px solid #e5e5e5}
+.nw-project-guide-page .nw-field-detail-bottom>span{font-size:9px;letter-spacing:.1em;color:#999}
+.nw-project-guide-page .nw-field-detail-link{font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.nw-project-guide-page .nw-field-detail-link:hover{opacity:.55}
+.nw-project-guide-page .pg-index-note{margin-top:38px}
+@media(max-width:600px){
+ .nw-project-guide-page .nw-field-card>a{min-height:0;padding:18px 10px}
+ .nw-project-guide-page .nw-field-symbol{width:40px;height:40px;margin-bottom:13px}
+ .nw-project-guide-page .nw-field-title{font-size:14px}
+ .nw-project-guide-page .nw-field-description{font-size:12px}
+ .nw-project-guide-page .nw-field-scope{font-size:10px}
+ .nw-project-guide-page .nw-field-detail{padding:22px 0}
+ .nw-project-guide-page .nw-field-detail-lower{grid-template-columns:1fr;gap:18px;margin-top:20px}
+ .nw-project-guide-page .nw-field-detail-list{grid-template-columns:1fr;gap:7px}
+ .nw-project-guide-page .nw-field-detail-bottom{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.nw-project-guide-page .nw-field-card>a,.nw-project-guide-page .nw-field-symbol,.nw-project-guide-page .nw-field-detail{transition:none!important}}
