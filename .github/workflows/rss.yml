@@ -1,0 +1,68 @@
+name: NINEWORKS RSS sync
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - assets/js/magazine-data.js
+      - scripts/generate-rss.mjs
+      - .github/workflows/rss.yml
+  schedule:
+    - cron: '20 19 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: nineworks-rss
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate, validate and synchronize RSS
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/generate-rss.mjs
+            node scripts/generate-rss.mjs --check
+            python3 -c "import xml.etree.ElementTree as E; r=E.parse('rss.xml').getroot(); assert r.tag == 'rss' and r.find('channel/item') is not None"
+            if git diff --quiet -- rss.xml; then
+              echo "RSS already current"
+              break
+            fi
+            git add rss.xml
+            git commit -m "Update public magazine RSS"
+            if git push origin HEAD:main; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Request GitHub Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+      - name: Confirm the published feed matches generated RSS
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 24); do
+            if curl -fsSL --max-time 15 -H 'Cache-Control: no-cache' "https://9works.kr/rss.xml?check=${GITHUB_RUN_ID}-${attempt}" -o /tmp/published-rss.xml && cmp -s rss.xml /tmp/published-rss.xml; then
+              echo "Live RSS verified"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Production RSS does not match generated content"
+          exit 1
