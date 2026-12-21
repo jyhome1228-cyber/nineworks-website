@@ -18,3 +18,11 @@
 .nw-ability-process>h2{margin-bottom:22px}
 .nw-ability-process .nw-ability-card{padding-top:22px;padding-bottom:18px}
 @media(max-width:600px){.nw-ability-list .pg-index-intro{padding-bottom:20px}.nw-ability-actions{padding-bottom:12px}.nw-ability-process{margin-top:26px}.nw-ability-process>h2{margin-bottom:16px}}
+
+.nw-ability-list .pg-index-intro{padding-bottom:0}
+.nw-ability-list .nw-ability-entry{padding:26px 0 30px;min-width:0}
+.nw-ability-list .nw-ability-entry+ .nw-ability-entry{border-top:1px solid #dedede;margin-top:14px}
+.nw-ability-list .nw-ability-entry .pg-lead{font-size:20px;font-weight:500;line-height:1.6;text-wrap:pretty}
+.nw-ability-list .nw-ability-entry .pg-description{margin-top:12px;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.nw-ability-list .nw-ability-entry .nw-ability-actions{margin-top:22px;padding-bottom:0}
+@media(max-width:600px){.nw-ability-list .nw-ability-entry{padding:20px 0 24px}.nw-ability-list .nw-ability-entry+ .nw-ability-entry{margin-top:8px}.nw-ability-list .nw-ability-entry .pg-lead{font-size:18px}.nw-ability-list .nw-ability-entry .nw-ability-actions{margin-top:18px}}
