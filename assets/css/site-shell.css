@@ -100,11 +100,16 @@ main[tabindex="-1"]:focus{outline:none}
 }
 
 
+/* One responsive content canvas for header, page content and footer.
+   Keep the full-width desktop layout; the value is the TOTAL horizontal gutter. */
+:root{--nw-page-gutter:clamp(36px,6vw,120px);--nw-page-width:calc(100% - var(--nw-page-gutter))}
+@media(max-width:760px){:root{--nw-page-gutter:32px}}
+
 /* Global header canvas: edge-to-edge header with responsive inner gutters on every page. */
 html body .nw-header[data-nw-shell] .nw-header-inner,
 html body .nw-header[data-nw-shell] .nw-header-inner.nw-wrap,
 html body .nw-header[data-nw-shell]>.nw-wrap{
-  width:calc(100% - clamp(36px,6vw,120px))!important;
+  width:var(--nw-page-width)!important;
   max-width:none!important;
   margin-left:auto!important;
   margin-right:auto!important;
@@ -119,7 +124,7 @@ html body .nw-header[data-nw-shell]{
  html body .nw-header[data-nw-shell] .nw-header-inner,
  html body .nw-header[data-nw-shell] .nw-header-inner.nw-wrap,
  html body .nw-header[data-nw-shell]>.nw-wrap{
-  width:calc(100% - 32px)!important;
+  width:var(--nw-page-width)!important;
  }
 }
 
@@ -133,7 +138,7 @@ html body .nw-footer[data-nw-shell]{
 }
 html body .nw-footer[data-nw-shell]>.nw-wrap,
 html body .nw-footer[data-nw-shell] .nw-wrap{
-  width:calc(100% - clamp(36px,6vw,120px))!important;
+  width:var(--nw-page-width)!important;
   max-width:none!important;
   margin-left:auto!important;
   margin-right:auto!important;
@@ -146,6 +151,66 @@ html body .nw-footer[data-nw-shell] .nw-footer-bottom{
 @media(max-width:760px){
   html body .nw-footer[data-nw-shell]>.nw-wrap,
   html body .nw-footer[data-nw-shell] .nw-wrap{
-    width:calc(100% - 32px)!important;
+    width:var(--nw-page-width)!important;
+  }
+}
+
+/* Use the same canvas in standard public content. Scope to outer wrappers so
+   nested grids, narrow editorial copy, forms and full-bleed backgrounds retain their layout. */
+html body main#main.nw-wrap:not(.account),
+html body.nw-works-page>main#main.nw-wrap,
+html body.nw-work-page main#main.bc-main,
+html body main#main:not(.nw-wrap)> .nw-wrap,
+html body main#main:not(.nw-wrap)> :not(.nw-wrap)> .nw-wrap,
+html body.nw-selected-page main#main>.nw-selected-intro .nw-wrap,
+html body.nw-selected-page main#main>.nw-selected-collection .nw-wrap,
+html body.nw-selected-page main#main>.nw-selected-next .nw-wrap,
+html body.nw-magazine-page main#main .nw-magazine-wrap{
+  width:var(--nw-page-width)!important;
+  max-width:none!important;
+  margin-inline:auto!important;
+  min-width:0;
+}
+/* All brand cases share the outer page width, including legacy cases.
+   Readable text measure and internal media compositions remain unchanged. */
+html body.nw-work-page #main.bc-main .bc,
+html body.nw-work-page #main.bc-main :is(.nw-work-related,.nw-work-next-step,.nw-work-status:not([hidden])){
+  width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0;
+}
+/* Legacy magazine / BRAMER split layout: align only the outer edges,
+   not the internal column gutter or sticky sidebar. */
+html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-sidebar__inner,
+html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-sidebar__inner{
+  padding-left:calc(var(--nw-page-gutter)/2)!important;
+}
+html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-scroll,
+html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-scroll{
+  padding-right:calc(var(--nw-page-gutter)/2)!important;
+}
+html body.magazine-detail-page .source-archive .shell{
+  width:var(--nw-page-width)!important;max-width:none!important;margin-inline:auto!important;
+}
+@media(max-width:760px){
+  /* Phone layouts are one card per row. Do not force colour chips, filter rows,
+     data tables or the footer into this content-card rule. */
+  html body main :is(.nw-grid,.nw-work-grid,.nw-selected-grid,.nw-magazine-grid,
+    .nw-home-project-grid,.nw-featured-grid,.nw-showcase-viewport,.nw-showcase-skeleton,
+    .nw-fields-grid,.nw-ability-grid,.pg-type-grid,.pg-fit-grid,.pg-qa-grid,
+    .nw-company-case-grid,.nw-company-collaboration,.nw-contact-directory,.nw-choice-grid,
+    .nw-work-media.is-feed,.bc-gallery.trio,.bc-principles,.cov-values,.ty-values,
+    .nw-lab-research-list,.pf-summary__grid){
+    grid-template-columns:minmax(0,1fr)!important;
+    column-gap:0!important;
+    min-width:0;
+  }
+  html body main :is(.nw-home-project-grid,.nw-work-grid,.nw-selected-grid,.nw-magazine-grid,.nw-featured-grid){row-gap:28px}
+  html body main .nw-showcase-skeleton>div:nth-child(n+2){display:none}
+  html body main .nw-field-card>a{min-height:0}
+  html body main :is(.nw-grid,.nw-work-grid,.nw-selected-grid,.nw-magazine-grid,.nw-home-project-grid,.nw-fields-grid,.nw-ability-grid,.nw-work-media.is-feed)>*{min-width:0}
+  html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-sidebar__inner,
+  html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-sidebar__inner,
+  html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-scroll,
+  html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-scroll{
+    padding-inline:calc(var(--nw-page-gutter)/2)!important;
   }
 }

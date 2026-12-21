@@ -14,7 +14,7 @@ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{
   position:relative!important;inset:auto!important;float:none!important;
   display:flex!important;flex-flow:row nowrap!important;
   align-items:center!important;justify-content:space-between!important;
-  width:calc(100% - clamp(36px,6vw,120px))!important;
+  width:var(--nw-page-width)!important;
   max-width:none!important;height:72px!important;min-height:72px!important;
   margin:0 auto!important;padding:0!important;gap:24px!important;
 }
@@ -65,7 +65,7 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
 @media(max-width:900px){
  html body.magazine-detail-page header.nw-header[data-nw-shell]{height:60px!important;min-height:60px!important}
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{
-  width:calc(100% - 32px)!important;height:60px!important;min-height:60px!important;gap:12px!important
+  width:var(--nw-page-width)!important;height:60px!important;min-height:60px!important;gap:12px!important
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] nav.nw-nav{
   position:absolute!important;inset:60px 0 auto 0!important;display:none!important;
@@ -94,10 +94,10 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
 }
 
 
-/* Final alignment with the main site's 44px desktop gutter and stronger navigation weight. */
+/* Use the common page gutter and consistent navigation weight. */
 @media(min-width:901px){
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{
-  width:calc(100% - 88px)!important;
+  width:var(--nw-page-width)!important;
   max-width:none!important;
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-top{
