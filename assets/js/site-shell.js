@@ -181,7 +181,7 @@ window.nwShelf={bind,read,mount,key};
       : origin === 'development' ? '/development-projects.html' : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current === '/magazine-detail.html') current = '/magazine.html';
   else if (['/portfolio-west-bromwich-albion.html','/portfolio-coventry-city.html','/portfolio-tythonic-industries.html','/portfolio-tythonic-industries-en.html'].includes(current)) current = '/concept.html';
-  else if (['/sv-optimization.html','/website-development.html','/commerce-development.html','/system-development.html'].includes(current)) current = '/ability.html';
+  else if (['/sv-optimization.html','/website-development.html','/commerce-development.html','/system-development.html','/package-design.html'].includes(current)) current = '/ability.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
   else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
   else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/projects.html';
