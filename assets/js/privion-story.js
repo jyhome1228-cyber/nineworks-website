@@ -10,6 +10,7 @@ window.nwPrivionContent=(article,copy,photos)=>{
  row(photos[4],panel('pv-symbol',marks[1]));
  copy('Logo System','네 조각이 만드는 하나의 윤곽','중심을 사이에 두고 마주 보는 사선과 그 사이로 난 여백이 심볼의 방향을 만듭니다. 가로로 긴 면에는 심볼과 이름을 나란히 놓고, 폭이 좁은 면에는 이름을 심볼 아래로 옮겨 배치했습니다.');
  row(panel('pv-lock',marks[0]),panel('pv-stack',marks[2]));
+ copy('Field Identity','건물에 고정된 이름과 도로 위를 움직이는 이름','건물 외벽에서는 금속 표면에 닿는 빛에 따라 글자의 윤곽이 달라집니다. 차량에서는 문이 열리는 선과 손잡이가 글자를 가릴 수 있습니다. 두 장면을 나란히 놓고 심볼과 영문 이름 주변에 얼마만큼의 빈 공간이 필요한지 살폈습니다.');
  row(photos[3],photos[2]);
  copy('Color System','표면의 밝기에 따라 달라지는 로고','기준색은 회색 #6A6A6A입니다. 두 단계 밝은 회색으로 정보의 위계를 나누고, 빛을 반사하는 금속과 잉크가 스며드는 골판지에서는 바탕과 로고의 명도 차이를 먼저 고려했습니다.');
  const colors=['#6A6A6A','#858585','#979797','#FFFFFF','#0D0D0D'];
