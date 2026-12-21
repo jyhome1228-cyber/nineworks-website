@@ -17,7 +17,7 @@ body.nw-work-page #main .bc.bc-coventry>.cov-cover{margin:0 0 var(--space)!impor
 .bc-coventry .cov-gallery,.bc-coventry .cov-motion-grid,.bc-coventry .cov-composition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cov-gap);margin:0 0 var(--space)}
 .bc-coventry :is(.cov-figure,.cov-motion,.cov-type,.cov-composition figure){margin:0;min-width:0}
 .bc-coventry .cov-gallery .cov-figure:last-child:nth-child(odd){grid-column:1/-1}
-.bc-coventry .cov-figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;background:#f7f7f7}
+.bc-coventry .cov-figure img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;background:transparent}
 .bc-coventry .cov-board{margin:0 0 var(--space)}
 .bc-coventry .cov-board img{aspect-ratio:680.31/396.85;background:#fff}
 .bc-coventry figcaption{font-size:14px;line-height:1.55;font-weight:500;padding:10px 0;color:#303030}
