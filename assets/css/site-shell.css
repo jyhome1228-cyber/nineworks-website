@@ -224,3 +224,24 @@ html body.magazine-detail-page .source-archive .shell{
 @media(max-width:380px){.nw-header[data-nw-shell] .nw-header-inner{gap:5px}.nw-header[data-nw-shell] .nw-brand img{width:105px}.nw-header[data-nw-shell] .nw-account-links{gap:8px}.nw-header[data-nw-shell] .nw-account-links a{font-size:11px}}
 
 .nw-magazine-subscribe{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid #ddd}.nw-magazine-subscribe p{font-size:14px;line-height:1.6;margin:0}.nw-magazine-subscribe a{font-size:13px;display:inline-flex;padding:9px 13px;background:#171717;color:#fff;border:1px solid #171717;white-space:nowrap}
+
+/* Mobile menu: keep the desktop navigation gap out of the scrollable list. */
+@media(max-width:900px){
+ .nw-header[data-nw-shell].is-ready .nw-nav.open{
+   gap:0;box-sizing:border-box;max-height:calc(100vh - var(--nw-header-height));
+   max-height:calc(100dvh - var(--nw-header-height));
+   max-height:var(--nw-menu-available,calc(100dvh - var(--nw-header-height)));
+   padding:8px var(--nw-page-gutter) calc(12px + env(safe-area-inset-bottom,0px));
+   overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
+   -webkit-overflow-scrolling:touch;touch-action:pan-y;
+ }
+ .nw-header[data-nw-shell] .nw-nav.open>.nw-nav-top,
+ .nw-header[data-nw-shell] .nw-nav.open>.nw-nav-group{flex:0 0 auto}
+ .nw-header[data-nw-shell] .nw-nav.open .nw-nav-top{min-height:48px;padding:10px 0;line-height:1.4}
+ .nw-header[data-nw-shell] .nw-nav.open .nw-nav-submenu{padding-bottom:0}
+ .nw-header[data-nw-shell] .nw-nav.open .nw-nav-sub{min-height:44px;display:flex;align-items:center;line-height:1.4}
+ .nw-header[data-nw-shell] .nw-menu{flex:0 0 44px}
+}
+@media(max-width:900px) and (max-height:500px){
+ .nw-header[data-nw-shell] .nw-nav.open .nw-nav-top{min-height:44px;padding:9px 0}
+}
