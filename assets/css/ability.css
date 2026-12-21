@@ -9,3 +9,12 @@
 .nw-ability-related a:hover{color:#111;text-decoration-color:currentColor}
 @media(max-width:900px){.nw-ability-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}}
 @media(max-width:600px){.nw-ability-page .nw-ability-main{width:calc(100% - 32px)}.nw-ability-page .pg-index-intro{padding-bottom:26px}.nw-ability-grid{grid-template-columns:1fr}.nw-ability-card{padding:24px 0;gap:10px}.nw-ability-card h2{font-size:18px}.nw-ability-card p{font-size:14px}.nw-ability-related{margin-top:0;padding-top:4px}}
+
+.nw-ability-list .pg-index-intro{padding-bottom:22px}
+.nw-ability-actions{display:flex;align-items:center;padding-bottom:20px}
+.nw-ability-back{display:inline-block;margin-bottom:18px;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:28px}
+.nw-ability-detail .pg-index-intro .pg-description{margin-top:18px}
+.nw-ability-process{margin-top:36px}
+.nw-ability-process>h2{margin-bottom:22px}
+.nw-ability-process .nw-ability-card{padding-top:22px;padding-bottom:18px}
+@media(max-width:600px){.nw-ability-list .pg-index-intro{padding-bottom:20px}.nw-ability-actions{padding-bottom:12px}.nw-ability-process{margin-top:26px}.nw-ability-process>h2{margin-bottom:16px}}
