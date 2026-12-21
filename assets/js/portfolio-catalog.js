@@ -84,7 +84,863 @@
   };
   const getSnapshotWorks = () => {
     const snapshot = window.NW_PORTFOLIO_CATALOG_SNAPSHOT || {};
-    return fromHub({ getProjects: () => array(snapshot.projects), getCollections: () => snapshot.collections || {} });
+    const socialS2H = [
+  {
+    "id": "s2h-social-01",
+    "title": "강금옥 쭈꾸미",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-01-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-01-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-01-01.webp",
+      "/assets/images/s2h-social/s2h-social-01-02.webp",
+      "/assets/images/s2h-social/s2h-social-01-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "강금옥 쭈꾸미",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -500,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-02",
+    "title": "굿오일",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-02-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-02-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-02-01.webp",
+      "/assets/images/s2h-social/s2h-social-02-02.webp",
+      "/assets/images/s2h-social/s2h-social-02-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "굿오일",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -499,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-03",
+    "title": "김미떡",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-03-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-03-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-03-01.webp",
+      "/assets/images/s2h-social/s2h-social-03-02.webp",
+      "/assets/images/s2h-social/s2h-social-03-03.webp",
+      "/assets/images/s2h-social/s2h-social-03-04.webp",
+      "/assets/images/s2h-social/s2h-social-03-05.webp",
+      "/assets/images/s2h-social/s2h-social-03-06.webp",
+      "/assets/images/s2h-social/s2h-social-03-07.webp",
+      "/assets/images/s2h-social/s2h-social-03-08.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "김미떡",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -498,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-04",
+    "title": "늘안암 한우미역국",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-04-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-04-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-04-01.webp",
+      "/assets/images/s2h-social/s2h-social-04-02.webp",
+      "/assets/images/s2h-social/s2h-social-04-03.webp",
+      "/assets/images/s2h-social/s2h-social-04-04.webp",
+      "/assets/images/s2h-social/s2h-social-04-05.webp",
+      "/assets/images/s2h-social/s2h-social-04-06.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "늘안암 한우미역국",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -497,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-05",
+    "title": "디마레 EMS",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-05-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-05-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-05-01.webp",
+      "/assets/images/s2h-social/s2h-social-05-02.webp",
+      "/assets/images/s2h-social/s2h-social-05-03.webp",
+      "/assets/images/s2h-social/s2h-social-05-04.webp",
+      "/assets/images/s2h-social/s2h-social-05-05.webp",
+      "/assets/images/s2h-social/s2h-social-05-06.webp",
+      "/assets/images/s2h-social/s2h-social-05-07.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "디마레 EMS",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -496,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-06",
+    "title": "리투삭스",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-06-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-06-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-06-01.webp",
+      "/assets/images/s2h-social/s2h-social-06-02.webp",
+      "/assets/images/s2h-social/s2h-social-06-03.webp",
+      "/assets/images/s2h-social/s2h-social-06-04.webp",
+      "/assets/images/s2h-social/s2h-social-06-05.webp",
+      "/assets/images/s2h-social/s2h-social-06-06.webp",
+      "/assets/images/s2h-social/s2h-social-06-07.webp",
+      "/assets/images/s2h-social/s2h-social-06-08.webp",
+      "/assets/images/s2h-social/s2h-social-06-09.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "리투삭스",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -495,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-07",
+    "title": "리플로우",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-07-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-07-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-07-01.webp",
+      "/assets/images/s2h-social/s2h-social-07-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "리플로우",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -494,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-08",
+    "title": "먹태",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-08-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-08-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-08-01.webp",
+      "/assets/images/s2h-social/s2h-social-08-02.webp",
+      "/assets/images/s2h-social/s2h-social-08-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "먹태",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -493,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-09",
+    "title": "몽비오스 가습히터",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-09-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-09-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-09-01.webp",
+      "/assets/images/s2h-social/s2h-social-09-02.webp",
+      "/assets/images/s2h-social/s2h-social-09-03.webp",
+      "/assets/images/s2h-social/s2h-social-09-04.webp",
+      "/assets/images/s2h-social/s2h-social-09-05.webp",
+      "/assets/images/s2h-social/s2h-social-09-06.webp",
+      "/assets/images/s2h-social/s2h-social-09-07.webp",
+      "/assets/images/s2h-social/s2h-social-09-08.webp",
+      "/assets/images/s2h-social/s2h-social-09-09.webp",
+      "/assets/images/s2h-social/s2h-social-09-10.webp",
+      "/assets/images/s2h-social/s2h-social-09-11.webp",
+      "/assets/images/s2h-social/s2h-social-09-12.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "몽비오스 가습히터",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -492,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-10",
+    "title": "미민장갑",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-10-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-10-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-10-01.webp",
+      "/assets/images/s2h-social/s2h-social-10-02.webp",
+      "/assets/images/s2h-social/s2h-social-10-03.webp",
+      "/assets/images/s2h-social/s2h-social-10-04.webp",
+      "/assets/images/s2h-social/s2h-social-10-05.webp",
+      "/assets/images/s2h-social/s2h-social-10-06.webp",
+      "/assets/images/s2h-social/s2h-social-10-07.webp",
+      "/assets/images/s2h-social/s2h-social-10-08.webp",
+      "/assets/images/s2h-social/s2h-social-10-09.webp",
+      "/assets/images/s2h-social/s2h-social-10-10.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "미민장갑",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -491,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-11",
+    "title": "바른 호떡",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-11-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-11-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-11-01.webp",
+      "/assets/images/s2h-social/s2h-social-11-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "바른 호떡",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -490,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-12",
+    "title": "바사삭먹태",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-12-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-12-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-12-01.webp",
+      "/assets/images/s2h-social/s2h-social-12-02.webp",
+      "/assets/images/s2h-social/s2h-social-12-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "바사삭먹태",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -489,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-13",
+    "title": "바첸",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-13-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-13-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-13-01.webp",
+      "/assets/images/s2h-social/s2h-social-13-02.webp",
+      "/assets/images/s2h-social/s2h-social-13-03.webp",
+      "/assets/images/s2h-social/s2h-social-13-04.webp",
+      "/assets/images/s2h-social/s2h-social-13-05.webp",
+      "/assets/images/s2h-social/s2h-social-13-06.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "바첸",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -488,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-14",
+    "title": "보국",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-14-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-14-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-14-01.webp",
+      "/assets/images/s2h-social/s2h-social-14-02.webp",
+      "/assets/images/s2h-social/s2h-social-14-03.webp",
+      "/assets/images/s2h-social/s2h-social-14-04.webp",
+      "/assets/images/s2h-social/s2h-social-14-05.webp",
+      "/assets/images/s2h-social/s2h-social-14-06.webp",
+      "/assets/images/s2h-social/s2h-social-14-07.webp",
+      "/assets/images/s2h-social/s2h-social-14-08.webp",
+      "/assets/images/s2h-social/s2h-social-14-09.webp",
+      "/assets/images/s2h-social/s2h-social-14-10.webp",
+      "/assets/images/s2h-social/s2h-social-14-11.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "보국",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -487,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-15",
+    "title": "보로탈코",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-15-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-15-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-15-01.webp",
+      "/assets/images/s2h-social/s2h-social-15-02.webp",
+      "/assets/images/s2h-social/s2h-social-15-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "보로탈코",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -486,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-16",
+    "title": "뷰티풀컷",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-16-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-16-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-16-01.webp",
+      "/assets/images/s2h-social/s2h-social-16-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "뷰티풀컷",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -485,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-17",
+    "title": "블루지",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-17-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-17-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-17-01.webp",
+      "/assets/images/s2h-social/s2h-social-17-02.webp",
+      "/assets/images/s2h-social/s2h-social-17-03.webp",
+      "/assets/images/s2h-social/s2h-social-17-04.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "블루지",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -484,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-18",
+    "title": "아소부",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-18-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-18-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-18-01.webp",
+      "/assets/images/s2h-social/s2h-social-18-02.webp",
+      "/assets/images/s2h-social/s2h-social-18-03.webp",
+      "/assets/images/s2h-social/s2h-social-18-04.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "아소부",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -483,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-19",
+    "title": "아이연츄",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-19-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-19-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-19-01.webp",
+      "/assets/images/s2h-social/s2h-social-19-02.webp",
+      "/assets/images/s2h-social/s2h-social-19-03.webp",
+      "/assets/images/s2h-social/s2h-social-19-04.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "아이연츄",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -482,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-20",
+    "title": "압토솔 선크림 3종",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-20-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-20-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-20-01.webp",
+      "/assets/images/s2h-social/s2h-social-20-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "압토솔 선크림 3종 - 3",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -481,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-21",
+    "title": "엑소메라",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-21-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-21-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-21-01.webp",
+      "/assets/images/s2h-social/s2h-social-21-02.webp",
+      "/assets/images/s2h-social/s2h-social-21-03.webp",
+      "/assets/images/s2h-social/s2h-social-21-04.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "엑소메라",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -480,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-22",
+    "title": "역전 쭈꾸미",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-22-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-22-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-22-01.webp",
+      "/assets/images/s2h-social/s2h-social-22-02.webp",
+      "/assets/images/s2h-social/s2h-social-22-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "역전 쭈꾸미",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -479,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-23",
+    "title": "이노메랑 보풀제거기",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-23-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-23-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-23-01.webp",
+      "/assets/images/s2h-social/s2h-social-23-02.webp",
+      "/assets/images/s2h-social/s2h-social-23-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "이노메랑 보풀제거기",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -478,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-24",
+    "title": "진저샷",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-24-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-24-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-24-01.webp",
+      "/assets/images/s2h-social/s2h-social-24-02.webp",
+      "/assets/images/s2h-social/s2h-social-24-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "진저샷",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -477,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-25",
+    "title": "짜지요",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-25-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-25-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-25-01.webp",
+      "/assets/images/s2h-social/s2h-social-25-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "짜지요",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -476,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-26",
+    "title": "큐메디온",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-26-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-26-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-26-01.webp",
+      "/assets/images/s2h-social/s2h-social-26-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "큐메디온",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -475,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-27",
+    "title": "토마데이",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-27-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-27-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-27-01.webp",
+      "/assets/images/s2h-social/s2h-social-27-02.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "토마데이",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -474,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-28",
+    "title": "파마셀",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-28-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-28-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-28-01.webp",
+      "/assets/images/s2h-social/s2h-social-28-02.webp",
+      "/assets/images/s2h-social/s2h-social-28-03.webp",
+      "/assets/images/s2h-social/s2h-social-28-04.webp",
+      "/assets/images/s2h-social/s2h-social-28-05.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "파마셀",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -473,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-29",
+    "title": "피타니 리포멜팅 화이트C",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-29-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-29-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-29-01.webp",
+      "/assets/images/s2h-social/s2h-social-29-02.webp",
+      "/assets/images/s2h-social/s2h-social-29-03.webp",
+      "/assets/images/s2h-social/s2h-social-29-04.webp",
+      "/assets/images/s2h-social/s2h-social-29-05.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "피타니 리포멜팅 화이트C - 2",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -472,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-30",
+    "title": "피타니 케일",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-30-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-30-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-30-01.webp",
+      "/assets/images/s2h-social/s2h-social-30-02.webp",
+      "/assets/images/s2h-social/s2h-social-30-03.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "피타니 케일",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -471,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  },
+  {
+    "id": "s2h-social-31",
+    "title": "홍익쭈꾸미 닭갈비 떡볶이 이벤트",
+    "client": "S2H",
+    "filters": [
+      "instagram"
+    ],
+    "kind": "archive",
+    "thumbnail": "/assets/images/s2h-social/s2h-social-31-01.webp",
+    "image": "/assets/images/s2h-social/s2h-social-31-01.webp",
+    "images": [
+      "/assets/images/s2h-social/s2h-social-31-01.webp",
+      "/assets/images/s2h-social/s2h-social-31-02.webp",
+      "/assets/images/s2h-social/s2h-social-31-03.webp",
+      "/assets/images/s2h-social/s2h-social-31-04.webp"
+    ],
+    "scope": "SNS 콘텐츠 디자인",
+    "subtitle": "",
+    "keywords": [
+      "홍익쭈꾸미 닭갈비 떡볶이 이벤트",
+      "S2H",
+      "인스타그램",
+      "배너"
+    ],
+    "sortOrder": -470,
+    "sourcePath": "assets/js/portfolio-catalog.js"
+  }
+];
+    const collections = { ...(snapshot.collections || {}), instagram: [...array(snapshot.collections?.instagram), ...socialS2H] };
+    return fromHub({ getProjects: () => array(snapshot.projects), getCollections: () => collections });
   };
   const recordId = record => canonicalId(record?.workId || record?.id || string(record?.docId).replace(/^(?:work|draft|visibility)--/, ''));
   const publicRecord = record => record?.published === true && ['work', 'visibility'].includes(record.recordType) && !string(record.docId).startsWith('draft--') && isSafeId(recordId(record));

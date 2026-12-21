@@ -248,3 +248,15 @@ body.nw-works-page .nw-work-grid{
   body.nw-works-page>main#main.nw-wrap{width:calc(100% - 32px)!important}
   body.nw-works-page .nw-work-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}
 }
+
+/* Social campaign archive — original 4:5 banner artwork, five cards per row. */
+body.nw-works-page .nw-work-grid[data-category=instagram]{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}
+body.nw-works-page .nw-work-grid[data-category=instagram] .nw-work-thumbnail{aspect-ratio:4/5;border-radius:0}
+body.nw-works-page .nw-work-grid[data-category=instagram] .nw-work-thumbnail img{object-fit:contain;object-position:center}
+body.nw-works-page .nw-work-grid[data-category=instagram] .nw-card-meta{padding-top:10px}
+body.nw-works-page .nw-work-grid[data-category=instagram] .nw-card-meta h3{font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-.03em}
+body.nw-works-page .nw-work-grid[data-category=instagram] .nw-work-card-category{display:none}
+.nw-social-detail .nw-work-media.is-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nw-social-detail .nw-work-media.is-feed img{width:100%;height:auto;object-fit:contain;border-radius:0}
+@media(max-width:1100px){body.nw-works-page .nw-work-grid[data-category=instagram]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body.nw-works-page .nw-work-grid[data-category=instagram]{grid-template-columns:minmax(0,1fr);gap:26px 0}.nw-social-detail .nw-work-media.is-feed{grid-template-columns:minmax(0,1fr)}}

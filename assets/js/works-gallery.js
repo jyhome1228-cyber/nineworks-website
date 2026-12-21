@@ -3237,6 +3237,7 @@
   }
   function backHref(id) {
     const params = contextParams();
+    if (String(id).startsWith('s2h-social-') && !params.has('filter')) params.set('filter','instagram');
     if (params.get('from') === 'home') return '/';
     if (params.get('from') === 'about') return '/about.html';
     if (params.get('from') === 'lab') return '/lab.html';
@@ -4071,9 +4072,10 @@
       });
       if(tone)filtered=filtered.filter((p,i)=>groups[i].includes(tone));
       caption.textContent=tone?tones.find(t=>t[0]===tone)[1]+' · '+filtered.length+'개':'패키지 색상';
-      const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      const pageSize = category === 'instagram' ? 40 : PAGE_SIZE;
+      const maxPage = Math.max(1, Math.ceil(filtered.length / pageSize));
       page = Math.min(page, maxPage);
-      const end = Math.min(page * PAGE_SIZE, filtered.length);
+      const end = Math.min(page * pageSize, filtered.length);
       tabs.querySelectorAll('button').forEach(tab => {
         const key = tab.dataset.filter;
         tab.setAttribute('aria-pressed', String(key === category));
@@ -4833,6 +4835,7 @@
   async function renderDetail(items, revision) {
     const key = hub.canonicalId(new URLSearchParams(location.search).get('work') || '');
     const p = items.find(item => item.id === key);
+    root.classList.toggle('nw-social-detail', Boolean(p?.id?.startsWith('s2h-social-')));
     if (!p) {
       let restoreFocus = root.contains(document.activeElement);
 
