@@ -13,13 +13,14 @@ const data=[
 ['08 / CONTENT DESIGN','제품과 브랜드의 강점을 구매로 이어지는 콘텐츠로 만듭니다.','고객의 관심과 구매 판단을 고려해 핵심 메시지, 이미지, 정보와 전환 흐름을 설계합니다.',['상세페이지 기획 및 디자인','SNS · 광고 콘텐츠','배너 · 프로모션 비주얼','제품 이미지 및 콘텐츠 제작'],'콘텐츠 전략 · 상세페이지 · 광고 소재 · SNS 디자인','/content-projects.html'],
 ['09 / EXHIBITION DESIGN','브랜드의 메시지를 공간과 현장 경험으로 확장합니다.','행사 목적과 공간 특성을 분석해 관람 동선, 그래픽 시스템, 사인과 현장 적용물을 구성합니다.',['전시 · 행사 콘셉트','공간 및 환경 그래픽','팝업 · 부스 디자인','사인 시스템 · 현장 제작'],'공간 콘셉트 · 그래픽 시스템 · 사인 · 제작 적용물','/exhibition-projects.html']
 ];
-const panel=document.createElement('section');panel.className='nw-field-detail';panel.id='nw-field-detail';panel.hidden=true;panel.setAttribute('aria-live','polite');grid.closest('section').append(panel);
+const cards=[...grid.querySelectorAll('.nw-field-card')],panel=document.createElement('li');
+panel.className='nw-field-detail';panel.id='nw-field-detail';panel.hidden=true;panel.setAttribute('aria-live','polite');panel.setAttribute('role','region');
 let active=-1;
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
-function close(){active=-1;[...grid.children].forEach(c=>{c.classList.remove('is-selected');c.querySelector('a')?.setAttribute('aria-expanded','false')});panel.classList.remove('is-open');setTimeout(()=>{if(active<0)panel.hidden=true},220)}
+function close(){active=-1;cards.forEach(c=>{c.classList.remove('is-selected');c.querySelector('a')?.setAttribute('aria-expanded','false')});panel.classList.remove('is-open');setTimeout(()=>{if(active<0)panel.hidden=true},220)}
 function open(i){
- if(active===i){close();return} active=i;
- [...grid.children].forEach((c,n)=>{c.classList.toggle('is-selected',n===i);c.querySelector('a')?.setAttribute('aria-expanded',String(n===i))});
+ if(active===i){close();return}
+ active=i;cards.forEach((c,n)=>{c.classList.toggle('is-selected',n===i);c.querySelector('a')?.setAttribute('aria-expanded',String(n===i))});
  const d=data[i];panel.replaceChildren();
  const head=el('div','nw-field-detail-head'),copy=el('div','nw-field-detail-copy');
  copy.append(el('p','nw-field-detail-eyebrow',d[0]),el('h3','',d[1]),el('p','nw-field-detail-description',d[2]));
@@ -28,9 +29,13 @@ function open(i){
  scope.append(el('p','nw-field-detail-label','SCOPE OF WORK'));const ul=el('ul','nw-field-detail-list');d[3].forEach(t=>ul.append(el('li','',t)));scope.append(ul);
  output.append(el('p','nw-field-detail-label','KEY OUTPUTS'),el('p','nw-field-detail-output',d[4]));lower.append(scope,output);
  const bottom=el('div','nw-field-detail-bottom');bottom.append(el('span','','NINEWORKS / DISCIPLINES'));const link=el('a','nw-field-detail-link','분야 자세히 보기 ↗');link.href=d[5];bottom.append(link);
- panel.append(head,lower,bottom);panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('is-open'));
+ panel.append(head,lower,bottom);panel.hidden=false;
+ const columns=innerWidth<=600?1:innerWidth<=900?2:3;
+ const rowEnd=Math.min(Math.floor(i/columns)*columns+columns-1,cards.length-1);
+ grid.insertBefore(panel,cards[rowEnd].nextSibling);
+ requestAnimationFrame(()=>panel.classList.add('is-open'));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)scrollTo({top:panel.getBoundingClientRect().top+scrollY-100,behavior:'smooth'});
 }
-[...grid.children].forEach((c,i)=>{const a=c.querySelector('a');if(!a)return;a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');a.addEventListener('click',e=>{e.preventDefault();open(i)})});
+cards.forEach((c,i)=>{const a=c.querySelector('a');if(!a)return;a.setAttribute('aria-controls',panel.id);a.setAttribute('aria-expanded','false');a.addEventListener('click',e=>{e.preventDefault();open(i)})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active>=0)close()});
 })();
