@@ -45,6 +45,9 @@
 <link rel="stylesheet" href="/assets/css/agency-ui-unified.css?v=20261214.1">
 <style>
 /* Homepage brand covers use the same optical sizing and crossfade as Branding. */
+[data-home-branding] .nw-home-project-grid[hidden]{display:none!important}
+@media(min-width:1025px){.nw-home-page [data-home-branding] .nw-home-project-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:767px){.nw-home-page [data-home-branding] .nw-home-project-grid{grid-template-columns:minmax(0,1fr)!important}}
 [data-home-branding] [data-home-brand="eat"] .nw-home-project-image{background:#BD796B;--logo-scale:.85}
 [data-home-branding] [data-home-brand="cfinder"] .nw-home-project-image{background:#214ff2;--logo-scale:.79}
 [data-home-branding] [data-home-brand="pentagon"] .nw-home-project-image{background:#FE8424;--logo-scale:.72}
@@ -111,19 +114,7 @@
 <main id="main">
 <h1 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)">NINEWORKS 프로젝트</h1>
 <section class="nw-home-portfolio nw-wrap" aria-label="대표 브랜딩 프로젝트" data-home-branding style="border-top:0">
-
-<div class="nw-home-project-grid">
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=relim-branding&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/relim/cover.svg" alt="RE:LIM 브랜드 아이덴티티" loading="lazy" data-home-frames="relim/pool-cafe.webp|relim/amenities.webp|relim/stationery.webp"></div><div class="nw-home-project-meta"><h3>RE:LIM</h3><p>Hospitality · Brand Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=aesost-branding&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/aesost/cover.svg" alt="AESOST 브랜드 아이덴티티" loading="lazy" data-home-frames="aesost/interior.webp|aesost/exterior.webp|aesost/apparel.webp|aesost/posters.webp" data-home-hover-first="true"></div><div class="nw-home-project-meta"><h3>AESOST</h3><p>Brand Strategy · Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=wooje-stay&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/wooje-stay/cover.svg" alt="WOOJE STAY 브랜드 아이덴티티" loading="lazy" data-home-frames="wooje-stay/lobby.webp|wooje-stay/room-door.webp|wooje-stay/amenities.webp|wooje-stay/stationery.webp"></div><div class="nw-home-project-meta"><h3>WOOJE STAY</h3><p>Hospitality · Brand Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=cfinder&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/cfinder/cover-clean.svg" alt="CFINDER 브랜드 아이덴티티" loading="lazy" data-home-frames="cfinder/characters-display.webp|cfinder/brand-kit.webp|cfinder/dimensional-sign.webp|cfinder/stationery.webp" data-home-hover-first="true"></div><div class="nw-home-project-meta"><h3>CFINDER</h3><p>Digital Brand · Identity System</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=pentagon&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/pentagon/cover-orange.svg" alt="PENTAGON 브랜드 아이덴티티" loading="lazy" data-home-frames="pentagon/symbol-board-white.svg|pentagon/english-board-white.svg|pentagon/korean-board-orange.svg|pentagon/inverse-board.svg"></div><div class="nw-home-project-meta"><h3>PENTAGON</h3><p>Brand Identity · Visual System</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=ouga&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/ouga/cover-green.svg" alt="OUGA 브랜드 아이덴티티" loading="lazy" data-home-frames="https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png|ouga/logo-original.svg"></div><div class="nw-home-project-meta"><h3>OUGA</h3><p>F&amp;B · Brand Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=somsomlike&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/somsomlike/cover-blue.svg" alt="SOMSOMLIKE 브랜드 아이덴티티" loading="lazy" data-home-frames="https://cdn.imweb.me/upload/S2023030963558ef55ba8e/ee20915f90ae8.png|https://cdn.imweb.me/upload/S2023030963558ef55ba8e/137adb8007843.png|https://cdn.imweb.me/upload/S2023030963558ef55ba8e/16745f1262be2.png"></div><div class="nw-home-project-meta"><h3>SOMSOMLIKE</h3><p>Brand Identity · Packaging</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=pajama-jam&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/pajama-jam/cover-purple.svg" alt="PAJAMA JAM 브랜드 아이덴티티" loading="lazy" data-home-frames="pajama-jam/logo-sign.webp|pajama-jam/outdoor-poster.webp|pajama-jam/framed-poster.webp|pajama-jam/merchandise.webp" data-home-hover-first="true"></div><div class="nw-home-project-meta"><h3>PAJAMA JAM</h3><p>Lifestyle · Brand Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=chapter&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/chapter/cover.svg" alt="CHAPTER 브랜드 아이덴티티" loading="lazy" data-home-frames="chapter/bag-and-boxes.webp|chapter/bakery-display.webp|chapter/bread-variety.webp|chapter/paper-bags.webp"></div><div class="nw-home-project-meta"><h3>CHAPTER</h3><p>F&amp;B · Brand Identity</p></div></a></article>
-<article class="nw-home-project"><a href="/portfolio-detail.html?work=eat&amp;from=home"><div class="nw-home-project-image"><img src="/assets/images/eat/percent-coral.svg" alt="%eat 브랜드 아이덴티티" loading="lazy" data-home-frames="eat/eat-0.webp"></div><div class="nw-home-project-meta"><h3>%eat</h3><p>Pet Food · Brand Identity</p></div></a></article>
-</div></section>
+<div class="nw-home-project-grid" hidden></div></section>
 <section class="nw-home-portfolio nw-home-portfolio--package nw-wrap" aria-label="대표 패키지 디자인 프로젝트">
 
 <div class="nw-home-project-grid">
@@ -164,7 +155,8 @@
 <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴"><a href="/">Home</a><a href="/about.html">About</a><a href="/projects.html">Services</a><a href="/ability.html">Ability</a><a href="/selected-works.html">Branding</a><a href="/portfolio.html">Portfolio</a><a href="/concept.html">Concept</a><a href="/development-projects.html">Develop</a><a href="/magazine.html">Magazine</a><a href="/contact.html">Contact</a></nav></div>
 <div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact"><a href="mailto:info@9works.kr">info@9works.kr</a><a href="tel:01054225650">010-5422-5650</a><a href="/contact.html">프로젝트 및 협업 문의</a><div class="nw-footer-company"><a href="/performance.html">기업현황</a><a href="/recruit.html">채용</a></div></div></div>
 </div><div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav></div></div></footer>
-<script defer src="/assets/js/home-gallery-effects.js?v=20261221.4"></script>
+<script defer src="/assets/js/selected-works.js?v=home9"></script>
+<script defer src="/assets/js/home-gallery-effects.js?v=home9"></script>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
 </body>
 </html>

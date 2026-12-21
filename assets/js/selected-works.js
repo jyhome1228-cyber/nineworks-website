@@ -5,6 +5,23 @@
   // Alternate each available brand cover and preview every five seconds.
   // Offset the first switch so the grid never changes all at once.
   const autoPreview = {toylub:1.4,jewood:2.4,eat:1.85,hurbi:2.1,'we-bring':3.1,chajang:2.6,seolgadang:1.6,'breeze-coffee':3.9,botanical:3.2,'greedy-scent':2.5,'quest-school':1.9,mayer:2.9,"taepyung-branding":.45,"privion":2.2,"blondy":1.6,"selit":4,"fulim":3.5,"cfinder":0,"pentagon":1.25,"wooje-stay":2.5,"ouga":3.75,"aesost-branding":0.75,"relim-branding":2,"somsomlike":3.25,"pajama-jam":4.5,"chapter":2.75,"1plan":1.75};
+  const brandNameOverrides = {
+    'hollys': 'HOLLYS',
+    'gong-cha': 'GONG CHA',
+    'relim-branding': 'RE:LIM',
+    'west-bromwich-albion': 'West Bromwich Albion',
+    'aesost-branding': 'AESOST',
+    'coventry-city-fc': 'Coventry City FC',
+    'laff': 'LAFF',
+    'taepyung-branding': 'TAEPYUNG PAPER',
+    'tythonic-industries': 'TYTHONIC INDUSTRIES',
+    'pentagon': 'PENTAGON',
+    'chapter': 'CHAPTER'
+  };
+  if (document.querySelector('.nw-home-page [data-home-branding]')) {
+    window.nwHomeBrandSource = {brandPresentation, autoPreview, brandingDisplayName};
+    return;
+  }
   const grid = document.querySelector('.nw-selected-grid');
   const root = grid?.closest('.nw-selected-collection');
   if (!grid || !root) return;
@@ -130,19 +147,6 @@
     }
     return card;
   }
-  const brandNameOverrides = {
-    'hollys': 'HOLLYS',
-    'gong-cha': 'GONG CHA',
-    'relim-branding': 'RE:LIM',
-    'west-bromwich-albion': 'West Bromwich Albion',
-    'aesost-branding': 'AESOST',
-    'coventry-city-fc': 'Coventry City FC',
-    'laff': 'LAFF',
-    'taepyung-branding': 'TAEPYUNG PAPER',
-    'tythonic-industries': 'TYTHONIC INDUSTRIES',
-    'pentagon': 'PENTAGON',
-    'chapter': 'CHAPTER'
-  };
   function brandingDisplayName(work) {
     if (brandNameOverrides[work.id]) return brandNameOverrides[work.id];
     const client = typeof work.client === 'string' ? work.client.trim() : '';

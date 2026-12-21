@@ -5,11 +5,11 @@
   if(!root)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const cards=[...root.querySelectorAll('.nw-home-project')];
-  if(!cards.length)return;
+
   const records=[];
   const brandRecords=[];
   // Match the Branding archive: one representative preview, 5-second alternation, staggered starts.
-  const brandingOffsets={'cfinder':0,'pentagon':1.25,'wooje-stay':2.5,'ouga':3.75,'aesost-branding':.75,'relim-branding':2,'somsomlike':3.25,'pajama-jam':4.5,'chapter':2.75};
+  const brandingOffsets=window.nwHomeBrandSource?.autoPreview||{};
   function setupBrand(card,frame,primary,url,index){
     const id=new URL(card.querySelector('a').href).searchParams.get('work');
     card.dataset.homeBrand=id;
@@ -80,6 +80,54 @@
     frame.dataset.sequenceOrder=String(index);
   }
   cards.forEach(setup);
+  const section=root.querySelector('[data-home-branding]');
+  const grid=section?.querySelector('.nw-home-project-grid');
+  const source=window.nwHomeBrandSource;
+  if(grid && source && window.NW_FEATURED_SYNC){
+    const {brandPresentation,autoPreview,brandingDisplayName}=source;
+    const ids=Object.keys(autoPreview).filter(id=>brandPresentation[id]?.[1]);
+    for(let i=ids.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [ids[i],ids[j]]=[ids[j],ids[i]];
+    }
+    let first=true;
+    window.NW_FEATURED_SYNC.connect({
+      root:section,target:grid,flag:'featured',includeAll:true,
+      filter:w=>ids.includes(w.id)&&[w.primaryCategory,...(w.filters||[]),...(w.categories||[])].some(c=>c==='branding'||c==='localbranding'),
+      render(works,{base}){
+        const byId=new Map(works.map(w=>[w.id,w]));
+        const eligible=ids.filter(id=>byId.has(id));
+        const key='nw-home-brands';
+        const signature=()=>eligible.slice(0,9).sort().join(',');
+        try{
+          if(first && eligible.length>9 && sessionStorage.getItem(key)===signature()){
+            const i=ids.indexOf(eligible[0]),j=ids.indexOf(eligible[9]);
+            [ids[i],ids[j]]=[ids[j],ids[i]];
+            [eligible[0],eligible[9]]=[eligible[9],eligible[0]];
+          }
+          sessionStorage.setItem(key,signature());
+        }catch{}
+        first=false;
+        brandRecords.length=0;
+        grid.replaceChildren(...eligible.slice(0,9).map((id,index)=>{
+          const work=byId.get(id);
+          const article=document.createElement('article');
+          article.className='nw-home-project';
+          article.innerHTML='<a><div class="nw-home-project-image"><img alt=""></div><div class="nw-home-project-meta"><h3></h3><p></p></div></a>';
+          article.querySelector('a').href='/portfolio-detail.html?work='+encodeURIComponent(id)+'&from=home';
+          article.querySelector('h3').textContent=brandingDisplayName(work);
+          article.querySelector('p').textContent=window.NW_FEATURED_SYNC.describe(work,base.find(b=>b.id===id)).scope;
+          const img=article.querySelector('img');
+          img.loading=index<3?'eager':'lazy';
+          [img.src,img.dataset.homeFrames]=brandPresentation[id];
+          setupBrand(article,img.parentElement,img,img.dataset.homeFrames,index);
+          return article;
+        }));
+        grid.hidden=false;
+      },
+      suspend(){brandRecords.length=0;grid.replaceChildren()}
+    });
+  }
   let active=true;
   function rotate(){
     if(document.hidden||!active||reduced.matches)return;
