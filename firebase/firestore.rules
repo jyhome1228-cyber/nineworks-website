@@ -76,6 +76,22 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Optional magazine consent is independent of account registration.
+    match /magazineSubscriptions/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['uid','email','state','consentVersion','updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid','email','state','consentVersion','updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.state in ['requested','subscribed','unsubscribed']
+        && (request.resource.data.state != 'subscribed' || request.auth.token.email_verified == true)
+        && request.resource.data.consentVersion == 'monthly-magazine-v1'
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /resources/{documentId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.published == true);
       allow write: if isAdmin();
