@@ -1,4 +1,4 @@
-/* NINEWORKS homepage project image interaction. */
+/* NINEWORKS homepage project image sequences: hover-first + 4.2s rotation. */
 (() => {
   'use strict';
   const root=document.querySelector('.nw-home-page');
@@ -6,60 +6,70 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const cards=[...root.querySelectorAll('.nw-home-project')];
   if(!cards.length)return;
-  const active=new Set();
-  let visible=true;
+  const records=[];
+  const visible=new Set();
   function setup(card,index){
     const frame=card.querySelector('.nw-home-project-image');
     const primary=frame?.querySelector('img');
     if(!frame||!primary)return;
-    const alternate=primary.dataset.homeAlternate;
-    if(alternate){
-      const preview=document.createElement('img');
-      preview.className='nw-home-project-preview';
-      preview.alt='';
-      preview.setAttribute('aria-hidden','true');
-      preview.loading=index<6?'eager':'lazy';
-      preview.decoding='async';
-      preview.addEventListener('load',()=>frame.classList.add('has-preview'),{once:true});
-      preview.addEventListener('error',()=>{preview.remove();frame.classList.remove('has-preview')},{once:true});
-      preview.src=alternate;
-      frame.append(preview);
-      if(preview.complete&&preview.naturalWidth)frame.classList.add('has-preview');
-      frame.dataset.previewOffset=String((index%9)*.47);
-      active.add(frame);
-    }else{
-      // Package designs currently have one verified source image each.
-      // Give those cards a restrained automatic crop movement rather than
-      // substituting an unrelated product photograph.
+    const urls=(primary.dataset.homeFrames||primary.dataset.homeAlternate||'').split('|').map(x=>x.trim()).filter(Boolean);
+    if(!urls.length){
       frame.classList.add('nw-home-image-drift');
-      frame.dataset.driftOffset=String((index%5)*.65);
+      return;
     }
+    const previews=urls.map((url,n)=>{
+      const img=document.createElement('img');
+      img.className='nw-home-project-preview';
+      img.alt='';
+      img.setAttribute('aria-hidden','true');
+      img.loading='lazy';
+      img.decoding='async';
+      img.dataset.frameIndex=String(n);
+      img.addEventListener('load',()=>img.classList.add('is-loaded'),{once:true});
+      img.addEventListener('error',()=>img.classList.add('is-failed'),{once:true});
+      img.src=url.startsWith('http')?url:'/assets/images/'+url;
+      frame.append(img);
+      return img;
+    });
+    const record={card,frame,primary,previews,index:0,hoverFirst:primary.dataset.homeHoverFirst==='true',hovered:false};
+    records.push(record);
+    const show=(n)=>{
+      record.index=(n+previews.length)%previews.length;
+      previews.forEach((img,i)=>img.classList.toggle('is-active',i===record.index&&img.classList.contains('is-loaded')));
+      frame.classList.toggle('is-preview-visible',previews[record.index].classList.contains('is-loaded'));
+    };
+    record.show=show;
+    const link=card.querySelector('a');
+    link?.addEventListener('pointerenter',()=>{
+      record.hovered=true;
+      show(0);
+      frame.classList.add('is-hover-preview');
+    });
+    link?.addEventListener('pointerleave',()=>{
+      record.hovered=false;
+      frame.classList.remove('is-hover-preview');
+    });
+    link?.addEventListener('focusin',()=>{record.hovered=true;show(0);frame.classList.add('is-hover-preview')});
+    link?.addEventListener('focusout',()=>{record.hovered=false;frame.classList.remove('is-hover-preview')});
+    frame.dataset.sequenceOrder=String(index);
   }
   cards.forEach(setup);
-  function paint(){
-    if(document.hidden||!visible||reduced.matches)return;
-    const now=performance.now();
-    active.forEach(frame=>{
-      if(!frame.isConnected||!frame.classList.contains('has-preview')){active.delete(frame);return;}
-      const offset=Number(frame.dataset.previewOffset)*1000;
-      const phase=Math.floor(Math.max(0,now-offset)/5200)%2===1;
-      frame.classList.toggle('is-preview-visible',phase);
-    });
-    root.querySelectorAll('.nw-home-image-drift').forEach(frame=>{
-      const offset=Number(frame.dataset.driftOffset)*1000;
-      const phase=Math.floor(Math.max(0,now-offset)/5200)%2===1;
-      frame.classList.toggle('is-drifted',phase);
+  let active=true;
+  function rotate(){
+    if(document.hidden||!active||reduced.matches)return;
+    records.forEach(record=>{
+      if(!visible.has(record.card)||record.hovered)return;
+      record.show(record.index+1);
     });
   }
-  const timer=window.setInterval(paint,120);
-  document.addEventListener('visibilitychange',paint);
-  reduced.addEventListener?.('change',paint);
-  if('IntersectionObserver'in window){
-    const observer=new IntersectionObserver(entries=>{
-      visible=entries.some(entry=>entry.isIntersecting);
-      paint();
-    },{threshold:.02});
-    observer.observe(root);
-  }
-  window.addEventListener('pagehide',()=>window.clearInterval(timer),{once:true});
+  const observer=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{
+    entries.forEach(({target,isIntersecting})=>{
+      if(isIntersecting)visible.add(target);else visible.delete(target);
+    });
+  },{threshold:.08}):null;
+  if(observer)cards.forEach(card=>observer.observe(card));else cards.forEach(card=>visible.add(card));
+  const timer=window.setInterval(rotate,4200);
+  document.addEventListener('visibilitychange',rotate);
+  reduced.addEventListener?.('change',rotate);
+  window.addEventListener('pagehide',()=>{active=false;window.clearInterval(timer);observer?.disconnect()},{once:true});
 })();
