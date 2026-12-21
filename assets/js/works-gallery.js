@@ -4191,7 +4191,7 @@
     const lines = value.split(/(?<=[가-힣0-9][.!?。])\s+|(?<=[가-힣][.!?。][”’"'])\s+|(?<=[가-힣]\.)(?=[가-힣A-Z])/u);
     lines.forEach((line, i) => {
       if (i) paragraph.append(document.createElement('br'));
-      paragraph.append(line);
+      paragraph.append(el('span','nw-sentence',line));
     });
     return paragraph;
   }
@@ -4557,6 +4557,11 @@
     if(saveBottom)article.append(saveBottom);
     article.querySelectorAll('.bc-copy p').forEach(paragraph => {
       if (!paragraph.childElementCount) {
+        const parts = paragraph.textContent.split(/\n\s*\n/);
+        if (parts.length > 1) {
+          paragraph.replaceWith(...parts.map(part=>copyParagraph(part, paragraph.className)));
+          return;
+        }
         const formatted = copyParagraph(paragraph.textContent);
         if (formatted.childElementCount) paragraph.replaceChildren(...formatted.childNodes);
       }
