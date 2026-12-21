@@ -3213,7 +3213,7 @@
     return node;
   }
   const imageSource = value => typeof value === 'string' ? value : value?.src || value?.url;
-  const coverSource = p => p.id==='botanical'?'/assets/images/botanical/card.svg':['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
+  const coverSource = p => p.id==='breeze-coffee'?'/assets/images/breeze-coffee/card.svg':p.id==='botanical'?'/assets/images/botanical/card.svg':['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationCovers[p.id] : list(p.packageGallery)[0] || (p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, 'thumbnail') ? p.cmsData.thumbnail : presentationCovers[p.id] || p.thumbnail || p.image || imageSource(list(p.images)[0]));
   const imageUrl = p => safeUrl(coverSource(p));
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
@@ -3855,7 +3855,7 @@
       picture.addEventListener('error', fallback, { once: true });
       media.append(picture);
       if (!packageMode && isBrandCase(p)) {
-        const hoverSrc = safeUrl(['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
+        const hoverSrc = safeUrl(p.id==='breeze-coffee'?'/assets/images/breeze-coffee/sign.webp':['wooje-stay','aesost-branding','relim-branding','1plan','fulim','greedy-scent','quest-school','botanical'].includes(p.id) ? presentationPreviews[p.id] : p.cmsData?.hoverImage || p.hoverImage || presentationPreviews[p.id]);
         if (hoverSrc && hoverSrc !== src && matchMedia('(hover:hover) and (pointer:fine)').matches) {
           const preview = image('', '', 'lazy');
           preview.className = 'nw-work-hover-preview';
@@ -4493,7 +4493,7 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(p.id==='botanical' && window.nwBotanicalContent){window.nwBotanicalContent(article,copy)} else if(p.id==='greedy-scent' && window.nwGreedyContent){window.nwGreedyContent(article,copy)} else if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy)} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
+    if(p.id==='breeze-coffee' && window.nwBreeze){window.nwBreeze(article,copy,projectSections)} else if(p.id==='botanical' && window.nwBotanicalContent){window.nwBotanicalContent(article,copy)} else if(p.id==='greedy-scent' && window.nwGreedyContent){window.nwGreedyContent(article,copy)} else if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy)} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
       article.classList.add('bc-selit','bc-paper');
       window.nwPaperContent(article,copy,Array.from(projectSections.querySelectorAll('figure')));
     } else if(p.id==='privion' && window.nwPrivionContent){
