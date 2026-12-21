@@ -3130,7 +3130,7 @@
     });
     return [...curated, ...remaining];
   }
-  const presentationCovers = {mayer:'/assets/images/mayer/cover.svg',
+  const presentationCovers = {'quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
@@ -3147,7 +3147,7 @@
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
-  const presentationPreviews = {mayer:'/assets/images/mayer/01.webp',
+  const presentationPreviews = {'quest-school':'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/370136b2ef2e5.png',mayer:'/assets/images/mayer/01.webp',
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
@@ -4492,7 +4492,7 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
+    if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy,Array.from(projectSections.querySelectorAll('figure')))} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
       article.classList.add('bc-selit','bc-paper');
       window.nwPaperContent(article,copy,Array.from(projectSections.querySelectorAll('figure')));
     } else if(p.id==='privion' && window.nwPrivionContent){
@@ -4620,7 +4620,7 @@
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
     }
-    const hero = p.id==='mayer'?presentationCovers.mayer:p.id==='taepyung-branding'?'/assets/images/taepyung/identity.svg':p.id==='privion'?'/assets/images/privion/cover.svg':p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
+    const hero = p.id==='quest-school'?presentationCovers[p.id]:p.id==='mayer'?presentationCovers.mayer:p.id==='taepyung-branding'?'/assets/images/taepyung/identity.svg':p.id==='privion'?'/assets/images/privion/cover.svg':p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
       appendImages(heroBlock, [hero], data.title, seen, lightbox);

@@ -1,0 +1,64 @@
+window.nwQuestContent=(a,copy,photos)=>{
+a.classList.add('bc-selit','qs-case');
+const base='/assets/images/quest-school/';
+const add=(cls,html)=>{const el=document.createElement('div');el.className=cls;el.innerHTML=html;a.append(el);return el};
+const style=document.createElement('style');
+style.textContent=`
+#main .qs-case>.nw-work-hero,#main .qs-case .nw-work-hero :is(figure,.nw-work-media,img),#main .qs-case>.qs-photo{margin-inline:0;width:100%;max-width:none;padding-inline:0}
+.qs-case .nw-work-hero{position:relative}
+.qs-case .qs-stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:white;border:1px solid #eee}
+.qs-stage svg{width:clamp(150px,29%,360px);overflow:visible}
+.qs-stage path{transform-box:fill-box;transform-origin:center}
+.qs-case .qs-select{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--cf-gap)}
+.qs-select button{cursor:pointer;background:white;font:inherit;letter-spacing:inherit;color:#242424;padding:9px 18px;border:1px solid #ddd;transition:background .3s}
+.qs-select button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--fg)}
+.qs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cf-gap);margin-bottom:var(--space)}
+.qs-info{display:flex;flex-direction:column;justify-content:space-evenly;padding:6%;background:#f8f8f8;gap:20px}
+.qs-info img,.qs-case .qs-photo img{display:block;width:100%;height:auto;max-height:none}
+.qs-info h3{font-size:20px;margin:0}.qs-info p{margin:10px 0 0;line-height:1.75}
+.qs-poses{display:grid;grid-template-columns:1fr 1fr;gap:var(--cf-gap);align-self:center}
+.qs-poses div{overflow:hidden;aspect-ratio:1;position:relative}
+.qs-case .qs-poses img{position:absolute;width:211.34%;height:auto;max-width:none;display:block}
+.qs-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:var(--space)}
+.qs-palette button{border:0;text-align:left;cursor:pointer;display:grid;gap:6px;padding:clamp(16px,2vw,32px);font:inherit}
+.qs-palette b{font-size:20px;margin-top:12px}.qs-palette small{font-size:13px}
+.qs-case .qs-photo{margin-bottom:var(--cf-gap)}
+@media(max-width:720px){.qs-grid,.qs-palette{grid-template-columns:1fr}.qs-select button{padding:8px 10px;font-size:14px}.qs-palette button{grid-template-columns:1fr 1fr;align-items:center}.qs-palette b{margin:0}.qs-info p{font-size:15px}}
+`;a.append(style);
+const people=[
+['블랙큐','Black Q','414042','공부도 놀이도 함께','한 손에 연필을 들고 친구들을 불러 모으는 우등생입니다. 눈을 꼭 감고 웃는 표정과 힘차게 뻗은 팔이 블랙큐의 활기를 보여줍니다.'],
+['옐로우큐','Yellow Q','FFD100','궁금한 건 못 참아','수업이 끝나고 쉬는 시간이 와도 질문이 이어집니다. 고개를 기울일 때 동그란 입과 머리 위의 물음표가 먼저 눈에 들어옵니다.'],
+['오렌지큐','Orange Q','FF7700','무슨 이야기해?','친구들의 대화에 귀를 기울이다가 먼저 손을 드는 분위기 메이커입니다. 활짝 열린 세모 입과 양 볼을 감싼 손에 설렘을 담았습니다.']];
+const hero=a.querySelector('.nw-work-hero');
+if(hero)hero.insertAdjacentHTML('beforeend','<div class="qs-stage"><svg aria-hidden="true" data-name="레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="140 124 398 131">  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->    <path fill="#ed7700" d="M306.2,181.76h-5.64c-8.6,0-12.91-3.58-12.91-10.73v-34.86c0-7.15,4.3-10.73,12.91-10.73h12.9c8.6,0,12.91,3.58,12.91,10.73v33.86c0,4.09-1.29,7.11-3.88,9.06l1.21,2.67,1.35,2.93c.24.53.36.99.36,1.38,0,1.04-.87,1.55-2.6,1.55h-10.67c-2.37,0-3.85-.73-4.45-2.2l-1.49-3.67ZM307.6,137.72c-2.35,0-3.52.97-3.52,2.9v26.12c0,1.93,1.17,2.9,3.52,2.9s3.52-.97,3.52-2.9v-26.12c0-1.93-1.17-2.9-3.52-2.9Z"/>  <path fill="#ed7700" d="M367.72,125.44c2.15,0,3.23.89,3.23,2.68v42.91c0,7.15-4.3,10.73-12.91,10.73h-12.9c-8.6,0-12.91-3.58-12.91-10.73v-42.91c0-1.79,1.08-2.68,3.23-2.68h8.51c2.35,0,3.52.89,3.52,2.67v37.4c0,1.78,1.17,2.67,3.52,2.67s3.52-.89,3.52-2.67v-37.4c0-1.78,1.17-2.67,3.52-2.67h9.68Z"/>  <path fill="#ed7700" d="M376.82,128.13c0-1.79,1.09-2.68,3.29-2.68h26.28c2.19,0,3.28.86,3.28,2.58v7.74c0,1.72-1.1,2.58-3.28,2.58h-13.14v9.39h9.68c2.15,0,3.23.86,3.23,2.58v7.74c0,1.72-1.08,2.58-3.23,2.58h-9.68v8.21h13.14c2.19,0,3.28.91,3.28,2.74v7.49c0,1.79-1.1,2.68-3.28,2.68h-26.28c-2.19,0-3.29-.89-3.29-2.68v-50.95Z"/>  <path fill="#ed7700" d="M451.9,141.53c0,1.79-1.08,2.68-3.23,2.68h-9.68c-2.15,0-3.23-.89-3.23-2.68s-1.08-2.68-3.23-2.68-3.23.89-3.23,2.68c0,3.58,2.15,5.81,6.45,6.7,4.3.89,8.07,2.68,11.29,5.36,3.23,2.68,4.84,6.7,4.84,12.07v2.68c0,8.94-4.3,13.41-12.91,13.41h-12.9c-8.6,0-12.91-4.47-12.91-13.41v-2.68c0-1.79,1.08-2.68,3.23-2.68h9.68c2.15,0,3.23.89,3.23,2.68s1.08,2.68,3.23,2.68,3.23-.89,3.23-2.68c0-3.58-2.15-5.81-6.45-6.7-4.3-.89-8.07-2.68-11.29-5.36-3.23-2.68-4.84-6.7-4.84-12.07v-2.68c0-8.94,4.3-13.41,12.91-13.41h12.9c8.6,0,12.91,4.47,12.91,13.41v2.68Z"/>  <path fill="#ed7700" d="M478.89,138.35v40.7c0,1.81-1.09,2.71-3.28,2.71h-9.86c-2.19,0-3.29-.91-3.29-2.71v-40.7h-6.19c-2.13,0-3.2-.86-3.2-2.58v-7.74c0-1.72,1.07-2.58,3.2-2.58h28.8c2.13,0,3.2.86,3.2,2.58v7.74c0,1.72-1.07,2.58-3.2,2.58h-6.19Z"/>  <path fill="#403f42" d="M325.19,210.76c0,1.79-1.08,2.68-3.23,2.68h-9.68c-2.15,0-3.23-.89-3.23-2.68s-1.08-2.68-3.23-2.68-3.23.89-3.23,2.68c0,3.58,2.15,5.81,6.45,6.7,4.3.89,8.07,2.68,11.29,5.36,3.23,2.68,4.84,6.7,4.84,12.07v2.68c0,8.94-4.3,13.41-12.91,13.41h-12.9c-8.6,0-12.91-4.47-12.91-13.41v-2.68c0-1.79,1.08-2.68,3.23-2.68h9.68c2.15,0,3.23.89,3.23,2.68s1.08,2.68,3.23,2.68,3.23-.89,3.23-2.68c0-3.58-2.15-5.81-6.45-6.7-4.3-.89-8.07-2.68-11.29-5.36-3.23-2.68-4.84-6.7-4.84-12.07v-2.68c0-8.94,4.3-13.41,12.91-13.41h12.9c8.6,0,12.91,4.47,12.91,13.41v2.68Z"/>  <path fill="#403f42" d="M356.87,215.78c-2.35,0-3.52-.86-3.52-2.58v-2.58c0-1.72-1.17-2.58-3.52-2.58s-3.52.86-3.52,2.58v23.23c0,1.72,1.17,2.58,3.52,2.58s3.52-.86,3.52-2.58v-2.58c0-1.72,1.17-2.58,3.52-2.58h8.51c2.15,0,3.23.93,3.23,2.79v8.36c0,7.43-4.3,11.15-12.91,11.15h-12.9c-8.6,0-12.91-3.72-12.91-11.15v-34.61c0-7.04,4.3-10.56,12.91-10.56h12.9c8.6,0,12.91,3.52,12.91,10.56v7.92c0,1.76-1.08,2.64-3.23,2.64h-8.51Z"/>  <path fill="#403f42" d="M389.72,229.86v18.44c0,1.79-1.09,2.68-3.28,2.68h-9.86c-2.19,0-3.29-.89-3.29-2.68v-50.95c0-1.79,1.09-2.68,3.29-2.68h9.62c2.35,0,3.52.88,3.52,2.64v18.48h7.04v-18.44c0-1.79,1.09-2.68,3.28-2.68h9.86c2.19,0,3.29.89,3.29,2.68v50.95c0,1.79-1.1,2.68-3.29,2.68h-9.62c-2.35,0-3.52-.88-3.52-2.64v-18.48h-7.04Z"/>  <path fill="#403f42" d="M419.05,240.25v-34.86c0-7.15,4.3-10.73,12.91-10.73h12.9c8.6,0,12.91,3.58,12.91,10.73v34.86c0,7.15-4.3,10.73-12.91,10.73h-12.9c-8.6,0-12.91-3.58-12.91-10.73ZM439,206.74c-2.35,0-3.52.97-3.52,2.9v26.11c0,1.93,1.17,2.9,3.52,2.9s3.52-.97,3.52-2.9v-26.11c0-1.93-1.17-2.9-3.52-2.9Z"/>  <path fill="#403f42" d="M463.64,240.25v-34.86c0-7.15,4.3-10.73,12.91-10.73h12.9c8.6,0,12.91,3.58,12.91,10.73v34.86c0,7.15-4.3,10.73-12.91,10.73h-12.9c-8.6,0-12.91-3.58-12.91-10.73ZM482.41,206.74c-2.35,0-3.52.97-3.52,2.9v26.11c0,1.93,1.17,2.9,3.52,2.9s3.52-.97,3.52-2.9v-26.11c0-1.93-1.17-2.9-3.52-2.9Z"/>  <path fill="#403f42" d="M507.05,197.35c0-1.79,1.09-2.68,3.26-2.68h9.94c2.15,0,3.23.88,3.23,2.64v39.6h9.68c2.15,0,3.23.88,3.23,2.64v8.76c0,1.79-1.09,2.68-3.26,2.68h-22.81c-2.17,0-3.26-.89-3.26-2.68v-50.95Z"/>  <g>    <path fill="#fbc600" d="M255.04,125.44h-65.37c-5.8,6.84-9.78,15.26-11.2,24.52,19.65,3.38,36,16.48,43.93,34.15,7.45-4.02,15.96-6.3,25-6.3,7.65,0,14.92,1.63,21.48,4.57v-43.1c0-7.65-6.2-13.84-13.84-13.84ZM218.43,145.39c-1.94,0-3.52-1.58-3.52-3.52s1.58-3.52,3.52-3.52,3.52,1.58,3.52,3.52-1.58,3.52-3.52,3.52ZM234.86,145.39c-1.94,0-3.52-1.58-3.52-3.52s1.58-3.52,3.52-3.52,3.52,1.58,3.52,3.52-1.58,3.52-3.52,3.52Z"/>    <path fill="#403f42" d="M194.62,230.59c0-9.17,2.35-17.8,6.48-25.32.39-.72.81-1.43,1.24-2.14.43-.71.89-1.41,1.36-2.1,3.83-5.65,8.73-10.53,14.41-14.33-7.12-16.37-22.1-28.56-40.15-31.79-.82-.15-1.64-.28-2.46-.38-.82-.11-1.65-.2-2.48-.26-1.53-.13-3.07-.2-4.62-.2-9.99,0-19.36,2.72-27.4,7.46v77.94c0,7.65,6.2,13.85,13.85,13.85h44.93c-.11-.23-.22-.46-.33-.7-3.1-6.71-4.83-14.18-4.83-22.05ZM166.27,171.48c0-1.82,1.47-3.29,3.29-3.29s3.3,1.48,3.3,3.29-1.48,3.3-3.3,3.3-3.29-1.48-3.29-3.3ZM177.2,185.92c-1.21,2.98-3.56,4.84-5.25,4.15-1.68-.68-2.07-3.65-.86-6.63,1.21-2.97,3.56-4.83,5.25-4.15,1.69.69,2.07,3.66.86,6.63ZM186.75,181.76c-1.94,0-3.52-1.58-3.52-3.52s1.58-3.52,3.52-3.52,3.52,1.58,3.52,3.52-1.58,3.52-3.52,3.52Z"/>    <path fill="#ed7700" d="M247.4,182.78c-8.39,0-16.29,2.17-23.15,5.99-.74.41-1.46.84-2.17,1.29-.73.46-1.46.94-2.16,1.44-4.55,3.2-8.52,7.18-11.71,11.74-.48.69-.95,1.4-1.4,2.12-.44.7-.86,1.41-1.26,2.14-3.81,6.85-5.97,14.73-5.97,23.11,0,6.71,1.39,13.11,3.9,18.91.34.79.7,1.58,1.09,2.35.25.5.5.99.77,1.48h49.68c7.65,0,13.85-6.2,13.85-13.85v-51.59c-.5-.26-1.02-.5-1.53-.74-6.07-2.81-12.84-4.37-19.95-4.37ZM230.16,200.53c1.94,0,3.52,1.58,3.52,3.52s-1.58,3.52-3.52,3.52-3.52-1.58-3.52-3.52,1.58-3.52,3.52-3.52ZM217.26,216.96c0-1.94,1.58-3.52,3.52-3.52s3.52,1.58,3.52,3.52-1.58,3.52-3.52,3.52-3.52-1.58-3.52-3.52ZM226.67,235.07c-2.64,1.17-4.94-2.73-2.29-3.91,11.25-4.98,18.05-15.81,17.51-28.14-.13-2.92,4.4-2.9,4.53,0,.59,13.75-7.15,26.47-19.76,32.05Z"/>  </g></svg></div>');
+copy('Overview','진로 상담의 첫마디를 건네는 세 친구','퀘스트스쿨은 학생들이 학교에서 진로를 탐색하고 상담을 받는 서비스입니다. 아직 하고 싶은 일을 말로 정리하기 어려운 학생도 편하게 말을 꺼낼 수 있도록, 교실에서 만날 법한 세 친구를 브랜드의 얼굴로 삼았습니다.');
+copy('Character System','같은 동그라미에서 시작한 세 가지 성격','눈을 꼭 감은 웃음, 궁금해서 벌어진 입, 이야기를 듣고 활짝 웃는 얼굴. 몸의 윤곽을 단순하게 맞추고 눈과 입, 팔의 각도로 각자의 성격을 구분했습니다.');
+const menu=add('qs-select','');menu.setAttribute('role','group');menu.setAttribute('aria-label','캐릭터 선택');
+const grid=add('qs-grid','');grid.setAttribute('aria-live','polite');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function show(i){
+ const [ko,en,c,title,desc]=people[i];
+ Array.from(menu.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ grid.innerHTML='<div class="qs-info"><div><h3>'+ko+' · '+en+'</h3><p><b>'+title+'</b><br>'+desc+'</p></div><img src="'+base+'turn'+i+'.svg" alt="'+ko+' 정면, 측면, 후면"></div><div class="qs-poses">'+[0,1,2,3].map(j=>'<div><img src="'+base+'poses'+i+'.svg" alt="'+ko+' 응용 동작 '+(j+1)+'" style="left:'+(j%2?-104.9:-1.8)+'%;top:'+(j>1?-106.5:-3.5)+'%"></div>').join('')+'</div>';
+ if(!reduced.matches)grid.querySelectorAll('.qs-info img,.qs-poses div').forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(16px) scale(.94)'},{opacity:1,transform:'none'}],{duration:600,delay:j*85,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'}));
+}
+const palette=document.createElement("div");palette.className="qs-palette";
+copy('Color System','색으로 기억하는 세 친구','블랙큐의 짙은 회색을 중심에 두고 옐로우큐와 오렌지큐의 밝은 색을 나란히 배치했습니다. 작은 화면에서도 색과 표정만으로 캐릭터를 알아볼 수 있습니다.');
+a.append(palette);
+people.forEach(([ko,en,c],i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=ko;b.style.setProperty('--ink','#'+c);b.style.setProperty('--fg',i?'#222':'white');b.onclick=()=>show(i);menu.append(b);
+ const chip=document.createElement('button');chip.type='button';chip.style.background='#'+c;chip.style.color=i?'#222':'white';chip.innerHTML='<strong>'+en+'</strong><b>#'+c+'</b><small>RGB '+c.match(/../g).map(v=>parseInt(v,16)).join(', ')+'</small><small>Copy HEX</small>';
+ chip.onclick=async()=>{try{await navigator.clipboard.writeText('#'+c);chip.lastChild.textContent='복사 완료'}catch{chip.lastChild.textContent='#'+c}setTimeout(()=>chip.lastChild.textContent='Copy HEX',1600)};palette.append(chip);
+});
+show(0);
+if(photos.length){copy('Applications','교실에서 만나는 퀘스트스쿨','세 친구의 얼굴을 하나의 심볼에 모으고, QUEST와 SCHOOL을 두 줄로 쌓았습니다. 가로로 긴 이름이 작은 공간에서도 선명하게 읽히도록 글자의 굵기와 간격을 맞췄습니다.');photos.forEach(f=>{f.classList.add('qs-photo');a.append(f)})}
+if(reduced.matches||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(entries=>entries.forEach(({target:t,isIntersecting:on})=>{
+ if(!on)return;
+ io.unobserve(t);
+ t.querySelectorAll('path,button,.qs-poses div').forEach((e,j)=>{
+ const icon=e.tagName==='path'&&j>=11;
+ e.animate([{opacity:0,transform:icon?'translateY(36px) rotate(-16deg)':'translateY(16px)'},{opacity:1,transform:'translateY(-3px)',offset:.72},{opacity:1,transform:'none'}],{duration:650,delay:icon?(j-11)*110:t===hero?310+j*50:j*90,easing:'ease-out',fill:'backwards'});
+ });
+}),{threshold:.15});[hero,grid,palette].filter(Boolean).forEach(t=>io.observe(t));
+};
