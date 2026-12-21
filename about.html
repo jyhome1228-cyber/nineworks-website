@@ -25,16 +25,124 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"나인웍스 소개","url":"https://9works.kr/about.html","description":"나인웍스는 고객과 매출이 만나는 접점, 내부 운영 절차를 함께 설계합니다. 기획·브랜딩·디자인·개발·제작, AI 활용과 자체 개발을 연결하는 실무 방식을 소개합니다.","about":{"@type":"Organization","name":"NINEWORKS","url":"https://9works.kr/"}}</script>
 <link rel="stylesheet" href="/assets/css/agency-ui-unified.css?v=20261214.1">
 <link rel="stylesheet" href="/assets/css/about-mission.css?v=20261221.1">
+<style>
+.nw-about-page-main>.nw-about-mission{min-height:0;padding:clamp(64px,10vh,118px) 24px}
+.nw-plan{background:#101010;color:#fff;padding:66px 24px 60px;font-family:Pretendard,Arial,sans-serif;letter-spacing:-.035em;overflow:hidden;text-align:center}
+.nw-plan *{box-sizing:border-box}
+.nw-plan [hidden]{display:none!important}
+.nw-plan-inner{width:min(100%,1200px);margin:0 auto}
+.nw-plan-intro h2{font-size:clamp(22px,2.5vw,31px);font-weight:550;line-height:1.45;letter-spacing:-.055em;margin:0;word-break:keep-all;color:#fff}
+.nw-plan-intro p{font-size:14px;line-height:1.65;color:#bdbdbd;margin:10px 0 0;word-break:keep-all}
+.nw-plan-stage{position:relative;isolation:isolate;container-type:inline-size;height:440px;max-width:1000px;margin:12px auto 0}
+.nw-plan button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.nw-plan button:focus-visible,.nw-plan a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.nw-plan-trigger{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px;min-width:144px}
+.nw-plan-trigger strong{font-size:15px;font-weight:650;letter-spacing:-.02em}
+.nw-plan-trigger-label{font-size:12px;color:#bdbdbd}
+.nw-plan-document{position:relative;width:88px;height:112px;display:block;perspective:500px;transition:transform .48s cubic-bezier(.2,.7,.2,1)}
+.nw-plan-sheet{position:absolute;display:block;width:74px;height:93px;border:1px solid #aaa;border-radius:2px;top:8px;left:7px;background:#1b1b1b;transition:transform .6s cubic-bezier(.2,.7,.2,1),background .4s}
+.nw-plan-sheet.back{transform:rotate(-9deg) translate(-5px,2px);background:#292929;border-color:#666}
+.nw-plan-sheet.front{transform:rotate(4deg);box-shadow:0 5px 15px #0008;overflow:hidden}
+.nw-plan-fold{position:absolute;right:0;top:0;width:15px;height:15px;background:#555;clip-path:polygon(0 0,100% 100%,0 100%)}
+.nw-plan-doc-heading,.nw-plan-doc-lines,.nw-plan-doc-foot{position:absolute;left:12px;background:#c6c6c6;height:3px;top:15px;width:32px}
+.nw-plan-doc-lines{top:23px;height:2px;width:42px;background:#777;box-shadow:0 6px #777}
+.nw-plan-doc-chart{position:absolute;left:12px;right:12px;top:38px;height:28px;display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid #777;padding-bottom:3px}
+.nw-plan-doc-chart i{width:8px;background:#ddd;display:block;height:42%}.nw-plan-doc-chart i:nth-child(2){height:65%;background:#999}.nw-plan-doc-chart i:nth-child(3){height:55%}.nw-plan-doc-chart i:nth-child(4){height:100%;background:#fff}
+.nw-plan-doc-foot{top:75px;width:42px;height:2px;background:#8a8a8a;box-shadow:0 5px #666}
+.nw-plan-trigger:hover .nw-plan-document{transform:translateY(-5px)}
+.nw-plan.is-open .nw-plan-sheet.back{transform:rotate(-14deg) translate(-12px,1px)}
+.nw-plan.is-open .nw-plan-sheet.front{transform:rotate(0) translate(5px,-4px);background:#292929}
+.nw-plan-options,.nw-plan-lines{position:absolute;inset:0;pointer-events:none}
+.nw-plan-node{position:absolute;left:var(--x);top:var(--y);width:142px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 4px;transform:translate(calc(-50% + var(--from-x)),calc(-50% + var(--from-y))) scale(.75);opacity:0;visibility:hidden;transition:opacity .43s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .43s;z-index:2}
+.nw-plan-node img{display:block;width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1);opacity:.7;transition:opacity .2s,transform .24s}
+.nw-plan-node span{font-size:13px;line-height:1.4;white-space:nowrap}
+.nw-plan-node i{position:absolute;width:6px;height:6px;background:#fff;right:15px;top:9px;border-radius:50%;opacity:0;transform:scale(.5);transition:.2s}
+.nw-plan.is-open .nw-plan-node{pointer-events:auto;visibility:visible;opacity:1;transform:translate(-50%,-50%);transition-delay:var(--delay)}
+.nw-plan-node[aria-pressed=true] img,.nw-plan-node:hover img{opacity:1;transform:scale(1.12)}
+.nw-plan-node[aria-pressed=true] span{font-weight:700}
+.nw-plan-node[aria-pressed=true] i{opacity:1;transform:scale(1)}
+.nw-plan-line{position:absolute;height:1px;background:#3a3a3a;transform-origin:left center;opacity:0;transition:opacity .45s;z-index:0}
+.nw-plan.is-open .nw-plan-line{opacity:.75;transition-delay:var(--delay)}
+.nw-plan.is-open .nw-plan-line.is-selected{background:#aaa;opacity:1}
+.nw-plan-selection{max-width:900px;margin:4px auto 0;padding-top:24px;border-top:1px solid #3b3b3b;text-align:left;animation:nw-plan-in .4s ease both}
+.nw-plan-selection-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.nw-plan-selection-head h3{font-size:17px;font-weight:600;margin:0;color:#fff;line-height:1.4}
+.nw-plan-selection-head h3 span{color:#bdbdbd;font-size:13px;margin-left:5px}
+.nw-plan-reset{font-size:12px!important;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+.nw-plan-empty{color:#bdbdbd;font-size:13px;line-height:1.6;margin:0}
+.nw-plan-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.nw-plan-result{border-bottom:1px solid #333;padding:14px 0 18px;min-width:0;animation:nw-plan-in .3s ease both}
+.nw-plan-result h4{font-size:15px;margin:0 0 5px;color:#fff;font-weight:650;line-height:1.5}
+.nw-plan-result p{font-size:13px;line-height:1.65;color:#e4e4e4;margin:0 0 6px;word-break:keep-all}
+.nw-plan-result small{display:block;font-size:12px;line-height:1.6;color:#bdbdbd;margin:0 0 8px;word-break:keep-all}
+.nw-plan-result a{font-size:12px;color:#fff;display:inline-block;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+.nw-plan-action{display:flex;justify-content:center;margin-top:24px}
+.nw-plan-contact{display:inline-block;text-align:center;color:#111;background:#fff;padding:15px 26px;font-size:14px;font-weight:650;text-decoration:none;line-height:1.45}
+.nw-plan-contact:hover{background:#d9d9d9;color:#111}
+.nw-plan-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes nw-plan-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:820px){
+.nw-about-page-main>.nw-about-mission{padding:64px 22px}
+.nw-plan{padding:44px 18px 42px}
+.nw-plan-intro h2{font-size:22px}
+.nw-plan-intro p{font-size:13px}
+.nw-plan-stage{height:auto;display:flex;flex-direction:column;align-items:center;margin:12px auto 0;gap:4px}
+.nw-plan-trigger{position:relative;left:auto;top:auto;transform:none;padding:18px 12px}
+.nw-plan-lines{display:none}
+.nw-plan-options{position:relative;inset:auto;display:none;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nw-plan.is-open .nw-plan-options{display:grid}
+.nw-plan-node{position:relative;left:auto;top:auto;width:100%;min-height:88px;transform:none;padding:8px 2px}
+.nw-plan.is-open .nw-plan-node{transform:none;animation:nw-plan-in .38s both;animation-delay:var(--delay)}
+.nw-plan-node img{width:42px;height:42px}
+.nw-plan-node span{font-size:11px;white-space:normal;word-break:keep-all}
+.nw-plan-node i{right:8px}
+.nw-plan-selection{margin-top:18px;padding-top:16px}
+.nw-plan-selection-head h3{font-size:15px}
+.nw-plan-results{grid-template-columns:1fr}
+.nw-plan-contact{width:100%;padding:14px 12px}
+}
+@media(prefers-reduced-motion:reduce){.nw-plan *, .nw-plan *::before,.nw-plan *::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="nw-about-page nw-company-page"><a class="nw-skip" href="#main">본문 바로가기</a>
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header>
-<main id="main" class="nw-about-mission">
+<main id="main" class="nw-about-page-main"><section class="nw-about-mission">
   <div class="nw-about-mission-inner">
     <p class="nw-about-mission-label">NINEWORKS / OUR MISSION</p>
     <h1>사업의 가능성을 발견하고,<br><span>디자인과 기술로 현실화합니다.</span></h1>
     <p class="nw-about-mission-copy">브랜드와 제품, 디지털 경험과 운영 시스템을 연결해<br>사업이 성장하는 데 필요한 것을 만듭니다.</p>
     <div class="nw-about-mission-rule" aria-hidden="true"></div>
   </div>
+</section>
+<section class="nw-plan" id="business-plan" aria-labelledby="nw-plan-title">
+  <div class="nw-plan-inner">
+    <header class="nw-plan-intro"><h2 id="nw-plan-title">하나의 아이디어가 하나의 사업이 되기까지.</h2><p id="nw-plan-instruction">사업계획서를 열고, 지금 필요한 작업을 선택해 보세요.</p></header>
+    <div class="nw-plan-stage" id="nw-plan-stage">
+      <div class="nw-plan-lines" aria-hidden="true"></div>
+      <button class="nw-plan-trigger" type="button" aria-expanded="false" aria-controls="nw-plan-options" aria-describedby="nw-plan-instruction">
+        <span class="nw-plan-document" aria-hidden="true"><span class="nw-plan-sheet back"></span><span class="nw-plan-sheet front"><span class="nw-plan-fold"></span><span class="nw-plan-doc-heading"></span><span class="nw-plan-doc-lines"></span><span class="nw-plan-doc-chart"><i></i><i></i><i></i><i></i></span><span class="nw-plan-doc-foot"></span></span></span>
+        <strong>Business Plan</strong><span class="nw-plan-trigger-label">사업계획서 열기 <span aria-hidden="true">+</span></span>
+      </button>
+      <div class="nw-plan-options" id="nw-plan-options" inert><button class="nw-plan-node" type="button" data-key="branding" aria-pressed="false" style="--x:50.00%;--y:14.00%;--delay:0ms;--from-x:0.00cqw;--from-y:42.8px"><img src="/assets/symbols/branding.svg?v=3" alt="" width="48" height="48" decoding="async"><span>브랜딩</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="company" aria-pressed="false" style="--x:73.14%;--y:22.42%;--delay:48ms;--from-x:-6.25cqw;--from-y:32.8px"><img src="/assets/symbols/company.svg?v=3" alt="" width="48" height="48" decoding="async"><span>컴퍼니 빌드</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="service" aria-pressed="false" style="--x:85.45%;--y:43.75%;--delay:96ms;--from-x:-9.57cqw;--from-y:7.4px"><img src="/assets/symbols/service.svg?v=3" alt="" width="48" height="48" decoding="async"><span>서비스 크리에이팅</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="package" aria-pressed="false" style="--x:81.18%;--y:68.00%;--delay:144ms;--from-x:-8.42cqw;--from-y:-21.4px"><img src="/assets/symbols/package.svg?v=3" alt="" width="48" height="48" decoding="async"><span>패키지 디자인</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="website" aria-pressed="false" style="--x:62.31%;--y:83.83%;--delay:192ms;--from-x:-3.32cqw;--from-y:-40.2px"><img src="/assets/symbols/website.svg?v=3" alt="" width="48" height="48" decoding="async"><span>웹사이트·커머스</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="system" aria-pressed="false" style="--x:37.69%;--y:83.83%;--delay:240ms;--from-x:3.32cqw;--from-y:-40.2px"><img src="/assets/symbols/system.svg?v=3" alt="" width="48" height="48" decoding="async"><span>프로그램·시스템</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="editorial" aria-pressed="false" style="--x:18.82%;--y:68.00%;--delay:288ms;--from-x:8.42cqw;--from-y:-21.4px"><img src="/assets/symbols/editorial.svg?v=3" alt="" width="48" height="48" decoding="async"><span>편집·IR 디자인</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="content" aria-pressed="false" style="--x:14.55%;--y:43.75%;--delay:336ms;--from-x:9.57cqw;--from-y:7.4px"><img src="/assets/symbols/content.svg?v=3" alt="" width="48" height="48" decoding="async"><span>콘텐츠 디자인</span><i aria-hidden="true"></i></button>
+<button class="nw-plan-node" type="button" data-key="exhibition" aria-pressed="false" style="--x:26.86%;--y:22.42%;--delay:384ms;--from-x:6.25cqw;--from-y:32.8px"><img src="/assets/symbols/exhibition.svg?v=3" alt="" width="48" height="48" decoding="async"><span>엑시비션 디자인</span><i aria-hidden="true"></i></button></div>
+    </div>
+    <div class="nw-plan-selection" hidden>
+      <div class="nw-plan-selection-head"><h3>나인웍스가 함께할 프로젝트 <span data-plan-count></span></h3><button type="button" class="nw-plan-reset">선택 초기화</button></div>
+      <p class="nw-plan-empty">필요한 분야를 선택하면 수행 범위와 관련 프로젝트를 확인할 수 있습니다.</p>
+      <div class="nw-plan-results"></div>
+      <div class="nw-plan-action" hidden><a class="nw-plan-contact" href="/contact.html">선택한 구성으로 프로젝트 문의</a></div>
+      <p class="nw-plan-sr" role="status" aria-live="polite"></p>
+    </div>
+    <noscript><p><a href="/projects.html" style="color:inherit">9가지 서비스 전체 보기</a></p></noscript>
+  </div>
+</section>
 </main><footer class="nw-footer" data-nw-shell><div class="nw-wrap">
 <div class="nw-footer-main">
 <div class="nw-footer-brand">
@@ -59,4 +167,33 @@
 <div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav></div>
 </div></footer>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
+<script>
+(function(){
+'use strict';
+const root=document.querySelector('.nw-plan');if(!root)return;
+const data=[["branding","브랜딩","브랜드의 방향을 정하고 이름과 시각 체계를 만듭니다.","브랜드 전략 · 네이밍 · BI·CI · 브랜드 가이드","branding-projects"],["company","컴퍼니 빌드","사업의 구상부터 브랜드와 운영 기반까지 함께 구축합니다.","사업 모델 · 기업 브랜드 · 영업 자료 · 운영 체계","company-build-projects"],["service","서비스 크리에이팅","아이디어를 구체화하고 기획부터 제작·출시까지 연결합니다.","서비스 기획 · 이용 흐름 설계 · 제작 · 출시 준비","service-creation-projects"],["package","패키지 디자인","제품의 특성과 판매 환경에 맞춰 패키지를 설계합니다.","패키지 그래픽 · 구조·소재 · 샘플 · 인쇄·양산","package-projects"],["website","웹사이트·커머스","브랜드 소개부터 문의와 구매까지 이어지는 경험을 설계합니다.","기업 홈페이지 · 브랜드 사이트 · 쇼핑몰 · 랜딩페이지","website-projects"],["system","프로그램·시스템","업무와 서비스 운영에 필요한 기능을 구현합니다.","업무 자동화 · 견적·예약 · 고객 관리 · 관리자 시스템","system-projects"],["editorial","편집·IR 디자인","기업과 제품의 정보를 명확하게 전달합니다.","회사소개서 · 카탈로그 · 브로슈어 · IR·PPT","editorial-projects"],["content","콘텐츠 디자인","제품의 가치를 전달하는 판매·홍보 콘텐츠를 만듭니다.","상세페이지 · SNS 콘텐츠 · 광고·배너 · 프로모션","content-projects"],["exhibition","엑시비션 디자인","전시·행사와 공간을 통해 브랜드 경험을 확장합니다.","전시·행사 · 공간 그래픽 · 팝업·부스 그래픽 · 사인","exhibition-projects"]];
+const stage=root.querySelector('.nw-plan-stage'), trigger=root.querySelector('.nw-plan-trigger'), options=root.querySelector('.nw-plan-options'), nodes=[...options.querySelectorAll('button')], lines=root.querySelector('.nw-plan-lines'), selection=root.querySelector('.nw-plan-selection'), results=root.querySelector('.nw-plan-results'), empty=root.querySelector('.nw-plan-empty'), action=root.querySelector('.nw-plan-action'), contact=root.querySelector('.nw-plan-contact'), count=root.querySelector('[data-plan-count]'), status=root.querySelector('[role="status"]');
+const selected=new Set();
+const connectors=nodes.map((node,i)=>{const line=document.createElement('span');line.className='nw-plan-line';line.style.setProperty('--delay',i*48+'ms');lines.append(line);return line});
+function layout(){
+ if(!root.classList.contains('is-open')||window.matchMedia('(max-width:820px)').matches)return;
+ const area=stage.getBoundingClientRect(), doc=trigger.getBoundingClientRect(), cx=doc.left+doc.width/2-area.left,cy=doc.top+doc.height/2-area.top;
+ nodes.forEach((node,i)=>{const r=node.getBoundingClientRect(),dx=r.left+r.width/2-area.left-cx,dy=r.top+r.height/2-area.top-cy,dist=Math.hypot(dx,dy),start=78,end=55;const line=connectors[i];line.style.left=(cx+dx/dist*start)+'px';line.style.top=(cy+dy/dist*start)+'px';line.style.width=Math.max(0,dist-start-end)+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)'});
+}
+function render(){
+ nodes.forEach((node,i)=>{const on=selected.has(node.dataset.key);node.setAttribute('aria-pressed',String(on));connectors[i].classList.toggle('is-selected',on)});
+ const chosen=data.filter(item=>selected.has(item[0]));
+ results.replaceChildren();
+ chosen.forEach(item=>{const article=document.createElement('article');article.className='nw-plan-result';const h=document.createElement('h4');h.textContent=item[1];const p=document.createElement('p');p.textContent=item[2];const small=document.createElement('small');small.textContent=item[3];const a=document.createElement('a');a.href='/'+item[4]+'.html';a.textContent='수행 범위 및 프로젝트 보기';a.target='_blank';a.rel='noopener';article.append(h,p,small,a);results.append(article)});
+ count.textContent=chosen.length?chosen.length+'개':'';
+ empty.hidden=chosen.length>0;action.hidden=!chosen.length;
+ const query=new URLSearchParams();chosen.forEach(item=>query.append('projectType',item[0]));contact.href='/contact.html?'+query.toString();
+ status.textContent=chosen.length?chosen.length+'개 분야 선택됨':'선택한 분야 없음';
+}
+trigger.addEventListener('click',()=>{const open=trigger.getAttribute('aria-expanded')!=='true';trigger.setAttribute('aria-expanded',String(open));root.classList.toggle('is-open',open);options.inert=!open;selection.hidden=!open;trigger.querySelector('.nw-plan-trigger-label').textContent=open?'사업계획서 닫기 −':'사업계획서 열기 +';root.querySelector('#nw-plan-instruction').textContent=open?'필요한 작업을 여러 개 선택할 수 있습니다.':'사업계획서를 열고, 지금 필요한 작업을 선택해 보세요.';if(open){render();requestAnimationFrame(layout);setTimeout(layout,650)}});
+nodes.forEach(node=>node.addEventListener('click',()=>{const key=node.dataset.key;if(selected.has(key))selected.delete(key);else selected.add(key);render()}));
+root.querySelector('.nw-plan-reset').addEventListener('click',()=>{selected.clear();render()});
+window.addEventListener('resize',layout,{passive:true});if('ResizeObserver' in window)new ResizeObserver(layout).observe(stage);
+})();
+</script>
 </body></html>
