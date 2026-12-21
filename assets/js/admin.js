@@ -175,13 +175,13 @@
     console.error('[NINEWORKS Admin] Proposals workspace load failed', error);
   });
 
-  import('./admin-firebase.js?v=20261214.7').catch((error) => {
+  import('./admin-firebase.js?v=20261221-dashboard2').catch((error) => {
     console.error('[NINEWORKS Admin] Firebase bootstrap load failed', error);
     const status = document.querySelector('.admin-status');
     if (status) status.innerHTML = '<i></i> FIREBASE LOAD ERROR';
   });
 
-  import('./admin-partner-assignment-lite.js?v=20260826-routerfix1').then(refreshNavigation).catch((error) => {
+  import('./admin-partner-assignment-lite.js?v=20261221-dashboard2').then(refreshNavigation).catch((error) => {
     console.error('[NINEWORKS Admin] Partner assignment load failed', error);
   });
 
@@ -193,7 +193,7 @@
     console.error('[NINEWORKS Admin] Partner submissions load failed', error);
   });
 
-  import('./admin-inquiry-crm-20260825.js?v=20260826-routerfix1').catch((error) => {
+  import('./admin-inquiry-crm-20260825.js?v=20261221-dashboard2').catch((error) => {
     console.error('[NINEWORKS Admin] Inquiry CRM load failed', error);
   });
 
