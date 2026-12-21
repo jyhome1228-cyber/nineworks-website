@@ -101,9 +101,9 @@ main[tabindex="-1"]:focus{outline:none}
 
 
 /* One responsive content canvas for header, page content and footer.
-   Keep the full-width desktop layout; the value is the TOTAL horizontal gutter. */
-:root{--nw-page-gutter:clamp(36px,6vw,120px);--nw-page-width:calc(100% - var(--nw-page-gutter))}
-@media(max-width:760px){:root{--nw-page-gutter:32px}}
+   Keep the full-width desktop layout; the gutter is the horizontal inset on EACH side. */
+:root{--nw-page-gutter:clamp(18px,3vw,60px);--nw-page-width:calc(100% - var(--nw-page-gutter) - var(--nw-page-gutter))}
+@media(max-width:760px){:root{--nw-page-gutter:16px}}
 
 /* Global header canvas: edge-to-edge header with responsive inner gutters on every page. */
 html body .nw-header[data-nw-shell] .nw-header-inner,
@@ -181,11 +181,11 @@ html body.nw-work-page #main.bc-main :is(.nw-work-related,.nw-work-next-step,.nw
    not the internal column gutter or sticky sidebar. */
 html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-sidebar__inner,
 html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-sidebar__inner{
-  padding-left:calc(var(--nw-page-gutter)/2)!important;
+  padding-left:var(--nw-page-gutter)!important;
 }
 html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-scroll,
 html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-scroll{
-  padding-right:calc(var(--nw-page-gutter)/2)!important;
+  padding-right:var(--nw-page-gutter)!important;
 }
 html body.magazine-detail-page .source-archive .shell{
   width:var(--nw-page-width)!important;max-width:none!important;margin-inline:auto!important;
@@ -211,6 +211,6 @@ html body.magazine-detail-page .source-archive .shell{
   html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-sidebar__inner,
   html body:is(.magazine-detail-page,.portfolio-detail-page) main .portfolio-detail-scroll,
   html body:is(.magazine-detail-page,.portfolio-detail-page) main.portfolio-split-detail .portfolio-detail-scroll{
-    padding-inline:calc(var(--nw-page-gutter)/2)!important;
+    padding-inline:var(--nw-page-gutter)!important;
   }
 }
