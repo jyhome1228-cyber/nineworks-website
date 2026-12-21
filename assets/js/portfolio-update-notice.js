@@ -4,6 +4,10 @@
   if (window.__nwPortfolioUpdateNoticeInitialized) return;
   window.__nwPortfolioUpdateNoticeInitialized = true;
 
+  // Notice disabled site-wide at the owner's request. Keep implementation for future reuse.
+  const NOTICE_ENABLED = false;
+  if (!NOTICE_ENABLED) return;
+
   const START = Date.parse('2026-12-01T00:00:00+09:00');
   const END = Date.parse('2026-12-31T00:00:00+09:00');
   const SESSION_KEY = 'nw:portfolio-update:202612:seen';
