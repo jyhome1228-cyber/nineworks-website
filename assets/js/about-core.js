@@ -1,4 +1,3 @@
-/* NINEWORKS About Core — one-at-a-time white accordion */
 (() => {
 'use strict';
 const root=document.querySelector('[data-nwa-core]');
