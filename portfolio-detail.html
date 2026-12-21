@@ -34,23 +34,11 @@ body.nw-work-page #main .bc > :is(.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-h
 </style>
 </head><body class="nw-work-page">
 <style>
-#nw-brand-entry{position:fixed;inset:0;z-index:2147483646;overflow:hidden;pointer-events:none;display:grid;place-items:center;animation:nw-entry-wipe 1.6s linear both}
-#nw-brand-entry img{position:absolute;left:50%;top:50%;width:calc(min(34vw,36vh,216px) / var(--mark));max-width:none;height:auto;clip-path:inset(2%);animation:nw-entry-mark .46s .33s cubic-bezier(.17,.8,.25,1) both}
-@keyframes nw-entry-wipe{
-  0%{clip-path:inset(100% 0 0);animation-timing-function:cubic-bezier(.65,0,.25,1)}
-  22%,75%{clip-path:inset(0);animation-timing-function:cubic-bezier(.7,0,.25,1)}
-  100%{clip-path:inset(0 0 100%)}
-}
-@keyframes nw-entry-mark{
-  from{opacity:0;transform:translate(-50%,calc(-50% + 10px)) scale(.94)}
-  to{opacity:1;transform:translate(-50%,-50%)}
-}
+#nw-brand-entry{position:fixed;inset:0;z-index:2147483646;overflow:hidden;pointer-events:none}
+#nw-brand-entry img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(41vw,44vh,268px) / var(--mark));max-width:none;height:auto;clip-path:inset(2%)}
 </style>
 <script>
 (()=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches ||
-     performance.getEntriesByType('navigation')[0]?.type==='back_forward') return;
-  // Cover SVG, background and measured mark extent (including a height limit for tall logos).
   const covers={
     "seolgadang":["/assets/images/seolgadang/seol-card.svg","#4E6577",0.4442],
     "breeze-coffee":["/assets/images/breeze-coffee/card.svg","#4a1122",0.3618],
@@ -74,24 +62,67 @@ body.nw-work-page #main .bc > :is(.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-h
     "chapter":["/assets/images/chapter/cover.svg","#BC6E2E",0.41],
     "1plan":["/assets/images/1plan/cover.svg?v=20261220.43","#3B4558",0.3056]
   };
-  const cover=covers[new URLSearchParams(location.search).get('work')];
-  if(!Array.isArray(cover)) return;
-  const [src,bg,extent]=cover;
-  const entry=document.createElement('div'),logo=new Image();
-  entry.id='nw-brand-entry';
-  entry.setAttribute('aria-hidden','true');
-  entry.style.backgroundColor=bg;
-  entry.style.setProperty('--mark',extent);
-  logo.alt='';
-  logo.fetchPriority='high';
-  const finish=()=>entry.remove();
-  logo.onerror=finish;
-  entry.onanimationend=e=>{if(e.target===entry)finish()};
-  addEventListener('pagehide',finish,{once:true});
-  setTimeout(finish,1850);
-  logo.src=src;
-  entry.append(logo);
-  document.body.prepend(entry);
+  const key='nw-entry', motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let active;
+  function clear(){active?.remove();active=null}
+  addEventListener('pagehide',clear);
+  function show(id,x,y,resume){
+    const [src,bg,extent]=covers[id], panel=document.createElement('div'), logo=new Image();
+    active=panel;
+    panel.id='nw-brand-entry';
+    panel.setAttribute('aria-hidden','true');
+    panel.style.backgroundColor=bg;
+    panel.style.setProperty('--mark',extent);
+    logo.alt='';logo.fetchPriority='high';logo.src=src;
+    panel.append(logo);
+    document.body.prepend(panel);
+    if(!resume){
+      const r=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2;
+      panel.animate([0,r].map(v=>({clipPath:'circle('+v+'px at '+x+'px '+y+'px)'})),{duration:510,easing:'cubic-bezier(.55,0,.18,1)'});
+      logo.animate([{opacity:0,transform:'translate(-50%,calc(-50% + 12px)) scale(.93)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)'}],{delay:270,duration:450,fill:'both',easing:'cubic-bezier(.18,.8,.25,1)'});
+    }
+    return panel;
+  }
+  if(document.body.classList.contains('nw-selected-page')){
+    document.addEventListener('click',e=>{
+      const link=e.target.closest('a[href]');
+      if(!link||link.origin!==location.origin||link.pathname!=='/portfolio-detail.html'||link.target==='_blank'||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||motion.matches)return;
+      const id=new URL(link.href).searchParams.get('work');
+      if(!Array.isArray(covers[id]))return;
+      e.preventDefault();
+      if(active)return;
+      const box=link.getBoundingClientRect(),url=link.href;
+      const panel=show(id,e.detail?e.clientX:box.left+box.width/2,e.detail?e.clientY:box.top+box.height/2,false);
+      const hint=document.createElement('link');
+      hint.rel='prefetch';hint.href=url;document.head.append(hint);
+      setTimeout(()=>{
+        if(active!==panel)return;
+        try{sessionStorage.setItem(key,JSON.stringify([id,Date.now()]))}catch{}
+        location.assign(url);
+      },900);
+      setTimeout(()=>{if(active===panel)clear()},9000);
+    });
+    return;
+  }
+  const id=new URLSearchParams(location.search).get('work');
+  let resume=false;
+  try{
+    const [prev,at]=JSON.parse(sessionStorage.getItem(key)||'[]');
+    sessionStorage.removeItem(key);
+    resume=prev===id&&Date.now()-at<30000;
+  }catch{}
+  if(!Array.isArray(covers[id])||motion.matches||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+  const panel=show(id,innerWidth/2,innerHeight/2,resume);
+  const started=performance.now();
+  function reveal(now){
+    if(active!==panel)return;
+    const elapsed=now-started,hero=document.querySelector('.bc > :is(.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover)');
+    const img=hero?.querySelector('img');
+    if(elapsed<3200&&(elapsed<(resume?300:1200)||!hero?.offsetHeight||(img&&!img.complete)))return requestAnimationFrame(reveal);
+    panel.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],{duration:430,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=clear;
+  }
+  requestAnimationFrame(reveal);
+  setTimeout(clear,4100);
 })();
 </script>
 <a class="nw-skip" href="#main">본문 바로가기</a><header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header><main id="main" class="nw-wrap"><div data-works-root="detail" aria-busy="true"><p class="nw-work-status" data-work-status role="status">프로젝트를 불러오는 중입니다.</p><noscript><p>프로젝트 상세 내용을 보려면 브라우저의 JavaScript를 켜 주세요. <a class="nw-link" href="/contact.html">프로젝트 문의</a></p></noscript></div></main><footer class="nw-footer" data-nw-shell><div class="nw-wrap">
