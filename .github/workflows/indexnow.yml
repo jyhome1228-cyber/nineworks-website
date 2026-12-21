@@ -1,0 +1,39 @@
+name: NINEWORKS public IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - sitemap.xml
+      - sitemap-services.xml
+      - robots.txt
+      - llms.txt
+      - scripts/indexnow.mjs
+      - .github/workflows/indexnow.yml
+permissions:
+  contents: read
+concurrency:
+  group: nineworks-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate submission candidates
+        run: node scripts/indexnow.mjs --test
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          INDEXNOW_MODE: ${{ github.event_name == 'workflow_dispatch' && 'bootstrap' || 'changed' }}
+      - name: Verify production and notify IndexNow
+        run: node scripts/indexnow.mjs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          INDEXNOW_MODE: ${{ github.event_name == 'workflow_dispatch' && 'bootstrap' || 'changed' }}
