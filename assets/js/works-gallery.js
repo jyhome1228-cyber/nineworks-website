@@ -3147,7 +3147,7 @@
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
-  const presentationPreviews = {'reading-fc':'/assets/images/reading-fc/applications.webp','west-bromwich-albion':'/assets/images/west-bromwich-albion/throstle-panel.svg?v=vector2','tythonic-industries':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/10c910299ace5.png','coventry-city-fc':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/517bd95e4a6e8.jpg',botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
+  const presentationPreviews = {'reading-fc':'/assets/images/reading-fc/kit-crest.webp','west-bromwich-albion':'/assets/images/west-bromwich-albion/throstle-panel.svg?v=vector2','tythonic-industries':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/10c910299ace5.png','coventry-city-fc':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/517bd95e4a6e8.jpg',botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',

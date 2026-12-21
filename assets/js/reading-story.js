@@ -13,7 +13,13 @@
     const notice=P('Independent design study by NINEWORKS. Not commissioned, endorsed or adopted by Reading Football Club.','나인웍스의 독립 디자인 연구이며, 레딩 FC의 공식 의뢰·승인 또는 채택된 아이덴티티가 아닙니다.');
     const bar=N('div','reading-language');bar.setAttribute('role','group');bar.setAttribute('aria-label','Language / 언어');
     for(const [code,label] of [['en','English'],['ko','한국어']]){const b=N('button');b.type='button';b.lang=code;b.textContent=label;b.addEventListener('click',()=>apply(code,true));bar.append(b);buttons[code]=b}
-    function figure(file,cap,cls='',eager=false){const f=N('figure','reading-figure '+cls),i=N('img');i.src=base+file;i.decoding='async';i.loading=eager?'eager':'lazy';if(eager)i.fetchPriority='high';bind(i,cap,'alt');f.append(i);if(!eager)f.append(T('figcaption','',cap));return f}
+    function figure(file,cap,cls='',eager=false){
+      const photo=file.endsWith('.webp'),f=N('figure','reading-figure '+cls+(photo?' reading-photo':'')),i=N('img'),frame=N('div','reading-frame');
+      i.src=base+file;i.decoding='async';i.loading=eager?'eager':'lazy';if(eager)i.fetchPriority='high';
+      if(photo){i.width=1248;i.height=832}
+      bind(i,cap,'alt');frame.append(i);f.append(frame);if(!eager)f.append(T('figcaption','',cap));return f
+    }
+    const photo=(file,en,ko,cls='')=>figure(file,P(en,ko),cls);
     const cover=figure('cover.svg',P('Reading FC primary navy and white crest','레딩 FC 네이비·화이트 대표 크레스트'),'nw-work-hero reading-cover',true);
     hero?.remove();meta.before(bar,cover);
     const facts=N('dl','bc-facts');
@@ -24,6 +30,7 @@
     copy(P('Overview','프로젝트 개요'),P('The Royals, distilled.','로열스의 본질을 현대적으로 정리하다.'),
       P('Founded in 1871, Reading Football Club has an identity rooted in the town of Reading, the Royal County of Berkshire and its recognisable blue-and-white hooped shirts. This proposal sets out to make those connections clearer, not to erase them.','1871년 창단한 레딩 FC의 아이덴티티는 레딩이라는 도시, 왕실 전통을 지닌 버크셔주, 그리고 블루와 화이트의 수평 스트라이프 유니폼에 뿌리를 두고 있습니다. 이번 연구는 이러한 연결을 지우는 것이 아니라 더욱 선명하게 전달하기 위한 제안입니다.'),
       P('The proposed system begins with the crest and extends to apparel, stadium signage, supporter flags and digital media. It balances the sense of permanence expected from a historic club with the practical needs of contemporary communication.','크레스트에서 출발하여 유니폼, 경기장 사인, 서포터 플래그, 디지털 환경으로 확장되는 시각 체계를 구상했습니다. 역사 깊은 클럽의 무게감과 오늘날의 커뮤니케이션에 필요한 실용성을 함께 고려합니다.'));
+    article.append(photo('stadium-exterior.webp','Stadium exterior · Proposed identity application','콘셉트 목업 · 경기장 외관 아이덴티티','reading-wide'));
     const hist=copy(P('Heritage','역사와 헤리티지'),P('A town, a royal county, a football club.','도시와 왕실의 전통, 그리고 축구 클럽.'),
       P('Reading began in the winter of 1871. Its earlier nickname, the Biscuitmen, reflected the town’s biscuit-making industry; in 1976 the club became known as the Royals, an association with Royal Berkshire. The new stadium era in 1998 introduced a circular crest bringing together the lion, crown and club colours.','레딩 FC는 1871년 겨울에 시작되었습니다. 과거의 별칭인 비스킷맨은 지역의 비스킷 산업을 반영했으며, 1976년부터 왕실의 버크셔를 상징하는 로열스라는 별칭을 사용했습니다. 1998년 새 경기장으로 이전하는 시기에 사자, 왕관과 구단의 컬러를 결합한 원형 크레스트가 등장했습니다.'));
     const timeline=N('div','reading-timeline');
@@ -48,19 +55,50 @@
       P('The palette draws its values from the submitted vector artwork. Navy provides the formal signature, royal blue carries the club’s sporting energy, white gives clarity, and red acts as a heritage accent. Horizontal hoops become a repeatable graphic device for flags, scarves, matchday layouts and signage.','제공된 벡터 시안에서 컬러 기준값을 가져왔습니다. 네이비는 절제된 대표 시그니처를, 로열 블루는 구단의 활기를, 화이트는 명료성을 전달하며 레드는 헤리티지 강조색으로 활용됩니다. 수평 스트라이프는 플래그, 머플러, 경기일 그래픽, 공간 사인으로 반복 확장됩니다.'));
     const palette=N('div','reading-palette');for(const [hex,name] of [['#08214F',P('Signature Navy','시그니처 네이비')],['#024295',P('Royal Blue','로열 블루')],['#FFFFFF',P('White','화이트')],['#D40C26',P('Heritage Red','헤리티지 레드')]]){const a=N('div');a.style.backgroundColor=hex;a.style.color=hex==='#FFFFFF'?'#08214F':'#fff';a.append(T('strong','',name),N('span'));a.lastChild.textContent=hex;palette.append(a)}article.append(palette);
     copy(P('Applications','응용 디자인'),P('Built around the matchday experience.','경기일의 경험으로 확장하는 아이덴티티.'),
-      P('The visual system is explored through home and alternative kits, embroidered badges, supporter flags and scarves, stadium wayfinding, signage, seating and matchday programmes. The concept visualisations illustrate how a unified identity could feel across those environments.','홈 및 대체 유니폼, 자수 배지, 서포터 플래그와 머플러, 경기장 안내와 사인, 좌석, 매치데이 프로그램을 통해 다양한 적용 가능성을 탐색했습니다. 각각의 접점에서 같은 클럽으로 인지되는 경험을 구상했습니다.'),
-      P('These AI-assisted concept mockups are not photographs of an actual rollout. Some crest details predate the final supplied vectors; the vector artwork above remains the reference for the proposed identity.','아래 이미지는 AI를 활용한 콘셉트 목업이며 실제 구단에 적용된 사진이 아닙니다. 일부 크레스트 디테일은 최종 벡터 시안 이전 단계의 표현으로, 제안 아이덴티티의 기준은 위 벡터 원본입니다.'));
-    article.append(figure('applications.webp',P('Concept visualisations · Kits, flags, stadium and merchandise','콘셉트 목업 · 유니폼, 플래그, 경기장, 굿즈'),'reading-wide'),figure('matchday.webp',P('Concept visualisations · Matchday atmosphere and stadium touchpoints','콘셉트 목업 · 경기일 분위기와 경기장 접점'),'reading-wide'));
+      P('The proposed identity is intended to be experienced wherever the club meets its supporters, not only on the badge. The following studies explore how the same visual principles can connect apparel, spatial design, signage, transport and club communications.','제안한 아이덴티티는 배지에 머무르지 않고 서포터가 구단을 만나는 모든 접점으로 확장됩니다. 유니폼, 공간 디자인, 사인, 이동 수단, 인쇄물에서 동일한 시각 원칙이 어떻게 작동할 수 있는지 탐색했습니다.'),
+      P('The following images are AI-assisted concept mockups, not photographs of an implemented identity. The vector crests above remain the reference artwork; visual differences in the mockups would be resolved during production development.','아래 이미지는 AI를 활용한 콘셉트 목업이며 실제 적용 사진이 아닙니다. 위 벡터 크레스트가 제안의 기준이며, 목업에 나타난 세부 형태 차이는 실제 제작 단계에서 조정할 수 있습니다.'));
+    copy(P('Kit & Apparel','유니폼 아이덴티티'),P('Recognisable in every detail.','작은 디테일까지 이어지는 구단의 정체성.'),
+      P('The horizontal blue-and-white hoops carry the history of the club. An embroidered full-colour badge and a restrained crown-and-year treatment inside the collar show how heritage can be expressed on the pitch and in the supporter’s everyday experience.','구단의 역사적 자산인 블루·화이트 수평 스트라이프 위에 풀컬러 자수 배지를 적용하고, 옷깃 안쪽에는 왕관과 창단 연도를 절제된 방식으로 배치했습니다. 경기장과 팬들의 일상에서도 구단의 정체성이 이어지도록 설계한 방향입니다.'));
+    grid(photo('kit-crest.webp','Embroidered heritage crest on the hooped shirt','수평 스트라이프 유니폼의 풀컬러 자수 크레스트'),photo('kit-collar.webp','Collar detail · The Royals and founding year','유니폼 옷깃 · 로열스와 창단 연도'));
+    copy(P('Stadium & Environment','경기장 공간 아이덴티티'),P('The club identity as a place.','공간 전체가 하나의 구단으로 인지되도록.'),
+      P('The tunnel, stands, pitch flag and dressing room translate the circular crest, blue-and-white hoops and founding year into architectural graphics and physical details. The visual language helps shape a continuous matchday journey from the players’ spaces to the supporters’ seats.','선수 입장 통로와 관중석, 코너 플래그, 라커룸까지 원형 크레스트와 블루·화이트 스트라이프, 창단 연도를 공간 그래픽과 시설 디테일로 전개했습니다. 선수의 공간에서 관중석까지 경기일의 경험이 일관된 인상으로 이어지도록 구상했습니다.'));
+    article.append(photo('player-tunnel.webp','Players’ tunnel · Heritage graphics and hoops','선수 입장 통로 · 헤리티지 그래픽과 스트라이프','reading-wide'));
+    grid(photo('stadium-seats.webp','Stadium seating · Reversed signature','경기장 좌석 · 반전 시그니처'),photo('corner-flag.webp','Corner flag · Royal blue signature','코너 플래그 · 로열 블루 시그니처'));
+    article.append(photo('dressing-room.webp','Dressing room · Spatial identity and team heritage','라커룸 · 공간 아이덴티티와 팀 헤리티지','reading-wide'));
+    copy(P('Mobility & Communication','이동수단 및 커뮤니케이션'),P('A consistent presence beyond the stadium.','경기장 밖에서도 이어지는 브랜드 경험.'),
+      P('The team coach becomes a travelling expression of the identity. Programmes, envelopes and membership materials extend the signature into the club’s regular communications, with options for formal and full-colour applications.','선수단 버스는 이동하는 구단의 아이덴티티가 되고, 프로그램과 봉투, 멤버십 관련 인쇄물은 구단의 일상적인 커뮤니케이션으로 확장됩니다. 사용 목적에 따라 단색 대표 시그니처와 풀컬러 변형을 적용할 수 있습니다.'));
+    grid(photo('team-bus.webp','Team coach · Proposed vehicle graphics','선수단 버스 · 차량 그래픽'),photo('stationery.webp','Club stationery and matchday communications','구단 인쇄물과 매치데이 커뮤니케이션'));
     const refs=copy(P('Research References','역사 자료'),P('Historical context and sources.','역사적 배경의 참고 자료.'));
     const ul=N('ul','reading-references');
     for(const [url,label] of [['https://www.readingfc.co.uk/history',P('Reading FC — Club history','Reading FC — 구단 공식 역사')],['https://www.readingmuseum.org.uk/maiwand-lion',P('Reading Museum — Maiwand Lion','Reading Museum — 마이완드 사자')],['https://collections.readingmuseum.org.uk/pdfs/H471.pdf',P('Reading Museum — Football in Reading','Reading Museum — 레딩의 축구 역사')],['https://media.reading.gov.uk/news/new-exhibition-at-reading-museum-celebrates-150-years-of-reading-football-club',P('Reading Borough Council — 150 years of Reading FC','Reading Borough Council — 창단 150주년 역사')],['https://cdn.vox-cdn.com/uploads/chorus_asset/file/23122342/150_Years_A_Royal_Review_TTE_2021_v1871.pdf#page=37',P('The Tilehurst End — 150 Years: A Royal Review (crest history)','The Tilehurst End — 150주년 크레스트 역사')]]){const li=N('li'),a=T('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)}refs.append(ul);
-    const inquiry=copy(P('Project Inquiries','프로젝트 및 협업 문의'),P('Identity studies for the world of football.','축구 클럽을 위한 아이덴티티 연구.'),
-      P('NINEWORKS welcomes conversations with clubs and their teams about heritage-led identity development, design systems and applications.','나인웍스는 구단 및 관계자분들과 헤리티지를 바탕으로 한 아이덴티티 개발, 디자인 시스템 및 응용 디자인 협업을 논의합니다.'));
-    const link=T('a','reading-request',P('Project inquiry','프로젝트 문의'));link.href='/contact.html?projectType=branding&work=reading-fc';inquiry.append(link);
+    const inquiry=copy(P('Club & Project Inquiries','구단 리뉴얼 및 협업 문의'),P('Let’s develop the next chapter of your club identity.','구단의 다음 아이덴티티를 함께 준비합니다.'),
+      P('If you represent Reading Football Club and are interested in this concept, NINEWORKS would be pleased to share the proposal and discuss further development, including an official crest renewal and a complete visual identity system tailored to the club.','레딩 FC의 구단 관계자 또는 담당자분께서 본 콘셉트에 관심이 있으시다면, 나인웍스는 제안 자료를 공유하고 공식 크레스트 리뉴얼과 구단에 맞춘 비주얼 아이덴티티 시스템의 발전 방향을 함께 논의할 수 있습니다.'),
+      P('We also welcome inquiries from other football clubs and sports organisations seeking a new identity or a heritage-led renewal. Our work can cover brand research, crest and symbol development, identity guidelines, kits, stadium graphics, merchandise and digital communication.','리뉴얼을 검토 중인 다른 축구 구단과 스포츠 조직의 문의도 환영합니다. 구단의 역사와 고유한 문화에 기반한 브랜드 연구부터 크레스트·심벌 개발, 아이덴티티 가이드라인, 유니폼, 경기장 그래픽, 굿즈, 디지털 커뮤니케이션까지 함께 작업할 수 있습니다.'),
+      P('We welcome conversations at any stage, from an initial idea to a detailed project brief.','초기 아이디어 단계부터 구체적인 프로젝트 기획까지 편하게 문의해 주세요.'));
+    const actions=N('div','reading-inquiry-actions'),link=T('a','reading-request',P('Request a proposal','리뉴얼 제안 문의')),email=T('a','reading-email',P('Email NINEWORKS','이메일 문의'));
+    link.href='/contact.html?projectType=branding&work=reading-fc';email.href='mailto:info@9works.kr?subject=Football%20Club%20Identity%20Inquiry';actions.append(link,email);inquiry.append(actions);
     article.append(T('p','reading-notice',notice));
     const nav=top.querySelectorAll('a');if(nav[0]){nav[0].href='/concept.html';bind(nav[0],P('Concept','콘셉트'))}if(nav[1])bind(nav[1],P('Project inquiry','프로젝트 문의'));
     function refresh(){const r=article.parentElement?.querySelector('.nw-work-related-heading');if(r){const h=r.querySelector('h2'),a=r.querySelector('a');if(h)h.textContent=P('Related concept studies','함께 살펴볼 콘셉트')[lang];if(a)a.textContent=P('All concepts','전체 콘셉트')[lang]}}
     function apply(next,write){lang=next;article.lang=lang;bindings.forEach(([e,v,attr])=>attr?e.setAttribute(attr,v[lang]):e.textContent=v[lang]);Object.entries(buttons).forEach(([code,b])=>b.setAttribute('aria-pressed',String(code===lang)));document.title='Reading FC | NINEWORKS';if(write){const u=new URL(location.href);if(lang==='ko')u.searchParams.set('lang','ko');else u.searchParams.delete('lang');history.replaceState(history.state,'',u)}refresh()}
     apply(lang,false);requestAnimationFrame(refresh);
+    // Progressive enhancement: animate once as work enters the viewport; keep content visible without JS or when motion is reduced.
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    if('IntersectionObserver' in window && !motion.matches){
+      const items=[...article.querySelectorAll('.reading-figure:not(.reading-cover), .bc-copy, .reading-timeline, .reading-palette, .bc-meta')];
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        entry.target.classList.add('reading-inview');observer.unobserve(entry.target);
+      }),{threshold:0.06,rootMargin:'0px 0px 40px 0px'});
+      items.forEach(item=>{item.classList.add('reading-reveal');observer.observe(item)});
+      const animateHero=()=>cover.classList.add('reading-cover-ready');
+      if(document.getElementById('nw-brand-entry')){
+        const intro=new MutationObserver(()=>{if(!document.getElementById('nw-brand-entry')){intro.disconnect();animateHero()}});
+        intro.observe(document.body,{childList:true});setTimeout(()=>{intro.disconnect();animateHero()},4300);
+      }else requestAnimationFrame(()=>requestAnimationFrame(animateHero));
+      const stop=()=>{observer.disconnect();items.forEach(item=>item.classList.add('reading-inview'));animateHero()};
+      motion.addEventListener?.('change',e=>{if(e.matches)stop()},{once:true});
+      window.addEventListener('pagehide',stop,{once:true});
+    }
   };
 })();
