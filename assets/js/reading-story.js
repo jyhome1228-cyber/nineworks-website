@@ -15,7 +15,7 @@
     for(const [code,label] of [['en','English'],['ko','한국어']]){const b=N('button');b.type='button';b.lang=code;b.textContent=label;b.addEventListener('click',()=>apply(code,true));bar.append(b);buttons[code]=b}
     function figure(file,cap,cls='',eager=false){
       const photo=file.endsWith('.webp'),f=N('figure','reading-figure '+cls+(photo?' reading-photo':' reading-crest')),i=N('img'),frame=N('div','reading-frame');
-      i.src=base+file;i.decoding='async';i.loading=eager?'eager':'lazy';if(eager)i.fetchPriority='high';
+      i.src=base+file;i.decoding='async';i.loading='eager';i.fetchPriority=photo?'low':'auto';if(eager)i.fetchPriority='high';
       i.width=photo?1248:1200;i.height=photo?832:800;
       bind(i,cap,'alt');frame.append(i);f.append(frame);if(!eager)f.append(T('figcaption','',cap));return f
     }
@@ -105,7 +105,10 @@
       const items=[...article.querySelectorAll('.reading-figure, .reading-timeline, .reading-palette, .reading-motif')];
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
         if(!entry.isIntersecting)return;
-        entry.target.classList.add('reading-inview');observer.unobserve(entry.target);
+        const el=entry.target,img=el.querySelector('.reading-frame img');
+        const reveal=()=>el.classList.add('reading-inview');
+        if(img && !img.complete)img.addEventListener('load',reveal,{once:true});else reveal();
+        observer.unobserve(el);
       }),{threshold:.12,rootMargin:'0px 0px -3% 0px'});
       items.forEach(item=>observer.observe(item));
       motion.addEventListener?.('change',e=>{if(e.matches){observer.disconnect();stage.classList.remove('reading-play')}});
