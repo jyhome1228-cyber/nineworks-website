@@ -3130,7 +3130,7 @@
     });
     return [...curated, ...remaining];
   }
-  const presentationCovers = {'blackpool-fc':'/assets/images/blackpool-fc/cover.svg','reading-fc':'/assets/images/reading-fc/cover.svg','west-bromwich-albion':'/assets/images/west-bromwich-albion/cover.svg?v=vector2','tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
+  const presentationCovers = {'blackpool-fc':'/assets/images/blackpool-fc/cover.svg','reading-fc':'/assets/images/reading-fc/cover.svg?v=reading6','west-bromwich-albion':'/assets/images/west-bromwich-albion/cover.svg?v=vector2','tythonic-industries':'/assets/images/tythonic/cover.svg','coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',

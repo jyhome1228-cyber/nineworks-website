@@ -79,3 +79,30 @@ body #main .bc.bc-reading .reading-figure .reading-frame img{display:block;width
 @keyframes reading-band-right{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @media(max-width:760px){.bc-reading .reading-bands{aspect-ratio:3/1}}
 @media(prefers-reduced-motion:reduce){.bc-reading .reading-bands span{animation:none!important;transform:none!important}}
+
+
+/* Reading crest choreography — original native shapes, not a background-only effect. */
+.bc-reading .reading-hero-primary{position:absolute;inset:0;background:#fff;display:block}
+body.nw-work-page #main .bc-reading .reading-motion-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+.bc-reading .reading-motion-art :is(.reading-lion,.reading-inner-ring,.reading-hoops,.reading-letter,.reading-year,.reading-crown){transform-box:fill-box;transform-origin:center}
+.bc-reading .reading-motion-art .reading-lion{transform-origin:center bottom}
+.bc-reading .reading-motion-art .reading-hoops{transform-origin:center}
+.bc-reading .reading-motion-art .reading-ring-trace{stroke-dasharray:100;stroke-dashoffset:0}
+.bc-reading .reading-play .reading-lion{animation:reading-build-lion 1.12s cubic-bezier(.18,.72,.16,1) .06s both}
+.bc-reading .reading-play .reading-hoops{animation:reading-build-hoops .88s cubic-bezier(.2,.7,.18,1) .5s both}
+.bc-reading .reading-play .reading-inner-ring{animation:reading-build-inner .83s cubic-bezier(.2,.7,.17,1) .76s both}
+.bc-reading .reading-play .reading-ring-trace{animation:reading-build-ring 1.35s cubic-bezier(.55,.1,.2,1) .54s both}
+.bc-reading .reading-play .reading-letter{animation:reading-build-letter .65s cubic-bezier(.18,.7,.15,1) var(--reading-delay) both}
+.bc-reading .reading-play .reading-year{animation:reading-build-year .66s cubic-bezier(.18,.72,.15,1) var(--reading-delay) both}
+.bc-reading .reading-play .reading-crown-left{animation:reading-build-crown-left .7s cubic-bezier(.18,.7,.16,1) 1.85s both}
+.bc-reading .reading-play .reading-crown-right{animation:reading-build-crown-right .7s cubic-bezier(.18,.7,.16,1) 1.85s both}
+.bc-reading .reading-hero-stage.reading-play .reading-hero-reverse{animation:reading-wipe 1.28s cubic-bezier(.77,0,.18,1) 3.38s both}
+@keyframes reading-build-lion{0%{opacity:0;transform:translateY(62px) scale(.74)}50%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes reading-build-hoops{0%{opacity:0;transform:scaleX(.08)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes reading-build-inner{0%{opacity:0;transform:scale(.68)}100%{opacity:1;transform:scale(1)}}
+@keyframes reading-build-ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes reading-build-letter{0%{opacity:0;transform:translateY(22px) scale(.86)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes reading-build-year{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes reading-build-crown-left{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+@keyframes reading-build-crown-right{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.bc-reading .reading-motion-art *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
