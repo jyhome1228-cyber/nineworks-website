@@ -1,28 +1,18 @@
-/* NINEWORKS About — interactive CORE reveal */
+/* NINEWORKS About Core — one-at-a-time white accordion */
 (() => {
-  'use strict';
-  const section=document.querySelector('[data-nwa-core]');
-  if(!section)return;
-  const trigger=section.querySelector('.nwa-core-trigger');
-  const panel=section.querySelector('#nwa-core-panel');
-  if(!trigger||!panel)return;
-  const label=trigger.querySelector('span');
-  const symbol=trigger.querySelector('b');
-  let open=false;
-  trigger.addEventListener('click',()=>{
-    open=!open;
-    section.classList.toggle('is-open',open);
-    trigger.setAttribute('aria-expanded',String(open));
-    if(open){
-      panel.hidden=false;
-      if(label)label.textContent='CLOSE CORE';
-      if(symbol)symbol.textContent='−';
-      requestAnimationFrame(()=>panel.classList.add('is-visible'));
-    }else{
-      panel.classList.remove('is-visible');
-      panel.hidden=true;
-      if(label)label.textContent='EXPLORE CORE';
-      if(symbol)symbol.textContent='＋';
-    }
+'use strict';
+const root=document.querySelector('[data-nwa-core]');
+if(!root)return;
+const items=[...root.querySelectorAll('.nwa-core-item')];
+items.forEach(item=>{
+ const button=item.querySelector('button'),detail=item.querySelector('.nwa-core-detail'),symbol=item.querySelector('.nwa-core-symbol');
+ button?.addEventListener('click',()=>{
+  const open=!item.classList.contains('is-open');
+  items.forEach(other=>{
+   const b=other.querySelector('button'),d=other.querySelector('.nwa-core-detail'),s=other.querySelector('.nwa-core-symbol');
+   other.classList.remove('is-open');b?.setAttribute('aria-expanded','false');if(d)d.hidden=true;if(s)s.textContent='＋';
   });
+  if(open){item.classList.add('is-open');button.setAttribute('aria-expanded','true');detail.hidden=false;if(symbol)symbol.textContent='−';}
+ });
+});
 })();
