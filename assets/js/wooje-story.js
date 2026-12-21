@@ -17,7 +17,7 @@ function content(article,figures){
  if(hero)hero.replaceWith(lead);else article.prepend(lead);
  copy('Overview','수안보의 밤, 온천에서 보내는 하루의 끝','충북 충주 수안보에 자리한 온천 호텔 우제스테이는 따뜻한 물에 몸을 담그고 하루를 천천히 마무리하는 휴식의 경험을 중심으로 합니다. 온천이 주는 온기와 편안함을 공간에 머무는 시간까지 연결하는 것이 이번 아이덴티티의 출발점입니다. 호텔의 첫인상을 만드는 로비 사인부터 객실 안내, 유니폼과 손에 닿는 어메니티까지 하나의 시각 언어로 정리했습니다. 차분한 브라운 계열과 절제된 조형을 바탕으로 과장하지 않으면서도 오래 기억되는 숙박 브랜드의 인상을 구현하고자 했습니다.');
  row(photo('lobby'));
- oldRow(0,14);
+ oldRow(14);
  copy('Brand Goal','머무르는 시간이 기억되는 호텔','수안보라는 지역의 온천 경험을 넘어 우제스테이만의 이름과 분위기를 기억할 수 있도록 하는 것이 브랜드의 목표입니다. 체크인 전후로 변화하는 투숙객의 시선과 행동에 맞춰 필요한 정보는 명확하게, 감성적인 요소는 조용하게 전달하는 방향을 설정했습니다. 멀리서는 또렷하게 읽히는 호텔 이름을, 가까이에서는 심볼과 재질의 섬세한 디테일을 통해 일관된 인상을 형성합니다. 공간과 서비스 접점 전반에 걸쳐 안정감과 환대의 감각을 전달하는 아이덴티티를 지향합니다.');
  row(motion('woo-symbol',mark(true)),photo('uniform'));
  oldRow(1,2);
@@ -30,7 +30,7 @@ function content(article,figures){
  row(motion('woo-lockup',mark()));
  copy('Motion Identity','고요한 시간의 흐름을 표현하는 모션','초승달을 닮은 외곽과 중앙의 온천 기호가 차례로 모습을 드러내며, 분리된 조형이 하나의 브랜드로 완성되는 과정을 표현했습니다. 로고의 등장과 전환은 짧고 부드러운 움직임으로 구성해 호텔의 조용한 인상과 여백을 유지합니다. 각각의 모션은 별도의 영상 플레이어 없이 화면에 들어올 때 독립적으로 반복되며, 로고의 원본 형태와 비례는 유지합니다.');
  row(motion('woo-emblem',mark(true)),motion('woo-reverse','<div>'+mark()+'</div><div>'+mark()+'</div>'));
- oldRow(7,8);
+ oldRow(7);
  copy('Typography','정제된 레터링과 읽기 쉬운 정보','영문 워드마크의 정갈한 획과 열린 자간을 고려해 디지털 및 인쇄물 보조 서체로 Marcellus를 제안합니다. 고전적인 조형의 영문은 공간의 깊이와 안정감을 살리며, 한글 정보에는 명확한 형태의 Pretendard를 활용하는 방향을 설정했습니다. 객실 번호, 시설 안내 및 요청 문구에서는 서로 다른 위계를 활용해 정보의 전달력을 확보합니다. 아래 서체는 원본 로고를 대체하는 것이 아닌 활용을 위한 제안입니다.');
  row(motion('woo-type-motion','<div class="woo-type-live"><small>Marcellus / Pretendard</small><strong>Aa</strong><span>WOOJE STAY</span><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>0123456789</span></div>'));
  const spec=make('div','woo-type');spec.innerHTML='<div><small>Marcellus · Latin / Proposal</small><strong class="woo-aa">Aa</strong><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p></div><div><small>Pretendard · Korean / Proposal</small><strong class="woo-room">305</strong><div class="woo-weight"><b>쉬고 있습니다</b><span>Bold 700</span></div><div class="woo-weight"><b style="font-weight:500">쉬고 있습니다</b><span>Medium 500</span></div><div class="woo-weight"><b style="font-weight:400">쉬고 있습니다</b><span>Regular 400</span></div></div>';article.append(spec);

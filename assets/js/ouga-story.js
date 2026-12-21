@@ -52,6 +52,7 @@ function colors(){
 }
 window.nwOugaCase=({article,copy})=>{
   article.classList.add('bc-ouga');
+  article.querySelectorAll('figure img[src$="/19a6a79b0d646.png"],figure img[src$="/3a3c033948e3c.png"]').forEach(img=>img.closest('figure').remove());
   const sections=[...article.querySelectorAll('.bc-copy')];
   const find=label=>sections.find(section=>section.querySelector('h2')?.textContent===label);
   const overview=find('Overview'),roof=find('Roof Identity'),color=find('Bamboo Green'),modern=find('Modern Tradition');

@@ -19,7 +19,7 @@ row(fresh[2],fresh[3]);
 old(0);
 row(board('rl-white rl-motion rl-mark rl-build',symbol),archive[1]);old(2,3);
 copy('Visual Identity','숲의 리듬을 담은 구조적 심볼','높낮이가 다른 열 개의 세로 형태를 반복하여 숲에서 느껴지는 층위와 리듬을 연상시키는 심볼을 구성했습니다. 일정한 간격과 높이의 변화는 규칙적인 질서 속에서도 자연스러운 변화를 보여 줍니다. 간결한 영문 워드마크와 원본에 포함된 ALL SECOND GROWTH 문구를 함께 적용하여 브랜드의 차분하고 단정한 인상을 유지합니다. 심볼은 단독으로도 사용 가능한 형태로 제시했습니다.');
-row(board('rl-green rl-motion rl-mark rl-grow',symbol),board('rl-white rl-motion rl-word rl-reveal',word));old(4,5);old(6,7);
+row(board('rl-green rl-motion rl-mark rl-grow',symbol),board('rl-white rl-motion rl-word rl-reveal',word));
 copy('Design Values','여백, 균형, 자연스러운 연결','디자인의 중심 가치는 자연을 연상시키는 조형, 정보의 명료함, 그리고 다양한 매체에서 유지되는 일관성입니다. 심볼의 반복되는 구조와 여백을 통해 정돈된 인상을 전달하고 깊은 녹색으로 공간의 편안한 분위기를 이어갑니다. 크기가 다른 사인과 안내물, 인쇄물에도 같은 로고 관계를 적용해 브랜드의 시각적 연속성을 확보하는 방향으로 정리했습니다.');
 old(8,9);row(board('rl-white rl-motion rl-reverse','<div>'+logo+'</div><div>'+logo+'</div>'));
 copy('Typography','간결한 영문과 편안한 정보 위계','원본 워드마크의 절제된 산세리프 구조를 보완하는 영문 활용 서체로 Manrope를 제안합니다. 획의 균형과 넓은 자폭은 브랜드의 현대적인 인상과 어울리며, 한글 본문은 Pretendard를 사용하여 공간 안내와 디지털 정보의 가독성을 확보하는 구성입니다. 아래 서체는 공식 지정 서체가 아닌 포트폴리오용 활용 제안입니다.');
@@ -34,7 +34,7 @@ for(const [name,hex,ink,role] of [['Relim Green','#343E2C','#fff','원본 SVG'],
 old(14,15);old(16,17);
 copy('Brand Experience','공간과 오브제, 방문의 순간까지','RE:LIM의 브랜드 경험은 개별 시각 요소를 넘어 방문객이 마주하는 공간과 운영 접점에서 완성됩니다. 시설의 안내와 사인, 다양한 오브제와 콘텐츠에서 동일한 로고 구조와 색채 관계를 유지함으로써 브랜드가 자연스럽게 인지되도록 구성했습니다. 기존 작업 이미지를 통해 시각 아이덴티티가 실제 공간의 경험으로 이어지는 모습을 보여 줍니다.');
 old(18,19);old(20,21);
-for(const f of figures)if(!article.contains(f))row(f);
+for(const f of figures)if(!article.contains(f) && !archive.slice(4,8).includes(f))row(f);
 const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('rl-playing',e.isIntersecting)),{threshold:.1}):null;
 article.querySelectorAll('.rl-motion').forEach(b=>observer?observer.observe(b):b.classList.add('rl-playing'));
 };})();

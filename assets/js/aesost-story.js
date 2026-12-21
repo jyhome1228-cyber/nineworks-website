@@ -20,7 +20,7 @@ row(by('/website.webp'),by('/interior.webp'));
 oldRow(2,3);oldRow(4);
 copy('Visual Identity','연결되는 곡선과 열린 형태','유기적인 곡선과 사선 구조가 만나 하나의 응축된 실루엣을 이루며, A를 연상시키는 상징과 부드러운 영문 레터링이 조화를 이룹니다. 원본 심볼은 형태를 변경하지 않고 다양한 크기에서 활용할 수 있도록 독립적으로 제시했습니다. 사선의 방향성은 새로운 시선과 전환의 가능성을 나타내며, 라운드 처리된 획은 접근하기 쉬운 인상을 더합니다.');
 row(board('ae-white ae-motion ae-study','<div class="ae-guides"></div>'+symbol),board('ae-purple ae-motion ae-symbol ae-reveal',symbol));
-oldRow(5,6);
+oldRow(6);
 copy('Motion Identity','형태가 연결되는 순간','심볼의 등장, 레터링의 순차적인 결합과 컬러 반전으로 정적인 아이덴티티에 시간의 흐름을 더했습니다. 원본 비례를 유지하면서 조형이 정돈되는 모습을 전달하고, 각 모션은 독립된 HTML·SVG 애니메이션으로 반복됩니다. 과도한 장식보다 형태와 색채 자체의 인지에 집중했습니다.');
 row(board('ae-purple ae-motion ae-assemble',logo));
 row(board('ae-white ae-motion ae-reverse','<div>'+logo+'</div><div>'+logo+'</div>'),by('/posters.webp'));

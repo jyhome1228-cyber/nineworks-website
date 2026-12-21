@@ -3265,16 +3265,10 @@
     anchor.setAttribute('aria-label', label + ' (새 창)');
     return anchor;
   }
-  let indexController = null, detailViewer = null, started = false, painting = false, paintAgain = false, hubRevision = 0;
-  function disposeViewer() {
-    if (!detailViewer) return false;
-    const hadFocus = detailViewer.destroy();
-    detailViewer = null;
-    return hadFocus;
-  }
+  let indexController = null, started = false, painting = false, paintAgain = false, hubRevision = 0;
   function failure(message) {
     let restoreFocus = root.contains(document.activeElement);
-    restoreFocus = disposeViewer() || restoreFocus;
+
     indexController?.destroy();
     indexController = null;
     if (root.dataset.worksRoot === 'detail') resetDetailMeta();
@@ -4384,7 +4378,7 @@
       }
     };
   }
-  function appendImages(parent, values, title, seen, lightbox, layout = '') {
+  function appendImages(parent, values, title, seen, layout = '') {
     const images = el('div', 'nw-work-media' + (layout ? ' ' + layout : ''));
     list(values).forEach(value => {
       const src = safeUrl(typeof value === 'string' ? value : value?.src || value?.url);
@@ -4394,17 +4388,15 @@
       figure.setAttribute('aria-busy', 'true');
       const anchor = externalLink('', src, 'nw-work-image-open');
       const alt = text(value?.alt) || title + ' 프로젝트 이미지';
-      anchor.setAttribute('aria-label', title + ' 이미지 확대 보기');
+      anchor.style.cursor = 'default';
       const picture = image(src, alt);
       picture.addEventListener('load', () => { figure.classList.add('is-loaded'); figure.setAttribute('aria-busy', 'false'); }, { once: true });
       picture.addEventListener('error', () => {
         figure.classList.add('has-image-error');
         figure.setAttribute('aria-busy', 'false');
-        anchor.dataset.imageUnavailable = 'true';
-        anchor.setAttribute('aria-label', title + ' 원본 이미지 보기 (새 창)');
-        anchor.replaceChildren(el('span', '', '이미지를 불러오지 못했습니다.'), el('span', 'nw-work-image-retry', '원본 이미지 확인'));
+        anchor.replaceChildren(el('span', '', '이미지를 불러오지 못했습니다.'));
       }, { once: true });
-      anchor.append(picture); lightbox.add(anchor, src, alt); figure.append(anchor); images.append(figure);
+      anchor.append(picture); figure.append(anchor); images.append(figure);
     });
     if (images.childElementCount) parent.append(images);
   }
@@ -4574,7 +4566,7 @@
     const p = items.find(item => item.id === key);
     if (!p) {
       let restoreFocus = root.contains(document.activeElement);
-      restoreFocus = disposeViewer() || restoreFocus;
+
       resetDetailMeta();
       root.replaceChildren(el('h1', '', '프로젝트를 찾을 수 없습니다.'), el('p', '', '주소를 확인하거나 전체 작업에서 다시 선택해 주세요.'), link('서브 포트폴리오 보기', INDEX_PATH));
       if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
@@ -4587,9 +4579,8 @@
     // A visibility or content refresh can finish while the case images load.
     // Re-read the current public collection before committing an older case.
     if (revision !== hubRevision || hub.state.remoteStatus === 'unavailable') return false;
-    const restoreFocus = disposeViewer();
-    const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set(), lightbox = viewer();
-    detailViewer = lightbox;
+    const restoreFocus = root.contains(document.activeElement);
+    const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set();
     // Sidebar summaries supplement the original case copy; CMS edits keep priority.
     ['title', 'subtitle'].forEach(key => {
       if ((p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, key)) || text(p[key])) data[key] = p[key];
@@ -4643,7 +4634,7 @@
     const hero = ['greedy-scent','quest-school'].includes(p.id)?presentationCovers[p.id]:p.id==='mayer'?presentationCovers.mayer:p.id==='taepyung-branding'?'/assets/images/taepyung/identity.svg':p.id==='privion'?'/assets/images/privion/cover.svg':p.id==='blondy'?'/assets/images/blondy/cover.svg': p.id === 'fulim' ? '/assets/images/fulim/cover.svg' : p.id === '1plan' ? '/assets/images/1plan/cover.svg' : p.id === 'chapter' ? '/assets/images/chapter/cover.svg' : p.id === 'relim-branding' ? '/assets/images/relim/cover.svg' : p.id === 'aesost-branding' ? '/assets/images/aesost/cover.svg' : p.id === 'wooje-stay' ? '/assets/images/wooje-stay/hero.svg' : p.cmsData ? imageUrl(data) : safeUrl((['somsomlike','pajama-jam'].includes(p.id) ? work.thumbnail : presentationCovers[p.id]) || work.thumbnail || p.thumbnail || p.image || bundle?.imageGroup?.thumbnail);
     if (hero && p.kind === 'project' && (!p.systemCard || p.cmsData)) {
       const heroBlock = el('div', 'nw-work-hero');
-      appendImages(heroBlock, [hero], data.title, seen, lightbox);
+      appendImages(heroBlock, [hero], data.title, seen);
       heroBlock.querySelector('img')?.setAttribute('loading', 'eager');
       story.append(heroBlock);
     }
@@ -4675,13 +4666,13 @@
         list(source.paragraphs).forEach(value => appendCopy(copy, value));
       }
       if (copy.childElementCount) block.append(copy);
-      appendImages(block, source.images, data.title, seen, lightbox);
+      appendImages(block, source.images, data.title, seen);
       if (block.childElementCount) projectSections.append(block);
     });
     // Explicit editor sections own their copy; preserved legacy sections supply images only.
     legacyImageSections.forEach(source => {
       const block = el('section', 'nw-work-chapter');
-      appendImages(block, source?.images, data.title, seen, lightbox);
+      appendImages(block, source?.images, data.title, seen);
       if (block.childElementCount) projectSections.append(block);
     });
     // A case can describe a different scope from the old image archive (e.g. web / branding).
@@ -4690,14 +4681,14 @@
     const preserveArchiveImages = hasCMSField('sections') && p.cmsData.preserveLegacyContent === true && bundle?.hasAuthoredCaseImages === false;
     if (p.id !== 'wooje-stay' && !work.suppressArchiveImages && (!hasCaseImages || preserveArchiveImages) && !p.systemCard && (!p.cmsData || p.cmsData.preserveLegacyContent === true)) list(bundle?.imageGroup?.sections).forEach(source => {
       const block = el('section', 'nw-work-chapter');
-      appendImages(block, source.images, data.title, seen, lightbox);
+      appendImages(block, source.images, data.title, seen);
       if (block.childElementCount) { if (source.title) block.prepend(el('h2', 'nw-work-archive-heading', source.title)); projectSections.append(block); }
     });
     if (p.id !== 'wooje-stay' && (p.kind === 'archive' || (p.cmsData && list(data.images).length))) {
       const block = el('section', 'nw-work-chapter nw-work-archive');
       const mode = list(p.filters).includes('instagram') ? 'is-feed' : list(p.filters).includes('detailpage') ? 'is-long' : 'is-archive';
       block.append(el('h2', 'nw-work-results-heading', '디자인 결과물'));
-      appendImages(block, list(data.images).length ? data.images : [data.image || data.thumbnail], data.title, seen, lightbox, mode);
+      appendImages(block, list(data.images).length ? data.images : [data.image || data.thumbnail], data.title, seen, mode);
       if (block.querySelector('.nw-work-media')) projectSections.append(block);
     }
     if (projectSections.childElementCount) story.append(projectSections);
@@ -4741,7 +4732,15 @@
     if(brand){
       const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom});
       root.replaceChildren(page,related);
-    } else root.replaceChildren(layout, ...(saveBottom ? [saveBottom] : []), related, end); root.setAttribute('aria-busy', 'false');
+    } else root.replaceChildren(layout, ...(saveBottom ? [saveBottom] : []), related, end);
+    // Story builders match original files by href. Keep the layout wrappers inert once arranged.
+    root.querySelectorAll('a.nw-work-image-open, .bc figure a:has(> img), .bc a.gs-paper').forEach(frame => {
+      frame.style.cursor = 'default';
+      const img = frame.querySelector('img');
+      if (img) img.alt = img.alt.replace(/ 원본 확대 보기$/, '');
+      for (const attr of ['href','target','rel','aria-label','tabindex','role','aria-haspopup']) frame.removeAttribute(attr);
+    });
+    root.setAttribute('aria-busy', 'false');
     if (restoreFocus) { const heading = root.querySelector('h1'); heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
     return true;
   }

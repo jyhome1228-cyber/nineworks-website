@@ -44,7 +44,8 @@ window.nwChapterContent=(article,figures)=>{
  photo('bread-crumble.webp','bread-cocoa.webp');
  photo('bakery-display.webp');
  copy('Space Experience','페이지와 여백의 리듬을 공간으로','CHAPTER의 공간 그래픽은 하나의 페이지에 장면을 배치하듯 정돈된 구조를 바탕으로 합니다. 어두운 톤의 마감과 우드, 금속, 따뜻한 조명은 커피와 베이커리를 만드는 현장의 밀도와 머무는 여유를 함께 보여주는 요소입니다. 외부 사인과 제품 진열, 작업 접점에서 동일한 로고 체계를 적용해 브랜드의 기억을 이어갑니다. 기존 포트폴리오의 공간 및 응용 자료는 아래에 유지했습니다.');
- const old=figures.filter(f=>!article.contains(f));
+ const repeats=new Set(['b2d03d57e7b33.png','3fe6ae678a144.png','e53f194b1eb8a.png','a246462e04c2f.jpeg']);
+ const old=figures.filter(f=>!article.contains(f)&&!repeats.has(f.querySelector('img')?.src.split('?')[0].split('/').pop()));
  for(let i=0;i<old.length;i+=2)pair(...old.slice(i,i+2));
  pair(board('ch-amber ch-motion ch-build',logo,'CHAPTER 로고 반복 모션'));
  article.querySelectorAll('.ch-motion').forEach(x=>x.classList.add('ch-playing'));
