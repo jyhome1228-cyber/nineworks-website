@@ -214,3 +214,13 @@ html body.magazine-detail-page .source-archive .shell{
     padding-inline:var(--nw-page-gutter)!important;
   }
 }
+
+/* Account links share the public header without a separate navigation bar. */
+.nw-header[data-nw-shell] .nw-account-links{display:flex;align-items:center;gap:13px;flex:none;margin:0;padding-left:16px;border-left:1px solid #dedede;white-space:nowrap}
+.nw-header[data-nw-shell] .nw-account-links a{display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:550;color:#171717}
+.nw-header[data-nw-shell] .nw-account-links a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:901px) and (max-width:1150px){.nw-header[data-nw-shell] .nw-nav{gap:10px}.nw-header[data-nw-shell] .nw-account-links{gap:9px;padding-left:11px}.nw-header[data-nw-shell] .nw-account-links a{font-size:12px}.nw-header[data-nw-shell] .nw-header-inner{gap:12px}}
+@media(max-width:900px){.nw-header[data-nw-shell] .nw-account-links{border:0;padding:0;gap:12px}.nw-header[data-nw-shell] .nw-header-inner{gap:10px}.nw-header[data-nw-shell] .nw-account-links a{font-size:12px;min-height:44px}}
+@media(max-width:380px){.nw-header[data-nw-shell] .nw-header-inner{gap:5px}.nw-header[data-nw-shell] .nw-brand img{width:105px}.nw-header[data-nw-shell] .nw-account-links{gap:8px}.nw-header[data-nw-shell] .nw-account-links a{font-size:11px}}
+
+.nw-magazine-subscribe{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid #ddd}.nw-magazine-subscribe p{font-size:14px;line-height:1.6;margin:0}.nw-magazine-subscribe a{font-size:13px;display:inline-flex;padding:9px 13px;background:#171717;color:#fff;border:1px solid #171717;white-space:nowrap}
