@@ -25,13 +25,13 @@
       img.loading='lazy';
       img.decoding='async';
       img.dataset.frameIndex=String(n);
-      img.addEventListener('load',()=>img.classList.add('is-loaded'),{once:true});
+      img.addEventListener('load',()=>{img.classList.add('is-loaded');if(record.index===n){img.classList.add('is-active');frame.classList.add('is-preview-visible')}},{once:true});
       img.addEventListener('error',()=>img.classList.add('is-failed'),{once:true});
       img.src=url.startsWith('http')?url:'/assets/images/'+url;
       frame.append(img);
       return img;
     });
-    const record={card,frame,primary,previews,index:0,hoverFirst:primary.dataset.homeHoverFirst==='true',hovered:false};
+    const record={card,frame,primary,previews,index:-1,hoverFirst:primary.dataset.homeHoverFirst==='true',hovered:false};
     records.push(record);
     const show=(n)=>{
       record.index=(n+previews.length)%previews.length;
