@@ -277,3 +277,15 @@ img, picture, figure, video,
  .nw-home-project-image>img:first-child,.nw-home-project-image>.nw-home-project-preview{transition:none!important}
  .nw-home-project-image.nw-home-image-drift.is-drifted>img:first-child{transform:none}
 }
+
+
+/* Project preview sequence: fade each loaded artwork frame as it becomes active. */
+.nw-home-project-image>.nw-home-project-preview.is-active.is-loaded{opacity:1}
+.nw-home-project-image>.nw-home-project-preview.is-active.is-failed{opacity:0}
+.nw-home-project-image.is-hover-preview>.nw-home-project-preview.is-active{opacity:1}
+.nw-home-project-image.is-hover-preview>img:first-child{transform:scale(1.035)}
+.nw-home-project-image .nw-home-project-preview{will-change:opacity}
+@media(hover:hover) and (pointer:fine){
+ .nw-home-project>a:hover .nw-home-project-image>img:first-child,
+ .nw-home-project>a:focus-visible .nw-home-project-image>img:first-child{transform:scale(1.045)}
+}
