@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://9works.kr/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://9works.kr/about.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://9works.kr/portfolio.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://9works.kr/recruit.html</loc>
@@ -379,11 +379,11 @@
   </url>
   <url>
     <loc>https://9works.kr/projects.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://9works.kr/selected-works.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://9works.kr/news.html</loc>
@@ -397,16 +397,16 @@
     <loc>https://9works.kr/news/lab-development/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
-  <url><loc>https://9works.kr/branding-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/website-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/system-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/package-projects.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://9works.kr/branding-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/website-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/system-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/package-projects.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://9works.kr/ongoing-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/company-build-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/service-creation-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/editorial-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/content-projects.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://9works.kr/exhibition-projects.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://9works.kr/company-build-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/service-creation-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/editorial-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/content-projects.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://9works.kr/exhibition-projects.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://9works.kr/designer.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://9works.kr/portfolio-detail.html?work=cfinder</loc>
