@@ -3,7 +3,11 @@ const mark='<svg viewBox="1539 -3810 269 93" fill="currentColor" aria-hidden="tr
 const style=document.createElement('style');
 style.textContent=`
 .bc.bc-mayer .nw-work-hero{position:relative;isolation:isolate;background:#904216}
-.bc.bc-mayer .nw-work-hero img{width:100%;max-height:none;aspect-ratio:16/9;object-fit:contain}
+#main .bc.bc-mayer > :is(.nw-work-hero,.bc-meta,.bc-copy,.my-row,.my-swatches,.my-palette),
+#main .bc.bc-mayer > .nw-work-hero :is(figure,.nw-work-media,picture,img){
+width:100%;max-width:none;box-sizing:border-box;margin-inline:0;padding-inline:0}
+#main .bc.bc-mayer > .nw-work-hero {aspect-ratio:16/9;display:grid;place-items:center}
+#main .bc.bc-mayer > .nw-work-hero img{width:100%;max-height:none;aspect-ratio:16/9;object-fit:contain}
 .bc-mayer .my-panel svg{overflow:visible}
 .bc-mayer .my-swatches button{position:relative;overflow:hidden;min-width:0}
 .bc-mayer .my-swatches button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff3,transparent 70%);transform:translateX(-110%);pointer-events:none}
@@ -30,7 +34,7 @@ style.textContent=`
 `;
 article.classList.add('bc-mayer','bc-selit');article.append(style);
 const heroImage=article.querySelector('.nw-work-hero img');
-if(heroImage){heroImage.style.background='#904216';heroImage.style.boxSizing='border-box';heroImage.style.paddingInline='max(0px, calc(50% - 480px))';}
+if(heroImage){heroImage.style.background='#904216';heroImage.style.boxSizing='border-box';heroImage.style.objectFit='contain';heroImage.style.objectPosition='center';heroImage.style.paddingInline='max(0px, calc(50% - 480px))';}
 const files=['앞치마에 새긴 워드마크','세탁용품 선물 세트','봉투와 명함, 패브릭 태그','패키지에 인쇄한 마예르 로고','세 가지 워드마크 포스터','창가에 개어 둔 수건과 세제','오렌지 패키지의 인쇄 디테일','','','세탁용품과 생활 섬유 제품 구성','제품별 패키지의 측면 정보','단색과 반복 인쇄 쇼핑백','베이지와 오렌지 패키지 적층','패키지 색상별 구성','마예르 브랜드 사진'];
 function row(...items){
  const r=document.createElement('div');r.className='my-row';
