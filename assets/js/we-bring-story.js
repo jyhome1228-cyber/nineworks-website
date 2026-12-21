@@ -2,20 +2,21 @@ window.nwWeBring=(a,copy)=>{
  a.classList.add('bc-selit','bc-wb');
  const style=document.createElement('style');
  style.textContent=`
-.wb-journey{background:#fea924;color:#242424;padding:5%;word-break:keep-all;min-width:0}
+.wb-journey{background:#fea924;color:#ffffff;padding:5%;word-break:keep-all;min-width:0}
+.wb-journey :is(b,strong,button,.wb-answer){color:#fff}
 .wb-journey button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;letter-spacing:-.03em}
 .wb-journey .wb-play{font-size:13px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.wb-track{position:relative;margin:4% 12.5% 0;padding-bottom:12px;border-bottom:2px solid #242424}
-.wb-track svg{display:block;width:clamp(50px,13%,133px);margin-left:var(--stop);transform:translateX(-50%);transition:margin-left .9s cubic-bezier(.45,0,.14,1)}
+.wb-track{position:relative;margin:4% 12.5% 0;padding-bottom:12px;border-bottom:2px solid #ffffff}
+.wb-track svg{display:block;width:clamp(50px,11%,112px);margin-left:var(--stop);transform:translateX(-50%);transition:margin-left .9s cubic-bezier(.45,0,.14,1)}
 .wb-stops{display:grid;grid-template-columns:repeat(4,1fr)}
 .wb-stops button{position:relative;font-size:clamp(13px,1.4vw,19px);padding:17px 0}
 .wb-stops button:before{content:'';position:absolute;top:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%);background:#fea924;border:2px solid;box-sizing:border-box;border-radius:100%;transition:.35s}
 .wb-stops button[aria-pressed=true]{font-weight:700}
-.wb-stops button[aria-pressed=true]:before{background:#242424;transform:translateX(-50%) scale(1.4)}
+.wb-stops button[aria-pressed=true]:before{background:#ffffff;transform:translateX(-50%) scale(1.4)}
 .wb-answer{margin:5% auto 0;text-align:center;font-size:clamp(14px,1.25vw,18px);line-height:1.65;min-height:7em}
 .wb-answer strong{display:block;font-size:clamp(19px,2.2vw,32px);margin-bottom:.45em;letter-spacing:-.04em}
-.wb-clock{height:2px;background:#24242433;margin-top:2%}
-.wb-clock i{display:block;height:100%;background:#242424;transform-origin:left;transform:scaleX(0)}
+.wb-clock{height:2px;background:#ffffff33;margin-top:2%}
+.wb-clock i{display:block;height:100%;background:#ffffff;transform-origin:left;transform:scaleX(0)}
 .wb-run .wb-auto .wb-clock i{animation:wbTick 5s linear infinite}
 @keyframes wbTick{to{transform:scaleX(1)}}
 @media(max-width:600px){.wb-answer{min-height:9em}.wb-track{margin-top:10%}}
@@ -86,10 +87,9 @@ window.nwWeBring=(a,copy)=>{
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const journey=row(`<div class="wb-journey" role="group" aria-label="차량 이용 과정">
  <div style="display:flex;align-items:center;justify-content:space-between"><b>We bring your car</b><button type="button" class="wb-play"></button></div>
- <div class="wb-track"><svg aria-hidden="true" viewBox="0 0 112 58" fill="#242424">
- <g class="wb-body"><path d="M5 38Q5 30 12 28L19 14Q21 9 29 9H58Q66 9 71 15L82 27 99 30Q107 32 107 40V46H5Z"/>
- <path fill="#fff" d="M26 15H44V27H20ZM49 15H59Q64 15 67 19L74 27H49Z"/><rect x="96" y="34" width="10" height="4" rx="2" fill="white"/></g>
- <g stroke="#fea924" stroke-width="2"><circle cx="26" cy="47" r="10"/><circle cx="84" cy="47" r="10"/></g><g fill="white"><circle cx="26" cy="47" r="4"/><circle cx="84" cy="47" r="4"/></g></svg></div>
+ <div class="wb-track"><svg aria-hidden="true" viewBox="0 0 112 58" fill="none" stroke="white" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+ <path class="wb-body" d="M17 43H8V28L20 24L29 12Q31 9 36 9H58Q62 9 66 13L79 25L98 29Q104 30 104 36V43H94M35 43H76"/>
+ <circle cx="26" cy="43" r="9"/><circle cx="85" cy="43" r="9"/></svg></div>
  <div class="wb-stops">${steps.map(x=>'<button type="button">'+x[0]+'</button>').join('')}</div>
  <div class="wb-answer"></div><div class="wb-clock"><i></i></div></div>`).firstElementChild;
  const play=journey.querySelector('.wb-play'),answer=journey.querySelector('.wb-answer'),stops=[...journey.querySelectorAll('.wb-stops button')];
