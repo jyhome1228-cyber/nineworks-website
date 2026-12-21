@@ -25,7 +25,8 @@
   });
 
   const loadLegacyArticle = async () => {
-    root.innerHTML = '<section class="portfolio-loading"><p>Loading article…</p></section>';
+    const label=root.querySelector('.portfolio-loading p');
+    if(label)label.textContent='글을 불러오고 있습니다.';
     const scripts = [
       'assets/js/magazine-data.js',
       'assets/js/magazine-articles-1.js',
@@ -43,7 +44,8 @@
 
   const loadMigratedArticle = async () => {
     if (!/^(?:article|magazine)-[a-z0-9-]+\.html$/i.test(migratedSource)) throw new Error('Invalid migrated article source.');
-    root.innerHTML = '<section class="portfolio-loading"><p>Loading migrated article…</p></section>';
+    const label=root.querySelector('.portfolio-loading p');
+    if(label)label.textContent='글을 불러오고 있습니다.';
     await loadScript('assets/js/source-archive-detail.js?v=20260905-1');
   };
 
