@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NINEWORKS Magazine</title>
+    <link>https://9works.kr/magazine.html</link>
+    <description>나인웍스 매거진의 공개 기사 소개: 브랜드 전략, 브랜드 스토리, 리테일 경험. 상세 본문은 회원 열람 정책에 따릅니다.</description>
+    <language>ko-KR</language>
+    <atom:link href="https://9works.kr/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>브랜드가 정체성이 아닌 소속감을 택할 때, 그린카 이야기</title>
+      <link>https://9works.kr/magazine-detail.html?article=greencar-rebranding</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=greencar-rebranding</guid>
+      <description>익숙한 브랜드의 이미지가 사라질 때 우리는 어떤 감정을 느낄까?</description>
+      <category>브랜드 전략</category>
+    </item>
+    <item>
+      <title>말로 빚어낸 향기, 그랑핸드의 버벌 브랜딩</title>
+      <link>https://9works.kr/magazine-detail.html?article=granhand-verbal-branding</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=granhand-verbal-branding</guid>
+      <description>향을 설명하기보다 기억의 장면을 먼저 건네는 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>손톱만 한 크로와상을 드셔보셨나요?</title>
+      <link>https://9works.kr/magazine-detail.html?article=nudeake</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=nudeake</guid>
+      <description>누데이크, 맛보다 먼저 기억되는 브랜드.</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>미스트 하나 사려다, 주식을 샀다? 달바</title>
+      <link>https://9works.kr/magazine-detail.html?article=dalba</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=dalba</guid>
+      <description>고객을 주주로, 주주를 VIP로 바꾸며 브랜드 관계를 새롭게 설계한 K-뷰티 브랜드.</description>
+      <category>브랜드 전략</category>
+    </item>
+    <item>
+      <title>색의 매력을 담은 스파 브랜드, 배쓰프로젝트</title>
+      <link>https://9works.kr/magazine-detail.html?article=bath-project</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=bath-project</guid>
+      <description>포장지 하나로 발걸음을 멈추게 만든 브랜드의 색, 패키지, 그리고 경험 설계.</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>그럴싸함이 진짜가 되는 순간, 바샤커피</title>
+      <link>https://9works.kr/magazine-detail.html?article=bacha-coffee</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=bacha-coffee</guid>
+      <description>해리티지를 차용하고, 명품의 언어로 커피 경험을 설계한 브랜드.</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>차별화된 해체주의, 메종 마르지엘라</title>
+      <link>https://9works.kr/magazine-detail.html?article=maison-margiela</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=maison-margiela</guid>
+      <description>로고를 지우고, 구조를 드러내며, 패션의 규칙을 다시 묻는 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>어머니 고향의 기억을 향기로 만들다, 브랜드 바이레도</title>
+      <link>https://9works.kr/magazine-detail.html?article=byredo</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=byredo</guid>
+      <description>기억과 감정을 향으로 번역한 니치 프래그런스 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>전쟁 속에서 태어난 우아함, 아쿠아 디 파르마</title>
+      <link>https://9works.kr/magazine-detail.html?article=acqua-di-parma</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=acqua-di-parma</guid>
+      <description>전쟁의 소음 속에서도 자기다운 향을 선택한 이탈리아 프래그런스 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>사라진 브랜드, 어떻게 되살릴 수 있을까?</title>
+      <link>https://9works.kr/magazine-detail.html?article=officine-buly</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=officine-buly</guid>
+      <description>잊힌 이름을 현재의 감각으로 복원한 오피신 유니버셀 불리 브랜드 스토리.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>당신의 스타벅스는 지금 어디에 있나요?</title>
+      <link>https://9works.kr/magazine-detail.html?article=starbucks</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=starbucks</guid>
+      <description>브랜드보다 혜택이 앞서는 시대, 스타벅스는 무엇을 잃었나.</description>
+      <category>브랜드 전략</category>
+    </item>
+    <item>
+      <title>트렌드를 브랜드의 매력으로 담는 방법, 마켓오</title>
+      <link>https://9works.kr/magazine-detail.html?article=market-o</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=market-o</guid>
+      <description>레스토랑에서 시작해 과자의 언어로 확장된, 건강하고 프리미엄한 스낵 브랜드의 방식.</description>
+      <category>브랜드 전략</category>
+    </item>
+    <item>
+      <title>커피숍이 노란색이면 꼭 커피값이 싸야 하나요?</title>
+      <link>https://9works.kr/magazine-detail.html?article=yellow-cafe-signs</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=yellow-cafe-signs</guid>
+      <description>메가커피, 컴포즈, 빽다방, 그리고 더벤티. 색으로 읽는 컬러전략</description>
+      <category>브랜드 전략</category>
+    </item>
+    <item>
+      <title>시몬스 그로서리 스토어에 대하여</title>
+      <link>https://9works.kr/magazine-detail.html?article=simmons-grocery</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=simmons-grocery</guid>
+      <description>침대 없이도 브랜드를 기억하게 만드는 공간의 방식.</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>티타임 책상에 구두를 올려도 되는 이유</title>
+      <link>https://9works.kr/magazine-detail.html?article=iicombined</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=iicombined</guid>
+      <description>누데이크의 티하우스 공간이 주는 경험에 대하여</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>브랜드가 미래고객을 만드는 방법, 시몬스 그로서리스토어</title>
+      <link>https://9works.kr/magazine-detail.html?article=simmons-campus</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=simmons-campus</guid>
+      <description>이천의 모던한 팝업 ‘시몬스 캠퍼스’의 의미를 읽다</description>
+      <category>리테일 &amp; 경험</category>
+    </item>
+    <item>
+      <title>미니멀리즘을 넘어 라이프스타일로, 브랜드 헤이(HAY)</title>
+      <link>https://9works.kr/magazine-detail.html?article=hay</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=hay</guid>
+      <description>모던 미드센추리를 찾는 누군가에게 좋은 디자인으로 향하는 지름길 같은 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>첫인상부터 잘 될 것 같더라, 브랜드 메르디센트</title>
+      <link>https://9works.kr/magazine-detail.html?article=merdicent</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=merdicent</guid>
+      <description>하나의 향에서 시작해 라이프스타일 브랜드로 확장해 온 메르디센트의 성장 방식.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>비즈니스 미팅엔 꼭 같이 들고 가는 브랜드, 로에</title>
+      <link>https://9works.kr/magazine-detail.html?article=loewe-fragrance</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=loewe-fragrance</guid>
+      <description>과시보다 일상에 가까운 향으로 기억되는 프래그런스 브랜드.</description>
+      <category>브랜드 스토리</category>
+    </item>
+    <item>
+      <title>우리가 알고 있는 화장품 뒤에, 공통의 누군가가 있다</title>
+      <link>https://9works.kr/magazine-detail.html?article=kolmar</link>
+      <guid isPermaLink="true">https://9works.kr/magazine-detail.html?article=kolmar</guid>
+      <description>브랜드보다 먼저 만들어진 이름, 한국콜마 이야기.</description>
+      <category>브랜드 전략</category>
+    </item>
+  </channel>
+</rss>
