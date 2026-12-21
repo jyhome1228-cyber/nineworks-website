@@ -79,7 +79,7 @@
     link.href='/contact.html?projectType=branding&work=reading-fc';email.href='mailto:info@9works.kr?subject=Football%20Club%20Identity%20Inquiry';actions.append(link,email);inquiry.append(actions);
     article.append(T('p','reading-notice',notice));
     const nav=top.querySelectorAll('a');if(nav[0]){nav[0].href='/concept.html';bind(nav[0],P('Concept','콘셉트'))}if(nav[1])bind(nav[1],P('Project inquiry','프로젝트 문의'));
-    function refresh(){const r=article.parentElement?.querySelector('.nw-work-related-heading');if(r){const h=r.querySelector('h2'),a=r.querySelector('a');if(h)h.textContent=P('Related concept studies','함께 살펴볼 콘셉트')[lang];if(a)a.textContent=P('All concepts','전체 콘셉트')[lang]}}
+    function refresh(){const r=article.closest('[data-works-root]')?.querySelector('.nw-work-related-heading');if(r){const h=r.querySelector('h2'),a=r.querySelector('a');if(h)h.textContent=P('Related concept studies','함께 살펴볼 콘셉트')[lang];if(a)a.textContent=P('All concepts','전체 콘셉트')[lang]}}
     function apply(next,write){lang=next;article.lang=lang;bindings.forEach(([e,v,attr])=>attr?e.setAttribute(attr,v[lang]):e.textContent=v[lang]);Object.entries(buttons).forEach(([code,b])=>b.setAttribute('aria-pressed',String(code===lang)));document.title='Reading FC | NINEWORKS';if(write){const u=new URL(location.href);if(lang==='ko')u.searchParams.set('lang','ko');else u.searchParams.delete('lang');history.replaceState(history.state,'',u)}refresh()}
     apply(lang,false);requestAnimationFrame(refresh);
     // Progressive enhancement: animate once as work enters the viewport; keep content visible without JS or when motion is reduced.

@@ -3218,7 +3218,7 @@
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
   const isConceptWork = p => window.nwIsConceptWork?.(p) === true;
-  const isBrandCase = p => ['geongangmi','toylub','jewood','eat','west-bromwich-albion','hurbi','tythonic-industries','coventry-city-fc','cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
+  const isBrandCase = p => isConceptWork(p) || ['geongangmi','toylub','jewood','eat','west-bromwich-albion','hurbi','tythonic-industries','coventry-city-fc','cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => projectCategories(p).filter(key => key !== 'all' && catalog?.labels?.[key]).slice(0, 3).map(key => catalog.labels[key]).join(' · ');
   function contextParams() {
@@ -4716,6 +4716,48 @@
   "건강관리 제품과 상담을 잇는 브랜드입니다. 한 사람의 계획을 숫자 1로 표현했습니다. 이름 아래에는 미소를 더했습니다."
  ]
 };
+    // Concept index uses the standard three-column archive; concept cases use the branding rail.
+    if(isConceptWork(p) && article.contains(meta)){
+      const shell=el('div','brand-split concept-case-split'),rail=el('aside','brand-info concept-case-info');
+      rail.setAttribute('aria-label','Project information / 프로젝트 정보');
+      const css=el('style');
+      css.textContent=`
+#main .concept-case-split{display:block;min-width:0;width:100%}
+#main .concept-case-split>.concept-case-info{display:none}
+#main .concept-case-split>.bc{min-width:0;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;--space:clamp(32px,4vw,60px)}
+#main.bc-main:has(.concept-case-split){width:min(calc(100% - 88px),1440px)!important;max-width:1440px!important;margin-inline:auto!important;padding-inline:0!important}
+#main:has(.concept-case-split) .nw-work-related{width:100%;max-width:none}
+#main .concept-case-split .concept-language{display:flex;gap:0;justify-content:flex-start;margin:0 0 24px}
+#main .concept-case-split .concept-language button{min-height:40px;padding:8px 16px;border:1px solid #d2d2d2;background:#fff;color:#171717;font:500 14px/1.4 Pretendard,sans-serif;cursor:pointer;border-radius:0}
+#main .concept-case-split .concept-language button+button{border-left:0}
+#main .concept-case-split .concept-language button[aria-pressed=true]{background:#171717;color:#fff;border-color:#171717}
+#main .concept-case-split .concept-language button:focus-visible{outline:2px solid #171717;outline-offset:2px}
+@media(min-width:960px){
+#main .concept-case-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4%;align-items:start;padding-top:32px}
+#main .concept-case-split>.concept-case-info{display:block;position:sticky;top:calc(var(--nw-header-height,72px) + 32px);max-height:calc(100dvh - var(--nw-header-height,72px) - 56px);overflow:auto;scrollbar-width:thin;color:#181818;font:400 15px/1.8 Pretendard,sans-serif;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#main .concept-case-info .bc-meta{display:block;width:100%;max-width:none;margin:0;padding:0;border:0;opacity:1;transform:none}
+#main .concept-case-info h1{margin:0 0 24px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.03em}
+#main .concept-case-info .bc-facts{display:grid;grid-template-columns:minmax(72px,34%) minmax(0,1fr);gap:8px 8px;font-size:14px;line-height:1.6;margin:0}
+#main .concept-case-info dt{font-weight:600}
+#main .concept-case-info dd{margin:0}
+#main .concept-case-info .reading-notice{margin:24px 0 0;padding-top:20px;border-top:1px solid #ddd;font-size:13px;line-height:1.65}
+#main .concept-case-split>.bc>.bc-copy{grid-template-columns:22% minmax(0,1fr);gap:4%}
+#main .concept-case-split .bc-copy :is(h2,h3){font-size:clamp(16px,1.25vw,18px)}
+#main .concept-case-split .bc-text p{font-size:clamp(15px,1.12vw,16px)}
+}
+@media(max-width:959px){#main.bc-main:has(.concept-case-split){width:calc(100% - 48px)!important}#main .concept-case-split .concept-language{margin:16px 0 24px}}
+@media(max-width:760px){#main.bc-main:has(.concept-case-split){width:calc(100% - 40px)!important}#main .concept-case-split>.bc>.bc-copy{grid-template-columns:minmax(0,1fr);gap:14px}#main .concept-case-split .bc-meta{grid-template-columns:minmax(0,1fr);gap:16px}}
+`;
+      const bar=article.querySelector('.reading-language,.wba-language,.cov-language,.ty-language');
+      const anchor=document.createComment('concept project details');
+      meta.before(anchor);
+      if(bar)bar.classList.add('concept-language');
+      shell.append(css,rail,article);
+      const mq=matchMedia('(min-width:960px)');
+      const sync=()=>{if(mq.matches){rail.append(meta);if(bar)rail.prepend(bar)}else{anchor.after(meta);if(bar)anchor.after(bar)}};
+      sync();mq.addEventListener('change',sync);
+      return shell;
+    }
     if(Object.hasOwn(profiles,p.id)&&article.contains(meta)){
       const shell=el('div','brand-split'), rail=el('aside','brand-info');
       const css=el('style');

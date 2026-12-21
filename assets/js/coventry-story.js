@@ -248,7 +248,7 @@
     if(anchors[1])translated(anchors[1],T.contact);
     translated(top,T.nav,'aria-label');
     function refreshRelated(){
-      const r=article.parentElement?.querySelector('.nw-work-related-heading');
+      const r=article.closest('[data-works-root]')?.querySelector('.nw-work-related-heading');
       if(r){const h=r.querySelector('h2'),a=r.querySelector('a');if(h)h.textContent=T.related[lang];if(a)a.textContent=T.all[lang]}
     }
     function refreshSave(){

@@ -29,27 +29,6 @@
 
 
 
-<style>
-/* Concept archive — editorial split, matching the branding case rail. */
-.nw-concept-page #main>.nw-concept-split{width:var(--nw-page-width,calc(100% - 88px));max-width:none;margin-inline:auto;min-width:0}
-html body.nw-concept-page #main>.nw-concept-split :is(.nw-selected-intro,.nw-selected-collection)>.nw-wrap{width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0}
-@media(min-width:960px){
-  .nw-concept-page #main>.nw-concept-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:4%;align-items:start;padding-block:38px 54px;overflow:visible}
-  .nw-concept-page #main .nw-concept-split>.nw-selected-intro{position:sticky;top:calc(var(--nw-header-height,72px) + 38px);align-self:start;padding:0;min-width:0}
-  .nw-concept-page #main .nw-concept-split>.nw-selected-intro p{max-width:30em;overflow-wrap:break-word}
-  .nw-concept-page #main .nw-concept-split>.nw-selected-collection{padding:0;min-width:0}
-  .nw-concept-page #main .nw-concept-split .nw-selected-grid{grid-template-columns:minmax(0,1fr);gap:38px 20px}
-}
-@media(min-width:1440px){
-  .nw-concept-page #main .nw-concept-split .nw-selected-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:959px){
-  .nw-concept-page #main .nw-concept-split>.nw-selected-intro{position:static}
-}
-@media(max-width:760px){
-  .nw-concept-page #main .nw-concept-split .nw-selected-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}
-}
-</style>
 </head>
 <body class="nw-selected-page nw-concept-page">
 <style>
@@ -130,7 +109,6 @@ html body.nw-concept-page #main>.nw-concept-split :is(.nw-selected-intro,.nw-sel
 <a class="nw-skip" href="#main">본문 바로가기</a>
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header>
 <main id="main">
-<div class="nw-concept-split nw-wrap">
 <section class="nw-selected-intro"><div class="nw-wrap"><h1>Concept</h1><p>실제 의뢰와 별개로 진행한 독립 디자인 연구와 가상 브랜드 아이덴티티 프로젝트입니다.</p></div></section>
 <section class="nw-selected-collection" aria-label="독립 콘셉트 프로젝트"><div class="nw-wrap"><div class="nw-selected-grid" hidden>
 <article class="nw-selected-card" id="work-reading-fc" data-selected-project="reading-fc">
@@ -150,7 +128,6 @@ html body.nw-concept-page #main>.nw-concept-split :is(.nw-selected-intro,.nw-sel
 <div class="nw-selected-media"><img data-selected-cover src="https://9works.kr/assets/images/tythonic/cover.svg" alt="TYTHONIC INDUSTRIES 독립 디자인 콘셉트" loading="eager" decoding="async"><span class="nw-selected-fallback" hidden>TYTHONIC INDUSTRIES</span></div>
 <div class="nw-selected-copy"><h2 id="selected-title-tythonic-industries">TYTHONIC INDUSTRIES</h2><p class="nw-selected-scope" id="selected-scope-tythonic-industries">Corporate Identity · Fictional Brand Study</p></div></a></article>
 </div></div></section>
-</div>
 <section class="nw-selected-next" aria-label="분야별 포트폴리오 탐색"><div class="nw-wrap nw-selected-next-inner"><p>실제 브랜드 구축 프로젝트도 살펴보세요.</p><a href="/selected-works.html">브랜딩 프로젝트 보기</a></div></section>
 </main>
 <footer class="nw-footer" data-nw-shell><div class="nw-wrap">
