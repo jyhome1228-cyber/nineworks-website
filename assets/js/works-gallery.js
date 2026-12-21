@@ -3130,7 +3130,7 @@
     });
     return [...curated, ...remaining];
   }
-  const presentationCovers = {botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
+  const presentationCovers = {'coventry-city-fc':'/assets/images/coventry/cover.svg',botanical:'/assets/images/botanical/cover.svg','greedy-scent':'/assets/images/greedy-scent/cover.svg','quest-school':'/assets/images/quest-school/cover.svg',mayer:'/assets/images/mayer/cover.svg',
     'recelleclore': 'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/a08094c7ef94e.png',
     'ouga': '/assets/images/ouga/cover-green.svg',
     'somsomlike': '/assets/images/somsomlike/cover-blue.svg',
@@ -3147,7 +3147,7 @@
     fulim: '/assets/images/fulim/cover.svg'
   };
   // Approved representative stills for logo-first branding cards. Leave photo-only cards unchanged.
-  const presentationPreviews = {botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
+  const presentationPreviews = {'coventry-city-fc':'https://cdn.imweb.me/upload/S20260219b829e728b3f2e/517bd95e4a6e8.jpg',botanical:'/assets/images/botanical/pump.jpg','greedy-scent':'/assets/images/greedy-scent/4e.jpg','quest-school':'/assets/images/quest-school/friends.svg',mayer:'/assets/images/mayer/01.webp',
     cfinder: '/assets/images/cfinder/characters-display.webp',
     pentagon: '/assets/images/pentagon/symbol-board-white.svg',
     ouga: 'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png',
@@ -3218,7 +3218,7 @@
   // Case rendering must use the source taxonomy, not the navigation's visible tabs.
   const projectCategories = p => [...new Set([p.primaryCategory, ...list(p.filters), ...list(p.categories)])].filter(Boolean);
   const isConceptWork = p => window.nwIsConceptWork?.(p) === true;
-  const isBrandCase = p => ['cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
+  const isBrandCase = p => ['coventry-city-fc','cfinder','pentagon','ouga','somsomlike','pajama-jam','wooje-stay'].includes(p.id) || projectCategories(p).some(key => key === 'branding' || key === 'localbranding');
   const visibleFilters = p => [...new Set([p.primaryCategory, ...list(p.filters)])].filter(key => labels[key] && key !== 'all');
   const categoryText = p => projectCategories(p).filter(key => key !== 'all' && catalog?.labels?.[key]).slice(0, 3).map(key => catalog.labels[key]).join(' · ');
   function contextParams() {
@@ -4499,7 +4499,7 @@
       const grid=el('div','bc-gallery');
       grid.append(...figures);article.append(grid);
     };
-    if(p.id==='seolgadang' && window.nwSeol){window.nwSeol(article,copy)} else if(p.id==='breeze-coffee' && window.nwBreeze){window.nwBreeze(article,copy,projectSections)} else if(p.id==='botanical' && window.nwBotanicalContent){window.nwBotanicalContent(article,copy)} else if(p.id==='greedy-scent' && window.nwGreedyContent){window.nwGreedyContent(article,copy)} else if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy)} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
+    if(p.id==='coventry-city-fc' && window.nwCoventryCase){window.nwCoventryCase({article,hero,meta,top,saveBottom})} else if(p.id==='seolgadang' && window.nwSeol){window.nwSeol(article,copy)} else if(p.id==='breeze-coffee' && window.nwBreeze){window.nwBreeze(article,copy,projectSections)} else if(p.id==='botanical' && window.nwBotanicalContent){window.nwBotanicalContent(article,copy)} else if(p.id==='greedy-scent' && window.nwGreedyContent){window.nwGreedyContent(article,copy)} else if(p.id==='quest-school' && window.nwQuestContent){window.nwQuestContent(article,copy)} else if(p.id==='mayer' && window.nwMayerContent){window.nwMayerContent(article,copy)} else if(p.id==='taepyung-branding' && window.nwPaperContent){
       article.classList.add('bc-selit','bc-paper');
       window.nwPaperContent(article,copy,Array.from(projectSections.querySelectorAll('figure')));
     } else if(p.id==='privion' && window.nwPrivionContent){
