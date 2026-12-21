@@ -1,0 +1,37 @@
+/* West Bromwich Albion: responsive, vector-led independent concept study. */
+.bc-main .bc.bc-wba{width:min(calc(100% - 88px),1440px);max-width:1440px;--space:clamp(36px,4.4vw,72px);--wba:#091453;--wba-gap:clamp(12px,1.6vw,22px);word-break:normal}
+.bc-wba[lang=ko]{word-break:keep-all}
+.bc-wba .wba-language{display:flex;justify-content:flex-end;margin:18px 0 12px}
+.bc-wba .wba-language button{background:#fff;border:1px solid #d2d2d2;min-height:40px;padding:8px 17px;font:600 14px/1.4 Pretendard,sans-serif;cursor:pointer;color:#171717}
+.bc-wba .wba-language button+button{border-left:0}
+.bc-wba .wba-language button[aria-pressed=true]{background:#171717;color:#fff;border-color:#171717}
+.bc-wba :is(button,a):focus-visible{outline:2px solid var(--wba);outline-offset:3px}
+body.nw-work-page #main .bc.bc-wba>.nw-work-hero.wba-cover{width:100%;max-width:none;aspect-ratio:3/2;background:var(--wba);display:grid;place-items:center;overflow:hidden;margin:0 0 var(--space)!important}
+body.nw-work-page #main .bc.bc-wba>.nw-work-hero.wba-cover img{display:block;width:20.47%;max-width:none;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:transparent;animation:wba-entry 1.05s 1.1s cubic-bezier(.15,.75,.2,1) both}
+@keyframes wba-entry{0%{transform:translateY(8px) scale(.92);opacity:.5}100%{transform:none;opacity:1}}
+.bc-wba .bc-meta{border:0;padding-top:0;align-items:start}.bc-wba .bc-meta h1{font-size:clamp(24px,2.2vw,30px)}
+.bc-wba .bc-facts{grid-template-columns:112px 1fr;gap:7px 12px;align-items:start}
+.bc-wba .bc-text{max-width:52em}.bc-wba .bc-text h3{color:var(--wba)}
+.bc-wba .wba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wba-gap);margin:0 0 var(--space);align-items:start}
+.bc-wba :is(.wba-photo,.wba-mark){margin:0;min-width:0}
+.bc-wba .wba-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;border-radius:0}
+.bc-wba figcaption{padding:10px 0;color:#222;font-size:14px;line-height:1.5}
+.bc-wba .wba-stage{display:grid;place-items:center;aspect-ratio:3/2;overflow:hidden}
+.bc-wba .wba-navy{background:var(--wba)}.bc-wba .wba-white{background:#fff;box-shadow:inset 0 0 0 1px #e2e2e2}
+.bc-wba .wba-stage img{display:block;width:25%;height:auto;max-width:none;transform-origin:center;grid-area:1/1;object-fit:contain}
+.bc-wba .wba-motion.is-visible.wba-crest-motion img{animation:wba-crest 5.6s cubic-bezier(.2,.7,.2,1) infinite}
+.bc-wba .wba-motion.is-visible .wba-bird{animation:wba-bird 5.6s cubic-bezier(.2,.7,.2,1) infinite}
+.bc-wba .wba-motion.is-visible .wba-type{animation:wba-type 5.6s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes wba-crest{0%,8%{transform:translateY(8px) scale(.83);opacity:.4;clip-path:inset(0 0 100% 0)}30%,86%{transform:none;opacity:1;clip-path:inset(0)}100%{transform:scale(.96);opacity:.4;clip-path:inset(0)}}
+@keyframes wba-bird{0%,8%{transform:translateY(12px);opacity:0}26%,86%{transform:none;opacity:1}100%{transform:translateY(-4px);opacity:0}}
+@keyframes wba-type{0%,19%{transform:translateY(10px);opacity:0;clip-path:inset(100% 0 0 0)}36%,86%{transform:none;opacity:1;clip-path:inset(0)}100%{transform:none;opacity:0;clip-path:inset(0)}}
+.bc-wba .wba-palette{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ddd;margin:0 0 var(--space)}
+.bc-wba .wba-palette>div{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,2vw,24px);min-height:clamp(120px,18vw,220px);font-size:15px;line-height:1.5;letter-spacing:0}
+.bc-wba .wba-archive img{width:100%;height:auto;display:block;border-radius:0}
+.bc-wba .wba-notice{border-top:1px solid #ddd;padding:22px 0;margin:0;font-size:14px}
+.bc-wba .wba-links{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:24px}
+.bc-wba .wba-links a{color:var(--wba);font-size:15px;font-weight:600;text-decoration:none}
+.bc-wba .wba-request{padding:9px 16px;min-height:44px;border:1px solid var(--wba);display:inline-flex;align-items:center}
+.bc-wba .wba-request:hover{background:var(--wba);color:#fff}
+@media(max-width:760px){.bc-main .bc.bc-wba{width:calc(100% - 32px);--space:36px}.bc-wba .wba-grid{grid-template-columns:minmax(0,1fr)}.bc-wba .bc-facts{grid-template-columns:92px 1fr;gap:7px 8px}.bc-wba .wba-photo img{aspect-ratio:auto}.bc-wba .wba-language{margin-top:12px}.bc-wba .wba-palette>div{min-height:118px}}
+@media(prefers-reduced-motion:reduce){body.nw-work-page #main .bc.bc-wba>.nw-work-hero.wba-cover img,.bc-wba .wba-motion img{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}}
