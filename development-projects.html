@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261220.1">
 <link rel="stylesheet" href="/assets/css/site-shell.css?v=20261221.3">
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214">
+<link rel="stylesheet" href="/assets/css/selected-works.css?v=20261221.42">
+<link rel="stylesheet" href="/assets/css/development-archive.css?v=20261221.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script defer src="/assets/js/site-shell.js?v=20261221.1"></script>
 <style>
@@ -33,28 +35,64 @@
 @media(max-width:760px){.nw-dev{padding:48px 0 76px}.nw-dev-feature{grid-template-columns:1fr;gap:22px;padding:24px 0}.nw-dev-image{aspect-ratio:4/3}.nw-dev-logo{font-size:38px}}
 </style>
 </head>
-<body class="nw-development-page">
+<body class="nw-development-page nw-selected-page">
 <a class="nw-skip" href="#main">본문 바로가기</a>
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header>
-<main id="main" class="nw-wrap nw-dev">
-<header class="nw-dev-intro">
-<p class="nw-dev-kicker">DIGITAL PRODUCTS &amp; DEVELOPMENT</p>
-<h1>Development Projects</h1>
-<p>기획부터 설계와 개발까지, 실제 작동하는 디지털 제품을 만듭니다. 첫 번째 프로젝트 BRAMER의 구축 과정을 소개합니다.</p>
-</header>
-<a class="nw-dev-feature" href="/development-bramer.html" aria-label="BRAMER 개발 프로젝트 상세 보기">
-<span class="nw-dev-image"><img src="/assets/images/bramer/bramer-editor.webp" alt="BRAMER 브랜드 가이드라인 편집 화면. 26페이지 미리보기와 페이지별 설정 패널" width="2048" height="1299" loading="eager" decoding="async"></span>
-<span class="nw-dev-copy">
-<span class="nw-dev-meta"><span>SAAS DEVELOPMENT</span><span>BRAND TECHNOLOGY</span><span>IN-HOUSE PRODUCT</span></span>
-<span class="nw-dev-logo">BRAMER.</span>
-<span class="nw-dev-subtitle">Brand Guideline Automation</span>
-<span class="nw-dev-description">SVG 로고 분석을 기반으로 브랜드 사용 규정과 응용 디자인을 구성하고, 17개 핵심 항목과 기본 26페이지의 가이드라인을 생성하는 웹 기반 시스템입니다.</span>
-<span class="nw-dev-scope"><span>SVG Analysis</span><span>Guideline Generator</span><span>PDF · SVG Export</span></span>
-<span class="nw-dev-link">프로젝트 상세 보기 <span aria-hidden="true">↗</span></span>
-</span>
-</a>
+<main id="main" class="nw-development-archive nw-selected-page">
+<section class="nw-selected-intro"><div class="nw-wrap"><h1>Development Projects</h1><p>기획부터 설계와 개발까지, 실제 작동하는 디지털 제품과 시스템을 만듭니다.</p></div></section>
+<section class="nw-selected-collection" aria-label="개발 프로젝트 사례"><div class="nw-wrap"><div class="nw-selected-grid"><article class="nw-selected-card" id="development-bramer">
+<a class="nw-selected-card-link" href="/development-bramer.html" aria-label="BRAMER 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="/assets/images/bramer/bramer-editor.webp" alt="BRAMER 브랜드 가이드라인 편집 화면" loading="eager" decoding="async"><span class="nw-selected-fallback" hidden>BRAMER</span></div>
+<div class="nw-selected-copy"><h2>BRAMER</h2><p class="nw-selected-scope">SaaS · Brand Guideline Automation</p><p class="nw-development-description">브랜드 정보를 분석해 가이드라인과 응용 디자인을 자동 생성하는 자체 개발 시스템입니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-nineworks-crm">
+<a class="nw-selected-card-link" href="/portfolio-nineworks-crm.html" aria-label="NINEWORKS CRM 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="/assets/nineworks-crm-cover.svg" alt="NINEWORKS CRM 시스템 화면" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>NINEWORKS CRM</span></div>
+<div class="nw-selected-copy"><h2>NINEWORKS CRM</h2><p class="nw-selected-scope">Internal System · CRM</p><p class="nw-development-description">프로젝트, 고객, 일정과 업무 진행을 하나의 흐름으로 관리하는 내부 운영 시스템입니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-fineb">
+<a class="nw-selected-card-link" href="/portfolio-detail.html?work=fineb&from=development" aria-label="FINE.B 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/545e2714325da.png" alt="FINE.B 웹사이트 화면" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>FINE.B</span></div>
+<div class="nw-selected-copy"><h2>FINE.B</h2><p class="nw-selected-scope">Website · Quote & Sample System</p><p class="nw-development-description">제작 품목과 가이드를 단계별 견적 접수, 샘플 요청과 관리자 업무로 연결했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-tne-epc">
+<a class="nw-selected-card-link" href="/portfolio-detail.html?work=tne-epc&from=development" aria-label="TNE 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/d2f4c1d09a04e.png" alt="TNE 기업 웹사이트" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>TNE</span></div>
+<div class="nw-selected-copy"><h2>TNE</h2><p class="nw-selected-scope">Website · Map · Project Data</p><p class="nw-development-description">태양광 EPC 기업의 사업과 프로젝트를 지도와 자료 탐색으로 살펴보는 웹사이트를 구축했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-relim">
+<a class="nw-selected-card-link" href="/portfolio-detail.html?work=relim&from=development" aria-label="RE:LIM 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/fb1c70c96e690.png" alt="RE:LIM 웹사이트" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>RE:LIM</span></div>
+<div class="nw-selected-copy"><h2>RE:LIM</h2><p class="nw-selected-scope">Website · Booking · Admin</p><p class="nw-development-description">공간 소개와 FAQ 검색, 예약 안내, 리뷰·문의 관리가 이어지는 웹사이트를 구축했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-aesost">
+<a class="nw-selected-card-link" href="/portfolio-detail.html?work=aesost&from=development" aria-label="AESOST 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/28a06e82e7fbb.png" alt="AESOST 커뮤니티 플랫폼" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>AESOST</span></div>
+<div class="nw-selected-copy"><h2>AESOST</h2><p class="nw-selected-scope">Community · Member Platform</p><p class="nw-development-description">회원의 글 발행과 개인 프로필, 매거진을 연결하는 커뮤니티 플랫폼을 구축했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-kekomi">
+<a class="nw-selected-card-link" href="/portfolio-detail.html?work=kekomi&from=development" aria-label="KEKOMI 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/7eff7625e5ebc.png" alt="KEKOMI 쇼핑몰" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>KEKOMI</span></div>
+<div class="nw-selected-copy"><h2>KEKOMI</h2><p class="nw-selected-scope">Commerce · Cafe24 · UX/UI</p><p class="nw-development-description">카페24 쇼핑몰의 화면과 상품 상세, 이벤트·매거진을 브랜드 경험에 맞춰 개편했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-thomastone">
+<a class="nw-selected-card-link" href="/portfolio-thomastone.html" aria-label="THOMASTONE 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/df99c31030165.png" alt="THOMASTONE 웹사이트" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>THOMASTONE</span></div>
+<div class="nw-selected-copy"><h2>THOMASTONE</h2><p class="nw-selected-scope">Website · News Collection</p><p class="nw-development-description">구강 헬스케어 기업의 소개와 뉴스 콘텐츠를 탐색하는 웹사이트를 구축했습니다.</p></div>
+</a></article>
+<article class="nw-selected-card" id="development-recelleclore">
+<a class="nw-selected-card-link" href="/portfolio-recelleclore.html" aria-label="RECELLÉCLORE 개발 프로젝트 상세 보기">
+<div class="nw-selected-media"><img src="https://cdn.imweb.me/upload/S20260219b829e728b3f2e/7df64ceed4164.png" alt="RECELLÉCLORE 브랜드 및 커머스" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>RECELLÉCLORE</span></div>
+<div class="nw-selected-copy"><h2>RECELLÉCLORE</h2><p class="nw-selected-scope">Commerce · Brand Experience</p><p class="nw-development-description">제품 브랜딩과 패키지의 시각 체계를 촬영, 상세페이지와 커머스로 연결했습니다.</p></div>
+</a></article></div></div></section>
+<section class="nw-selected-next"><div class="nw-wrap nw-selected-next-inner"><p>브랜드 전략과 아이덴티티를 구축한 프로젝트도 살펴보세요.</p><a href="/selected-works.html">브랜딩 프로젝트 보기</a></div></section>
 </main>
-<footer class="nw-footer" data-nw-shell><div class="nw-wrap"><div class="nw-footer-main"><div class="nw-footer-brand"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="135"></a><p>BM DEVELOPER, NINEWORKS<br>기획, 디자인, 개발과 제작을 연결합니다.</p></div><div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴"></nav></div><div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact"><a href="mailto:info@9works.kr">info@9works.kr</a><a href="/contact.html">프로젝트 및 협업 문의</a></div></div></div><div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span></div></div></footer>
+<footer class="nw-footer" data-nw-shell><div class="nw-wrap">
+<div class="nw-footer-main">
+<div class="nw-footer-brand"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="135"></a><p>BM DEVELOPER, NINEWORKS<br>기획, 디자인, 개발과 제작을 연결합니다.</p></div>
+<div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴"><a href="/">Home</a><a href="/about.html">About</a><a href="/projects.html">Disciplines</a><a href="/selected-works.html">Branding</a><a href="/portfolio.html">Portfolio</a><a href="/development-projects.html">Development Projects</a><a href="/contact.html">Contact</a></nav></div>
+<div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact"><a href="mailto:info@9works.kr">info@9works.kr</a><a href="tel:01054225650">010-5422-5650</a><a href="/contact.html">프로젝트 및 협업 문의</a><div class="nw-footer-company"><a href="/performance.html">기업현황</a><a href="/recruit.html">채용</a></div></div></div>
+</div><div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav></div></div></footer>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
 </body>
 </html>
