@@ -63,7 +63,7 @@
   function rotate(){
     if(document.hidden||!active||reduced.matches)return;
     records.forEach(record=>{
-      if(!visible.has(record.card)||record.hovered)return;
+      if(!visible.has(record.card)||(record.hoverFirst&&record.hovered))return;
       record.show(record.index+1);
     });
   }
