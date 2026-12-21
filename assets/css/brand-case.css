@@ -777,3 +777,17 @@ body.nw-work-page #main.bc-main:has(:is(.bc-cfinder,.bc-pentagon,.bc-ouga,.bc-so
 @media(max-width:900px){.bc.bc-fulim .fl-type-grid{grid-template-columns:1fr;gap:30px}.bc.bc-fulim .fl-type-item{grid-template-columns:minmax(90px,27%) minmax(0,1fr)}}
 @media(max-width:480px){.bc.bc-fulim .fl-type-item{grid-template-columns:1fr;gap:12px}.bc.bc-fulim .fl-type-weight{grid-template-columns:68px minmax(0,1fr);padding:12px 0}}
 @media(prefers-reduced-motion:reduce){.bc.bc-fulim .fl-board *{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}.bc.bc-fulim .fl-sequence .fl-seq-symbol,.bc.bc-fulim .fl-sequence .fl-seq-round{display:none!important}}
+
+
+/* SOMSOMLIKE: landscape lead image and a consistent two-column image rhythm. */
+.bc.bc-somsomlike .som-original-cover{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:none}
+.bc.bc-somsomlike .som-original-cover .som-photo-full>figure>a{display:block;width:100%;height:auto;overflow:visible}
+.bc.bc-somsomlike .som-original-cover .som-photo-full>figure img{display:block;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;margin:0}
+.bc.bc-somsomlike .som-photo-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--cf-gap);align-items:start}
+.bc.bc-somsomlike .som-photo-row>figure{width:100%;min-width:0}
+.bc.bc-somsomlike .som-photo-row>figure img{width:100%;height:auto;object-fit:contain}
+.bc.bc-somsomlike .som-photo-row.som-photo-full{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:760px){
+ .bc.bc-somsomlike .som-photo-row{grid-template-columns:minmax(0,1fr)!important}
+ .bc.bc-somsomlike .som-original-cover .som-photo-full>figure img{width:100%;height:auto;max-height:none}
+}
