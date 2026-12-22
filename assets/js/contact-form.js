@@ -38,6 +38,7 @@
   function applyProjectContext() {
     const presets = {
       branding: { title: '브랜딩', values: ['브랜딩'] },
+      'designer-consulting': { title: '디자이너 컨설팅', values: ['디자이너 컨설팅'] },
       company: { title: '컴퍼니 빌드', values: ['컴퍼니 빌드'] },
       service: { title: '서비스 크리에이팅', values: ['서비스 크리에이팅'] },
       website: { title: '웹사이트·커머스', values: ['웹사이트 구축'] },

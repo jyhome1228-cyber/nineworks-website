@@ -246,3 +246,6 @@ html body.magazine-detail-page .source-archive .shell{
 @media(max-width:900px) and (max-height:500px){
  .nw-header[data-nw-shell] .nw-nav.open .nw-nav-top{min-height:44px;padding:9px 0}
 }
+
+/* Additional top-level destination: fit the full desktop nav at compact widths. */
+@media(min-width:901px) and (max-width:1050px){.nw-header[data-nw-shell] .nw-nav{gap:9px}.nw-header[data-nw-shell] .nw-nav-top{font-size:12px}.nw-header[data-nw-shell] .nw-brand img{width:118px}.nw-header[data-nw-shell] .nw-header-inner{gap:10px}.nw-header[data-nw-shell] .nw-account-links{gap:8px;padding-left:9px}}
