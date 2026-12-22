@@ -19,7 +19,8 @@ const normalizeStatus = (value='') => ['new','open','done'].includes(value) ? va
 const isRecruit = (item) => String(item?.service || '').toUpperCase().includes('RECRUIT') || String(item?.source || '').toLowerCase().includes('/recruit');
 const isMemberFallback = (item) => { const s=String(item?.source||'').toLowerCase(); return s.includes('join.html') || s.includes('register.html'); };
 const isTrashed = (item) => Boolean(item?.trashedAt);
-const activeInquiries = () => allItems.filter((item) => !isTrashed(item) && !isRecruit(item) && !isMemberFallback(item));
+const excludedServices=new Set(['PORTFOLIO VIEW','2027 DESIGNER APPLICATION','2027 PROJECT PREREGISTRATION','FREELANCER PARTNER REGISTRATION','BRAND CONSULTING APPLICATION','DESIGNER MENTORING APPLICATION','CLIENT CONTRACT CONSENT']);
+const activeInquiries = () => allItems.filter((item) => !isTrashed(item) && !isRecruit(item) && !isMemberFallback(item) && !excludedServices.has(String(item.service||'').trim().toUpperCase()));
 const serviceKeyFor = (item) => {
   const raw=String(item?.service||'').trim().toUpperCase();
   if (SERVICE_LABEL.has(raw)) return raw;
@@ -55,10 +56,6 @@ const ensureUI = () => {
     actions.innerHTML='<button type="button" data-manual-inquiry-open>+ 문의 등록</button><button type="button" data-open-trash>휴지통</button>';
     head.appendChild(actions);
   }
-  const nav=document.querySelector('.admin-nav');
-  if(nav && !nav.querySelector('[data-admin-tab="trash"]')){
-    const button=document.createElement('button'); button.className='admin-nav__item'; button.type='button'; button.dataset.adminTab='trash'; button.innerHTML='<span>07</span>Trash'; nav.appendChild(button);
-  }
   if(!document.querySelector('[data-admin-panel="trash"]')){
     const panel=document.createElement('section'); panel.className='admin-panel admin-trash-panel'; panel.dataset.adminPanel='trash';
     panel.innerHTML='<div class="admin-section-head"><div><span class="admin-label">Inquiry Archive</span><h2>Trash</h2><p>삭제한 문의와 지원서는 바로 지워지지 않고 이곳으로 이동합니다. 필요하면 복구하거나 영구 삭제할 수 있습니다.</p></div><span class="admin-trash-count" data-trash-count>0 ITEMS</span></div><div class="admin-trash-list" data-trash-list></div>';
@@ -83,8 +80,8 @@ const ensureUI = () => {
 };
 
 const inquiryRow = (item) => {
-  const status=normalizeStatus(item.status); const company=item.company||item.projectName||'회사명 미입력'; const contact=item.contactName||'담당자 미입력'; const detail=item.details||item.message||'상세 내용 없음';
-  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}"><option value="new"${status==='new'?' selected':''}>신규</option><option value="open"${status==='open'?' selected':''}>진행 중</option><option value="done"${status==='done'?' selected':''}>완료</option></select></div><details class="nw-inquiry-detail"><summary>상세 보기 · 프로젝트 관리</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source||'-')}</p><button class="admin-inquiry-trash-button" type="button" data-inquiry-trash="${escapeHTML(item.id)}">휴지통으로 이동</button></details></article>`;
+  const status=normalizeStatus(item.status); const company=item.company||item.projectName||'회사명 미입력'; const contact=item.contactName||'담당자 미입력'; const detail=typeof item.details==='string'?item.details:item.message||'상세 내용 없음';
+  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}"><option value="new"${status==='new'?' selected':''}>신규</option><option value="open"${status==='open'?' selected':''}>진행 중</option><option value="done"${status==='done'?' selected':''}>완료</option></select></div><details class="nw-inquiry-detail"><summary>문의 상세</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source||'-')}</p><button class="admin-inquiry-trash-button" type="button" data-inquiry-trash="${escapeHTML(item.id)}">휴지통으로 이동</button></details></article>`;
 };
 const recentRow = (item) => `<article class="admin-inquiry-row"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(item.company||item.projectName||'회사명 미입력')}</strong><span>${escapeHTML(item.contactName||'담당자 미입력')} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><span class="admin-service-badge">${({new:"신규",open:"진행 중",done:"완료"})[normalizeStatus(item.status)]}</span></div></article>`;
 
@@ -111,7 +108,7 @@ const renderActive = () => {
   const dashboardStats={'new-inquiries':items.filter(i=>normalizeStatus(i.status)==='new').length,'total-inquiries':items.length}; Object.entries(dashboardStats).forEach(([k,v])=>{const n=document.querySelector(`[data-stat="${k}"]`);if(n)n.textContent=String(v);});
   const recent=items.slice(0,5); const recentBox=document.querySelector('[data-dashboard-recent]'); const recentCount=document.querySelector('[data-dashboard-recent-count]'); if(recentCount)recentCount.textContent=`${recent.length}건`; if(recentBox)recentBox.innerHTML=recent.length?recent.map(recentRow).join(''):'<div class="admin-empty-live">아직 접수된 문의가 없습니다.</div>';
   const category=document.querySelector('[data-dashboard-categories]'); if(category){ category.innerHTML=SERVICE_META.filter(([key])=>!['PROJECT','OTHER'].includes(key)).map(([key,label])=>`<button class="admin-category-card" type="button" data-dashboard-service="${key}"><span>${label}</span><strong>${serviceCounts.get(key)||0}</strong><p>${items.filter(i=>serviceKeyFor(i)===key&&normalizeStatus(i.status)==='new').length?`신규 ${items.filter(i=>serviceKeyFor(i)===key&&normalizeStatus(i.status)==='new').length}건`:'문의 현황'}</p></button>`).join(''); }
-  window.dispatchEvent(new CustomEvent('nw-admin-panel',{detail:{panel:'inquiry'}}));
+  
 };
 
 const renderTrash = () => {
@@ -125,7 +122,7 @@ const decorateRecruits = () => {
 };
 const refresh = () => { ensureUI(); renderActive(); renderTrash(); window.setTimeout(decorateRecruits,60); window.setTimeout(decorateRecruits,300); };
 
-const openTrash = () => { document.querySelectorAll('[data-admin-tab]').forEach(t=>t.classList.toggle('is-active',t.dataset.adminTab==='trash')); document.querySelectorAll('[data-admin-panel]').forEach(p=>p.classList.toggle('is-active',p.dataset.adminPanel==='trash')); const title=document.querySelector('[data-admin-title]'); if(title)title.textContent='Trash'; history.replaceState?.(null,'','#trash'); renderTrash(); window.scrollTo({top:0,behavior:'auto'}); };
+const openTrash = () => { window.NINEWORKS_ADMIN_OPEN_PANEL?.('trash'); renderTrash(); };
 const openModal = () => { const m=document.querySelector('[data-inquiry-crm-modal]'); if(m)m.hidden=false; };
 const closeModal = () => { const m=document.querySelector('[data-inquiry-crm-modal]'); if(m)m.hidden=true; };
 
@@ -160,6 +157,6 @@ const bind = () => {
 };
 
 let bound=false;
-const start = () => { if(started)return;started=true;loadStyle();ensureUI();if(!bound){bind();bound=true;}unsubscribe?.();unsubscribe=onSnapshot(query(collection(db,'inquiries'),orderBy('createdAt','desc')),(snapshot)=>{allItems=snapshot.docs.map(d=>({id:d.id,...d.data()}));refresh();if(location.hash==='#trash')openTrash();},(error)=>console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)); };
+const start = () => { if(started)return;started=true;loadStyle();ensureUI();if(!bound){bind();bound=true;}unsubscribe?.();unsubscribe=onSnapshot(query(collection(db,'inquiries'),orderBy('createdAt','desc')),(snapshot)=>{allItems=snapshot.docs.map(d=>({id:d.id,...d.data()}));refresh();if(location.hash==='#trash')openTrash();},(error)=>{window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));document.querySelectorAll('[data-stat="new-inquiries"],[data-stat="total-inquiries"],[data-status-summary] strong').forEach(n=>n.textContent='—');const list=document.querySelector('[data-inquiry-list]');if(list)list.textContent='문의 기록을 불러오지 못했습니다.';const recent=document.querySelector('[data-dashboard-recent]');if(recent)recent.textContent='문의 기록을 불러오지 못했습니다.';console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)}); };
 
 if(firebaseConfigReady&&auth&&db){onAuthStateChanged(auth,(user)=>{if(String(user?.email||'').toLowerCase()===ADMIN_EMAIL)start();else{unsubscribe?.();unsubscribe=null;started=false;allItems=[];window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;}});}
