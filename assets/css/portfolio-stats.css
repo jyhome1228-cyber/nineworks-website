@@ -5,9 +5,10 @@
 button.nw-portfolio-stat{background:transparent;border:0;border-radius:0;padding:8px 2px;color:inherit;cursor:pointer}
 button.nw-portfolio-stat[aria-pressed=true] svg{fill:currentColor}button.nw-portfolio-stat:disabled{cursor:default;opacity:1}
 button.nw-portfolio-stat:focus-visible{outline:1px solid currentColor;outline-offset:2px}
-.nw-portfolio-stat-source,.nw-portfolio-stat-status{font-size:11px;color:#555}
+.nw-portfolio-stats .nw-portfolio-stat .nw-portfolio-estimate{display:inline-block;align-self:flex-start;white-space:nowrap;font-size:9px;line-height:1.1;font-weight:400;letter-spacing:-.02em;color:inherit;margin:1px 0 0 -2px;opacity:.8}
+.nw-portfolio-stat-status{font-size:11px;color:#555}
 .nw-portfolio-stat-status:empty{display:none}.nw-portfolio-stat-status{display:block;margin-top:3px}
 .bc-meta>.nw-portfolio-stats{grid-column:1/-1;margin-top:0}
 .nw-social-rolling-footer>.nw-portfolio-stats{margin-top:0;color:inherit}
-.nw-social-rolling-footer .nw-portfolio-stat-source,.nw-social-rolling-footer .nw-portfolio-stat-status{color:inherit}
+.nw-social-rolling-footer .nw-portfolio-stat-status{color:inherit}
 @media(max-width:760px){.nw-portfolio-stats{font-size:12px}.nw-portfolio-stats-metrics{gap:4px 12px}button.nw-portfolio-stat{min-height:36px}}

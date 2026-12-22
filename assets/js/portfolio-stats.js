@@ -74,7 +74,7 @@ async function getStats(id){
 function style(){
   if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261222.1';link.dataset.nwPortfolioStatsStyle='';
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261222.2';link.dataset.nwPortfolioStatsStyle='';
   document.head.append(link);
 }
 function icon(kind){
@@ -94,21 +94,20 @@ export async function mountPortfolioStats(host,id){
   const wrap=document.createElement('div');wrap.className='nw-portfolio-stats';wrap.hidden=true;
   const metrics=document.createElement('div');metrics.className='nw-portfolio-stats-metrics';
   const views=document.createElement('span');views.className='nw-portfolio-stat';
-  const viewText=document.createElement('span');views.append(icon('view'),viewText);
+  const marker=()=>{const el=document.createElement('sup');el.className='nw-portfolio-estimate';el.textContent='추정';el.title='이전 실적 추정값과 신규 실제 집계 합계';return el};
+  const viewText=document.createElement('span'),viewMarker=marker();views.append(icon('view'),viewText,viewMarker);
   const like=document.createElement('button');like.type='button';like.className='nw-portfolio-stat nw-portfolio-like';like.disabled=true;like.setAttribute('aria-pressed','false');
-  const likeText=document.createElement('span');like.append(icon('like'),likeText);
-  const note=document.createElement('span');note.className='nw-portfolio-stat-source';
+  const likeText=document.createElement('span'),likeMarker=marker();like.append(icon('like'),likeText,likeMarker);
   const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
-  metrics.append(views,like,note);wrap.append(metrics,status);host.append(wrap);
+  metrics.append(views,like);wrap.append(metrics,status);host.append(wrap);
   let data;
   const render=()=>{
     views.hidden=!data.showViews;like.hidden=!data.showLikes;
-    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent);
-    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 완료 ':'좋아요 ')+likeText.textContent);
-    like.setAttribute('aria-pressed',String(data.liked));like.disabled=data.liked;
-    const includesLegacy=(data.showViews&&data.legacyViews>0)||(data.showLikes&&data.legacyLikes>0);
     const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
-    note.textContent=viewEstimated&&likeEstimated?'기존 조회·좋아요 추정 포함':viewEstimated?'기존 조회수 추정 포함':likeEstimated?'기존 좋아요 추정 포함':includesLegacy?'Behance 실적 포함':'';note.hidden=!includesLegacy;
+    viewMarker.hidden=!viewEstimated;likeMarker.hidden=!likeEstimated;
+    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (이전 추정값 포함)':''));
+    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 완료 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (이전 추정값 포함)':''));
+    like.setAttribute('aria-pressed',String(data.liked));like.disabled=data.liked;
     wrap.hidden=!data.showViews&&!data.showLikes;
   };
   try{
