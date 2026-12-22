@@ -7,6 +7,8 @@ function picture(key,alt){let [src,w,h]=assets[key];let im=node('img');im.src=sr
 function mount(a){
 if(a.querySelector('.nw-expanded-style'))return;
 const style=node('style','nw-expanded-style');style.textContent=`
+.bc.bc-expanded-brand>.nw-work-hero{width:100%;max-width:none;min-width:0;aspect-ratio:16/9;height:auto;margin-inline:0;padding:0;overflow:hidden}
+.bc.bc-expanded-brand>.nw-work-hero>svg{display:block;width:100%;max-width:none;height:auto;aspect-ratio:16/9;margin:0}
 .bc .nw-expanded-media,.bc .nw-expanded-stage,.bc .nw-expanded-palette,.bc .nw-expanded-type{width:100%;min-width:0;max-width:100%;margin:0;box-sizing:border-box}
 .bc .nw-expanded-media{display:grid;gap:clamp(8px,1vw,16px);grid-template-columns:minmax(0,1fr);overflow:hidden}
 .bc .nw-expanded-media.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -42,12 +44,13 @@ function slides(a,items,ratio='3/2',auto=true){
  let touch=0;frame.addEventListener('touchstart',e=>touch=e.touches[0].clientX,{passive:true});frame.addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-touch;if(Math.abs(delta)>50){playing=false;show(i+(delta<0?1:-1));sync()}},{passive:true});return stage;
 }
 window.nwBrandExpandedCase=(id,a,copy)=>{
+ a.classList.add('bc-expanded-brand');
  mount(a);
  const hero=a.querySelector('.nw-work-hero');
  if(hero&&heroSvgs[id]){
   hero.innerHTML=heroSvgs[id];const svg=hero.querySelector('svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',id==='mohb'?'MOHB ROAST & BAKE':'AROMA CHEMI');svg.style.cssText='width:100%;height:auto;display:block';
   const g=svg.querySelector('g');
-  if(g&&!reduced.matches&&g.animate){g.style.transformBox='fill-box';g.animate([{clipPath:'inset(0 100% 0 0)',opacity:.3},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:1250,easing:'cubic-bezier(.25,.75,.25,1)',fill:'backwards'});}
+  if(g&&!reduced.matches&&g.animate){const revealGroup=document.createElementNS('http://www.w3.org/2000/svg','g');g.before(revealGroup);revealGroup.append(g);revealGroup.style.transformBox='view-box';revealGroup.animate([{clipPath:'inset(0 100% 0 0)',opacity:.3},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:1250,easing:'cubic-bezier(.25,.75,.25,1)',fill:'backwards'});}
  }
  if(id==='mohb'){
  copy('Overview','커피의 감각을 오래 남기는 브랜드','고성의 바다를 마주한 로스트 앤 베이크 브랜드 모브의 아이덴티티입니다.\n커피와 베이커리, 공간의 경험이 하나의 인상으로 연결되도록 시각 언어를 정리했습니다.\n유연한 곡선이 이어지는 세리프 워드마크와 골드 옐로우를 중심으로 따뜻하면서도 차분한 분위기를 만들었습니다.');
