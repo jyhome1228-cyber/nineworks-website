@@ -27,15 +27,17 @@ function render(){
  $('trafficHomeToday').textContent=loaded.has('home')?data.home.filter(x=>x.date===today).length:'—';
  $('trafficPvToday').textContent=loaded.has('pv')?data.pv.filter(x=>x.date===today).length:'—';
  $('trafficSiteThirty').textContent=loaded.has('site')?data.site.filter(x=>days30.has(x.date)).length:'—';
+ for(const [key,value] of [['today-visitors',loaded.has('site')?data.site.filter(x=>x.date===today).length:'—'],['today-pv',loaded.has('pv')?data.pv.filter(x=>x.date===today).length:'—']])document.querySelectorAll('[data-stat="'+key+'"]').forEach(n=>n.textContent=typeof value==='number'?value.toLocaleString('ko-KR'):value);
+ if(loaded.has('site')){window.NW_ADMIN_TRAFFIC_DAILY=data.site.reduce((a,x)=>{if(x.date)a[x.date]=(a[x.date]||0)+1;return a},{});}else delete window.NW_ADMIN_TRAFFIC_DAILY;
+ window.dispatchEvent(new Event('nw-admin-traffic-metrics'));
  const metric=$('trafficMetric').value,range=Number($('trafficRange').value),days=pastDays(range),items=rows(metric);
  const counts=days.map(day=>items.filter(i=>i.date===day).length),top=Math.max(1,...counts);
- $('mainDaily').innerHTML=days.map((day,i)=>'<div class="day" title="'+escapeHTML(day)+' · '+counts[i]+'건"><div class="bar-zone"><div class="bar" style="height:'+(counts[i] ? Math.max(2,100*counts[i]/top) : 0)+'%"></div></div><div class="number">'+counts[i]+'</div><div class="label">'+escapeHTML(day.slice(5))+'</div></div>').join('');
+ $('mainDaily').innerHTML=!(loaded.has(metric==='homePv'?'pv':metric))?'<p>기록 연결 중 또는 읽기 실패</p>':days.map((day,i)=>'<div class="day" title="'+escapeHTML(day)+' · '+counts[i]+'건"><div class="bar-zone"><div class="bar" style="height:'+(counts[i] ? Math.max(2,100*counts[i]/top) : 0)+'%"></div></div><div class="number">'+counts[i]+'</div><div class="label">'+escapeHTML(day.slice(5))+'</div></div>').join('');
  $('mainDaily').style.gridTemplateColumns='repeat('+range+',minmax(25px,1fr))';
  $('mainDaily').style.overflowX='auto';
  const known=Object.keys(errors).filter(key=>errors[key]);
  $('trafficQuality').textContent=known.length?'일부 통계를 불러오지 못했습니다: '+known.join(', ')+'. Firebase 읽기 권한을 확인해 주세요.':loaded.size<3?'통계를 불러오는 중입니다.':'방문 통계는 브라우저 기준 추정치입니다. 신규 PV 기록은 추적 코드 적용 이후부터 집계됩니다.';
- breakdown(data.pv.filter(i=>days30.has(i.date)),'referrer','trafficReferrers');
- breakdown(data.pv.filter(i=>days30.has(i.date)),'path','trafficPages');
+ if(loaded.has('pv')){breakdown(data.pv.filter(i=>days30.has(i.date)),'referrer','trafficReferrers');breakdown(data.pv.filter(i=>days30.has(i.date)),'path','trafficPages')}else{for(const id of ['trafficReferrers','trafficPages'])$(id).textContent='기록 연결 중 또는 읽기 실패';}
  const logType=$('trafficLogType').value,query=$('mainSearch').value.trim().toLowerCase();
  const listing=rows(logType).filter(x=>[x.date,x.path,x.firstPath,x.referrer].some(v=>String(v||'').toLowerCase().includes(query))).sort(sortByTime);
  $('mainCount').textContent='표시 '+Math.min(listing.length,300)+'건 / 검색 결과 '+listing.length+'건';
