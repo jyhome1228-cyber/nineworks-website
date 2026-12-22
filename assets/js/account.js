@@ -128,14 +128,16 @@ ready.then(([{auth,db},a,d])=>{
  if(form){form.querySelector('[type=submit]').disabled=false;return;}
  const request=$('#request');
  a.onAuthStateChanged(auth,async user=>{
- $('#guest').hidden=!!user;$('#logout').hidden=!user;$('#signin').hidden=!!user;request.hidden=!user;
+ $('#guest').hidden=!!user;$('#logout').hidden=!user;
+ const signin=$('#signin'),receipt=$('#receipt');
+ if(signin)signin.hidden=!!user;if(request)request.hidden=!user;
  $('#identity').textContent=user?user.email:'로그인하면 매거진 전문을 읽고 구독을 관리할 수 있습니다.';
  $('#member').textContent=user?(user.displayName||'나인웍스 회원'):'나인웍스 회원';
- $('#receipt').textContent='';request.reset();
+ if(receipt)receipt.textContent='';if(request)request.reset();
  if($('#subscriptionControl'))initSubscription(user,auth,db,a,d);
  if(!user)return;
  $('#logout').onclick=()=>a.signOut(auth);
- request.onsubmit=async e=>{
+ if(request&&receipt)request.onsubmit=async e=>{
  e.preventDefault();const data=new FormData(request),message=data.get('message').trim(),topic=data.get('topic'),receipt=$('#receipt'),button=request.querySelector('button');
  if(!message||button.disabled||auth.currentUser?.uid!==user.uid)return;
  button.disabled=true;receipt.textContent='접수 중입니다.';
@@ -146,7 +148,7 @@ ready.then(([{auth,db},a,d])=>{
  };
  try{const snap=await d.getDoc(d.doc(db,'members',user.uid));if(auth.currentUser?.uid!==user.uid||!snap.exists())return;
  const profile=snap.data();$('#member').textContent=profile.name||'나인웍스 회원';$('#identity').textContent=user.email+' · '+({active:'일반 회원',pending:'파트너 검토 중',approved:'승인 완료',blocked:'이용 제한'})[profile.status];
- if(profile.status==='blocked')request.hidden=true
+ if(profile.status==='blocked'&&request)request.hidden=true
  }catch{}
  });
 }).catch(()=>{note.textContent='회원 서비스에 연결하지 못했습니다. 새로고침해 주세요.'})
