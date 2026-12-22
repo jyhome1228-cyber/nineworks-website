@@ -69,7 +69,7 @@ const css=el('style');css.textContent=`
 .bc-hi-protein .hp-color-info{display:grid;gap:4px;align-content:start;padding:12px 0 0;min-width:0;font:400 13px/1.35 Pretendard,sans-serif;overflow-wrap:anywhere}
 .bc-hi-protein .hp-color-info strong{font-size:15px;font-weight:500}
 .bc-hi-protein .hp-color-info .hp-kind{font-size:11px;color:#606060}
-.bc-hi-protein .hp-color-stage{aspect-ratio:auto;display:grid;gap:0;background:none}
+.bc-hi-protein .hp-color-stage{aspect-ratio:auto;display:grid;place-items:stretch;width:100%;gap:0;background:none}
 .bc-hi-protein .hp-color-sample{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:center;gap:8%;min-height:clamp(124px,19cqw,220px);padding:4.5% 7%;background:var(--hp-bg);color:var(--hp-ink);transition:background-color .5s,color .5s}
 .bc-hi-protein .hp-sample-logo{display:grid;place-items:center}
 .bc-hi-protein .hp-color-stage .hp-sample-logo svg{width:clamp(32px,18%,65px);height:auto;fill:var(--hp-ink);transition:fill .5s}
