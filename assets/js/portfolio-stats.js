@@ -98,7 +98,7 @@ export async function mountPortfolioStats(host,id,item={}){
   const viewText=document.createElement('span');views.append(icon('view'),viewText);
   const like=document.createElement('button');like.type='button';like.className='nw-portfolio-stat nw-portfolio-like';like.disabled=true;like.setAttribute('aria-pressed','false');
   const likeText=document.createElement('span');like.append(icon('like'),likeText);
-  const baselineNote=document.createElement('span');baselineNote.className='nw-portfolio-stat-status';baselineNote.hidden=true;baselineNote.textContent='설정 시작값 포함';
+  const baselineNote=document.createElement('span');baselineNote.className='nw-portfolio-stat-status';baselineNote.hidden=true;baselineNote.textContent='공개 포트폴리오 집계 합산 · 기준치 포함';baselineNote.title='기존 기준치와 신규 실제 집계의 합계입니다.';
   const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
   metrics.append(views,like);wrap.append(metrics,baselineNote,status);host.append(wrap);
   let data,busy=false;
@@ -107,8 +107,8 @@ export async function mountPortfolioStats(host,id,item={}){
     views.hidden=!data.showViews;like.hidden=!data.showLikes;
     const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
     baselineNote.hidden=!(viewEstimated||likeEstimated);
-    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (설정 시작값 포함)':''));
-    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (설정 시작값 포함)':''));
+    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (공개 포트폴리오 집계 합산, 기존 기준치 포함)':''));
+    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (공개 포트폴리오 집계 합산, 기존 기준치 포함)':''));
     like.setAttribute('aria-pressed',String(data.liked));like.disabled=busy;
     wrap.hidden=!data.showViews&&!data.showLikes;
   };
