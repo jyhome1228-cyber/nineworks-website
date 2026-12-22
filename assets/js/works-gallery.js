@@ -3210,6 +3210,8 @@
   // under Development Projects; keep their records and direct links intact.
   delete labels.website;
   delete labels.system;
+  // Hide only Product / Brand Visual from the public category menu.
+  delete labels.content;
   const featuredIds = catalog?.featuredIds || [];
   const featured = new Map(featuredIds.map((id, index) => [id, index]));
   // Temporary portfolio renewal hold: preserve source/CMS data and direct detail URLs.
@@ -3982,9 +3984,10 @@
     const clear = root.querySelector('[data-work-clear]');
     const explanation = el('p', 'nw-work-category-description');
     explanation.setAttribute('aria-live', 'polite');
-    // Category navigation and its explanatory line are removed from the public archive.
-    
-    let category = 'all', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
+    tabs.after(explanation);
+    tabs.setAttribute('role', 'group');
+    tabs.setAttribute('aria-label', '수행 분야');
+    let category = 'package', page = 1, filtered = [], debounce, anchorFrame = 0, waitingModal = null, composing = false, disposed = false;
     let records = [], renewalRecords = [], searchIndex = new Map(), packageLightbox = null, socialLightbox = null;
     const tones=[
       ['red','레드','#CC353B'],['orange','오렌지','#EF802B'],['yellow','옐로·골드','#F3C441'],
@@ -4015,7 +4018,7 @@
     bar.setAttribute('role','group');bar.setAttribute('aria-label','패키지 주요 색상');
     const caption=el('span','','패키지 색상');
     bar.append(caption);
-    count.parentElement.prepend(bar);bar.hidden=true;
+    count.parentElement.prepend(bar);
     const chips=tones.map(([key,name,color])=>{
       const chip=button('','nw-tone',()=>{
         clearTimeout(debounce);tone=tone===key?'':key;page=1;updateUrl();render();
@@ -4048,7 +4051,7 @@
     function readState() {
       const params = new URLSearchParams(location.search);
       const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
-      category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'all';
+      category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'package';
       tone=['all','package'].includes(category)&&tones.some(t=>t[0]===params.get('color'))?params.get('color'):'';
       input.value = params.get('q') || '';
       page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
@@ -4097,11 +4100,12 @@
       const maxPage = Math.max(1, Math.ceil(filtered.length / pageSize));
       page = Math.min(page, maxPage);
       const end = Math.min(page * pageSize, filtered.length);
-      tabs?.querySelectorAll('button').forEach(tab => {
+      tabs.querySelectorAll('button').forEach(tab => {
         const key = tab.dataset.filter;
         tab.setAttribute('aria-pressed', String(key === category));
         tab.setAttribute('aria-label', labels[key]);
       });
+      explanation.textContent = catalog?.categories.find(item => item.id === category)?.description || '분야를 선택하거나 브랜드명으로 필요한 작업을 찾아보세요.';
       grid.dataset.category = category;
       count.textContent = query ? '“' + query + '” 검색 결과' : '';
       count.hidden = !query;
@@ -4133,7 +4137,7 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      tone=''; category = 'all'; input.value = ''; page = 1;
+      tone=''; category = 'package'; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
@@ -4141,7 +4145,7 @@
         clearTimeout(debounce); category = key; if(!['all','package'].includes(key))tone=''; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
-      tabs?.append(tab);
+      tabs.append(tab);
     });
     function scheduleSearch() {
       clearTimeout(debounce);
@@ -5162,6 +5166,7 @@
         delete labels.all;
         delete labels.website;
         delete labels.system;
+        delete labels.content;
         if (root.dataset.worksRoot === 'detail') await hub.publicReady;
         paintAgain = false;
         if (hub.state.remoteStatus === 'unavailable') {
