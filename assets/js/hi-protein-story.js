@@ -58,7 +58,7 @@ const css=el('style');css.textContent=`
 @keyframes hpNod{0%,22%,50%,100%{transform:rotate(0)}29%{transform:rotate(-9deg) translateY(-5px)}36%{transform:rotate(5deg)}43%{transform:rotate(-2deg)}}
 @keyframes hpBlink{0%,26%,32%,62%,68%,100%{transform:scaleY(1)}28%,30%,64%,66%{transform:scaleY(.07)}}
 .bc-hi-protein .hp-colors{container-type:inline-size;display:grid;gap:18px}
-.bc-hi-protein .hp-swatches{display:grid;grid-template-columns:1fr 1fr .78fr;gap:8px;margin:0}
+.bc-hi-protein .hp-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
 .bc-hi-protein .hp-swatches .hp-swatch{display:grid;grid-template-rows:auto 1fr;align-content:start;text-align:left;border:0;border-radius:0;background:transparent;color:#202020;padding:0;min-width:0;outline:0;cursor:pointer}
 .bc-hi-protein .hp-color-tile{aspect-ratio:1.12;display:grid;place-items:center;background:var(--hp-bg);color:var(--hp-ink);overflow:hidden;position:relative}
 .bc-hi-protein .hp-color-tile svg{width:23%;max-width:85px;fill:var(--hp-ink);height:auto;transition:transform .35s}
