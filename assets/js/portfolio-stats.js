@@ -1,6 +1,7 @@
 /* Independent portfolio statistics. Content and publication records are never modified. */
 import {doc,getDocFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
+import {likeState,setLiked,LIKE_KEY} from './portfolio-likes.js?v=20261222.1';
 import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261222.2';
 
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
@@ -87,9 +88,9 @@ function icon(kind){
  if(kind==='view'){const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','3');svg.append(circle)}
  return svg;
 }
-export async function mountPortfolioStats(host,id){
+export async function mountPortfolioStats(host,id,item={}){
   if(!host||!validId(id))return;
-  host.querySelector('.nw-portfolio-stats')?.remove();
+  const previous=host.querySelector('.nw-portfolio-stats');previous?._likeController?.abort();previous?.remove();
   style();
   const wrap=document.createElement('div');wrap.className='nw-portfolio-stats';wrap.hidden=true;
   const metrics=document.createElement('div');metrics.className='nw-portfolio-stats-metrics';
@@ -100,25 +101,37 @@ export async function mountPortfolioStats(host,id){
   const likeText=document.createElement('span'),likeMarker=marker();like.append(icon('like'),likeText,likeMarker);
   const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
   metrics.append(views,like);wrap.append(metrics,status);host.append(wrap);
-  let data;
+  let data,busy=false;
+  const project={...item,id};
   const render=()=>{
     views.hidden=!data.showViews;like.hidden=!data.showLikes;
     const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
     viewMarker.hidden=!viewEstimated;likeMarker.hidden=!likeEstimated;
     viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (이전 추정값 포함)':''));
-    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 완료 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (이전 추정값 포함)':''));
-    like.setAttribute('aria-pressed',String(data.liked));like.disabled=data.liked;
+    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (이전 추정값 포함)':''));
+    like.setAttribute('aria-pressed',String(data.liked));like.disabled=busy;
     wrap.hidden=!data.showViews&&!data.showLikes;
   };
   try{
     // Count every successful project detail/modal entry, independently of visibility settings.
     const [stat,view]=await Promise.all([getStats(id),recordView(id)]);
     if(!wrap.isConnected)return;
-    data={...stat,views:Math.max(stat.views,view.views),likes:Math.max(stat.likes,view.likes)};render();
+    const local=likeState(id);
+    data={...stat,views:Math.max(stat.views,view.views),likes:Math.max(stat.likes,view.likes),liked:local??stat.liked,recorded:stat.liked};
+    if(local===null&&stat.liked){try{setLiked(project,true)}catch{}}
+    render();
+    const sync=()=>{if(!wrap.isConnected)return;const state=likeState(id);if(state!==null){data.liked=state;render()}};
+    window.addEventListener('nw:likes',sync,{signal:(wrap._likeController=new AbortController()).signal});
+    window.addEventListener('storage',e=>{if(!e.key||e.key===LIKE_KEY)sync()},{signal:wrap._likeController.signal});
     like.addEventListener('click',async()=>{
-      if(!data||data.liked)return;like.disabled=true;status.textContent='';
-      try{const next=await record(id,'like');data={...data,...next,liked:true};render();status.textContent='좋아요를 기록했습니다.'}
-      catch(error){like.disabled=false;status.textContent='좋아요를 기록하지 못했습니다. 다시 시도해 주세요.';console.warn('[Portfolio stats] like failed',error.code||error.message)}
+      if(!data||busy)return;busy=true;render();status.textContent='';
+      try{
+        const active=!data.liked;
+        if(active&&!data.recorded){const next=await record(id,'like');data={...data,...next,recorded:true}}
+        setLiked(project,active);data.liked=active;
+        status.textContent=active?'좋아요를 기록했습니다.':'좋아요 목록에서 제거했습니다.';
+      }catch(error){status.textContent='좋아요를 변경하지 못했습니다. 다시 시도해 주세요.';console.warn('[Portfolio stats] like failed',error.code||error.message)}
+      finally{busy=false;render()}
     });
   }catch(error){
     // Never display a fabricated zero or block project content when stats cannot connect.
