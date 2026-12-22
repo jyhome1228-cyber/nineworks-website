@@ -202,7 +202,7 @@
     sync.connect({
       root, target: grid, flag: 'featured', includeAll: true,
       order: conceptPage ? window.NW_CONCEPT_PROJECT_IDS : ['cfinder', 'pentagon', 'wooje-stay', 'ouga', 'aesost-branding', 'taepyung-branding', 'relim-branding', 'dev-coffee', 'terracle', 'acliv', 'dreamhanger', 'roasting-visor', 'hi-protein', '1616-brunch-coffee', 'hollys', 'cocos-matcha'],
-      filter: work => conceptPage ? isConcept(work) : !isConcept(work) && (work.primaryCategory === 'branding' || work.primaryCategory === 'localbranding' || (work.filters || []).includes('branding') || (work.categories || []).includes('branding')),
+      filter: work => conceptPage ? isConcept(work) : !isConcept(work) && work.id !== 'lorve' && !work.id.startsWith('growfarmers-') && (work.primaryCategory === 'branding' || work.primaryCategory === 'localbranding' || (work.filters || []).includes('branding') || (work.categories || []).includes('branding')),
       emptyText: conceptPage ? '공개된 콘셉트 프로젝트를 준비하고 있습니다.' : '대표 브랜딩 프로젝트를 준비하고 있습니다.',
       render: renderWorks, suspend: suspendWorks
     });
