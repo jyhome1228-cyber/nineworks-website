@@ -90,7 +90,7 @@ const memberSubline = (member) => {
   const role = normalizeRole(member.role);
   if (role === 'creator') return member.creatorType ? String(member.creatorType).toUpperCase() : 'CREATOR';
   if (role === 'partner') return member.partnerCategory ? String(member.partnerCategory).toUpperCase() : 'PARTNER';
-  return member.clientId ? 'CRM CONNECTED' : 'CRM NOT CONNECTED';
+  return '클라이언트';
 };
 
 const memberDetailHTML = (member) => {
@@ -104,13 +104,7 @@ const memberDetailHTML = (member) => {
       <div><span>JOINED</span><strong>${escapeHTML(formatDateTime(member.createdAt))}</strong></div>
     </div>`;
 
-  if (role === 'client') {
-    return `${base}
-      <div class="admin-member-client-link">
-        <div><span class="admin-label">CRM Client Link</span><strong>내부 클라이언트 연결</strong><p>향후 MY NINEWORKS에 프로젝트와 일정 정보를 노출할 때 사용할 연결값입니다.</p></div>
-        <label><span>CLIENT</span><select data-member-client-link="${escapeHTML(member.id)}">${clientOptions(member.clientId || '')}</select></label>
-      </div>`;
-  }
+  if (role === 'client') return base;
 
   if (role === 'partner') {
     return `${base}
@@ -132,7 +126,7 @@ const memberRowHTML = (member) => {
       <div class="admin-member-row__date"><span>JOINED</span><strong>${escapeHTML(formatDateTime(member.createdAt))}</strong></div>
       <select class="admin-member-status admin-member-status--${status}" data-member-status="${escapeHTML(member.id)}" aria-label="회원 상태">${statusOptions(member)}</select>
     </div>
-    <details><summary>회원 상세 및 연결 관리</summary>${memberDetailHTML(member)}</details>
+    <details><summary>회원 상세</summary>${memberDetailHTML(member)}</details>
   </article>`;
 };
 
@@ -206,14 +200,7 @@ const startStreams = () => {
     renderLoadError('회원 데이터를 불러오지 못했습니다. Firebase Rules 배포 상태를 확인해 주세요.');
   });
 
-  unsubscribeClients = onSnapshot(collection(db, 'clients'), (snapshot) => {
-    clientCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
-    renderMembers();
-  }, (error) => {
-    console.warn('[NINEWORKS Admin Members] client stream skipped', error);
-    clientCache = [];
-    renderMembers();
-  });
+
 };
 
 const setMemberStatus = async (memberId, status, select) => {
