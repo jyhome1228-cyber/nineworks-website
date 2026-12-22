@@ -13,6 +13,7 @@ function read(){
  try{return JSON.parse(localStorage.getItem(key)||'[]').filter(i=>typeof i.title==='string'&&/^\/(?!\/)/.test(i.url)&&new URL(i.url,location.origin).origin===location.origin)}catch{return []}
 }
 function bind(btn,item){
+ if(item.kind==='포트폴리오'){btn.remove();return}
  const note=document.createElement('span');note.setAttribute('role','status');note.style.cssText='display:block;font:400 14px/1.6 Pretendard,sans-serif';
  btn.after(note);
  const sync=()=>{
@@ -36,6 +37,7 @@ function bind(btn,item){
  };
 }
 function mount(parent,item){
+ if(item.kind==='포트폴리오')return;
  const b=document.createElement('button');b.type='button';b.style.cssText='display:block;margin:14px 0 6px;background:white;color:#171717;border:1px solid #bbb;padding:7px 12px;font:500 13px Pretendard,sans-serif;cursor:pointer;border-radius:0';parent.append(b);bind(b,item)
 }
 window.nwShelf={bind,read,mount,key};
