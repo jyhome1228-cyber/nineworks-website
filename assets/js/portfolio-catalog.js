@@ -1828,6 +1828,12 @@
       map.set(id, normalizeWork({ ...previous, ...cmsData, id, workId: id, source: 'cms', cmsData, isLegacy: !!previous, published: true, kind: previous?.kind || 'project' }));
     });
     hidden.forEach(id => map.delete(id));
+    // Selected legacy branding projects retired here; keep independent package archive entries and source assets intact.
+    for (const id of ["cafood","demassia","doctor-tips","gong-cha","helibean","hollys-coffee-home","jadam","kidsten"]) map.delete(id);
+    for (const id of ["healthd","steapin"]) {
+      const work = map.get(id);
+      if (work) map.set(id, { ...work, primaryCategory:'package', categories:['package'], filters:['package'], featured:false, homeFeatured:false });
+    }
     return [...map.values()];
   };
   const mergeAdmin = (base, records) => {

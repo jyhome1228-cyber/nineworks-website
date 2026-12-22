@@ -32,7 +32,36 @@
   // Package portfolio renewal: one cover per project; append alternate visuals to photos.
   // Descriptive names are provisional where an exact brand name is not yet supplied.
   const packageCDN = '/assets/images/package/261218/';
+  const packagePhoto = file => /^https?:\/\//i.test(file) || file.startsWith("/") ? file : packageCDN + file;
   const packageProjects = [
+{
+  "id": "healthd",
+  "title": "헬씨드 비오틴 판토텐산",
+  "photos": [
+    "https://cdn.imweb.me/upload/S2023030963558ef55ba8e/ecd36ff1896a8.png"
+  ],
+  "feature": "브랜드 컬러와 제품 정보의 위계를 정리한 건강기능식품 패키지",
+  "keywords": [
+    "Healthd",
+    "헬씨드",
+    "비오틴",
+    "판토텐산"
+  ],
+  "details": {
+    "brand": "Healthd 헬씨드",
+    "product": "비오틴 판토텐산",
+    "form": "단상자",
+    "description": [
+      "화이트 바탕과 선명한 그린 컬러로 제품의 정보를 구분했습니다.",
+      "제품명, 주요 정보, 브랜드 요소가 읽기 쉽게 이어지도록 배치했습니다."
+    ],
+    "palette": [
+      "#FFFFFF",
+      "#91B842",
+      "#426D19"
+    ]
+  }
+},
   {
     "id": "hollys",
     "title": "할리스 바닐라 딜라이트 스틱",
@@ -1122,6 +1151,7 @@
     "id": "package-261218-d13",
     "title": "STHEAPHIN 스테아핀",
     "photos": [
+      "https://cdn.imweb.me/upload/S2025061194bb8d274d3cd/d4505e36cb0ba.jpg",
       "d13.webp"
     ],
     "feature": "여섯 정씩 나눠 담은 블리스터 포장",
@@ -3109,14 +3139,14 @@
   }
 ];
   if(root.dataset.worksRoot==='library'){
-    window.nwPackages=packageProjects.map(p=>({id:p.id,title:p.title,image:packageCDN+p.photos[0],colors:p.details.palette}));
+    window.nwPackages=packageProjects.map(p=>({id:p.id,title:p.title,image:packagePhoto(p.photos[0]),colors:p.details.palette}));
     return;
   }
   function packagePortfolio(records) {
     const base = new Map(records.map(p => [p.id,p]));
     const curated = packageProjects.map((project, index) => {
       const original = base.get(project.id);
-      const photos = [...new Set(project.photos)].map(file => packageCDN + file);
+      const photos = [...new Set(project.photos)].map(packagePhoto);
       return { ...original, id: project.id, title: project.title, client: original?.client || '',
         keywords: [...new Set([...list(original?.keywords),...list(project.keywords)])],
         primaryCategory: original?.primaryCategory || 'package', filters: [...new Set([...list(original?.filters),'package'])],
