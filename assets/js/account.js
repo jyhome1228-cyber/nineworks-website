@@ -26,6 +26,9 @@ let target='/my.html';try{const url=new URL(dest,location.href);if(url.origin===
 function fail(e){return ({'auth/invalid-credential':'이메일과 비밀번호를 확인해 주세요.','auth/email-already-in-use':'이미 가입한 이메일입니다. 로그인해 주세요.','auth/weak-password':'더 안전한 비밀번호를 입력해 주세요.','auth/too-many-requests':'잠시 후 다시 시도해 주세요.','auth/network-request-failed':'네트워크 연결을 확인해 주세요.'})[e.code]||'처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'}
 const sdk='https://www.gstatic.com/firebasejs/12.16.0/';
 const SUBSCRIPTION_VERSION='monthly-magazine-v1';
+const magazineModule=()=>import('./magazine-subscription.js?v=1');
+const sendMagazine=async(a,auth,user)=>(await magazineModule()).sendMagazineVerification(a,auth,user);
+const finalizeMagazine=async(d,db,a,auth,user)=>(await magazineModule()).finalizeRequestedSubscription(d,db,a,auth,user);
 const subscriptionRef=(d,db,user)=>d.doc(db,'magazineSubscriptions',user.uid);
 async function changeSubscription(d,db,user,state){
   await d.setDoc(subscriptionRef(d,db,user),{uid:user.uid,email:user.email,state,consentVersion:SUBSCRIPTION_VERSION,updatedAt:d.serverTimestamp()});
@@ -52,7 +55,7 @@ if(form){
  await d.setDoc(d.doc(db,'members',user.uid),{uid:user.uid,email:user.email,name:val('name'),role,organization:val('organization'),phone:val('phone'),creatorType:val('creatorType'),website:val('website'),partnerCategory:val('partnerCategory'),status:role==='partner'?'pending':'active',createdAt:d.serverTimestamp(),updatedAt:d.serverTimestamp()});
  await a.updateProfile(user,{displayName:val('name')}).catch(()=>{});
  if(data.get('magazine')){
-  try{await changeSubscription(d,db,user,'requested');try{await a.sendEmailVerification(user)}catch{};location.assign('/my.html?magazine=requested#subscription');return;}
+  try{await changeSubscription(d,db,user,'requested');let sent=true;try{await sendMagazine(a,auth,user)}catch{sent=false;}location.assign('/my.html?magazine='+(sent?'requested':'mail-failed')+'#subscription');return;}
   catch{location.assign('/my.html?magazine=retry#subscription');return;}
  }
  }else await a.signInWithEmailAndPassword(auth,email,password);
@@ -81,7 +84,7 @@ function initSubscription(user,auth,db,a,d){
  function render(){
   if(!valid())return;
   const mode=current?.state||'unsubscribed';
-  state.textContent=mode==='subscribed'?'구독 신청 완료 · 발송 운영 준비 중':mode==='requested'?'이메일 인증 대기 중':'구독하지 않음';
+  state.textContent=mode==='subscribed'?'구독 완료 · 발송 운영 준비 중':mode==='requested'?'이메일 인증 대기 중':'구독하지 않음';
   subscribe.hidden=mode!=='unsubscribed';subscribe.disabled=loading;
   verify.hidden=mode!=='requested';verify.disabled=loading;
   resend.hidden=mode!=='requested';resend.disabled=loading;
@@ -102,16 +105,15 @@ function initSubscription(user,auth,db,a,d){
  subscribe.onclick=()=>run(async()=>{
   await a.reload(user);await user.getIdToken(true);
   if(user.emailVerified){await changeSubscription(d,db,user,'subscribed');note.textContent='구독 신청이 저장되었습니다. 발송 준비가 완료되면 안내드립니다.';}
-  else{await changeSubscription(d,db,user,'requested');try{await a.sendEmailVerification(user);note.textContent='인증 메일을 보내드렸습니다. 이메일의 인증 링크를 확인해 주세요.';}catch{note.textContent='구독 요청은 저장되었습니다. 인증 메일 재발송을 눌러주세요.';}}
+  else{await changeSubscription(d,db,user,'requested');try{await sendMagazine(a,auth,user);note.textContent='인증 메일을 보내드렸습니다. 이메일의 인증 링크를 확인해 주세요.';}catch{note.textContent='구독 요청은 저장되었습니다. 인증 메일 재발송을 눌러주세요.';}}
  });
  verify.onclick=()=>run(async()=>{
-  await a.reload(user);await user.getIdToken(true);
-  if(!user.emailVerified){note.textContent='아직 이메일 인증이 완료되지 않았습니다.';return;}
-  await changeSubscription(d,db,user,'subscribed');note.textContent='구독 신청이 저장되었습니다. 발송 준비가 완료되면 안내드립니다.';
+  const result=await finalizeMagazine(d,db,a,auth,user);
+  note.textContent=result==='subscribed'?'이메일 인증 및 구독이 완료되었습니다.':result==='pending'?'아직 이메일 인증이 완료되지 않았습니다.':'구독 상태를 확인해 주세요.';
  });
- resend.onclick=()=>run(async()=>{await a.sendEmailVerification(user);note.textContent='인증 메일을 보내드렸습니다.';});
+ resend.onclick=()=>run(async()=>{await sendMagazine(a,auth,user);note.textContent='인증 메일을 보내드렸습니다.';});
  cancel.onclick=()=>run(async()=>{await changeSubscription(d,db,user,'unsubscribed');note.textContent='매거진 수신 동의를 철회했습니다.';});
- refresh().then(()=>{if(!valid())return;if(query==='retry')note.textContent='회원가입은 완료됐지만 구독 요청을 저장하지 못했습니다. 구독 신청을 다시 시도해 주세요.';else if(query==='requested'&&current?.state==='requested')note.textContent='가입 이메일의 인증 링크를 확인한 뒤 인증 완료 확인을 눌러주세요.';}).catch(()=>{if(!valid())return;state.textContent='구독 상태를 불러오지 못했습니다.';subscribe.hidden=false;subscribe.disabled=true;note.textContent='구독 서비스 연결 준비 중입니다. 기존 회원 서비스는 계속 이용할 수 있습니다.';});
+ refresh().then(async()=>{if(!valid())return;if(current?.state==='requested'){loading=true;render();try{const result=await finalizeMagazine(d,db,a,auth,user);if(!valid())return;if(result==='subscribed'){await refresh();note.textContent='이메일 인증 및 구독이 완료되었습니다.';return;}}catch{if(valid())note.textContent='인증 상태를 자동 확인하지 못했습니다. 인증 완료 확인을 눌러주세요.';}finally{loading=false;if(valid())render();}}if(!valid())return;if(query==='retry')note.textContent='회원가입은 완료됐지만 구독 요청을 저장하지 못했습니다. 구독 신청을 다시 시도해 주세요.';else if(query==='mail-failed'&&current?.state==='requested')note.textContent='구독 요청은 저장되었습니다. 인증 메일 재발송을 눌러주세요.';else if(query==='requested'&&current?.state==='requested')note.textContent='가입 이메일의 인증 링크를 확인해 주세요. 인증이 완료되면 구독 상태에 반영됩니다.';}).catch(()=>{if(!valid())return;state.textContent='구독 상태를 불러오지 못했습니다.';subscribe.hidden=false;subscribe.disabled=true;note.textContent='구독 서비스 연결 준비 중입니다. 기존 회원 서비스는 계속 이용할 수 있습니다.';});
 }
 
 ready.then(([{auth,db},a,d])=>{

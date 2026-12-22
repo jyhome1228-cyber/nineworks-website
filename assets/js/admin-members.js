@@ -286,7 +286,7 @@ function renderMagazine(){
  if(!count||!button)return;
  const active=eligibleMagazine();
  const pending=magazineRows.filter(x=>x.state==='requested').length;
- count.textContent=magazineReady&&magazineMembersReady?'구독 동의 완료 '+active.length+'명 · 이메일 인증 대기 '+pending+'명':'구독 정보를 불러오지 못했거나 연결 중입니다.';
+ count.textContent=magazineReady&&magazineMembersReady?'인증·수신 동의 완료 '+active.length+'명 · 인증 또는 구독 반영 대기 '+pending+'명':'구독 정보를 불러오지 못했거나 연결 중입니다.';
  button.disabled=!magazineReady||!magazineMembersReady||!active.length;
 }
 function startMagazine(){

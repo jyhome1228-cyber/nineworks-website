@@ -1,0 +1,13 @@
+.verification{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#fff;color:#171717;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;letter-spacing:-.03em;line-height:1.65;word-break:keep-all}
+.verification [hidden]{display:none!important}
+.verification-header{padding:24px 44px;border-bottom:1px solid #e3e3e3}
+.verification-header img{width:143px;height:auto;filter:brightness(0)}
+.verification-main{flex:1;display:grid;place-items:center;padding:64px 24px}
+.verification-panel{width:min(100%,420px);text-align:left;overflow-wrap:anywhere}
+.verification-panel h1{font-size:26px;font-weight:600;line-height:1.35;margin:0 0 16px;letter-spacing:inherit}
+.verification-panel p{font-size:16px;margin:0 0 30px;max-width:100%}
+.verification-panel button,.verify-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;font:600 15px/1.5 Pretendard,sans-serif;letter-spacing:inherit;border:1px solid #171717;border-radius:0;background:#171717;color:#fff;cursor:pointer;text-align:center}
+.verification-panel button:disabled{opacity:.6;cursor:wait}
+.verify-secondary{display:block;width:fit-content;margin:20px auto 0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.verification-footer{border-top:1px solid #e3e3e3;padding:20px 44px;font-size:12px}
+@media(max-width:760px){.verification-header{padding:20px 16px}.verification-header img{width:124px}.verification-main{padding:48px 16px}.verification-panel h1{font-size:24px}.verification-footer{padding:18px 16px}}
