@@ -43,9 +43,90 @@ function slides(a,items,ratio='3/2',auto=true){
  prev.onclick=()=>{playing=false;show(i-1);sync()};next.onclick=()=>{playing=false;show(i+1);sync()};stop.onclick=()=>{playing=!playing;sync()};show(0);sync();if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()},{threshold:.25}).observe(stage)}document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',()=>{if(reduced.matches)playing=false;sync()});
  let touch=0;frame.addEventListener('touchstart',e=>touch=e.touches[0].clientX,{passive:true});frame.addEventListener('touchend',e=>{let delta=e.changedTouches[0].clientX-touch;if(Math.abs(delta)>50){playing=false;show(i+(delta<0?1:-1));sync()}},{passive:true});return stage;
 }
+
+function studyMotion(a,el){
+ a.append(el);
+ if(!reduced.matches&&'IntersectionObserver'in window){
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.isConnected)e.target.classList.toggle('is-active',e.isIntersecting);else ob.disconnect()}),{threshold:.18});ob.observe(el);
+ }
+ return el;
+}
+function studyColor(a,kind,colors){
+ const panel=node('section','nw-study-color '+kind),preview=node('div','nw-study-color-preview'),choices=node('div','nw-study-color-choices'),label=node('p','nw-study-color-label');
+ preview.innerHTML=heroSvgs[kind==='terra'?'terracle':'dev-coffee'];const mark=preview.querySelector('svg');mark.querySelector(':scope > rect')?.remove();mark.setAttribute('viewBox','0 165 1440 480');mark.setAttribute('role','img');mark.setAttribute('aria-label',kind==='terra'?'테라클 로고 컬러 응용':'데브커피 로고 컬러 응용');mark.querySelectorAll('g [fill]').forEach(el=>{if(el.getAttribute('fill')!=='none')el.setAttribute('fill','currentColor')});mark.style.cssText='width:100%;height:100%;display:block';
+ panel.append(preview,label,choices);
+ const buttons=colors.map(([name,bg,fg],i)=>{let b=node('button','',name);b.type='button';b.style.setProperty('--chip',bg);b.style.setProperty('--chip-ink',fg);b.setAttribute('aria-label',name+' '+bg+' 로고 대비 보기');b.onclick=()=>apply(i);choices.append(b);return b});
+ function apply(i){const [name,bg,fg]=colors[i];preview.style.setProperty('--study-bg',bg);preview.style.setProperty('--study-fg',fg);label.textContent=name+' · '+bg;buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));if(!reduced.matches&&mark.animate)mark.animate([{transform:'scale(.84)',opacity:.55},{transform:'scale(1)',opacity:1}],{duration:450,easing:'cubic-bezier(.23,.8,.3,1)'})}
+ apply(0);a.append(panel);
+}
+function studyType(a,kind,groups){
+ const panel=node('section','nw-study-type '+kind);
+ groups.forEach(({family,font,weights,headline,chars,ko})=>{
+  let col=node('div','nw-study-type-col');col.style.fontFamily=font;
+  col.append(node('span','nw-study-font-name',family),node('div','nw-study-type-head',headline),node('p','nw-study-type-chars',chars));
+  weights.forEach(([label,w])=>{let row=node('div','nw-study-weight'),sample=node('span','',ko?'순환의 가능성':'Aa Bb Cc 0123');sample.style.fontWeight=w;row.append(node('span','',label),sample);col.append(row)});
+  panel.append(col);
+ });a.append(panel);
+}
+function studyWords(a,kind,words,small){
+ let panel=node('section','nw-study-words '+kind),inner=node('div','nw-study-words-inner');
+ words.forEach((word,i)=>{let line=node('span','nw-study-word',word);line.style.setProperty('--n',i);inner.append(line)});
+ panel.append(inner,node('p','nw-study-word-caption',small));return studyMotion(a,panel);
+}
+function studyLayout(a,id){
+ if(!['terracle','dev-coffee'].includes(id))return;
+ a.classList.add('nw-study-layout',id==='terracle'?'nw-study-terra':'nw-study-dev');
+ const style=node('style');style.textContent=`
+ .bc.nw-study-layout{--study-gap:clamp(10px,1.1vw,18px);min-width:0}
+ .bc.nw-study-layout > :is(.nw-work-hero,.bc-copy,.bc-meta,.bc-end,.nw-expanded-media,.nw-expanded-stage,.nw-expanded-palette,.dev-symbol-stage,.dev-type-grid,.terra-stage,.terra-motifs,.terra-type,.nw-study-color,.nw-study-type,.nw-study-words,.terra-link-stage){box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:0}
+ .bc.nw-study-layout > :is(.nw-expanded-media,.nw-expanded-stage,.nw-expanded-palette,.dev-symbol-stage,.dev-type-grid,.terra-stage,.terra-motifs,.terra-type,.nw-study-color,.nw-study-type,.nw-study-words,.terra-link-stage) + :is(.nw-expanded-media,.nw-expanded-stage,.nw-expanded-palette,.dev-symbol-stage,.dev-type-grid,.terra-stage,.terra-motifs,.terra-type,.nw-study-color,.nw-study-type,.nw-study-words,.terra-link-stage){margin-top:var(--study-gap)}
+ .bc.nw-study-layout > :is(.nw-expanded-media,.nw-expanded-stage,.nw-expanded-palette,.dev-symbol-stage,.dev-type-grid,.terra-stage,.terra-motifs,.terra-type,.nw-study-color,.nw-study-type,.nw-study-words,.terra-link-stage) + .bc-copy{margin-top:var(--space)}
+ .bc.nw-study-layout .nw-expanded-media.pair{align-items:start;gap:var(--study-gap)}
+ .bc.nw-study-layout .nw-expanded-media.pair>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;min-width:0}
+ .bc.nw-study-layout .nw-expanded-media.dev-pair>img{aspect-ratio:16/9}
+ .bc.nw-study-layout .nw-expanded-media:not(.pair)>img{width:100%;height:auto;object-fit:contain}
+ .bc.nw-study-layout .nw-expanded-frame img{width:100%;height:100%;object-fit:contain}
+ .bc.nw-study-layout .nw-expanded-palette{gap:var(--study-gap)}
+ .bc.nw-study-layout .nw-expanded-palette button{min-width:0;overflow-wrap:anywhere}
+ .bc .nw-study-color,.bc .nw-study-type,.bc .nw-study-words{width:100%;min-width:0;overflow:hidden}
+ .bc .nw-study-color{background:#f4f4f4;padding:var(--study-gap)}
+ .bc .nw-study-color-preview{background:var(--study-bg,#0d0d0d);color:var(--study-fg,#8fd0d4);min-height:160px;aspect-ratio:3/1;display:flex;gap:3%;align-items:center;justify-content:center;transition:background-color .45s,color .45s;overflow:hidden}
+ .bc .nw-study-color-mark{display:block;width:15%;aspect-ratio:1;background:currentColor;mask:url('/assets/images/terracle/symbol.svg') center/contain no-repeat;-webkit-mask:url('/assets/images/terracle/symbol.svg') center/contain no-repeat}
+ .bc .nw-study-color.dev .nw-study-color-mark{mask-image:url('/assets/images/dev-coffee/symbol.svg');-webkit-mask-image:url('/assets/images/dev-coffee/symbol.svg')}
+ .bc .nw-study-color-word{font:600 clamp(21px,4vw,48px)/1.2 'SUIT Variable',SUIT,Pretendard,sans-serif;letter-spacing:-.04em}
+ .bc .nw-study-color.dev .nw-study-color-word{font-family:Poppins,Pretendard,sans-serif;font-size:clamp(17px,3vw,38px)}
+ .bc .nw-study-color-label{font-size:12px;margin:12px 0 8px;line-height:1.4}
+ .bc .nw-study-color-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:5px}
+ .bc .nw-study-color-choices button{appearance:none;border:1px solid #aaa3;background:var(--chip);color:var(--chip-ink);font:500 12px/1.35 Pretendard,sans-serif;min-height:44px;min-width:0;padding:8px;cursor:pointer;border-radius:0;overflow-wrap:anywhere}
+ .bc .nw-study-color-choices button[aria-pressed=true]{outline:1px solid #555;outline-offset:-3px}
+ .bc .nw-study-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--study-gap)}
+ .bc .nw-study-type.dev{grid-template-columns:minmax(0,1fr)}
+ .bc .nw-study-type-col{min-width:0;background:#0d0d0d;color:#fff;padding:clamp(18px,3vw,36px);box-sizing:border-box}
+ .bc .nw-study-type.dev .nw-study-type-col{background:#232323}
+ .bc .nw-study-font-name{display:block;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:0;color:#8fd0d4}
+ .bc .nw-study-type.dev .nw-study-font-name{color:#fff}
+ .bc .nw-study-type-head{font-size:clamp(29px,4.5vw,58px);font-weight:600;line-height:1.12;margin:20px 0;letter-spacing:-.045em;overflow-wrap:anywhere}
+ .bc .nw-study-type-chars{font-size:clamp(14px,1.5vw,19px);line-height:1.55;overflow-wrap:anywhere;margin:0 0 20px}
+ .bc .nw-study-weight{display:grid;grid-template-columns:minmax(62px,30%) minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid #ffffff30;padding:12px 0;line-height:1.4}
+ .bc .nw-study-weight>span:first-child{font:400 11px/1.4 Pretendard,sans-serif}
+ .bc .nw-study-weight>span:last-child{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+ .bc .nw-study-words{position:relative;min-height:230px;aspect-ratio:16/8;background:#8fd0d4;color:#0d0d0d;display:flex;flex-direction:column;justify-content:center;padding:8%;isolation:isolate}
+ .bc .nw-study-words.dev{background:#232323;color:white}
+ .bc .nw-study-words-inner{display:grid;gap:0;font:600 clamp(32px,6.5vw,90px)/.99 'SUIT Variable',SUIT,Pretendard,sans-serif;letter-spacing:-.055em}
+ .bc .nw-study-words.dev .nw-study-words-inner{font-family:Poppins,Pretendard,sans-serif}
+ .bc .nw-study-word{display:block;max-width:100%;overflow-wrap:anywhere}
+ .bc .nw-study-word-caption{font:400 clamp(12px,1.3vw,15px)/1.55 Pretendard,sans-serif;margin:22px 0 0;word-break:keep-all}
+ .bc .nw-study-words.is-active .nw-study-word{animation:nwStudyWord 6s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--n)*120ms)}
+ @keyframes nwStudyWord{0%,100%{clip-path:inset(0 0 0 0);transform:translateY(0)}7%{clip-path:inset(0 100% 0 0);transform:translateY(12px)}28%,90%{clip-path:inset(0 0 0 0);transform:translateY(0)}}
+ @media(max-width:959px){.bc.nw-study-layout>.bc-copy{grid-template-columns:minmax(0,1fr);gap:14px}.bc.nw-study-layout{--space:clamp(32px,6vw,54px)}}
+ @media(max-width:760px){.bc.nw-study-layout .nw-expanded-media.pair{grid-template-columns:minmax(0,1fr)}.bc.nw-study-layout .nw-expanded-media.pair>img,.bc.nw-study-layout .nw-expanded-media.dev-pair>img{aspect-ratio:auto;height:auto;object-fit:contain}.bc .nw-study-type{grid-template-columns:minmax(0,1fr)}.bc .nw-study-color-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.bc .nw-study-words{min-height:200px;aspect-ratio:4/3}.bc .nw-study-words-inner{font-size:clamp(29px,8.3vw,54px)}.bc .nw-study-color-preview{aspect-ratio:2/1}}
+ @media(prefers-reduced-motion:reduce){.bc .nw-study-words *, .bc .nw-study-color *{animation:none!important;transition:none!important;clip-path:none!important;transform:none!important}}
+ `;a.append(style);
+}
+
 window.nwBrandExpandedCase=(id,a,copy)=>{
  a.classList.add('bc-expanded-brand');
- mount(a);
+ mount(a);studyLayout(a,id);
  const hero=a.querySelector('.nw-work-hero');
  if(hero&&heroSvgs[id]){
   hero.innerHTML=heroSvgs[id];const svg=hero.querySelector('svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',id==='terracle'?'Terracle':id==='dev-coffee'?'DEV COFFEE':id==='mohb'?'MOHB ROAST & BAKE':'AROMA CHEMI');svg.style.cssText='width:100%;height:auto;display:block';
@@ -84,8 +165,10 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  media(a,[['dev-legacy-2','기존 아이덴티티 응용 이미지'],['dev-legacy-3','기존 아이덴티티 시각물']],true).classList.add('dev-pair');
  copy('Color System','정보를 선명하게 만드는 세 가지 무채색','원본 가이드의 DEV BLACK, DEV GRAY, DEV WHITE를 사용했습니다.\n블랙은 브랜드의 중심을 잡고, 그레이는 정보의 위계를 나누며, 화이트는 충분한 여백과 대비를 제공합니다.');
  palette(a,[['DEV BLACK','#232323','#FFFFFF'],['DEV GRAY','#717171','#FFFFFF'],['DEV WHITE','#FFFFFF','#232323']]);
+ studyColor(a,'dev',[['DEV BLACK','#232323','#FFFFFF'],['DEV GRAY','#717171','#FFFFFF'],['DEV WHITE','#FFFFFF','#232323']]);
  copy('Typography','정확하고 간결한 타이포그래피','가이드의 전용 서체는 Poppins Medium, SemiBold, Bold입니다.\n기하학적인 획의 구조로 로고와 연결하고, 정보의 중요도에 따라 세 가지 굵기를 사용합니다.');
  const types=node('div','dev-type-grid');for(let i=0;i<3;i++)types.append(picture('dev-type-'+i,['Poppins Medium','Poppins SemiBold','Poppins Bold'][i]));a.append(types);
+ studyType(a,'dev',[{family:'Poppins',font:'Poppins, Pretendard, sans-serif',headline:'Coffee & Focus',chars:'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789',weights:[['Medium',500],['SemiBold',600],['Bold',700]]}]);
  copy('Daily Routine','일상의 흐름을 함께하는 브랜드','생각하고 기록하고 몰입하는 사람들의 일상에 자연스럽게 자리 잡는 브랜드를 지향했습니다.\n제품과 공간의 시각 언어가 같은 분위기를 만들도록 구성했습니다.');
  slides(a,[['dev-legacy-4','데브커피 일상 이미지'],['dev-legacy-5','데브커피 일상 응용'],['dev-legacy-6','데브커피 브랜드 경험']]);
  copy('Packaging','패턴과 정보가 공존하는 패키지','제품 앞면에서는 브랜드 이름과 그래픽을 먼저 인식하고, 뒷면에서는 제품 정보를 차분하게 읽도록 구성했습니다.\n흰색과 검정색의 두 가지 방향은 동일한 모듈과 타이포그래피를 공유하며, 다양한 제품군에서 일관된 인상을 유지합니다.');
@@ -94,6 +177,7 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  slides(a,[['dev-legacy-7','기존 패키지 시안'],['dev-legacy-8','기존 패키지 응용'],['dev-legacy-9','기존 제품 이미지'],['dev-legacy-10','기존 제품 비주얼']]);
  copy('Visual Direction','한 잔의 커피를 바라보는 두 가지 시선','밝은 장면에서는 추출 과정과 재료의 모습을 담고, 어두운 장면에서는 커피의 깊이와 질감에 집중했습니다.\n서로 다른 이미지의 조도와 분위기 속에서도 흑백의 브랜드 언어가 하나의 인상으로 이어집니다.');
  media(a,[['dev-2','드립 커피 추출 장면']]);media(a,[['dev-10','어두운 배경에 놓인 커피']]);
+ studyWords(a,'dev',['Explore.','Record.','Refine.'],'탐구하고 기록하며 개선하는 데브커피의 브랜드 태도.');
  copy('Brand Message','몰입의 순간을 만드는 일상의 도구','포장과 제품 이미지, 인쇄물에서 같은 태도와 정돈된 정보 체계를 유지했습니다.\n커피를 마시는 각 순간에 브랜드의 인상이 자연스럽게 이어지도록 디자인했습니다.');
  slides(a,[['dev-legacy-11','기존 브랜드 메시지 시각물'],['dev-legacy-12','기존 브랜드 응용'],['dev-legacy-13','기존 브랜드 이미지']]);
  copy('Digital Application','디지털 화면으로 확장된 정체성','웹 화면에서도 로고의 형태와 컬러, 정보의 위계를 일관되게 적용했습니다.\n밝은 화면과 어두운 화면을 통해 제품과 브랜드 메시지를 각각의 맥락에 맞게 전달하는 방향을 제안했습니다.');
@@ -103,6 +187,27 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  }else if(id==='terracle'){
  const st=node('style');st.textContent=`
  .bc .terra-stage{position:relative;aspect-ratio:16/9;background:#0d0d0d;overflow:hidden;display:grid;place-items:center;isolation:isolate;color:#8fd0d4}
+ .bc .terra-stage>.terra-assembly{display:block;width:44%;height:auto;overflow:visible}
+ .bc .terra-assembly path{transform-box:fill-box;transform-origin:center}
+ .bc .terra-stage.is-active .terra-star{animation:terraStar 6.4s cubic-bezier(.2,.8,.2,1) infinite}
+ .bc .terra-stage.is-active .terra-dot{animation:terraDot 6.4s cubic-bezier(.2,.8,.2,1) infinite}
+ .bc .terra-stage.is-active .terra-ring{animation:terraRing 6.4s cubic-bezier(.2,.8,.2,1) infinite}
+ @keyframes terraStar{0%,100%{opacity:1;transform:none}9%{opacity:.4;transform:scale(.16) rotate(-25deg)}32%,85%{opacity:1;transform:none}}
+ @keyframes terraDot{0%,100%{opacity:1;transform:none}9%{opacity:0;transform:translateX(16px)}43%,85%{opacity:1;transform:none}}
+ @keyframes terraRing{0%,100%{opacity:1;transform:none;clip-path:inset(0)}9%{opacity:.15;transform:rotate(-65deg);clip-path:inset(0 100% 0 0)}40%,85%{opacity:1;transform:none;clip-path:inset(0)}}
+ .bc .terra-stage .terra-assembly-caption{position:absolute;bottom:7%;left:7%;right:7%;display:flex;justify-content:space-between;gap:12px;font:400 clamp(11px,1.2vw,15px)/1.4 Pretendard,sans-serif}
+ .bc .terra-link-stage{min-width:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;background:#0d0d0d;color:#8fd0d4;aspect-ratio:16/7;overflow:hidden;padding:6%;gap:5%;isolation:isolate}
+ .bc .terra-link-stage::before{content:'';position:absolute;height:1px;left:15%;right:15%;top:44%;background:#8fd0d440;z-index:-1}
+ .bc .terra-link-stage::after{content:'';position:absolute;height:1px;left:15%;right:15%;top:44%;background:#8fd0d4;transform:scaleX(0);transform-origin:left;z-index:-1}
+ .bc .terra-link-stage.is-active::after{animation:terraLink 6s ease-in-out infinite}
+ .bc .terra-link-cell{display:grid;justify-items:center;gap:12px;min-width:0;text-align:center}
+ .bc .terra-link-cell img{background:#0d0d0d;display:block;width:66%;max-width:160px;aspect-ratio:1;object-fit:contain}
+ .bc .terra-link-cell span{font:500 clamp(12px,1.8vw,22px)/1.4 'SUIT Variable',SUIT,Pretendard,sans-serif;overflow-wrap:anywhere}
+ .bc .terra-link-stage.is-active img{animation:terraLinkNode 6s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+ @keyframes terraLink{0%,10%{transform:scaleX(0)}55%,80%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+ @keyframes terraLinkNode{0%,100%{opacity:.75;transform:scale(.92)}26%,75%{opacity:1;transform:scale(1.12)}}
+ @media(max-width:760px){.bc .terra-stage>.terra-assembly{width:52%}.bc .terra-stage .terra-assembly-caption{font-size:11px}.bc .terra-link-stage{aspect-ratio:4/3;min-height:180px;padding:5%;gap:2%}.bc .terra-link-cell{gap:6px}.bc .terra-link-cell img{width:90%}.bc .terra-link-cell span{font-size:12px}}
+ @media(prefers-reduced-motion:reduce){.bc .terra-stage .terra-assembly *, .bc .terra-link-stage *,.bc .terra-link-stage::after{animation:none!important;clip-path:none!important;transform:none!important;opacity:1!important}}
  .bc .terra-orbit{position:absolute;inset:15%;border:1px solid rgba(143,208,212,.14);border-radius:50%;aspect-ratio:1;max-height:70%;margin:auto;transform:scale(1)}
  .bc .terra-orbit:nth-child(2){inset:9%;max-height:84%;opacity:.7}
  .bc .terra-orbit:nth-child(3){inset:2%;max-height:96%;opacity:.5}
@@ -130,24 +235,28 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  copy('Overview','순환의 가능성을 시각화하는 기업 아이덴티티','테라클은 폐플라스틱 자원 순환 분야의 기업입니다.\n기술의 흐름과 확장성이라는 개념을 시각적으로 압축하여, 기업의 아이덴티티와 다양한 접점이 하나의 인상으로 연결되도록 정리했습니다.\n빛의 형태를 중심으로 심볼, 컬러, 타이포그래피와 응용 규정을 구축했습니다.');
  media(a,[['terra-new-06','테라클의 입체 심볼과 워드마크']]);
  copy('Identity','하나의 빛에서 시작되는 순환','하나의 점에서 시작된 에너지가 바깥으로 퍼져 나가고 서로 다른 요소가 연결되는 과정을 심볼에 담았습니다.\n원형으로 이어지는 구조와 중심의 빛은 기술이 확장되고 순환하는 모습을 표현합니다.\n기본형, 심볼, 워드마크는 매체에 따라 독립적으로 사용할 수 있습니다.');
- const stage=node('div','terra-stage');for(let i=0;i<3;i++)stage.append(node('div','terra-orbit'));const sym=node('img');sym.src='/assets/images/terracle/symbol.svg';sym.alt='테라클 심볼';stage.append(sym);a.append(stage);
+ const stage=node('div','terra-stage');stage.innerHTML="<svg class=\"terra-assembly\" role=\"img\" aria-label=\"테라클의 빛, 원형과 점이 결합되는 심볼\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><g transform=\"translate(100.0 100.0) scale(1.4585764294049008) translate(-3249.3699999999994 354.97)\"><g>\n    <path class=\"terra-star\" d=\"M3254.23-359.76c-3.33-3.7-2.31-9.16-3.98-21.78-1.67,12.62-.65,18.08-3.98,21.78-3.25,3.61-11.14,3.18-22.51,4.71,11.37,1.53,19.26,1.09,22.51,4.71,3.33,3.7,2.31,9.16,3.98,21.78,1.67-12.62.65-18.08,3.98-21.78,3.25-3.61,11.14-3.18,22.51-4.71-11.37-1.53-19.26-1.09-22.51-4.71\" fill=\"#8FD0D4\"/>\n    <path class=\"terra-dot\" d=\"M3281.51-354.96c0,.98.79,1.77,1.77,1.77s1.77-.79,1.77-1.77-.79-1.77-1.77-1.77-1.77.79-1.77,1.77\" fill=\"#8FD0D4\"/>\n    <path class=\"terra-ring\" d=\"M3251.29-323.83h-.07s-.08,0-.08,0c-17.23,0-31.25-14.1-31.25-31.43s14.02-31.43,31.25-31.43h.08s.07,0,.07,0c14.28,0,26.58,9.64,30.27,23.05.37-.07.75-.12,1.13-.15-4.02-14.79-17.85-25.46-33.91-25.46-19.35,0-35.09,15.38-35.09,34.28s15.74,34.28,35.09,34.28c16.07,0,29.91-10.68,33.92-25.48-.44-.03-.88-.09-1.3-.18-3.89,13.1-16.11,22.51-30.11,22.51\" fill=\"#8FD0D4\"/>\n  </g>\n  </g></svg>";const cap=node('div','terra-assembly-caption');cap.append(node('span','','Symbol construction'),node('span','','Light · Orbit · Point'));stage.append(cap);a.append(stage);
  media(a,[['terra-new-02','테라클 입체 심볼 및 로고 적용'],['terra-new-04','명함과 봉투의 아이덴티티 적용']],true);
  copy('Graphic Motif','빛, 확산, 결합','세 가지 모티브는 기술의 흐름과 확장성을 단계적으로 표현합니다.\n단순한 빛의 형태에서 시작하여 확산과 결합으로 이어지는 그래픽은 다양한 디지털 화면과 인쇄물에서도 일관된 인상을 형성합니다.');
  const motifs=node('div','terra-motifs');['빛 / Light','확산 / Diffusion','결합 / Connection'].forEach((name,i)=>{const box=node('div'),im=node('img');im.src='/assets/images/terracle/motif-'+i+'.svg';im.alt=name;box.append(im,node('span','',name));motifs.append(box)});a.append(motifs);
  if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-active',e.isIntersecting)),{threshold:.2});o.observe(stage);o.observe(motifs)}
  copy('Color System','기술적 안정과 선명한 인지','메인 컬러는 밝은 청록색, 보조 컬러는 채도를 낮춘 청회색입니다.\n블랙과 화이트의 명료한 대비를 바탕으로 청록색의 명도 단계를 활용해 다양한 화면과 출력물에 같은 브랜드 인상을 유지합니다.');
  palette(a,[['Primary','#8FD0D4','#0D0D0D'],['Secondary','#729A9F','#0D0D0D'],['White','#FFFFFF','#0D0D0D'],['Black','#0D0D0D','#FFFFFF']]);
+ studyColor(a,'terra',[['Black','#0D0D0D','#8FD0D4'],['Primary','#8FD0D4','#0D0D0D'],['Secondary','#729A9F','#0D0D0D'],['White','#FFFFFF','#0D0D0D']]);
  copy('Typography','디지털과 인쇄를 잇는 선명한 서체','영문 SUIT는 Regular, Medium, Bold, Heavy를, 국문 Pretendard는 Regular, Medium, SemiBold, Bold를 사용합니다.\n정보의 단계에 따라 굵기를 구분해 기술적인 내용을 명료하고 일관되게 전달합니다.');
- const type=node('div','terra-type');[['SUIT','SUIT, Pretendard, sans-serif',['Regular','Medium','Bold','Heavy'],[400,500,700,900]],['Pretendard','Pretendard, sans-serif',['레귤러','미디엄','세미볼드','볼드'],[400,500,600,700]]].forEach(([title,font,labels,weights])=>{const b=node('div');b.style.fontFamily=font;b.append(node('h3','',title));labels.forEach((label,i)=>{const p=node('p','',label);p.style.fontWeight=String(weights[i]);b.append(p)});type.append(b)});a.append(type);
+ studyType(a,'terra',[{family:'SUIT',font:"'SUIT Variable', SUIT, Pretendard, sans-serif",headline:'Circular Future',chars:'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789',weights:[['Regular',400],['Medium',500],['Bold',700],['Heavy',900]]},{family:'Pretendard',font:'Pretendard, sans-serif',headline:'순환의 가능성',chars:'가나다라마바사 아자차카타파하 0123456789',ko:true,weights:[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]]}]);
  media(a,[['terra-new-12','테라클 CI 가이드라인'],['terra-new-10','기술 소개 브로슈어']],true);
  copy('Icon System','작은 화면에서도 유지되는 정체성','앱 아이콘과 웨어러블 화면 등 제한된 공간에서도 형태가 명확하게 읽히도록 심볼의 비례와 여백을 정리했습니다.\n브랜드 컬러와 심볼을 서로 다른 디지털 기기의 화면에서 일관되게 활용하는 응용 방향을 제시했습니다.');
  media(a,[['terra-new-15','스마트폰과 스마트워치의 브랜드 아이콘']]);
+ studyWords(a,'terra',['Deep chemical','recycling.'],'테라클의 기술 영역을 선명한 타이포그래피로 표현한 모션 스터디.');
  copy('Digital Experience','복잡한 기술을 직관적으로 전달하는 화면','기업의 기술 정보는 읽는 사람이 핵심 구조를 쉽게 파악할 수 있도록 정돈되어야 합니다.\n어두운 배경과 민트 컬러의 대비를 활용하여 데이터, 프로세스, 핵심 메시지가 시각적으로 구분되는 디지털 응용을 구성했습니다.\n모니터와 노트북, 태블릿, 모바일 화면에서도 일관된 그래픽 언어를 유지합니다.');
  media(a,[['terra-new-05','테라클 기업 홈페이지 디자인']]);
  media(a,[['terra-new-01','기술 데이터가 표현된 모니터'],['terra-new-11','태블릿의 기술 프로세스 화면']],true);
  media(a,[['terra-new-07','노트북과 모바일의 반응형 웹 시안']]);
+ const linkStage=node('div','terra-link-stage');['Light','Diffusion','Connection'].forEach((label,i)=>{let c=node('div','terra-link-cell'),im=node('img');im.src='/assets/images/terracle/motif-'+i+'.svg';im.alt='';c.style.setProperty('--i',i);c.append(im,node('span','',label));linkStage.append(c)});studyMotion(a,linkStage);
  copy('Corporate Applications','일관된 기업 경험을 만드는 응용 시스템','기업의 일상적인 접점인 명함, 사원증, 웰컴 키트와 인쇄물에는 심볼과 워드마크를 같은 원칙으로 적용했습니다.\n재질과 크기가 달라져도 브랜드의 인상을 유지하도록 어두운 색과 민트 컬러의 대비, 로고 주변의 여백을 정리했습니다.');
  media(a,[['terra-new-08','브랜드 웰컴 키트와 구성품'],['terra-new-14','사원증과 브랜드 스테이셔너리']],true);
+ studyWords(a,'terra',['Light.','Connect.','Circulate.'],'빛과 연결, 순환이라는 브랜드의 시각적 개념.');
  copy('Exhibition','전시 공간으로 확장되는 기술의 시각 언어','테라클의 기술과 자원 순환에 관한 메시지를 전시 그래픽에 적용했습니다.\n먼 거리에서 읽히는 브랜드 이름과 가까이에서 살펴보는 기술 설명의 위계를 구분하고, 그래픽과 컬러를 이용해 공간 전체의 인상을 연결했습니다.\n전시 부스와 제품 샘플, 디지털 화면이 하나의 브랜드 경험으로 이어지는 응용 방향을 제안했습니다.');
  media(a,[['terra-new-09','테라클 전시 부스 전경']]);
  media(a,[['terra-new-03','자원 순환 가치 사슬 전시 그래픽'],['terra-new-13','기술 소개 전시 패널']],true);
