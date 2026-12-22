@@ -21,6 +21,14 @@
     operation: { href: '/ongoing-projects.html', title: '브랜드·디지털 지속 운영' }
   };
   const PAGE_SIZE = 24;
+  // Load statistics only for a successfully opened project, not card impressions.
+  function activateStats(host,id){
+    if(!host||!id)return;
+    host.dataset.nwStatsWork=id;host.querySelector('.nw-portfolio-stats')?.remove();
+    import('/assets/js/portfolio-stats.js?v=20261222.1').then(stats=>{
+      if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id);
+    }).catch(error=>console.warn('[Portfolio stats] module unavailable',error.message));
+  }
   // Package portfolio renewal: one cover per project; append alternate visuals to photos.
   // Descriptive names are provisional where an exact brand name is not yet supplied.
   const packageCDN = '/assets/images/package/261218/';
@@ -4025,7 +4033,7 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,refresh:()=>{syncSaved();if(savedOnly)render();},saveItem:{kind:'포트폴리오',title:p.title,url:packageUrl(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}));
+      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,refresh:()=>{syncSaved();if(savedOnly)render();},saveItem:{kind:'포트폴리오',title:p.title,url:packageUrl(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}),p.id);
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p) && !isConceptWork(p)).map(detailPreview).map(localBrandingPreview));
@@ -4296,6 +4304,7 @@
         urls=[];index=0;hovered=false;drag=null;paused=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
+        activateStats(footer,p.id);
         const ready=valid=>{if(disposed||!dialog.open||current!==version)return;urls=valid;buildDots();if(!urls.length){stage.replaceChildren(el('p','','4:5 비율의 이미지가 없습니다.'));return}show(0);start()};
         if(isKnownSocial(p))ready(candidates);
         else Promise.all(candidates.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(socialRatio(im)?src:null);im.onerror=()=>resolve(null);im.src=src}))).then(values=>ready(values.filter(Boolean)));
@@ -4445,13 +4454,14 @@
     });
     document.body.append(dialog);
     return {
-      openSet(anchor, items, details) {
+      openSet(anchor, items, details, workId) {
         if (disposed || !items.length || typeof dialog.showModal !== 'function') return false;
         try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
         entries.splice(0, entries.length, ...items);
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
           renderPackageInfo(details);
+          if(workId){info.hidden=false;activateStats(info,workId);}
           scrollContent.scrollTop = 0;
         }
         rollingPaused = !!details?.facts || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -5117,6 +5127,7 @@
       const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom});
       root.replaceChildren(page,related);
     } else root.replaceChildren(layout, ...(saveBottom ? [saveBottom] : []), related, end);
+    activateStats(root.querySelector('.bc-meta, .nw-work-intro') || root.querySelector('h1')?.parentElement,p.id);
     // Story builders match original files by href. Keep the layout wrappers inert once arranged.
     root.querySelectorAll('a.nw-work-image-open, .bc figure a:has(> img), .bc a.gs-paper').forEach(frame => {
       frame.style.cursor = 'default';

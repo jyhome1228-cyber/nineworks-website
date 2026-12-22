@@ -1,0 +1,126 @@
+/* Independent portfolio statistics. Content and publication records are never modified. */
+import {doc,getDocFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
+import {db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
+
+const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
+const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
+const format=value=>Number(value).toLocaleString('ko-KR');
+const VIEW_WINDOW=60000;
+const visitorKey='nw_portfolio_stats_visitor';
+let visitor;
+const requests=new Map();
+const lastViews=new Map();
+
+function browserId(){
+  if(visitor)return visitor;
+  try{visitor=localStorage.getItem(visitorKey)}catch{}
+  if(!visitor||!/^[a-f0-9-]{36}$/i.test(visitor)){
+    visitor=crypto.randomUUID();
+    try{localStorage.setItem(visitorKey,visitor)}catch{}
+  }
+  return visitor;
+}
+async function eventId(id,kind,bucket=''){
+  // Project-specific hashes avoid storing a cross-project browser identifier.
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode([browserId(),id,kind,bucket].join('|')));
+  return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+}
+function assertReady(id){
+  if(!validId(id)||!firebaseConfigReady||firebaseInitError||!db)throw new Error('통계 연결을 사용할 수 없습니다.');
+}
+const counterRef=id=>doc(db,'portfolioStats',id);
+const settingsRef=id=>doc(db,'portfolioStatSettings',id);
+const receiptRef=(id,event)=>doc(db,'portfolioStats',id,'events',event);
+const totals=data=>({views:count(data?.views),likes:count(data?.likes)});
+async function record(id,kind,bucket=''){
+  assertReady(id);
+  const event=await eventId(id,kind,bucket),key=id+':'+event;
+  if(requests.has(key))return requests.get(key);
+  const task=runTransaction(db,async tx=>{
+    const ref=counterRef(id),receipt=receiptRef(id,event);
+    const [counter,prior]=await Promise.all([tx.get(ref),tx.get(receipt)]);
+    const current=totals(counter.data());
+    if(prior.exists())return current;
+    const next={...current,[kind==='view'?'views':'likes']:current[kind==='view'?'views':'likes']+1};
+    tx.set(receipt,{kind,createdAt:serverTimestamp()});
+    tx.set(ref,{...next,lastKind:kind,lastEvent:event,updatedAt:serverTimestamp()});
+    return next;
+  }).finally(()=>requests.delete(key));
+  requests.set(key,task);
+  return task;
+}
+export async function recordView(id){
+  assertReady(id);
+  const now=Date.now();
+  const prior=lastViews.get(id);
+  if(prior&&now-prior.at<VIEW_WINDOW)return prior.task;
+  // Same browser/project/minute produces an identical immutable receipt across tabs.
+  const bucket=Math.floor(now/VIEW_WINDOW);
+  const task=record(id,'view',bucket);
+  lastViews.set(id,{at:now,task});
+  try{return await task}catch(error){if(lastViews.get(id)?.task===task)lastViews.delete(id);throw error}
+}
+async function getStats(id){
+  assertReady(id);
+  const event=await eventId(id,'like');
+  const [settings,counter,liked]=await Promise.all([
+    getDocFromServer(settingsRef(id)),getDocFromServer(counterRef(id)),getDocFromServer(receiptRef(id,event))
+  ]);
+  const data=settings.data()||{};
+  return {...totals(counter.data()),legacyViews:count(data.legacyViews),legacyLikes:count(data.legacyLikes),
+    showViews:data.showViews!==false,showLikes:data.showLikes!==false,liked:liked.exists()};
+}
+function style(){
+  if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
+  const link=document.createElement('link');
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261222.1';link.dataset.nwPortfolioStatsStyle='';
+  document.head.append(link);
+}
+function icon(kind){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','17');svg.setAttribute('height','17');svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+ const path=document.createElementNS(ns,'path');
+ path.setAttribute('d',kind==='view'?'M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z':'M20.8 8.6c0 4-8.8 9.9-8.8 9.9S3.2 12.6 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z');
+ svg.append(path);
+ if(kind==='view'){const circle=document.createElementNS(ns,'circle');circle.setAttribute('cx','12');circle.setAttribute('cy','12');circle.setAttribute('r','3');svg.append(circle)}
+ return svg;
+}
+export async function mountPortfolioStats(host,id){
+  if(!host||!validId(id))return;
+  host.querySelector('.nw-portfolio-stats')?.remove();
+  style();
+  const wrap=document.createElement('div');wrap.className='nw-portfolio-stats';wrap.hidden=true;
+  const metrics=document.createElement('div');metrics.className='nw-portfolio-stats-metrics';
+  const views=document.createElement('span');views.className='nw-portfolio-stat';
+  const viewText=document.createElement('span');views.append(icon('view'),viewText);
+  const like=document.createElement('button');like.type='button';like.className='nw-portfolio-stat nw-portfolio-like';like.disabled=true;like.setAttribute('aria-pressed','false');
+  const likeText=document.createElement('span');like.append(icon('like'),likeText);
+  const note=document.createElement('span');note.className='nw-portfolio-stat-source';
+  const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
+  metrics.append(views,like,note);wrap.append(metrics,status);host.append(wrap);
+  let data;
+  const render=()=>{
+    views.hidden=!data.showViews;like.hidden=!data.showLikes;
+    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent);
+    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 완료 ':'좋아요 ')+likeText.textContent);
+    like.setAttribute('aria-pressed',String(data.liked));like.disabled=data.liked;
+    const includesLegacy=(data.showViews&&data.legacyViews>0)||(data.showLikes&&data.legacyLikes>0);
+    note.textContent=includesLegacy?'Behance 실적 포함':'';note.hidden=!includesLegacy;
+    wrap.hidden=!data.showViews&&!data.showLikes;
+  };
+  try{
+    // Count every successful project detail/modal entry, independently of visibility settings.
+    const [stat,view]=await Promise.all([getStats(id),recordView(id)]);
+    if(!wrap.isConnected)return;
+    data={...stat,views:Math.max(stat.views,view.views),likes:Math.max(stat.likes,view.likes)};render();
+    like.addEventListener('click',async()=>{
+      if(!data||data.liked)return;like.disabled=true;status.textContent='';
+      try{const next=await record(id,'like');data={...data,...next,liked:true};render();status.textContent='좋아요를 기록했습니다.'}
+      catch(error){like.disabled=false;status.textContent='좋아요를 기록하지 못했습니다. 다시 시도해 주세요.';console.warn('[Portfolio stats] like failed',error.code||error.message)}
+    });
+  }catch(error){
+    // Never display a fabricated zero or block project content when stats cannot connect.
+    wrap.remove();console.warn('[Portfolio stats] unavailable',error.code||error.message);
+  }
+}

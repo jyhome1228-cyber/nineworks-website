@@ -6,6 +6,17 @@
   if (!form) return;
   const state = { store: null, catalog: null, base: [], records: [], works: [], user: null, connected: false, editing: null, images: [], dirty: false, busy: false, page: 1, generation: 0 };
   const PAGE_SIZE = 24;
+  let statsModule, statsPromise;
+  async function openStats(){
+    if(!state.user)return;
+    try{
+      statsPromise ||= import('/assets/js/admin-portfolio-stats.js?v=20261222.1');
+      statsModule=await statsPromise;
+      if(!state.user)return;
+      statsModule.init();statsModule.setProjects(state.works,window.nwPackages||[]);
+      if(state.connected)await statsModule.refresh();
+    }catch(error){statsPromise=null;message('pa-stats-message','통계 관리에 연결하지 못했습니다. 다시 탭을 선택해 주세요.','error');}
+  }
   const array = value => Array.isArray(value) ? value : [];
   const clean = value => typeof value === 'string' ? value.trim() : '';
   const text = value => String(value ?? '');
@@ -135,7 +146,7 @@
     });
     if (!items.length) { const row = node('tr'); const cell = node('td', '', '해당 조건의 작업이 없습니다.'); cell.colSpan = 5; row.append(cell); body.append(row); }
   }
-  function mergeData() { state.works = state.catalog.mergeAdmin(state.base, state.records); renderSummary(); renderGuide(); renderList(); }
+  function mergeData() { state.works = state.catalog.mergeAdmin(state.base, state.records); renderSummary(); renderGuide(); renderList(); statsModule?.setProjects(state.works,window.nwPackages||[]); if(!$('pa-stats-panel').hidden)void openStats(); }
   async function loadData() {
     const generation = state.generation;
     state.connected = false; $('pa-new').disabled = true; $('pa-reload').disabled = true;
@@ -306,6 +317,7 @@
         state.generation++;
         if (!state.store.isPortfolioAdmin(user)) {
           state.user = null; state.connected = false; state.records = []; state.works = []; state.editing = null; state.images = []; state.dirty = false; state.page = 1;
+          statsModule?.reset();
           $('pa-shell').hidden = true; $('pa-auth').hidden = false; $('pa-library').hidden = false; $('pa-editor').hidden = true; $('pa-new').hidden = false;
           $('pa-list').replaceChildren(); $('pa-summary').replaceChildren(); $('pa-category-guide').replaceChildren(); form.reset(); $('pa-password').value = '';
           $('pa-count').textContent = ''; $('pa-page-count').textContent = ''; $('pa-editor-state').textContent = '';
@@ -337,8 +349,11 @@
   $('pa-prev').addEventListener('click', () => { state.page--; renderList(); }); $('pa-next').addEventListener('click', () => { state.page++; renderList(); });
   document.querySelectorAll('[data-pa-tab]').forEach(tab => tab.addEventListener('click', () => {
     document.querySelectorAll('[data-pa-tab]').forEach(item => item.setAttribute('aria-pressed', String(item === tab)));
-    $('pa-works-panel').hidden = tab.dataset.paTab !== 'works'; $('pa-categories-panel').hidden = tab.dataset.paTab !== 'categories';
+    $('pa-works-panel').hidden = tab.dataset.paTab !== 'works'; $('pa-categories-panel').hidden = tab.dataset.paTab !== 'categories'; $('pa-stats-panel').hidden = tab.dataset.paTab !== 'stats';
+    if(tab.dataset.paTab==='stats'){history.replaceState(null,'','#stats');void openStats();}
+    else if(location.hash==='#stats')history.replaceState(null,'',location.pathname+location.search);
   }));
+  if(location.hash==='#stats')document.querySelector('[data-pa-tab="stats"]')?.click();
   form.addEventListener('input', event => { markDirty(); if (event.target.name === 'thumbnail') renderCover(); });
   form.addEventListener('change', () => markDirty());
   field('primaryCategory').addEventListener('change', syncCategoryChecks);

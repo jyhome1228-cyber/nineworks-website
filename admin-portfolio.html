@@ -8,12 +8,15 @@
 <title>포트폴리오 관리 | NINEWORKS</title>
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/assets/css/admin-portfolio.css?v=20261214.11">
+<link rel="stylesheet" href="/assets/css/admin-portfolio-stats.css?v=20261222.1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<script defer src="/assets/js/portfolio-catalog.js?v=20261214.12"></script>
-<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261214.12"></script>
-<script defer src="/assets/js/admin-portfolio.js?v=20261214.13"></script>
+<script defer src="/assets/js/portfolio-catalog.js?v=20261222.socialmix"></script>
+<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261222.mohb1"></script>
+<script defer src="/assets/js/works-gallery.js?v=20261222.stats1"></script>
+<script defer src="/assets/js/admin-portfolio.js?v=20261222.stats1"></script>
 </head>
 <body>
+<div data-works-root="library" hidden aria-hidden="true"></div>
 <section class="pa-auth" id="pa-auth" aria-labelledby="pa-login-heading">
   <form class="pa-auth-box" id="pa-login-form">
     <a href="/"><img class="pa-logo" src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="151"></a>
@@ -24,13 +27,13 @@
     <button class="pa-button is-primary" id="pa-login" type="submit" disabled>로그인</button>
     <p class="pa-message" id="pa-auth-message" role="status">관리자 연결을 확인하고 있습니다.</p>
     <button class="pa-text-button" type="button" id="pa-boot-retry" hidden>다시 연결</button>
-    <a class="pa-return" href="/admin2.html">신청 관리로 이동</a>
+    <a class="pa-return" href="/admin.html">관리자 홈으로 이동</a>
   </form>
 </section>
 <div class="pa-shell" id="pa-shell" hidden>
   <aside class="pa-sidebar">
     <a href="/"><img class="pa-logo" src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="151"></a>
-    <nav aria-label="관리자 메뉴"><a href="/admin2.html">신청 관리</a><a href="/admin-portfolio.html" aria-current="page">포트폴리오 관리</a><a href="/admin.html">회원·문의 관리</a><a href="/portfolio.html" target="_blank" rel="noopener">서브 포트폴리오 보기</a></nav>
+    <nav aria-label="관리자 메뉴"><a href="/admin.html#applications">신청 관리</a><a href="/admin-portfolio.html" aria-current="page">포트폴리오 관리</a><a href="/admin.html">회원·문의 관리</a><a href="/portfolio.html" target="_blank" rel="noopener">서브 포트폴리오 보기</a></nav>
     <button type="button" class="pa-text-button" id="pa-signout">로그아웃</button>
   </aside>
   <main class="pa-main" id="pa-main">
@@ -38,7 +41,7 @@
     <p class="pa-message" id="pa-page-message" role="status"></p>
     <section id="pa-library" aria-label="포트폴리오 목록">
       <div class="pa-summary" id="pa-summary"></div>
-      <div class="pa-tabs" role="group" aria-label="관리 화면"><button type="button" data-pa-tab="works" aria-pressed="true">작업 목록</button><button type="button" data-pa-tab="categories" aria-pressed="false">분류 기준</button></div>
+      <div class="pa-tabs" role="group" aria-label="관리 화면"><button type="button" data-pa-tab="works" aria-pressed="true">작업 목록</button><button type="button" data-pa-tab="categories" aria-pressed="false">분류 기준</button><button type="button" data-pa-tab="stats" aria-pressed="false">포트폴리오 통계</button></div>
       <div id="pa-works-panel">
         <div class="pa-filters">
           <label class="pa-search">작업 검색<input id="pa-search" type="search" placeholder="프로젝트명 또는 클라이언트명" autocomplete="off"></label>
@@ -50,6 +53,13 @@
         <div class="pa-table-wrap"><table class="pa-table"><thead><tr><th scope="col">프로젝트</th><th scope="col">작업 분야</th><th scope="col">상태</th><th scope="col">노출 위치</th><th scope="col">관리</th></tr></thead><tbody id="pa-list"><tr><td colspan="5">작업을 불러오고 있습니다.</td></tr></tbody></table></div>
         <nav class="pa-pagination" aria-label="작업 목록 페이지"><button class="pa-button" type="button" id="pa-prev">이전</button><span id="pa-page-count"></span><button class="pa-button" type="button" id="pa-next">다음</button></nav>
       </div>
+      <section id="pa-stats-panel" hidden aria-label="포트폴리오 통계">
+        <div class="pa-stats-head"><h2>포트폴리오 통계</h2><button class="pa-button" type="button" id="pa-stats-reload">통계 새로고침</button></div>
+        <p class="pa-stats-note">비핸스의 실제 기존 누적 조회수와 좋아요를 입력하세요. 신규 페이지뷰는 작업 열람 시 자동 집계하며, 좋아요는 브라우저별 1회 기록합니다. 공개 화면은 기존 실적과 신규 수치의 합계를 표시합니다.</p>
+        <div class="pa-stats-filters"><label>프로젝트 검색<input id="pa-stats-search" type="search" placeholder="프로젝트명, 클라이언트 또는 ID"></label><label>작업 분야<select id="pa-stats-category"><option value="all">전체 분야</option></select></label></div>
+        <p class="pa-message" id="pa-stats-message" role="status">통계 연결 대기 중</p><p class="pa-stats-count" id="pa-stats-count"></p>
+        <div id="pa-stats-list"></div><nav class="pa-pagination" aria-label="통계 목록 페이지"><button class="pa-button" type="button" id="pa-stats-prev">이전</button><span id="pa-stats-page"></span><button class="pa-button" type="button" id="pa-stats-next">다음</button></nav>
+      </section>
       <section id="pa-categories-panel" hidden aria-label="작업 분류 기준"><p class="pa-category-intro">기본 분야를 하나 정하고, 함께 수행한 작업은 추가 분야로 선택합니다. 메이저 포트폴리오와 메인 롤링 노출은 작업 분야와 별도로 설정합니다.</p><div class="pa-category-grid" id="pa-category-guide"></div></section>
     </section>
     <section id="pa-editor" hidden aria-labelledby="pa-editor-title">
