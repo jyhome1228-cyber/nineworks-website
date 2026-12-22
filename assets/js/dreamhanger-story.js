@@ -11,6 +11,10 @@ const style=node('style');style.textContent=`
 @keyframes dhHero{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .bc-dreamhanger .dh-panel,.bc-dreamhanger .dh-gallery{margin-bottom:var(--space,48px);position:relative;overflow:hidden}
 .bc-dreamhanger .dh-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#main .bc-dreamhanger .dh-applications{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#main .bc-dreamhanger .dh-applications figure{aspect-ratio:900/611;display:grid;align-items:start}
+#main .bc-dreamhanger .dh-applications img{height:100%;object-fit:contain;object-position:top center;animation:none!important}
+@media(max-width:760px){#main .bc-dreamhanger .dh-applications{grid-template-columns:minmax(0,1fr);gap:10px}#main .bc-dreamhanger .dh-applications figure{aspect-ratio:auto}#main .bc-dreamhanger .dh-applications img{height:auto}}
 .bc-dreamhanger .dh-gallery figure{margin:0;min-width:0;overflow:hidden}
 .bc-dreamhanger .dh-gallery img,.bc-dreamhanger .dh-type img{display:block;width:100%;height:auto;object-fit:contain}
 .bc-dreamhanger .dh-stage{aspect-ratio:16/9;display:grid;place-items:center;background:#A57757;color:#fff;position:relative;overflow:hidden}
@@ -49,11 +53,7 @@ const style=node('style');style.textContent=`
 .bc-dreamhanger .dh-signature img{width:51%;height:auto;filter:brightness(0) invert(1);position:relative}
 .bc-dreamhanger .dh-signature.is-active img{animation:dhSignature 5.5s cubic-bezier(.2,.8,.2,1) infinite}
 @keyframes dhSignature{0%,5%{clip-path:inset(0 100% 0 0);opacity:.1;transform:translateY(9px)}40%,84%{clip-path:inset(0);opacity:1;transform:none}100%{opacity:.1;transform:translateY(-5px)}}
-.bc-dreamhanger .dh-tag-motion{background:#F1E6DD;aspect-ratio:16/9;display:grid;place-items:center;perspective:1000px}
-.bc-dreamhanger .dh-tag-motion img{width:72%;height:auto;max-height:85%;object-fit:contain;transform-origin:center}
-.bc-dreamhanger .dh-tag-motion.is-active img{animation:dhTag 6s ease-in-out infinite}
-@keyframes dhTag{0%,100%{transform:rotateY(-6deg) translateY(0)}50%{transform:rotateY(6deg) translateY(-4%)}}
-@media(max-width:760px){.bc-dreamhanger .dh-signature,.bc-dreamhanger .dh-tag-motion{aspect-ratio:4/3}.bc-dreamhanger .dh-signature img{width:68%}.bc-dreamhanger .dh-tag-motion img{width:85%}}
+@media(max-width:760px){.bc-dreamhanger .dh-signature{aspect-ratio:4/3}.bc-dreamhanger .dh-signature img{width:68%}}
 @media(prefers-reduced-motion:reduce){.bc-dreamhanger *{animation:none!important;transition:none!important}}
 `;a.append(style);
 const panel=(cl)=>{const p=node('div','dh-panel '+cl);a.append(p);return p};
@@ -77,7 +77,8 @@ copy('Typography','서정적인 제목과 정돈된 정보','원본 가이드의
 let type=panel('dh-type');type.append(image('type','원본 서체 견본 — Safira March, 을유1945, Pretendard'));
 let pattern=panel('dh-pattern dh-motion');for(let i=0;i<8;i++){let im=image(i%2?'horizontal':'lockup','');im.style.setProperty('--i',i);pattern.append(im)}
 copy('Applications','손에 닿는 사물에서 느껴지는 브랜드','종이 태그와 쇼핑백, 직조 라벨에 같은 워드마크를 적용하되 소재와 크기에 따라 배색을 달리했습니다.\n포장물을 받는 순간부터 제품을 사용하는 일상까지 브랜드의 따뜻한 인상이 이어지도록 정리했습니다.');
-let tagMotion=panel('dh-tag-motion dh-motion');tagMotion.append(image('tag','일러스트 태그 모션'));photos([['bag','브라운 쇼핑백 목업']]);
+let applications=node('div','dh-gallery dh-applications');
+for(const [file,alt] of [['tag','일러스트 태그 목업'],['bag','브라운 쇼핑백 목업']]){let f=node('figure');f.append(image(file,alt));applications.append(f)}a.append(applications);
 words(['Everyday','with warmth.']);
 copy('Brand Archive','기존 프로젝트 이미지','기존 공개 포트폴리오에 사용했던 브랜드 시각물을 함께 기록했습니다.');
 let archive=node('div','dh-gallery');for(const [i,file] of ['1a26917420b0f.png','7c1b04113b2c5.png','48c90bc03182d.png','c1113dee801c0.png','8cbe7ce1b2df6.png','2b0772b26e058.png'].entries()){let f=node('figure'),im=node('img');im.src='https://cdn.imweb.me/upload/S2023030963558ef55ba8e/'+file;im.alt='드림행거 기존 작업 '+(i+1);im.loading='lazy';im.decoding='async';f.append(im);archive.append(f)}a.append(archive);
