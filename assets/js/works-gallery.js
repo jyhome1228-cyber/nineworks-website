@@ -22,11 +22,11 @@
   };
   const PAGE_SIZE = 24;
   // Load statistics only for a successfully opened project, not card impressions.
-  function activateStats(host,id){
+  function activateStats(host,id,item={}){
     if(!host||!id)return;
-    host.dataset.nwStatsWork=id;host.querySelector('.nw-portfolio-stats')?.remove();
-    import('/assets/js/portfolio-stats.js?v=20261222.4').then(stats=>{
-      if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id);
+    host.dataset.nwStatsWork=id;const previous=host.querySelector('.nw-portfolio-stats');previous?._likeController?.abort();previous?.remove();
+    import('/assets/js/portfolio-stats.js?v=20261222.likes1').then(stats=>{
+      if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id,item);
     }).catch(error=>console.warn('[Portfolio stats] module unavailable',error.message));
   }
   // Package portfolio renewal: one cover per project; append alternate visuals to photos.
@@ -3902,12 +3902,7 @@
     article.append(anchor);
     return article;
   }
-  const savedKey='nw.package.favorites.v1';
   const packageIds=new Set(packageProjects.map(p=>p.id));
-  let collectibleIds=new Set(packageIds);
-  function favorites(){
-    try{return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]').filter(id=>collectibleIds.has(id)))}catch{return new Set()}
-  }
   function packageUrl(id){
     const link=new URL('/portfolio.html',location.href);
     if(String(id).startsWith('growfarmers-')){link.searchParams.set('filter','localbranding');link.searchParams.set('local',id);}
@@ -3944,19 +3939,7 @@
         status.append('링크를 복사해 주세요.',field);field.focus();field.select();
       }
     });
-    function sync(active){
-      save.textContent=active?'저장 취소':'포트폴리오 저장하기';
-      save.setAttribute('aria-pressed',String(active));
-    }
-    const save=button('','',()=>{
-      const ids=favorites(),active=!ids.has(details.id);
-      if(active)ids.add(details.id);else ids.delete(details.id);
-      try{localStorage.setItem(savedKey,JSON.stringify([...ids]))}
-      catch{status.textContent='저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.';return}
-      sync(active);status.textContent=active?'포트폴리오를 담았어요.':'저장을 취소했습니다.';
-      details.refresh?.();
-    });
-    sync(favorites().has(details.id));actions.append(share,save);if(strip.childElementCount)chart.append(strip);chart.append(actions);info.append(chart,status);
+    actions.append(share);if(strip.childElementCount)chart.append(strip);chart.append(actions);info.append(chart,status);
   }
   function renderIndex(items) {
     const tabs = root.querySelector('[data-work-filters]');
@@ -4011,19 +3994,6 @@
       chip.title=name;chip.setAttribute('aria-label',name);chip.style.setProperty('--tone',color);
       bar.append(chip);return chip;
     });
-    let savedOnly=false;
-    const savedButton=button('저장한 포트폴리오','nw-saved-filter',()=>{
-      savedOnly=!savedOnly;category='package';page=1;input.value='';updateUrl();render();
-    });
-    reset.after(savedButton);
-    function syncSaved(){
-      savedButton.textContent='저장한 포트폴리오 ('+[...favorites()].filter(id=>packageIds.has(id)).length+')';
-      savedButton.hidden=category!=='package';
-      savedButton.setAttribute('aria-pressed',String(savedOnly));
-    }
-    function refresh(){syncSaved();if(savedOnly)render()}
-    function onStorage(e){if(!e.key||e.key===savedKey)refresh()}
-    window.addEventListener('storage',onStorage);
     function openPackage(p, anchor) {
       if (visibleFilters(p).includes('instagram')) {
         socialLightbox ||= socialViewer();
@@ -4033,11 +4003,12 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo,refresh:()=>{syncSaved();if(savedOnly)render();},saveItem:{kind:'포트폴리오',title:p.title,url:packageUrl(p.id)}} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title,refresh}),p.id);
+      const params=new URLSearchParams({filter:p.detailInfo?(visibleFilters(p).includes('localbranding')?'localbranding':(visibleFilters(p).includes('detailpage')?'detailpage':'all')):'package'});
+      params.set(p.detailInfo?(visibleFilters(p).includes('localbranding')?'local':'preview'):'package',p.id);
+      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title}),p.id,{title:p.title,image:entries[0].src,url:'/portfolio.html?'+params});
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p) && !isConceptWork(p)).map(detailPreview).map(localBrandingPreview));
-      collectibleIds = new Set([...packageIds, ...records.filter(p => list(p.filters).includes('localbranding')).map(p => p.id)]);
       renewalRecords = orderItems(packagePortfolio(records));
       searchIndex = new Map([...records,...renewalRecords].map(p => [p.id, norm([
         p.id, p.title, p.client, p.subtitle, p.scope, categoryText(p),
@@ -4049,7 +4020,6 @@
       const params = new URLSearchParams(location.search);
       const requested = catalog?.categoryId(params.get('filter')) || params.get('filter');
       category = Object.prototype.hasOwnProperty.call(labels, requested) ? requested : 'package';
-      savedOnly=category==='package'&&params.get('saved')==='1';
       tone=['all','package'].includes(category)&&tones.some(t=>t[0]===params.get('color'))?params.get('color'):'';
       input.value = params.get('q') || '';
       page = Math.max(1, Math.min(100, Number.parseInt(params.get('page'), 10) || 1));
@@ -4059,7 +4029,7 @@
       address.hash = '';
       address.searchParams.delete('package');address.searchParams.delete('preview');address.searchParams.delete('local');
       if(tone)address.searchParams.set('color',tone);else address.searchParams.delete('color');
-      if(savedOnly)address.searchParams.set('saved','1');else address.searchParams.delete('saved');
+      address.searchParams.delete('saved');
       category === 'all' ? address.searchParams.delete('filter') : address.searchParams.set('filter', category);
       input.value.trim() ? address.searchParams.set('q', input.value.trim()) : address.searchParams.delete('q');
       page > 1 ? address.searchParams.set('page', String(page)) : address.searchParams.delete('page');
@@ -4083,9 +4053,7 @@
         const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope, ...list(p.keywords)].filter(Boolean).join(' '));
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
-      syncSaved();
-      const ids=favorites();
-      filtered = matchingQuery.filter(p=>matchesCategory(p)&&(!savedOnly||ids.has(p.id)));
+      filtered = matchingQuery.filter(p=>matchesCategory(p));
       bar.hidden=!['all','package'].includes(category);
       const groups=filtered.map(p=>list(p.packageDetails?.palette).map(toneOf));
       const available=new Set(groups.flat());
@@ -4116,8 +4084,7 @@
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
-        if(savedOnly&&!ids.size)empty.append(el('h2','','저장한 포트폴리오가 없습니다.'),el('p','','패키지 상세 화면에서 마음에 드는 작업을 저장해 보세요.'),button('패키지 전체 보기','nw-work-reset',()=>savedButton.click()));
-        else empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
+        empty.append(el('h2', '', '검색 결과가 없습니다.'), el('p', '', '브랜드명이나 다른 분야로 다시 찾아보세요.'), button('검색 조건 초기화', 'nw-work-reset', resetAll));
         fragment.append(empty);
       }
       append ? grid.append(fragment) : grid.replaceChildren(fragment);
@@ -4138,12 +4105,12 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      tone=''; savedOnly=false; category = 'package'; input.value = ''; page = 1;
+      tone=''; category = 'package'; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
       const tab = button(label, 'nw-work-filter', () => {
-        clearTimeout(debounce); savedOnly=false; category = key; if(!['all','package'].includes(key))tone=''; page = 1; updateUrl(); render();
+        clearTimeout(debounce); category = key; if(!['all','package'].includes(key))tone=''; page = 1; updateUrl(); render();
       });
       tab.dataset.filter = key;
       tabs.append(tab);
@@ -4197,7 +4164,7 @@
       if(!id||(!preview&&!local&&!packageIds.has(id)))return;
       const notice=document.querySelector('dialog[open]');
       if(notice){notice.addEventListener('close',sharedProject,{once:true});return}
-      const item=(preview||local?records:renewalRecords).find(p=>p.id===id&&(!preview&&!local||p.detailInfo));
+      const item=(preview||local?records:renewalRecords).find(p=>p.id===id&&(!preview&&!local||p.detailInfo||visibleFilters(p).includes('instagram')));
       if(!item)return;
       const pos=filtered.indexOf(item);
       if(pos>=page*PAGE_SIZE){page=Math.floor(pos/PAGE_SIZE)+1;render()}
@@ -4208,7 +4175,7 @@
     requestAnimationFrame(sharedProject);
     return {
       update(next) { indexRecords(next); if (!composing) render(); },
-      destroy() { disposed = true; bar.remove(); savedButton.remove();window.removeEventListener("storage",onStorage); packageLightbox?.destroy(); socialLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
+      destroy() { disposed = true; bar.remove(); packageLightbox?.destroy(); socialLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
   function copyParagraph(value, cls = '') {
@@ -4304,7 +4271,7 @@
         urls=[];index=0;hovered=false;drag=null;paused=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
-        activateStats(footer,p.id);
+        activateStats(footer,p.id,{title:p.title,image:candidates[0],url:'/portfolio.html?filter=instagram&preview='+encodeURIComponent(p.id)});
         const ready=valid=>{if(disposed||!dialog.open||current!==version)return;urls=valid;buildDots();if(!urls.length){stage.replaceChildren(el('p','','4:5 비율의 이미지가 없습니다.'));return}show(0);start()};
         if(isKnownSocial(p))ready(candidates);
         else Promise.all(candidates.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(socialRatio(im)?src:null);im.onerror=()=>resolve(null);im.src=src}))).then(values=>ready(values.filter(Boolean)));
@@ -4422,7 +4389,6 @@
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
       if(details.id&&(details.palette?.length||details.shareable))packageTools(info,details);
-      if(details.saveItem && !details.shareable)window.nwShelf?.mount(info,details.saveItem);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -4454,14 +4420,14 @@
     });
     document.body.append(dialog);
     return {
-      openSet(anchor, items, details, workId) {
+      openSet(anchor, items, details, workId,likeItem) {
         if (disposed || !items.length || typeof dialog.showModal !== 'function') return false;
         try { if (!dialog.open) dialog.showModal(); } catch (_) { return false; }
         entries.splice(0, entries.length, ...items);
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
           renderPackageInfo(details);
-          if(workId){info.hidden=false;activateStats(info,workId);}
+          if(workId){info.hidden=false;activateStats(info,workId,likeItem);}
           scrollContent.scrollTop = 0;
         }
         rollingPaused = !!details?.facts || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -4995,12 +4961,7 @@
     top.append(link(brandBack ? '브랜딩' : backLabel(), brandBack ? '/selected-works.html#work-' + encodeURIComponent(p.id) : backHref(p.id)), link('프로젝트 문의', contactHref(p)));
     const intro = el('header', 'nw-work-intro');
     intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
-    const saveBottom = window.nwShelf?.bind ? el('div', 'nw-work-save-bottom') : null;
-    if (saveBottom) {
-      const save = el('button', 'nw-work-save-button'); save.type = 'button';
-      saveBottom.append(save);
-      window.nwShelf.bind(save, {kind:'포트폴리오',title:data.title,image:previewImage,url:'/portfolio-detail.html?work='+encodeURIComponent(p.id)});
-    }
+    const saveBottom = null;
     appendCopy(intro, data.subtitle, 'nw-work-subtitle');
     if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
     intro.append(projectFacts(p, data));
@@ -5118,7 +5079,7 @@
       const page=brandCase({p,data,story,projectSections,overview,implementation,top,live,summary,lead,sidebarOverview,sidebarExecution,saveBottom});
       root.replaceChildren(page,related);
     } else root.replaceChildren(layout, ...(saveBottom ? [saveBottom] : []), related, end);
-    activateStats(root.querySelector('.bc-meta, .nw-work-intro') || root.querySelector('h1')?.parentElement,p.id);
+    activateStats(root.querySelector('.bc-meta, .nw-work-intro') || root.querySelector('h1')?.parentElement,p.id,{title:data.title,image:previewImage,url:DETAIL_PATH+'?work='+encodeURIComponent(p.id)});
     // Story builders match original files by href. Keep the layout wrappers inert once arranged.
     root.querySelectorAll('a.nw-work-image-open, .bc figure a:has(> img), .bc a.gs-paper').forEach(frame => {
       frame.style.cursor = 'default';
