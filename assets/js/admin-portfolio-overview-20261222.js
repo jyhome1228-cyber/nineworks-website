@@ -13,6 +13,7 @@ function rank(id,key){const box=$(id);box.replaceChildren();if(!ready){box.textC
 function render(){
  stats('portfolio-views',entries.reduce((a,p)=>a+num(p.views),0));stats('portfolio-likes',entries.reduce((a,p)=>a+num(p.likes),0));stats('portfolio-active',entries.filter(p=>num(p.views)+num(p.likes)>0).length);rank('dashboard-top-views','views');rank('dashboard-top-likes','likes');
  const body=$('portfolio-rows');body.replaceChildren();const list=rows(),last=Math.max(1,Math.ceil(list.length/20));page=Math.min(page,last);$('portfolio-page').textContent=ready?page+' / '+last:'—';$('portfolio-prev').disabled=!ready||page===1;$('portfolio-next').disabled=!ready||page===last;$('portfolio-export').disabled=!ready||!list.length;
+ if(ready)$('portfolio-status').textContent=list.length.toLocaleString('ko-KR')+'개 작업 · 실시간 갱신';
  if(!ready||!list.length){const row=make('tr'),cell=make('td',ready?'기록된 작업이 없습니다.':'통계를 불러오는 중이거나 연결에 실패했습니다.');cell.colSpan=5;row.append(cell);body.append(row);return}
  for(const p of list.slice((page-1)*20,page*20)){const row=make('tr'),name=make('td');name.append(make('strong',title(p.id)),make('small',p.id));const b=make('button','보기','nw-admin-button');b.type='button';b.onclick=()=>openLog(p.id);const cell=make('td');cell.append(b);row.append(name,make('td',fmt(p.views)),make('td',fmt(p.likes)),make('td',date(p.updatedAt)),cell);body.append(row)}
  $('portfolio-status').textContent=list.length.toLocaleString('ko-KR')+'개 작업 · 실시간 갱신';
