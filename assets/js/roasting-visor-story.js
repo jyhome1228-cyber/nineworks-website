@@ -10,8 +10,11 @@ let css=el('style');css.textContent=`
 #main .bc-roasting>.nw-work-hero img{display:block;width:100%;height:auto;object-fit:contain}
 .bc-roasting .bc-copy{word-break:keep-all;overflow-wrap:anywhere}
 .bc-roasting .rv-panel,.bc-roasting .rv-gallery{margin-bottom:var(--space,48px);position:relative;overflow:hidden}
-.bc-roasting .rv-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.bc-roasting .rv-gallery figure{margin:0;min-width:0;overflow:hidden}
+.bc-roasting .rv-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.bc-roasting .rv-gallery figure{margin:0;min-width:0;overflow:hidden;grid-column:1/-1}
+.bc-roasting .rv-gallery figure.rv-pair{grid-column:auto;aspect-ratio:800/535;background:#e3e0d8}
+.bc-roasting .rv-gallery figure.rv-pair img{height:100%;object-fit:contain}
+@media(max-width:760px){.bc-roasting .rv-gallery{grid-template-columns:minmax(0,1fr)}}
 .bc-roasting .rv-gallery img{width:100%;height:auto;display:block;object-fit:contain}
 .bc-roasting .rv-logo{background:white;aspect-ratio:16/9;border:1px solid #e6ded6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7%}
 .bc-roasting .rv-logo .rv-symbol{width:16%;aspect-ratio:1;object-fit:contain}
@@ -49,7 +52,7 @@ let css=el('style');css.textContent=`
 @media(prefers-reduced-motion:reduce){.bc-roasting *{transition:none!important;animation:none!important}}
 `;a.append(css);
 const panel=cls=>{let n=el('div','rv-panel '+cls);a.append(n);return n};
-const photo=(sources)=>{let g=el('div','rv-gallery');for(const src of sources){let f=el('figure');f.append(img(src,'Roasting Visor 브랜드 응용 이미지'));g.append(f)}if(g.childElementCount)a.append(g)};
+const photo=(sources)=>{let g=el('div','rv-gallery');for(const src of sources){let f=el('figure',/84458653b58bd|fc2f12d30fdab/.test(src)?'rv-pair':'');f.append(img(src,'Roasting Visor 브랜드 응용 이미지'));g.append(f)}if(g.childElementCount)a.append(g)};
 if(hero){hero.replaceChildren(img(base+'card.svg','ROASTING VISOR',false))}
 copy('Overview','원두에 담긴 개성과 기록','로스팅바이저는 커피 로스터리의 개성을 원두 심볼과 필기체 로고로 표현한 브랜드입니다.\n지문의 결을 닮은 원두 심볼은 커피마다 다른 인상을 연상시키며, 자유로운 워드마크가 시각적인 온도를 더합니다.\n원두 패키지와 테이크아웃 컵을 하나의 시각 체계로 연결했습니다.');
 const preview='/assets/images/package/261218/b11.webp';photo([preview]);
