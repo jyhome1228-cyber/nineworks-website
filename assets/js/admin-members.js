@@ -281,17 +281,38 @@ const bindControls = () => {
 
 let magazineUnsub=null,magazineRows=[],magazineReady=false,magazineMembersReady=false;
 const eligibleMagazine=()=>magazineRows.filter(x=>x.state==='subscribed'&&x.consentVersion==='monthly-magazine-v1'&&x.email&&memberCache.some(m=>m.id===x.uid&&String(m.email).toLowerCase()===String(x.email).toLowerCase()&&m.status!=='blocked'));
+const magazineRequests=()=>magazineRows.filter(x=>x.state==='requested'&&x.consentVersion==='monthly-magazine-v1'&&x.email&&x.uid===x.docId).sort((a,b)=>(asDate(b.updatedAt)?.getTime()||0)-(asDate(a.updatedAt)?.getTime()||0));
+function drawMagazineRequests(node,rows){
+ if(!node)return;
+ node.replaceChildren();
+ if(!magazineReady){node.textContent='구독 신청 정보를 불러오는 중이거나 연결하지 못했습니다.';return;}
+ if(!rows.length){node.textContent='접수된 구독 신청이 없습니다.';return;}
+ for(const row of rows){
+  const member=memberCache.find(m=>m.id===row.uid&&String(m.email||'').toLowerCase()===String(row.email).toLowerCase());
+  const item=document.createElement('article');item.className='nw-magazine-request';
+  const identity=document.createElement('div'),name=document.createElement('strong'),email=document.createElement('span');
+  name.textContent=member?.name||'회원';email.textContent=row.email;identity.append(name,email);
+  const date=document.createElement('time');date.textContent=formatDateTime(row.updatedAt);const dateValue=asDate(row.updatedAt);if(dateValue)date.dateTime=dateValue.toISOString();
+  const status=document.createElement('span');status.className='nw-magazine-request-status';status.textContent=member?.status==='blocked'?'이용 제한 회원':'신청 접수';
+  item.append(identity,date,status);node.append(item);
+ }
+}
 function renderMagazine(){
  const count=document.querySelector('[data-magazine-count]'),button=document.querySelector('[data-magazine-export]');
+ const dashboard=document.querySelector('[data-magazine-dashboard-count]'),nav=document.querySelector('[data-magazine-nav-count]');
  if(!count||!button)return;
- const active=eligibleMagazine();
- const pending=magazineRows.filter(x=>x.state==='requested').length;
- count.textContent=magazineReady&&magazineMembersReady?'인증·수신 동의 완료 '+active.length+'명 · 인증 또는 구독 반영 대기 '+pending+'명':'구독 정보를 불러오지 못했거나 연결 중입니다.';
- button.disabled=!magazineReady||!magazineMembersReady||!active.length;
+ const active=eligibleMagazine(),pending=magazineRequests();
+ const ready=magazineReady&&magazineMembersReady;
+ count.textContent=magazineReady?'구독 신청 '+pending.length+'명 · 기존 인증 구독자 '+(ready?active.length+'명':'확인 중'):'구독 정보를 불러오지 못했거나 연결 중입니다.';
+ if(dashboard)dashboard.textContent=magazineReady?'구독 신청 '+pending.length+'명':'구독 신청 확인 중';
+ if(nav){nav.hidden=!magazineReady||!pending.length;nav.textContent=String(pending.length);}
+ button.disabled=!ready||!active.length;
+ drawMagazineRequests(document.querySelector('[data-magazine-list]'),pending);
+ drawMagazineRequests(document.querySelector('[data-magazine-recent]'),pending.slice(0,5));
 }
 function startMagazine(){
  if(magazineUnsub)return;
- magazineUnsub=onSnapshot(collection(db,'magazineSubscriptions'),snap=>{magazineRows=snap.docs.map(x=>x.data());magazineReady=true;renderMagazine()},()=>{magazineRows=[];magazineReady=false;renderMagazine()});
+ magazineUnsub=onSnapshot(collection(db,'magazineSubscriptions'),snap=>{magazineRows=snap.docs.map(x=>({...x.data(),docId:x.id}));magazineReady=true;renderMagazine()},()=>{magazineRows=[];magazineReady=false;renderMagazine()});
 }
 function stopMagazine(){magazineUnsub?.();magazineUnsub=null;magazineReady=false;magazineMembersReady=false;magazineRows=[];renderMagazine();}
 document.querySelector('[data-magazine-export]')?.addEventListener('click',()=>{
