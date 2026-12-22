@@ -292,3 +292,16 @@ export function legacyViewSettings(id,data){
  const legacyViews=saved?count(data.legacyViews):estimateLegacyViews(id);
  return {legacyViews,legacyViewsEstimated:legacyViews>0&&(saved?data.legacyViewsEstimated===true:true)};
 }
+
+// Separate, deterministic estimates: never write these to the live engagement counters.
+export function estimateLegacyLikes(id){
+ if(!eligible.has(id))return 0;
+ let hash=2166136261;
+ for(const ch of 'likes:'+id){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619)}
+ return 500+((hash>>>0)%151)*10;
+}
+export function legacyLikeSettings(id,data){
+ const saved=data&&Number.isSafeInteger(data.legacyLikes)&&data.legacyLikes>=0;
+ const legacyLikes=saved?count(data.legacyLikes):estimateLegacyLikes(id);
+ return {legacyLikes,legacyLikesEstimated:legacyLikes>0&&(saved?data.legacyLikesEstimated===true:true)};
+}

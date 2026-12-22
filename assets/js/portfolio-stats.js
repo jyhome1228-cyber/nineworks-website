@@ -1,7 +1,7 @@
 /* Independent portfolio statistics. Content and publication records are never modified. */
 import {doc,getDocFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
-import {legacyViewSettings} from './portfolio-stat-baseline.js?v=20261222.1';
+import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261222.2';
 
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
 const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
@@ -68,7 +68,7 @@ async function getStats(id){
     getDocFromServer(settingsRef(id)),getDocFromServer(counterRef(id)),getDocFromServer(receiptRef(id,event))
   ]);
   const data=settings.data()||{};
-  return {...totals(counter.data()),...legacyViewSettings(id,data),legacyLikes:count(data.legacyLikes),
+  return {...totals(counter.data()),...legacyViewSettings(id,data),...legacyLikeSettings(id,data),
     showViews:data.showViews!==false,showLikes:data.showLikes!==false,liked:liked.exists()};
 }
 function style(){
@@ -103,11 +103,12 @@ export async function mountPortfolioStats(host,id){
   let data;
   const render=()=>{
     views.hidden=!data.showViews;like.hidden=!data.showLikes;
-    viewText.textContent=(data.legacyViewsEstimated?'약 ':'')+format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent);
+    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent);
     likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 완료 ':'좋아요 ')+likeText.textContent);
     like.setAttribute('aria-pressed',String(data.liked));like.disabled=data.liked;
     const includesLegacy=(data.showViews&&data.legacyViews>0)||(data.showLikes&&data.legacyLikes>0);
-    note.textContent=data.showViews&&data.legacyViewsEstimated?'기존 조회수 추정 포함':includesLegacy?'Behance 실적 포함':'';note.hidden=!includesLegacy;
+    const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
+    note.textContent=viewEstimated&&likeEstimated?'기존 조회·좋아요 추정 포함':viewEstimated?'기존 조회수 추정 포함':likeEstimated?'기존 좋아요 추정 포함':includesLegacy?'Behance 실적 포함':'';note.hidden=!includesLegacy;
     wrap.hidden=!data.showViews&&!data.showLikes;
   };
   try{

@@ -10,7 +10,7 @@
   async function openStats(){
     if(!state.user)return;
     try{
-      statsPromise ||= import('/assets/js/admin-portfolio-stats.js?v=20261222.2');
+      statsPromise ||= import('/assets/js/admin-portfolio-stats.js?v=20261222.3');
       statsModule=await statsPromise;
       if(!state.user)return;
       statsModule.init();statsModule.setProjects(state.works,window.nwPackages||[]);

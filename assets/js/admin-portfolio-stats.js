@@ -1,7 +1,7 @@
 /* All portfolio categories, including lightbox-only package work. */
 import {collection,getDocsFromServer,doc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {auth,db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
-import {legacyViewSettings} from './portfolio-stat-baseline.js?v=20261222.1';
+import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261222.2';
 
 const $=id=>document.getElementById(id);
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
@@ -14,10 +14,10 @@ const pageSize=24;
 let projects=[],settings=new Map(),counters=new Map(),drafts=new Map(),busy=new Set();
 let page=1,generation=0,loaded=false,loading=false,initialized=false;
 function announce(message='',error=false){const s=$('pa-stats-message');s.textContent=message;s.classList.toggle('is-error',error)}
-function current(id){return drafts.get(id)||settings.get(id)||{...legacyViewSettings(id),legacyLikes:0,showViews:true,showLikes:true}}
+function current(id){return drafts.get(id)||settings.get(id)||{...legacyViewSettings(id),...legacyLikeSettings(id),showViews:true,showLikes:true}}
 function projectCategories(p){return [...new Set(p.filters||p.categories||[])].filter(k=>labels()[k])}
 function draftId(id,field,value){drafts.set(id,{...current(id),[field]:value})}
-function normalize(id,data){return {...legacyViewSettings(id,data),legacyLikes:count(data?.legacyLikes),showViews:data?.showViews!==false,showLikes:data?.showLikes!==false}}
+function normalize(id,data){return {...legacyViewSettings(id,data),...legacyLikeSettings(id,data),showViews:data?.showViews!==false,showLikes:data?.showLikes!==false}}
 function refreshCategory(){
  const select=$('pa-stats-category'),previous=select.value;
  select.replaceChildren(new Option('전체 분야','all'));
@@ -43,7 +43,7 @@ async function save(id,button,status){
  const value=current(id),parse=v=>typeof v==='number'?v:/^\d+$/.test(String(v).trim())?Number(v):NaN;
  const views=parse(value.legacyViews),likes=parse(value.legacyLikes);
  if(![views,likes].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000000)){status.textContent='0 이상 10억 이하 정수를 입력해 주세요.';status.classList.add('is-error');return}
- const normalized={legacyViews:views,legacyViewsEstimated:views>0&&value.legacyViewsEstimated===true,legacyLikes:likes,showViews:value.showViews!==false,showLikes:value.showLikes!==false};
+ const normalized={legacyViews:views,legacyViewsEstimated:views>0&&value.legacyViewsEstimated===true,legacyLikes:likes,legacyLikesEstimated:likes>0&&value.legacyLikesEstimated===true,showViews:value.showViews!==false,showLikes:value.showLikes!==false};
  const token=generation;
  busy.add(id);button.disabled=true;status.textContent='저장 중';status.classList.remove('is-error');
  const row=button.closest('.pa-stat-row');row.querySelectorAll('input').forEach(i=>i.disabled=true);
@@ -74,15 +74,15 @@ function render(){
    const total=node('p','pa-stat-total');historical.append(total);
    function updateTotal(){
      const v=current(p.id),view=Number(v.legacyViews),like=Number(v.legacyLikes);
-     total.textContent=loaded&&[view,like].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000000)?'합계 조회 '+(v.legacyViewsEstimated&&view>0?'약 ':'')+number(view+count(live.views))+' · 좋아요 '+number(like+count(live.likes)):'합계 —';
+     total.textContent=loaded&&[view,like].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000000)?'합계 조회 '+number(view+count(live.views))+' · 좋아요 '+number(like+count(live.likes)):'합계 —';
    }
    updateTotal();
    const actual=node('div','pa-stat-actual');
    const stat=(name,v)=>{const n=node('div');n.append(node('span','',name),node('strong','',loaded?number(v):'—'));return n};
    actual.append(stat('신규 페이지뷰',live.views),stat('신규 좋아요',live.likes));
    const visibility=node('div','pa-stat-visibility');
-   visibility.append(field('조회 공개','checkbox',value.showViews,v=>change('showViews',v),p.id),field('좋아요 공개','checkbox',value.showLikes,v=>change('showLikes',v),p.id),field('기존 조회수 추정값','checkbox',value.legacyViewsEstimated,v=>change('legacyViewsEstimated',v),p.id));
-   const actions=node('div','pa-stat-actions'),status=node('span','pa-stat-save-status',drafts.has(p.id)?'저장 전':settings.has(p.id)?'저장됨':value.legacyViewsEstimated?'추정 기본값':'미입력');
+   visibility.append(field('조회 공개','checkbox',value.showViews,v=>change('showViews',v),p.id),field('좋아요 공개','checkbox',value.showLikes,v=>change('showLikes',v),p.id),field('기존 조회수 추정값','checkbox',value.legacyViewsEstimated,v=>change('legacyViewsEstimated',v),p.id),field('기존 좋아요 추정값','checkbox',value.legacyLikesEstimated,v=>change('legacyLikesEstimated',v),p.id));
+   const actions=node('div','pa-stat-actions'),status=node('span','pa-stat-save-status',drafts.has(p.id)?'저장 전':settings.has(p.id)?'저장됨':(value.legacyViewsEstimated||value.legacyLikesEstimated)?'추정 기본값':'미입력');
    status.setAttribute('role','status');
    const saveButton=node('button','pa-button','저장');saveButton.type='button';saveButton.disabled=!loaded||busy.has(p.id);saveButton.addEventListener('click',()=>save(p.id,saveButton,status));
    actions.append(saveButton,status);row.append(title,historical,actual,visibility,actions);root.append(row);
@@ -100,7 +100,7 @@ export async function refresh(){
    if(generation!==token||!admin())return;
    settings=new Map(config.docs.map(d=>[d.id,normalize(d.id,d.data())]));
    counters=new Map(live.docs.map(d=>[d.id,d.data()]));
-   loaded=true;announce('기존 브랜딩·패키지 작업에는 요청 범위의 추정 조회수가 표시됩니다. 실측 수치를 확인했다면 입력 후 추정값 체크를 해제하세요. 신규 집계는 별도입니다.');
+   loaded=true;announce('기존 브랜딩·패키지 작업에는 조회수와 좋아요의 추정 기본값이 표시됩니다. 실측 수치를 확인했다면 입력 후 해당 추정값 체크를 해제하세요. 신규 집계는 별도입니다.');
  }catch(error){if(generation===token){announce('통계 서버에 연결하지 못했습니다. Firebase 규칙 및 연결을 확인해 주세요.',true);console.warn('[Portfolio stats admin] load',error.code||error.message)}}
  finally{if(generation===token){loading=false;$('pa-stats-reload').disabled=false;render()}}
 }
