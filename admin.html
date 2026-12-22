@@ -1,134 +1,37 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Admin — NINEWORKS</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20260825-2">
-  <link rel="alternate icon" type="image/png" href="favicon.png?v=20260825-2">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20260819-2">
-  <link rel="stylesheet" href="assets/css/admin-members-20260823.css?v=20260823-1">
-  <link rel="stylesheet" href="assets/css/admin-title-dedupe-20260827.css?v=20260827-1">
-
-  <meta property="og:image" content="https://9works.kr/assets/kakao-preview.png?v=20260825-2">
-  <meta property="og:image:secure_url" content="https://9works.kr/assets/kakao-preview.png?v=20260825-2">
-  <meta name="twitter:image" content="https://9works.kr/assets/kakao-preview.png?v=20260825-2">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image:type" content="image/png">
-<style>
-[data-admin-panel="preregistration"] .pre-row{display:flex;justify-content:space-between;gap:26px;padding:22px 20px;border-bottom:1px solid #dededb;background:#fff}
-[data-admin-panel="preregistration"] .pre-row-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:9px}
-[data-admin-panel="preregistration"] .pre-row-title strong{font-size:15px;font-weight:600}
-[data-admin-panel="preregistration"] .pre-row-title span{font-size:11px;color:#888}
-[data-admin-panel="preregistration"] .pre-row p{font-size:12px;line-height:1.65;color:#666;margin:3px 0}
-[data-admin-panel="preregistration"] .pre-row a{color:#333}
-[data-admin-panel="preregistration"] .pre-row-actions label{display:flex;flex-direction:column;gap:7px;min-width:125px;font-size:11px;color:#777}
-[data-admin-panel="preregistration"] .pre-row-actions select{border:1px solid #ccc;background:#fff;padding:9px 10px;color:#111;font-size:12px}
-@media(max-width:660px){[data-admin-panel="preregistration"] .pre-row{flex-direction:column;gap:10px}[data-admin-panel="preregistration"] .pre-row-actions label{max-width:170px}}
-</style>
-  <link rel="stylesheet" href="/assets/css/admin-unified-20261221.css?v=2">
-</head>
-<body class="admin-page">
-  <div class="admin-shell">
-    <aside class="admin-sidebar">
-      <a class="admin-brand" href="admin.html" aria-label="나인웍스 관리자 홈"><span>NINEWORKS</span><small>ADMIN</small></a>
-      <nav class="admin-nav" aria-label="관리자 메뉴">
-        <button class="admin-nav__item is-active" type="button" data-admin-tab="dashboard">대시보드</button>
-        <button class="admin-nav__item" type="button" data-admin-tab="inquiry">문의 관리</button>
-        <button class="admin-nav__item" type="button" data-admin-tab="preregistration">2027 사전등록</button>
-        <button class="admin-nav__item" type="button" data-admin-tab="members">회원 관리</button>
-        <button class="admin-nav__item" type="button" data-admin-tab="visitors">방문 통계</button>
-        <button class="admin-nav__item" type="button" data-admin-tab="applications">신청 관리</button>
-        <a class="admin-nav__item" href="/admin-portfolio.html">포트폴리오 관리</a>
-        <a class="admin-nav__item" href="/admin-portfolio.html#stats">포트폴리오 통계</a>
-      </nav>
-      <div class="admin-sidebar__bottom"><a href="index.html" target="_blank" rel="noopener">VIEW WEBSITE <span>↗</span></a></div>
-    </aside>
-
-    <main class="admin-main">
-      <header class="admin-topbar"><div><h1 data-admin-title>대시보드</h1></div><div class="admin-topbar__meta"><span data-admin-date></span><span class="admin-status"><i></i> AUTH CHECK</span></div></header>
-
-      <section class="admin-panel is-active" data-admin-panel="dashboard">
-        <div class="admin-stat-grid"><article class="admin-stat"><span>오늘 방문자</span><strong data-stat="today-visitors">—</strong><p>일별 고유 브라우저</p></article><article class="admin-stat"><span>최근 7일 방문자</span><strong data-stat="seven-visitors">—</strong><p>일별 방문자 합계</p></article><article class="admin-stat"><span>미확인 문의</span><strong data-stat="new-inquiries">—</strong><p>아직 확인하지 않은 문의</p></article><article class="admin-stat"><span>전체 문의</span><strong data-stat="total-inquiries">—</strong><p>전체 누적 문의</p></article></div>
-        <section class="admin-block nw-daily-block"><div class="admin-block__head"><div><h3>일별 지표</h3><p class="nw-chart-note">한국 시간 기준 · 오늘 포함</p></div><div class="nw-chart-period" aria-label="조회 기간"><button type="button" data-trend-days="7" aria-pressed="true">7일</button><button type="button" data-trend-days="14" aria-pressed="false">14일</button><button type="button" data-trend-days="30" aria-pressed="false">30일</button></div></div><div class="nw-daily-grid"><div class="nw-chart"><div class="nw-chart-head"><h4>일별 방문자</h4><strong data-trend-total="visitors">—</strong><span>UV</span></div><div data-trend-chart="visitors" class="nw-bar-scroll" aria-live="polite">방문 기록 연결 중</div></div><div class="nw-chart"><div class="nw-chart-head"><h4>일별 문의 접수</h4><strong data-trend-total="inquiries">—</strong><span>건</span></div><div data-trend-chart="inquiries" class="nw-bar-scroll" aria-live="polite">문의 기록 연결 중</div></div></div></section>
-        <nav class="admin-quick-links" aria-label="자주 쓰는 관리 기능"><a href="#inquiry">문의 관리</a><a href="#applications">신청 관리</a><a href="#members">회원 관리</a><a href="#visitors">방문 통계</a><a href="/admin-portfolio.html">포트폴리오 관리</a></nav>
-        <section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Inquiry Types</span><h3>문의 유형별 현황</h3></div><button type="button" data-jump-inquiries>전체 문의 보기 ↗</button></div><div class="admin-category-grid" data-dashboard-categories></div></section>
-        <section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Latest</span><h3>최근 문의</h3></div><span data-dashboard-recent-count>0 ITEMS</span></div><div class="admin-inquiry-list" data-dashboard-recent></div></section>
-      </section>
-
-      <section class="admin-panel" data-admin-panel="inquiry">
-        <div class="admin-section-head"><div><span class="admin-label">Inquiry Management</span><h2>Inquiries</h2><p>사이트의 모든 문의를 유형과 진행 상태로 나눠 확인합니다.</p></div></div>
-        <div class="admin-status-grid nw-inquiry-status-grid"><button class="admin-status-card" type="button" data-status-summary="all" aria-pressed="true"><span>전체 문의</span><strong>—</strong><p>모든 문의</p></button><button class="admin-status-card" type="button" data-status-summary="new" aria-pressed="false"><span>신규</span><strong>—</strong><p>확인 전</p></button><button class="admin-status-card" type="button" data-status-summary="open" aria-pressed="false"><span>진행 중</span><strong>—</strong><p>상담 중</p></button><button class="admin-status-card" type="button" data-status-summary="done" aria-pressed="false"><span>완료</span><strong>—</strong><p>완료·보관</p></button></div>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>관리자 | NINEWORKS</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/css/admin.css?v=20260819-2"><link rel="stylesheet" href="/assets/css/admin-members-20260823.css?v=20260823-1"><link rel="stylesheet" href="/assets/css/admin-unified-20261221.css?v=2"><link rel="stylesheet" href="/assets/css/admin-operations-20261222.css?v=1"><script defer src="/assets/js/portfolio-catalog.js?v=20261222.ops1"></script><script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261222.ops1"></script><script defer src="/assets/js/works-gallery.js?v=20261222.ops1"></script></head>
+<body class="admin-page nw-operations" data-admin-session="checking">
+<div data-works-root="library" hidden></div>
+<section class="nw-auth" id="admin-auth" aria-label="관리자 로그인">
+<form id="admin-login-form"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="150"><h1>관리자 로그인</h1><label>이메일<input type="email" name="email" autocomplete="username" value="info@9works.kr" required></label><label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label><button id="admin-login" type="submit" disabled>로그인</button><p id="auth-message" role="status">관리자 연결 확인 중</p><a href="/">홈페이지</a></form></section>
+<div class="admin-shell" id="admin-shell" hidden>
+<aside class="admin-sidebar"><a class="admin-brand" href="/admin#dashboard"><img src="/assets/nineworks-renewal-logo.svg" width="145" alt="NINEWORKS"><small>ADMIN</small></a><nav class="admin-nav" aria-label="관리자 메뉴">
+<button class="admin-nav__item is-active" type="button" data-admin-tab="dashboard">대시보드</button>
+<button class="admin-nav__item" type="button" data-admin-tab="inquiry">문의 관리</button>
+<button class="admin-nav__item" type="button" data-admin-tab="visitors">방문 통계</button>
+<button class="admin-nav__item" type="button" data-admin-tab="portfolio-stats">포트폴리오 통계</button>
+<button class="admin-nav__item" type="button" data-admin-tab="members">회원 관리</button>
+</nav><div class="admin-sidebar__bottom"><a href="/" target="_blank" rel="noopener">홈페이지 보기</a></div></aside>
+<main class="admin-main"><header class="admin-topbar"><h1 data-admin-title>대시보드</h1><div class="admin-topbar__meta"><span data-admin-date></span><span class="admin-status"><i></i> 연결 확인 중</span><button type="button" id="admin-signout" class="admin-firebase-signout">로그아웃</button></div></header>
+<section class="admin-panel is-active" data-admin-panel="dashboard"><div class="admin-stat-grid nw-main-metrics"><article class="admin-stat"><span>오늘 방문자</span><strong data-stat="today-visitors">—</strong><p>브라우저 기준</p></article><article class="admin-stat"><span>오늘 페이지 조회</span><strong data-stat="today-pv">—</strong><p>사이트 전체</p></article><article class="admin-stat"><span>미확인 문의</span><strong data-stat="new-inquiries">—</strong><p>처리 대기</p></article><article class="admin-stat"><span>전체 문의</span><strong data-stat="total-inquiries">—</strong><p>누적 접수</p></article><article class="admin-stat"><span>포트폴리오 조회</span><strong data-stat="portfolio-views">—</strong><p>신규 실제 누적</p></article><article class="admin-stat"><span>포트폴리오 좋아요</span><strong data-stat="portfolio-likes">—</strong><p>신규 실제 누적</p></article></div>
+<section class="admin-block nw-daily-block"><div class="admin-block__head"><h3>일별 활동</h3><div class="nw-chart-period" aria-label="조회 기간"><button type="button" data-trend-days="7" aria-pressed="true">7일</button><button type="button" data-trend-days="14" aria-pressed="false">14일</button><button type="button" data-trend-days="30" aria-pressed="false">30일</button></div></div><div class="nw-daily-grid"><div class="nw-chart"><div class="nw-chart-head"><h4>방문자</h4><strong data-trend-total="visitors">—</strong></div><div data-trend-chart="visitors" class="nw-bar-scroll">방문 기록 연결 중</div></div><div class="nw-chart"><div class="nw-chart-head"><h4>문의 접수</h4><strong data-trend-total="inquiries">—</strong></div><div data-trend-chart="inquiries" class="nw-bar-scroll">문의 기록 연결 중</div></div></div></section>
+<div class="nw-overview-grid"><section class="admin-block"><div class="admin-block__head"><h3>조회 많은 포트폴리오</h3><button type="button" data-open-panel="portfolio-stats">전체 보기</button></div><div id="dashboard-top-views" class="nw-ranked-list">연결 중</div></section><section class="admin-block"><div class="admin-block__head"><h3>좋아요 많은 포트폴리오</h3><button type="button" data-open-panel="portfolio-stats">전체 보기</button></div><div id="dashboard-top-likes" class="nw-ranked-list">연결 중</div></section></div>
+<section class="admin-block"><div class="admin-block__head"><h3>최근 문의</h3><button type="button" data-open-panel="inquiry">전체 보기</button></div><div class="admin-inquiry-list" data-dashboard-recent>문의 기록 연결 중</div></section>
+</section>
+<section class="admin-panel" data-admin-panel="inquiry">
+        <div class="admin-section-head"></div>
+        <div class="admin-status-grid nw-inquiry-status-grid"><button class="admin-status-card" type="button" data-status-summary="all" aria-pressed="true"><span>전체 문의</span><strong>—</strong></button><button class="admin-status-card" type="button" data-status-summary="new" aria-pressed="false"><span>신규</span><strong>—</strong></button><button class="admin-status-card" type="button" data-status-summary="open" aria-pressed="false"><span>진행 중</span><strong>—</strong></button><button class="admin-status-card" type="button" data-status-summary="done" aria-pressed="false"><span>완료</span><strong>—</strong></button></div>
         <div class="admin-filter-panel"><div class="admin-filter-row"><span class="admin-filter-label">문의 유형</span><div class="admin-filter-buttons" data-inquiry-service-filters></div></div><div class="admin-search-row"><input type="search" placeholder="회사명, 담당자, 이메일, 내용 검색" data-inquiry-search><span data-inquiry-filter-total>불러오는 중</span></div></div>
-        <div class="admin-inquiry-list" data-inquiry-list></div>
+        <div class="admin-inquiry-list" data-inquiry-list><p class="admin-empty-live">문의 기록을 불러오는 중입니다.</p></div>
       </section>
+<section class="admin-panel" data-admin-panel="trash"><div class="admin-section-head"><button type="button" class="nw-admin-button" data-open-panel="inquiry">문의 목록으로</button><span data-trash-count></span></div><div class="admin-trash-list" data-trash-list></div></section>
+<section class="admin-panel admin-unified" data-admin-panel="visitors"><section class="box" id="visitorBox">
 
-      <section class="admin-panel" data-admin-panel="preregistration">
-  <div class="admin-section-head"><div><span class="admin-label">2027 Project Leads</span><h2>2027 프로젝트 사전 등록</h2><p>홈페이지 개편 기간에 등록한 관심고객을 따로 확인하고 안내 상태를 관리합니다.</p></div></div>
-  <div class="admin-stat-grid admin-stat-grid--3">
-  <article class="admin-stat"><span>Total Registrations</span><strong data-pre-stat="total">0</strong><p>전체 사전 등록</p></article>
-  <article class="admin-stat"><span>New</span><strong data-pre-stat="new">0</strong><p>확인 전</p></article>
-  <article class="admin-stat"><span>Completed</span><strong data-pre-stat="done">0</strong><p>안내 완료</p></article>
-  </div>
-  <section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Registrations</span><h3>사전 등록 고객</h3></div><button type="button" data-pre-export>CSV 다운로드</button></div>
-  <div class="admin-filter-panel"><div class="admin-search-row"><input type="search" data-pre-search placeholder="회사명, 담당자, 이메일, 관심 분야 검색"><span data-pre-count>0 ITEMS</span></div></div>
-  <div class="admin-inquiry-list" data-pre-list><p>관리자 로그인 후 등록 목록을 확인할 수 있습니다.</p></div>
-  </section>
-</section>
-<section class="admin-panel" data-admin-panel="members">
-        <div class="admin-section-head admin-members-head"><div><span class="admin-label">Member Management</span><h2>Members</h2><p>가입한 Client, Creator, Partner를 확인하고 상태를 관리합니다. Partner 승인과 Client 계정의 내부 클라이언트 연결도 이곳에서 처리합니다.</p></div><a href="register.html" target="_blank" rel="noopener">VIEW REGISTER PAGE ↗</a></div>
-        <div class="admin-member-stat-grid"><button class="admin-member-stat" type="button" data-member-summary="all"><span>TOTAL</span><strong data-member-stat="total">0</strong><p>전체 회원</p></button><button class="admin-member-stat" type="button" data-member-summary="client"><span>CLIENT</span><strong data-member-stat="client">0</strong><p>클라이언트</p></button><button class="admin-member-stat" type="button" data-member-summary="creator"><span>CREATOR</span><strong data-member-stat="creator">0</strong><p>학생 · 디자이너 · 크리에이터</p></button><button class="admin-member-stat" type="button" data-member-summary="partner"><span>PARTNER</span><strong data-member-stat="partner">0</strong><p>협력 파트너</p></button><button class="admin-member-stat" type="button" data-member-summary="pending"><span>PENDING</span><strong data-member-stat="pending">0</strong><p>Partner 승인 대기</p></button></div>
-        <div class="admin-filter-panel admin-member-filter-panel"><div class="admin-filter-row"><span class="admin-filter-label">TYPE</span><div class="admin-filter-buttons"><button class="is-active" type="button" data-member-role-filter="all">전체</button><button type="button" data-member-role-filter="client">Client</button><button type="button" data-member-role-filter="creator">Creator</button><button type="button" data-member-role-filter="partner">Partner</button></div></div><div class="admin-filter-row"><span class="admin-filter-label">STATUS</span><div class="admin-filter-buttons"><button class="is-active" type="button" data-member-status-filter="all">전체</button><button type="button" data-member-status-filter="active">Active</button><button type="button" data-member-status-filter="pending">Pending</button><button type="button" data-member-status-filter="approved">Approved</button><button type="button" data-member-status-filter="blocked">Blocked</button></div></div><div class="admin-search-row"><input type="search" placeholder="이름, 이메일, 회사·학교, 분야 검색" data-member-search><span data-member-filter-total>0 MEMBERS</span></div></div>
-        <div class="admin-member-note"><span>PARTNER</span><p>Partner는 가입 시 <b>PENDING</b>으로 등록됩니다. 실제 협력사 확인 후 <b>APPROVED</b>로 변경하세요.</p><span>CLIENT</span><p>Client는 상세 영역에서 내부 <b>clients</b> 데이터와 연결할 수 있습니다.</p></div><section class="admin-block" id="magazineSubscribers"><div class="admin-block__head"><div><h3>월간 매거진 구독자</h3><p style="font-size:12px;margin:5px 0">이메일 인증 및 수신 동의를 완료한 회원만 발송 대상입니다.</p></div><button disabled type="button" data-magazine-export>구독자 CSV</button></div><p data-magazine-count role="status">구독 상태를 확인하는 중입니다.</p></section><div class="admin-member-list" data-member-list><div class="admin-empty-live">회원 데이터를 불러오는 중입니다.</div></div>
-      </section>
-
-<section class="admin-panel admin-unified" data-admin-panel="applications">
-<div class="admin-section-head"><p>기업 사전 등록, 채용, 협력 프리랜서, 컨설팅·멘토링 신청을 관리합니다.</p></div>
-<div class="app-tabs" aria-label="신청 분류"><button type="button" data-app-tab="overview" aria-pressed="true">전체</button><button type="button" data-app-tab="business" aria-pressed="false">기업 신청</button><button type="button" data-app-tab="career" aria-pressed="false">채용</button><button type="button" data-app-tab="freelancer" aria-pressed="false">프리랜서</button><button type="button" data-app-tab="consulting" aria-pressed="false">컨설팅·멘토링</button></div>
-<p id="lastSync" role="status" class="muted">데이터 연결 중</p>
-<div class="stats" id="applicationsStats">
-<article class="stat"><span>오늘 기업 신청</span><strong data-stat="businessToday">0</strong></article>
-<article class="stat"><span>오늘 채용 신청</span><strong data-stat="careerToday">0</strong></article>
-<article class="stat"><span>전체 기업 신청</span><strong data-stat="businessAll">0</strong></article>
-<article class="stat"><span>Firebase 채용 접수</span><strong data-stat="careerAll">0</strong></article>
-<article class="stat"><span>협력 프리랜서 등록</span><strong data-stat="freelancerAll">0</strong></article>
-<article class="stat"><span>컨설팅·멘토링 신청</span><strong data-stat="consultingAll">0</strong></article>
-</div>
-<section class="box" id="careerReportedSummary">
-<h2>2027 디자이너 채용 · 관리자 집계</h2>
-<div class="stats" style="margin-bottom:12px">
-<article class="stat"><span>전체 지원자</span><strong>38</strong></article>
-<article class="stat"><span>남성 지원자</span><strong>11</strong></article>
-<article class="stat"><span>여성 지원자</span><strong>27</strong></article>
-<article class="stat"><span>검토 중</span><strong>38</strong></article>
-</div>
-<p class="muted">관리자 입력 집계 · 개별 Firebase 접수 기록과 별도</p>
-<p class="muted">서류 합격 0명 · 면접 예정 0명 · 최종 합격 0명</p>
-</section>
-
-<section class="box" id="dailyBox"><h2>일별 신청 현황 · 최근 14일</h2><div class="toolbar"><select id="dailyType" aria-label="집계 유형"><option value="all">전체 신청</option><option value="business">기업 신청</option><option value="career">채용 신청</option><option value="freelancer">협력 프리랜서</option><option value="consulting">컨설팅·멘토링</option></select></div><div class="daily" id="dailyChart"></div></section>
-<section class="box">
-<h2 id="listTitle">최근 신청 내역</h2>
-<div class="toolbar"><input id="search" type="search" placeholder="이름, 기업명, 이메일 검색" aria-label="신청 검색"><button id="download" type="button">CSV 다운로드</button></div>
-<div id="resultCount" class="muted" role="status"></div>
-<div id="applicationList" aria-live="polite"><p class="empty">신청 기록을 불러오는 중입니다.</p></div>
-</section>
-</section>
-      <section class="admin-panel admin-unified" data-admin-panel="visitors">
-        <div class="admin-section-head"><div><span class="admin-label">Traffic</span><h2>Visitors</h2><p>브라우저 기준 일별 고유 방문자와 유입 페이지를 확인합니다.</p></div></div>
-        <div class="admin-stat-grid admin-stat-grid--3"><article class="admin-stat"><span>Today</span><strong data-visitor-stat="today">0</strong><p>오늘</p></article><article class="admin-stat"><span>7 Days</span><strong data-visitor-stat="seven">0</strong><p>최근 7일</p></article><article class="admin-stat"><span>30 Days</span><strong data-visitor-stat="thirty">0</strong><p>최근 30일</p></article></div>
-        <section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Daily</span><h3>최근 30일 방문자</h3></div><span>UNIQUE BROWSER / KST</span></div><div class="admin-visitor-days" data-visitor-days></div></section>
-        <div class="admin-insight-grid"><section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Entry Pages</span><h3>첫 방문 페이지</h3></div></div><div class="admin-ranking" data-visitor-paths></div></section><section class="admin-block"><div class="admin-block__head"><div><span class="admin-label">Referrer</span><h3>유입 출처</h3></div></div><div class="admin-ranking" data-visitor-referrers></div></section></div>
-
-        <section class="box" id="visitorBox">
-<h2>홈페이지 방문 통계</h2>
 <p class="muted">전체 사이트와 메인 방문자를 구분합니다. UV는 같은 브라우저 기준 하루 한 번, PV는 페이지를 열 때마다 집계됩니다.</p>
-<div class="stats" style="margin-top:20px">
+<div class="stats" >
 <article class="stat"><span>오늘 전체 방문자 · UV</span><strong id="trafficSiteToday">—</strong></article>
 <article class="stat"><span>오늘 메인 방문자 · UV</span><strong id="trafficHomeToday">—</strong></article>
 <article class="stat"><span>오늘 페이지 조회 · PV</span><strong id="trafficPvToday">—</strong></article>
-<article class="stat"><span>최근 30일 전체 방문 · UV 합계</span><strong id="trafficSiteThirty">—</strong></article>
+<article class="stat"><span>최근 30일 방문자 합계</span><strong id="trafficSiteThirty">—</strong></article>
 </div>
 <div class="toolbar">
 <label class="muted" for="trafficMetric">방문 추이 기준</label>
@@ -139,8 +42,8 @@
 <div id="mainDaily" class="daily"></div>
 <p id="trafficQuality" class="muted" style="margin-top:17px">기록을 불러오는 중입니다.</p>
 <div class="stats" style="margin-top:24px;grid-template-columns:repeat(2,minmax(0,1fr))">
-<div class="box" style="margin:0"><h2>유입 출처 TOP 10</h2><div id="trafficReferrers"></div></div>
-<div class="box" style="margin:0"><h2>조회 페이지 TOP 10</h2><div id="trafficPages"></div></div>
+<div class="box" style="margin:0"><h2>유입 출처</h2><div id="trafficReferrers"></div></div>
+<div class="box" style="margin:0"><h2>조회 페이지</h2><div id="trafficPages"></div></div>
 </div>
 <div class="toolbar" style="margin-top:26px">
 <input id="mainSearch" type="search" placeholder="날짜, 페이지, 유입 출처 검색" aria-label="방문 로그 검색">
@@ -150,19 +53,14 @@
 <div class="muted" id="mainCount">방문 기록 로딩 중</div>
 <div id="mainLogList" aria-live="polite"></div>
 <p class="muted">브라우저 저장소 차단·광고 차단기·Firebase 보안 규칙 등에 따라 일부 기록은 누락될 수 있습니다. 과거 PV는 소급 생성되지 않습니다.</p>
-</section>
-
+</section></section>
+<section class="admin-panel" data-admin-panel="portfolio-stats"><div class="admin-stat-grid nw-project-metrics"><article class="admin-stat"><span>기록된 조회수</span><strong data-stat="portfolio-views">—</strong><p>신규 실제 누적</p></article><article class="admin-stat"><span>기록된 좋아요</span><strong data-stat="portfolio-likes">—</strong><p>브라우저별 중복 제외</p></article><article class="admin-stat"><span>활동한 작업</span><strong data-stat="portfolio-active">—</strong><p>조회 또는 좋아요 기록 있음</p></article></div><section class="admin-block"><div class="admin-block__head"><div><h3>작업별 통계</h3><p class="nw-admin-note">기존 비핸스 입력값·추정값을 제외한 실제 사이트 기록입니다.</p></div><a class="nw-admin-button" href="/admin-portfolio.html#stats">기존 수치 설정</a></div><div class="nw-stats-toolbar"><input type="search" id="portfolio-query" placeholder="프로젝트명 또는 ID 검색" aria-label="프로젝트 검색"><select id="portfolio-order" aria-label="정렬"><option value="views">조회 많은 순</option><option value="likes">좋아요 많은 순</option><option value="recent">최근 활동순</option></select><button class="nw-admin-button" type="button" id="portfolio-export" disabled>CSV</button></div><p id="portfolio-status" role="status">연결 중</p><div class="nw-table-scroll"><table class="nw-stats-table"><thead><tr><th>프로젝트</th><th>조회수</th><th>좋아요</th><th>최근 활동</th><th>기록</th></tr></thead><tbody id="portfolio-rows"></tbody></table></div><div class="nw-pagination"><button type="button" id="portfolio-prev" disabled>이전</button><span id="portfolio-page"></span><button type="button" id="portfolio-next" disabled>다음</button></div></section><section class="admin-block" id="portfolio-log" hidden><div class="admin-block__head"><h3 id="portfolio-log-title">최근 기록</h3><button type="button" id="portfolio-log-close">닫기</button></div><p id="portfolio-log-status" role="status"></p><div class="nw-table-scroll"><table class="nw-stats-table"><thead><tr><th>기록 시각 (한국)</th><th>활동 유형</th></tr></thead><tbody id="portfolio-log-rows"></tbody></table></div></section></section>
+<section class="admin-panel" data-admin-panel="members">
+        <div class="admin-section-head"><p>가입 회원과 매거진 구독 상태를 확인합니다.</p></div>
+        <div class="admin-member-stat-grid"><button class="admin-member-stat" type="button" data-member-summary="all"><span>전체</span><strong data-member-stat="total">—</strong><p>전체 회원</p></button><button class="admin-member-stat" type="button" data-member-summary="client"><span>클라이언트</span><strong data-member-stat="client">—</strong><p>클라이언트</p></button><button class="admin-member-stat" type="button" data-member-summary="creator"><span>크리에이터</span><strong data-member-stat="creator">—</strong><p>학생 · 디자이너 · 크리에이터</p></button><button class="admin-member-stat" type="button" data-member-summary="partner"><span>파트너</span><strong data-member-stat="partner">—</strong><p>협력 파트너</p></button><button class="admin-member-stat" type="button" data-member-summary="pending"><span>승인 대기</span><strong data-member-stat="pending">—</strong><p>Partner 승인 대기</p></button></div>
+        <div class="admin-filter-panel admin-member-filter-panel"><div class="admin-filter-row"><span class="admin-filter-label">TYPE</span><div class="admin-filter-buttons"><button class="is-active" type="button" data-member-role-filter="all">전체</button><button type="button" data-member-role-filter="client">Client</button><button type="button" data-member-role-filter="creator">Creator</button><button type="button" data-member-role-filter="partner">Partner</button></div></div><div class="admin-filter-row"><span class="admin-filter-label">STATUS</span><div class="admin-filter-buttons"><button class="is-active" type="button" data-member-status-filter="all">전체</button><button type="button" data-member-status-filter="active">Active</button><button type="button" data-member-status-filter="pending">Pending</button><button type="button" data-member-status-filter="approved">Approved</button><button type="button" data-member-status-filter="blocked">Blocked</button></div></div><div class="admin-search-row"><input type="search" placeholder="이름, 이메일, 회사·학교, 분야 검색" data-member-search><span data-member-filter-total>—명</span></div></div>
+        <section class="admin-block" id="magazineSubscribers"><div class="admin-block__head"><div><h3>월간 매거진 구독자</h3><p style="font-size:12px;margin:5px 0">이메일 인증 및 수신 동의를 완료한 회원만 발송 대상입니다.</p></div><button disabled type="button" data-magazine-export>구독자 CSV</button></div><p data-magazine-count role="status">구독 상태를 확인하는 중입니다.</p></section><div class="admin-member-list" data-member-list><div class="admin-empty-live">회원 데이터를 불러오는 중입니다.</div></div>
       </section>
-    </main>
-  </div>
-  <script src="assets/js/admin.js?v=20261221-dashboard2"></script>
-  <script type="module" src="assets/js/admin-portfolio-views-20260826.js?v=20260826-routerfix1"></script>
-  <script type="module" src="assets/js/admin-members.js?v=20261221-account2"></script>
-  <script type="module" src="assets/js/admin-dashboard-live-20260826.js?v=20260922-1"></script>
-  <script type="module" src="assets/js/admin-client-document-types-20260827.js?v=20260827-2"></script>
-  <script type="module" src="assets/js/admin-client-contract-payment-20260827.js?v=20260827-3"></script>
-<script type="module" src="assets/js/admin-preregistration-20261111.js"></script>
-<script type="module" src="/assets/js/admin-applications-20261221.js"></script>
-<script type="module" src="/assets/js/admin-traffic-20261221.js"></script>
-</body>
-</html>
+</main></div>
+<script type="module" src="/assets/js/admin-operations-20261222.js?v=1"></script><script type="module" src="/assets/js/admin-inquiry-crm-20260825.js?v=20261222.ops1"></script><script type="module" src="/assets/js/admin-members.js?v=20261222.ops1"></script><script type="module" src="/assets/js/admin-traffic-20261221.js?v=20261222.ops1"></script><script type="module" src="/assets/js/admin-portfolio-overview-20261222.js?v=1"></script>
+</body></html>
