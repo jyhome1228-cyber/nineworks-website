@@ -44,6 +44,16 @@ const style=node('style');style.textContent=`
 @keyframes dhPhoto{from{opacity:.4;transform:scale(1.025)}to{opacity:1;transform:none}}
 @media(max-width:959px){#main .bc-dreamhanger>.bc-copy{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}}
 @media(max-width:760px){.bc-dreamhanger .dh-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-dreamhanger .dh-stage,.bc-dreamhanger .dh-preview{aspect-ratio:4/3}.bc-dreamhanger .dh-stage img,.bc-dreamhanger .dh-preview img{width:45%}.bc-dreamhanger .dh-stage img:last-of-type{width:70%}.bc-dreamhanger .dh-pattern{grid-template-columns:repeat(3,minmax(0,1fr));aspect-ratio:4/3}.bc-dreamhanger .dh-pattern img:nth-child(n+7){display:none}.bc-dreamhanger .dh-word{font-size:clamp(28px,8vw,52px)}}
+.bc-dreamhanger .bc-copy{word-break:keep-all;overflow-wrap:anywhere}
+.bc-dreamhanger .dh-signature{aspect-ratio:16/8;display:grid;place-items:center;background:#A57757;position:relative}
+.bc-dreamhanger .dh-signature img{width:51%;height:auto;filter:brightness(0) invert(1);position:relative}
+.bc-dreamhanger .dh-signature.is-active img{animation:dhSignature 5.5s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes dhSignature{0%,5%{clip-path:inset(0 100% 0 0);opacity:.1;transform:translateY(9px)}40%,84%{clip-path:inset(0);opacity:1;transform:none}100%{opacity:.1;transform:translateY(-5px)}}
+.bc-dreamhanger .dh-tag-motion{background:#F1E6DD;aspect-ratio:16/9;display:grid;place-items:center;perspective:1000px}
+.bc-dreamhanger .dh-tag-motion img{width:72%;height:auto;max-height:85%;object-fit:contain;transform-origin:center}
+.bc-dreamhanger .dh-tag-motion.is-active img{animation:dhTag 6s ease-in-out infinite}
+@keyframes dhTag{0%,100%{transform:rotateY(-6deg) translateY(0)}50%{transform:rotateY(6deg) translateY(-4%)}}
+@media(max-width:760px){.bc-dreamhanger .dh-signature,.bc-dreamhanger .dh-tag-motion{aspect-ratio:4/3}.bc-dreamhanger .dh-signature img{width:68%}.bc-dreamhanger .dh-tag-motion img{width:85%}}
 @media(prefers-reduced-motion:reduce){.bc-dreamhanger *{animation:none!important;transition:none!important}}
 `;a.append(style);
 const panel=(cl)=>{const p=node('div','dh-panel '+cl);a.append(p);return p};
@@ -57,6 +67,7 @@ const stage=panel('dh-motion'),view=node('div','dh-stage'),ctl=node('div','dh-co
 let ix=0,manual=false;const choose=i=>{ix=i;view.dataset.mode=i?'wide':'stacked';ctl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))};
 ['Stacked','Horizontal'].forEach((s,i)=>{let b=node('button','',s);b.type='button';b.addEventListener('click',()=>{manual=true;choose(i)});ctl.append(b)});choose(0);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let timer=setInterval(()=>{if(!stage.isConnected){clearInterval(timer);return}if(!manual&&!document.hidden&&stage.classList.contains('is-active'))choose(1-ix)},3000)}
+let signature=panel('dh-signature dh-motion');signature.append(image('horizontal','드림행거 워드마크 리빌 모션'));
 photos([['label','직조 라벨 응용']]);
 words(['Dream.','A little closer.']);
 copy('Color System','브라운을 중심으로 쌓아가는 온도','원본 가이드의 Main Beige를 대표 배경으로 사용해 브라운의 깊이와 부드러운 질감을 전달합니다.\n밝은 베이지와 블랙은 정보와 여백을 구성하고, 무디 오렌지와 레드는 분위기에 변화를 주는 보조 컬러로 활용했습니다.');
@@ -66,7 +77,7 @@ copy('Typography','서정적인 제목과 정돈된 정보','원본 가이드의
 let type=panel('dh-type');type.append(image('type','원본 서체 견본 — Safira March, 을유1945, Pretendard'));
 let pattern=panel('dh-pattern dh-motion');for(let i=0;i<8;i++){let im=image(i%2?'horizontal':'lockup','');im.style.setProperty('--i',i);pattern.append(im)}
 copy('Applications','손에 닿는 사물에서 느껴지는 브랜드','종이 태그와 쇼핑백, 직조 라벨에 같은 워드마크를 적용하되 소재와 크기에 따라 배색을 달리했습니다.\n포장물을 받는 순간부터 제품을 사용하는 일상까지 브랜드의 따뜻한 인상이 이어지도록 정리했습니다.');
-photos([['tag','일러스트 태그 목업'],['bag','브라운 쇼핑백 목업']]);
+let tagMotion=panel('dh-tag-motion dh-motion');tagMotion.append(image('tag','일러스트 태그 모션'));photos([['bag','브라운 쇼핑백 목업']]);
 words(['Everyday','with warmth.']);
 copy('Brand Archive','기존 프로젝트 이미지','기존 공개 포트폴리오에 사용했던 브랜드 시각물을 함께 기록했습니다.');
 let archive=node('div','dh-gallery');for(const [i,file] of ['1a26917420b0f.png','7c1b04113b2c5.png','48c90bc03182d.png','c1113dee801c0.png','8cbe7ce1b2df6.png','2b0772b26e058.png'].entries()){let f=node('figure'),im=node('img');im.src='https://cdn.imweb.me/upload/S2023030963558ef55ba8e/'+file;im.alt='드림행거 기존 작업 '+(i+1);im.loading='lazy';im.decoding='async';f.append(im);archive.append(f)}a.append(archive);
