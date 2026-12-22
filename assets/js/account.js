@@ -1,33 +1,24 @@
 (()=>{
 const $=s=>document.querySelector(s),make=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
-const packageKey='nw.package.favorites.v1';
+let likes;
 function card(box,item,remove){
  const row=make('article'),link=make('a');link.href=item.url;
  if(item.image){const img=make('img');img.alt='';img.loading='lazy';img.src=item.image;link.append(img)}
  link.append(make('span',item.title));row.append(link);box.append(row);
- if(remove){const b=make('button','저장 취소');b.setAttribute('aria-label',item.title+' 저장 취소');b.onclick=()=>{try{remove();draw()}catch{b.textContent='저장 설정을 확인해 주세요.'}};row.append(b)}
+ if(remove){const b=make('button','좋아요 취소');b.setAttribute('aria-label',item.title+' 좋아요 취소');b.onclick=()=>{try{remove();draw()}catch{b.textContent='저장 설정을 확인해 주세요.'}};row.append(b)}
  else window.nwShelf?.mount?.(row,item);
 }
 if($('#mag')){
  for(const p of window.NW_MAGAZINE||[])card($('#mag'),{title:p.title,image:p.thumbnail,kind:'매거진',url:'/magazine-detail.html?article='+encodeURIComponent(p.id)});
  return
 }
-let filter='전체';
 function draw(){
- const box=$('#items');if(!box)return;
- let ids=[];try{ids=JSON.parse(localStorage.getItem(packageKey)||'[]');if(!Array.isArray(ids))ids=[]}catch{}
- const pk=ids.map(id=>window.nwPackages?.find(p=>p.id===id)).filter(Boolean).reverse().map(p=>({...p,kind:'포트폴리오',url:'/portfolio.html?filter=package&package='+encodeURIComponent(p.id)}));
- const other=window.nwShelf?.read?.()||[],all=[...pk,...other].filter(item=>item.kind!=='뉴스'&&!/^\/news(?:[./?#]|$)/i.test(item.url||''));
- for(const tab of document.querySelectorAll('#tabs button')){
- const kind=tab.dataset.kind||tab.textContent;tab.dataset.kind=kind;
- tab.textContent=kind+' '+all.filter(x=>kind==='전체'||x.kind===kind).length;
- tab.setAttribute('aria-pressed',String(filter===kind));tab.onclick=()=>{filter=kind;draw()}
- }
- box.replaceChildren();
- for(const p of all.filter(i=>filter==='전체'||i.kind===filter))card(box,p,()=>pk.includes(p)?localStorage.setItem(packageKey,JSON.stringify(ids.filter(id=>id!==p.id))):localStorage.setItem(nwShelf.key,JSON.stringify(other.filter(x=>x.url!==p.url))));
- if(!box.children.length){const p=make('p','아직 담은 콘텐츠가 없습니다. 마음에 드는 작업이나 글을 담아보세요.');p.className='empty';box.append(p)}
+ const box=$('#items');if(!box||!likes)return;
+ const all=likes.likedWorks();box.replaceChildren();
+ for(const p of all)card(box,p,()=>likes.setLiked(p,false));
+ if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';box.append(p)}
 }
-draw();window.addEventListener('pageshow',draw);window.addEventListener('storage',draw);
+if($('#items'))import('./portfolio-likes.js?v=20261222.1').then(module=>{likes=module;draw();window.addEventListener('pageshow',draw);window.addEventListener('storage',draw);window.addEventListener('nw:likes',draw)}).catch(()=>{$('#items').textContent='좋아요 목록을 불러오지 못했습니다.'});
 const form=$('#authForm'),note=$('.member-form-note')||$('#identity'),signup=$('[data-signup-form]');
 let busy=false;
 const dest=new URLSearchParams(location.search).get('return')||'my.html';
