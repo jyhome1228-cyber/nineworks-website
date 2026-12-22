@@ -55,11 +55,11 @@ window.nwShelf={bind,read,mount,key};
     '<div class="nw-nav-group nw-nav-about">' +
       '<a class="nw-nav-top" href="/about.html" aria-haspopup="true">About</a>' +
       '<div class="nw-nav-submenu" aria-label="About 메뉴">' +
+        '<a class="nw-nav-sub" href="/projects.html">Services</a>' +
+        '<a class="nw-nav-sub" href="/ability.html">Ability</a>' +
         '<a class="nw-nav-sub" href="/designer.html">Designer</a>' +
       '</div>' +
     '</div>',
-    ['Services', '/projects.html'],
-    ['Ability', '/ability.html'],
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Concept', '/concept.html'],
@@ -206,8 +206,9 @@ window.nwShelf={bind,read,mount,key};
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {
     const path = new URL(anchor.href).pathname;
-    const active = path === current || (path === '/about.html' && current === '/designer.html');
-    anchor.classList.toggle('is-current', active);
+    const active = path === current;
+    const aboutChild = path === '/about.html' && ['/projects.html', '/ability.html', '/designer.html'].includes(current);
+    anchor.classList.toggle('is-current', active || aboutChild);
     if (active) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   });
