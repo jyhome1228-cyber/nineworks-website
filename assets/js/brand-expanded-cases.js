@@ -68,7 +68,7 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  @media(prefers-reduced-motion:reduce){.bc .dev-symbol-stage *{animation:none!important}}
  `;a.append(style);
  copy('Overview','커피를 탐구하고 기록하는 태도','데브커피는 개발자의 탐구와 반복 실험에서 출발한 커피 브랜드입니다.\n커피를 만드는 과정을 하나의 탐색으로 바라보고, 기호와 그래픽을 통해 그 태도를 시각화했습니다.\n브랜드 아이덴티티부터 패키지와 디지털 화면에 이르기까지 명료한 흑백의 시각 체계를 구축했습니다.');
- media(a,[['dev-00','블랙 드립백 패키지와 입체적인 제품 연출']]);
+ media(a,[['dev-0','블랙 드립백 패키지와 입체적인 제품 연출']]);
  copy('Identity','기호를 조합해 하나의 이름으로','개발 환경에서 익숙한 점과 사선, 원형의 조합을 중심으로 워드마크와 심볼을 구성했습니다.\n단순한 도형이 모여 만들어지는 구조는 작은 패키지에서도 선명하게 인식되며, 각 요소를 독립적인 그래픽으로 확장할 수 있습니다.');
  const stage=node('div','dev-symbol-stage'),grid=node('div','dev-symbol-grid');grid.setAttribute('aria-hidden','true');
  for(let i=0;i<35;i++){const im=node('img');im.src='/assets/images/dev-coffee/symbol.svg';im.alt='';im.style.setProperty('--n',String(i));grid.append(im)}
@@ -79,12 +79,12 @@ window.nwBrandExpandedCase=(id,a,copy)=>{
  copy('Typography','정확하고 간결한 타이포그래피','가이드의 전용 서체는 Poppins Medium, SemiBold, Bold입니다.\n기하학적인 획의 구조로 로고와 연결하고, 정보의 중요도에 따라 세 가지 굵기를 사용합니다.');
  const types=node('div','dev-type-grid');for(let i=0;i<3;i++)types.append(picture('dev-type-'+i,['Poppins Medium','Poppins SemiBold','Poppins Bold'][i]));a.append(types);
  copy('Packaging','패턴과 정보가 공존하는 패키지','제품 앞면에서는 브랜드 이름과 그래픽을 먼저 인식하고, 뒷면에서는 제품 정보를 차분하게 읽도록 구성했습니다.\n흰색과 검정색의 두 가지 방향은 동일한 모듈과 타이포그래피를 공유하며, 다양한 제품군에서 일관된 인상을 유지합니다.');
- media(a,[['dev-01','화이트 드립백 패키지 시리즈']]);
- slides(a,[['dev-04','그래픽을 적용한 화이트 단상자'],['dev-05','제품 정보가 정리된 화이트 단상자'],['dev-11','블랙 단상자의 전면 그래픽'],['dev-13','블랙 단상자의 정보 배치']],'4/3');
+ media(a,[['dev-1','화이트 드립백 패키지 시리즈']]);
+ slides(a,[['dev-4','그래픽을 적용한 화이트 단상자'],['dev-5','제품 정보가 정리된 화이트 단상자'],['dev-11','블랙 단상자의 전면 그래픽'],['dev-13','블랙 단상자의 정보 배치']],'4/3');
  copy('Visual Direction','한 잔의 커피를 바라보는 두 가지 시선','밝은 장면에서는 추출 과정과 재료의 모습을 담고, 어두운 장면에서는 커피의 깊이와 질감에 집중했습니다.\n서로 다른 이미지의 조도와 분위기 속에서도 흑백의 브랜드 언어가 하나의 인상으로 이어집니다.');
- media(a,[['dev-02','드립 커피 추출 장면']]);media(a,[['dev-10','어두운 배경에 놓인 커피']]);
+ media(a,[['dev-2','드립 커피 추출 장면']]);media(a,[['dev-10','어두운 배경에 놓인 커피']]);
  copy('Digital Application','디지털 화면으로 확장된 정체성','웹 화면에서도 로고의 형태와 컬러, 정보의 위계를 일관되게 적용했습니다.\n밝은 화면과 어두운 화면을 통해 제품과 브랜드 메시지를 각각의 맥락에 맞게 전달하는 방향을 제안했습니다.');
- slides(a,[['dev-06','화이트 웹 디자인 시안'],['dev-18','블랙 웹 디자인 시안']]);
+ slides(a,[['dev-6','화이트 웹 디자인 시안'],['dev-18','블랙 웹 디자인 시안']]);
  }else if(id==='mohb'){
  copy('Overview','커피의 감각을 오래 남기는 브랜드','고성의 바다를 마주한 로스트 앤 베이크 브랜드 모브의 아이덴티티입니다.\n커피와 베이커리, 공간의 경험이 하나의 인상으로 연결되도록 시각 언어를 정리했습니다.\n유연한 곡선이 이어지는 세리프 워드마크와 골드 옐로우를 중심으로 따뜻하면서도 차분한 분위기를 만들었습니다.');
  media(a,[['mohb-05','바다를 마주한 MOHB 카페와 워드마크 사인']]);
