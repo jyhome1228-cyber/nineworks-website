@@ -1,0 +1,51 @@
+/* NINEWORKS editorial QA — scoped text/layout rules; media and motion unchanged. */
+:where(.nw-work-page,.nw-works-page,.nw-selected-page,.nw-designer-consulting,.nw-contact-page,.nw-magazine-page) :where(p,h1,h2,h3,h4,dd,li),
+.account-auth :where(p,h1,h2,em,small) {word-break:keep-all;overflow-wrap:anywhere}
+.nw-work-page .bc .bc-copy>.bc-text{min-width:0;max-width:68em}
+.nw-work-page .bc .bc-copy .bc-text>p{font-size:16px;line-height:1.8;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;margin:0}
+.nw-work-page .bc .bc-copy .bc-text>p+p{margin-top:16px}
+.nw-work-page .bc .bc-copy .bc-text>h3+p{margin-top:14px}
+.nw-work-page .bc .bc-copy :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.nw-work-page .bc .bc-copy .nw-sentence,.nw-works-page .nw-package-story .nw-sentence{display:inline;text-wrap:pretty}
+.nw-work-page .bc .bc-copy .nw-sentence+br,.nw-works-page .nw-package-story .nw-sentence+br{display:inline}
+.nw-work-page .bc .bc-copy .bc-text>ul{max-width:100%;overflow-wrap:anywhere}
+.nw-work-page .bc .bc-copy .bc-text[lang=en], .nw-work-page .bc-reading .bc-copy .bc-text{max-width:65ch}
+.nw-selected-page:not(.nw-development-page) .nw-selected-intro p,.nw-works-page .nw-works-intro p{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.nw-works-page .nw-package-story p{font-size:15px;line-height:1.8;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.nw-works-page .nw-package-story p+p{margin-top:10px}
+.nw-designer-consulting .dc-grid article{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.nw-designer-consulting .dc-grid article>p:not(.dc-program-title):not(.dc-detail){font-size:14px;line-height:1.8;text-wrap:pretty;overflow-wrap:anywhere}
+.nw-designer-consulting .dc-grid article>p:not(.dc-program-title):not(.dc-detail)+p:not(.dc-detail){margin-top:10px}
+.nw-designer-consulting .dc-grid article .dc-detail{margin-top:auto;padding-top:18px;margin-bottom:14px}
+.nw-designer-consulting .dc-grid article .dc-cta{margin-top:0}
+.nw-designer-consulting :is(.dc-intro,.dc-training,.dc-bottom) p{text-wrap:pretty;overflow-wrap:anywhere}
+.account-auth .member-intro>p:not(.member-eyebrow){max-width:42ch;text-wrap:pretty}
+.account-auth .member-intro h2,.account-auth .role-card strong{text-wrap:balance}
+.account-auth .role-card__body{min-width:0}
+.account-auth .role-card em{overflow-wrap:anywhere;word-break:keep-all;text-wrap:pretty}
+.nw-magazine-page .nw-magazine-card h2{max-width:none;text-wrap:balance}
+.nw-magazine-page .nw-magazine-card-summary{text-wrap:pretty}
+.nw-contact-page :is(.nw-form-hint,.nw-field-hint,#projectTypeHint,.nw-field-meta,.nw-inquiry-guide p){overflow-wrap:anywhere;word-break:keep-all;text-wrap:pretty}
+.nw-contact-page .nw-field textarea{word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}
+.nw-contact-page .nw-field-meta>span:first-child{min-width:0}
+@media(min-width:1101px){.nw-work-page .bc-blackpool .reading-timeline.reading-timeline-long{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1100px){.nw-work-page .bc-blackpool .reading-timeline.reading-timeline-long{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+ .nw-work-page .bc .bc-copy{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .nw-work-page .bc .bc-copy>.bc-text{width:100%;max-width:none}
+ .nw-work-page .bc .bc-copy .bc-text>p{font-size:15px;line-height:1.75}
+ .nw-work-page .bc .bc-copy .bc-text>p+p{margin-top:12px}
+ .nw-work-page .bc .bc-copy .bc-text>h3+p{margin-top:10px}
+ .nw-work-page .bc .bc-copy :is(h2,h3){font-size:17px;line-height:1.5}
+ .nw-work-page .bc .bc-gallery,.nw-work-page .bc .reading-grid{grid-template-columns:minmax(0,1fr)!important}
+ .nw-work-page .bc .bc-gallery>*,.nw-work-page .bc .reading-grid>*{min-width:0;max-width:100%}
+ .nw-work-page .bc-blackpool .reading-timeline.reading-timeline-long{grid-template-columns:minmax(0,1fr)}
+ .nw-work-page .bc-blackpool .reading-timeline>div+div{border-top:1px solid #f2d7c8}
+ .nw-selected-page:not(.nw-development-page) .nw-selected-intro p,.nw-works-page .nw-works-intro p{max-width:100%;font-size:14px;line-height:1.75}
+ .nw-works-page .nw-package-story p{font-size:14px;line-height:1.75}
+ .nw-designer-consulting .dc-grid article>p:not(.dc-program-title):not(.dc-detail){font-size:14px;line-height:1.75}
+ .nw-designer-consulting .dc-grid article .dc-detail{margin-top:0;padding-top:14px}
+ .nw-designer-consulting .dc-grid{grid-template-columns:minmax(0,1fr)}
+ .nw-contact-page .nw-field textarea{font-size:15px;line-height:1.7;border-radius:0}
+ .nw-contact-page .nw-field-meta{flex-wrap:wrap}
+}

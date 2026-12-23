@@ -25,7 +25,7 @@
   function activateStats(host,id,item={}){
     if(!host||!id)return;
     host.dataset.nwStatsWork=id;const previous=host.querySelector('.nw-portfolio-stats');previous?._likeController?.abort();previous?.remove();
-    import('/assets/js/portfolio-stats.js?v=20261223.concept1').then(stats=>{
+    import('/assets/js/portfolio-stats.js?v=20261223.editorial1').then(stats=>{
       if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id,item);
     }).catch(error=>console.warn('[Portfolio stats] module unavailable',error.message));
   }
@@ -4212,18 +4212,24 @@
       destroy() { disposed = true; bar.remove(); packageLightbox?.destroy(); socialLightbox?.destroy(); clearTimeout(debounce); cancelAnimationFrame(anchorFrame); waitingModal?.removeEventListener('close', afterModalClose); window.removeEventListener('popstate', onPopState); }
     };
   }
+  // Keep authored paragraph breaks, not viewport-dependent forced sentence breaks.
   function copyParagraph(value, cls = '') {
-    const paragraph = el('p', cls);
-    const lines = value.split(/(?<=[가-힣0-9][.!?。])\s+|(?<=[가-힣][.!?。][”’"'])\s+|(?<=[가-힣]\.)(?=[가-힣A-Z])/u);
-    lines.forEach((line, i) => {
-      if (i) paragraph.append(document.createElement('br'));
-      paragraph.append(el('span','nw-sentence',line));
+    return el('p', cls, value.replace(/\s*\n\s*/g, ' ').trim());
+  }
+  function editorialParts(value) {
+    return value.split(/\n\s*\n/).map(part=>part.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).flatMap(part=>{
+      const sentences=part.split(/(?<=[가-힣][.!?。])\s+|(?<=[가-힣][.!?。][”’"'])\s+|(?<=[가-힣]\.)(?=[가-힣A-Z])/u);
+      // Combine closely related sentences in readable groups; preserve all original wording.
+      if(sentences.length<3 || part.length<120)return [part];
+      const groups=[];
+      for(let i=0;i<sentences.length;i+=2)groups.push(sentences.slice(i,i+2).join(' '));
+      return groups;
     });
-    return paragraph;
   }
   function appendCopy(parent, value, cls = '') {
     if (!text(value)) return;
-    value.split(/\n\s*\n/).filter(text).forEach(paragraph => parent.append(copyParagraph(paragraph, cls)));
+    const parts = parent.classList.contains('bc-text') ? editorialParts(value) : value.split(/\n\s*\n/).filter(text);
+    parts.forEach(paragraph => parent.append(copyParagraph(paragraph, cls)));
   }
   function completeSummary(value) {
     const copy = text(value);
@@ -4662,17 +4668,14 @@
     if(p.id==='pajama-jam' && window.nwPajamaCase)window.nwPajamaCase({article,hero,data,copy});
     if(implementation)article.append(implementation);
     if(saveBottom)article.append(saveBottom);
-    article.querySelectorAll('.bc-copy p').forEach(paragraph => {
-      if (!paragraph.childElementCount) {
-        const parts = paragraph.textContent.split(/\n\s*\n/);
-        if (parts.length > 1) {
-          paragraph.replaceWith(...parts.map(part=>copyParagraph(part, paragraph.className)));
-          return;
-        }
-        const formatted = copyParagraph(paragraph.textContent);
-        if (formatted.childElementCount) paragraph.replaceChildren(...formatted.childNodes);
-      }
-    });
+    // Concept language switchers own their paragraph nodes; leave their bindings intact.
+    if(!article.classList.contains('bc-reading') && !window.NW_CONCEPT_PROJECT_IDS?.includes(p.id)){
+      article.querySelectorAll('.bc-copy .bc-text > p').forEach(paragraph=>{
+        if(paragraph.childElementCount)return;
+        const parts=editorialParts(paragraph.textContent);
+        if(parts.length>1)paragraph.replaceWith(...parts.map(part=>copyParagraph(part,paragraph.className)));
+      });
+    }
     top.className='bc-end';article.append(top);
     const profiles={
  "pausenality":["Home Fragrance","Pause · Space · Identity","696B53 FFFFFF 191A17","공간을 사용하는 사람의 취향과 선택을 중심으로 공간 향 브랜드의 아이덴티티를 구성했습니다.\n올리브 컬러와 정제된 영문 워드마크, 원형 심볼을 중심으로 제품과 패키지에 일관된 시각 언어를 적용했습니다."],

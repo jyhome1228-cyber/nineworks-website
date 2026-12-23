@@ -75,7 +75,7 @@ async function getStats(id){
 function style(){
   if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261223.taste2';link.dataset.nwPortfolioStatsStyle='';
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261223.editorial1';link.dataset.nwPortfolioStatsStyle='';
   document.head.append(link);
 }
 function icon(kind){
@@ -106,12 +106,12 @@ export async function mountPortfolioStats(host,id,item={}){
   let hintDismissed=false;
   try{hintDismissed=localStorage.getItem(tasteHintKey)==='1'}catch{}
   const hint=document.createElement('aside');hint.className='nw-portfolio-taste-hint';hint.setAttribute('aria-label','브랜드 취향 분석 안내');
-  const hintCopy=document.createElement('p');hintCopy.textContent='좋아요를 누르면 포트폴리오가 저장됩니다. 저장된 작업을 바탕으로 선호하는 브랜드와 심미적 스타일을 분석해 드립니다.';
+  const hintCopy=document.createElement('p');hintCopy.textContent='좋아요를 누르면 포트폴리오가 저장됩니다.'; const hintDetail=document.createElement('p');hintDetail.textContent='저장된 작업을 바탕으로 선호하는 브랜드와 심미적 스타일을 분석해 드립니다.';
   const tasteLink=document.createElement('a');tasteLink.href='/my.html#taste';tasteLink.textContent='나의 브랜드 취향 보기';
   const closeHint=document.createElement('button');closeHint.type='button';closeHint.className='nw-portfolio-taste-close';closeHint.textContent='×';closeHint.setAttribute('aria-label','취향 분석 안내 닫기');
   const neverHint=document.createElement('button');neverHint.type='button';neverHint.className='nw-portfolio-taste-never';neverHint.textContent='다시 보지 않기';
   const hintActions=document.createElement('div');hintActions.className='nw-portfolio-taste-actions';hintActions.append(tasteLink,neverHint);
-  hint.append(closeHint,hintCopy,hintActions);
+  hint.append(closeHint,hintCopy,hintDetail,hintActions);
   const dismissHint=()=>{hintDismissed=true;hint.hidden=true;like.focus({preventScroll:true})};
   closeHint.addEventListener('click',dismissHint);
   neverHint.addEventListener('click',()=>{try{localStorage.setItem(tasteHintKey,'1')}catch{}dismissHint()});

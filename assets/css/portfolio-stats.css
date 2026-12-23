@@ -24,3 +24,7 @@ button.nw-portfolio-stat:focus-visible{outline:1px solid currentColor;outline-of
 .nw-portfolio-taste-hint .nw-portfolio-taste-never{color:#555;font-size:11px;text-decoration:underline;text-underline-offset:3px;min-height:26px}
 .nw-portfolio-taste-hint :is(button,a):focus-visible{outline:1px solid currentColor;outline-offset:2px}
 @media(max-width:760px){.nw-portfolio-taste-hint{max-width:100%;padding:12px 32px 10px 12px}.nw-portfolio-taste-hint .nw-portfolio-taste-close{width:30px;height:30px}.nw-portfolio-taste-hint .nw-portfolio-taste-never{min-height:30px}}
+
+.nw-portfolio-taste-hint p+p{margin-top:6px!important}
+.nw-portfolio-taste-hint p{text-wrap:pretty}
+@media(max-width:760px){.nw-portfolio-taste-actions{column-gap:14px;row-gap:3px}.nw-portfolio-taste-hint{line-height:1.75}}
