@@ -8,8 +8,8 @@ window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
 #main .bc-muscovy{--md-yellow:#FFCB41;--md-ink:#211C16;--md-linen:#F5F1E9;min-width:0;box-sizing:border-box}
 #main .bc-muscovy>:is(.nw-work-hero,.bc-copy,.md-panel,.md-gallery){width:100%;max-width:100%;min-width:0;margin-inline:0;box-sizing:border-box}
 #main .bc-muscovy :is(.md-panel,.md-gallery){margin-bottom:var(--space,48px);overflow:hidden}
-#main .bc-muscovy .md-hero{aspect-ratio:16/9;height:auto;min-height:0;display:grid;place-items:center;background:var(--md-yellow);overflow:hidden}
-#main .md-hero img{width:100%;height:100%;max-width:none;object-fit:cover;transform:scale(1.4);transform-origin:50% 48%}
+#main .bc-muscovy .md-hero{aspect-ratio:16/9;height:auto;min-height:0;display:grid;place-items:center;position:relative;background:var(--md-yellow);overflow:hidden}
+#main .md-hero img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;transform:scale(1.4);transform-origin:50% 48%}
 .md-active.md-hero img{animation:mdHero 7s ease-in-out infinite}
 @keyframes mdHero{0%,100%{transform:scale(1.4)}50%{transform:scale(1.49)}}
 .md-statement{background:var(--md-linen);color:var(--md-ink);aspect-ratio:16/7;display:grid;align-content:center;justify-items:center;gap:16px;padding:4%;text-align:center}
