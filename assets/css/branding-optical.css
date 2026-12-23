@@ -46,3 +46,5 @@
 .nw-home-page [data-home-branding] .nw-home-project>a .nw-home-project-image>img:first-child,
 .nw-home-page [data-home-branding] .nw-home-project>a:hover .nw-home-project-image>img:first-child,
 .nw-home-page [data-home-branding] .nw-home-project>a:focus-visible .nw-home-project-image>img:first-child{transform:translate(var(--logo-x,0%),var(--logo-y,0%)) scale(var(--logo-scale,1));transform-origin:center;transition:none}
+
+:is(.nw-selected-page:not(.nw-concept-page),.nw-home-page [data-home-branding]) :is([data-selected-project="pausenality"],[data-home-brand="pausenality"]) :is(.nw-logo-cover,.nw-home-project-image){background-color:#696b53;--logo-scale:1;--logo-x:0%;--logo-y:0%}
