@@ -12,3 +12,5 @@ button.nw-portfolio-stat:focus-visible{outline:1px solid currentColor;outline-of
 .nw-social-rolling-footer>.nw-portfolio-stats{margin-top:0;color:inherit}
 .nw-social-rolling-footer .nw-portfolio-stat-status{color:inherit}
 @media(max-width:760px){.nw-portfolio-stats{font-size:12px}.nw-portfolio-stats-metrics{gap:4px 12px}button.nw-portfolio-stat{min-height:36px}}
+
+.nw-portfolio-taste-hint{font-size:12px;line-height:1.7;margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}.nw-portfolio-taste-hint a{display:inline-block;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}

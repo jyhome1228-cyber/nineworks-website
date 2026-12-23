@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),make=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
-let likes;
+let likes,taste;
 function card(box,item,remove){
  const row=make('article'),link=make('a');link.href=item.url;
  if(item.image){const img=make('img');img.alt='';img.loading='lazy';img.src=item.image;link.append(img)}
@@ -15,9 +15,11 @@ if($('#mag')){
 function draw(){
  const box=$('#items');if(!box||!likes)return;
  const all=likes.likedWorks();box.replaceChildren();
+ if(taste)taste.renderTaste($('#tasteResult'),all);
  for(const p of all)card(box,p,()=>likes.setLiked(p,false));
  if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';box.append(p)}
 }
+if($('#tasteResult'))import('./portfolio-taste.js?v=20261223.taste1').then(module=>{taste=module;draw()}).catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
 if($('#items'))import('./portfolio-likes.js?v=20261222.1').then(module=>{likes=module;draw();window.addEventListener('pageshow',draw);window.addEventListener('storage',draw);window.addEventListener('nw:likes',draw)}).catch(()=>{$('#items').textContent='좋아요 목록을 불러오지 못했습니다.'});
 const form=$('#authForm'),note=$('.member-form-note')||$('#identity'),signup=$('[data-signup-form]');
 let busy=false;
