@@ -63,7 +63,6 @@ window.nwShelf={bind,read,mount,key};
     ['Branding', '/selected-works.html'],
     ['Portfolio', '/portfolio.html'],
     ['Concept', '/concept.html'],
-    ['Develop', '/development-projects.html'],
     ['Magazine', '/magazine.html'],
     ['Designer Consulting', '/designer-consulting.html'],
     ['Contact', '/contact.html']
@@ -95,7 +94,7 @@ window.nwShelf={bind,read,mount,key};
       <div class="nw-footer-col"><h2>Explore</h2><nav class="nw-footer-links" aria-label="하단 메뉴">
         <a href="/about.html">About</a>
         <a href="/projects.html">Services</a><a href="/ability.html">Ability</a><a href="/selected-works.html">Branding</a>
-        <a href="/portfolio.html">Portfolio</a><a href="/concept.html">Concept</a><a href="/development-projects.html">Develop</a>
+        <a href="/portfolio.html">Portfolio</a><a href="/concept.html">Concept</a>
         <a href="/magazine.html">Magazine</a><a href="/designer-consulting.html">Designer Consulting</a><a href="/contact.html">Contact</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
