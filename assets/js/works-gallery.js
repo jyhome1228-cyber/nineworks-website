@@ -4086,6 +4086,8 @@
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
       filtered = matchingQuery.filter(p=>matchesCategory(p));
+      // Editorial archive: hide the first four legacy entries as requested.
+      if (category === 'editorial') filtered = filtered.slice(4);
       bar.hidden=!['all','package'].includes(category);
       const groups=filtered.map(p=>list(p.packageDetails?.palette).map(toneOf));
       const available=new Set(groups.flat());
@@ -4112,7 +4114,7 @@
       count.parentElement.hidden = false;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
-      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'instagram' || category === 'package' || category === 'localbranding' || p.packageGallery || p.detailGallery ? openPackage : null)));
+      filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'instagram' || category === 'package' || category === 'localbranding' || category === 'editorial' || p.packageGallery || p.detailGallery ? openPackage : null)));
       if (!filtered.length) {
         const empty = el('div', 'nw-work-empty');
         empty.setAttribute('role', 'status');
