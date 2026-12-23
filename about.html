@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/css/agency-ui-unified.css?v=20261214.1">
 <link rel="stylesheet" href="/assets/css/about-film.css?v=20261223.2">
 </head>
-<body class="nw-about-film-page" class="nw-about-page nw-company-page">
+<body class="nw-about-film-page nw-about-page nw-company-page">
 <script src="/assets/js/portfolio-return.js?v=20261222.1"></script><a class="nw-skip" href="#main">본문 바로가기</a>
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header>
 <main id="main" class="nw-about-film" data-nw-about-film>
@@ -159,34 +159,6 @@
 <div class="nw-footer-bottom"><span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav></div>
 </div></footer>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
-<script>
-(function(){
-'use strict';
-const root=document.querySelector('.nw-plan');if(!root)return;
-const data=[["branding","브랜딩","브랜드의 방향을 정하고 이름과 시각 체계를 만듭니다.","브랜드 전략 · 네이밍 · BI·CI · 브랜드 가이드","branding-projects"],["company","컴퍼니 빌드","사업의 구상부터 브랜드와 운영 기반까지 함께 구축합니다.","사업 모델 · 기업 브랜드 · 영업 자료 · 운영 체계","company-build-projects"],["service","서비스 크리에이팅","아이디어를 구체화하고 기획부터 제작·출시까지 연결합니다.","서비스 기획 · 이용 흐름 설계 · 제작 · 출시 준비","service-creation-projects"],["package","패키지 디자인","제품의 특성과 판매 환경에 맞춰 패키지를 설계합니다.","패키지 그래픽 · 구조·소재 · 샘플 · 인쇄·양산","package-projects"],["website","웹사이트·커머스","브랜드 소개부터 문의와 구매까지 이어지는 경험을 설계합니다.","기업 홈페이지 · 브랜드 사이트 · 쇼핑몰 · 랜딩페이지","website-projects"],["system","프로그램·시스템","업무와 서비스 운영에 필요한 기능을 구현합니다.","업무 자동화 · 견적·예약 · 고객 관리 · 관리자 시스템","system-projects"],["editorial","편집·IR 디자인","기업과 제품의 정보를 명확하게 전달합니다.","회사소개서 · 카탈로그 · 브로슈어 · IR·PPT","editorial-projects"],["content","콘텐츠 디자인","제품의 가치를 전달하는 판매·홍보 콘텐츠를 만듭니다.","상세페이지 · SNS 콘텐츠 · 광고·배너 · 프로모션","content-projects"],["exhibition","엑시비션 디자인","전시·행사와 공간을 통해 브랜드 경험을 확장합니다.","전시·행사 · 공간 그래픽 · 팝업·부스 그래픽 · 사인","exhibition-projects"]];
-const stage=root.querySelector('.nw-plan-stage'), trigger=root.querySelector('.nw-plan-trigger'), options=root.querySelector('.nw-plan-options'), nodes=[...options.querySelectorAll('button')], lines=root.querySelector('.nw-plan-lines'), selection=root.querySelector('.nw-plan-selection'), results=root.querySelector('.nw-plan-results'), empty=root.querySelector('.nw-plan-empty'), action=root.querySelector('.nw-plan-action'), contact=root.querySelector('.nw-plan-contact'), count=root.querySelector('[data-plan-count]'), status=root.querySelector('[role="status"]');
-const selected=new Set();
-const connectors=nodes.map((node,i)=>{const line=document.createElement('span');line.className='nw-plan-line';line.style.setProperty('--delay',i*48+'ms');lines.append(line);return line});
-function layout(){
- if(!root.classList.contains('is-open')||window.matchMedia('(max-width:820px)').matches)return;
- const area=stage.getBoundingClientRect(), doc=trigger.getBoundingClientRect(), cx=doc.left+doc.width/2-area.left,cy=doc.top+doc.height/2-area.top;
- nodes.forEach((node,i)=>{const r=node.getBoundingClientRect(),dx=r.left+r.width/2-area.left-cx,dy=r.top+r.height/2-area.top-cy,dist=Math.hypot(dx,dy),start=78,end=55;const line=connectors[i];line.style.left=(cx+dx/dist*start)+'px';line.style.top=(cy+dy/dist*start)+'px';line.style.width=Math.max(0,dist-start-end)+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)'});
-}
-function render(){
- nodes.forEach((node,i)=>{const on=selected.has(node.dataset.key);node.setAttribute('aria-pressed',String(on));connectors[i].classList.toggle('is-selected',on)});
- const chosen=data.filter(item=>selected.has(item[0]));
- results.replaceChildren();
- chosen.forEach(item=>{const article=document.createElement('article');article.className='nw-plan-result';const h=document.createElement('h4');h.textContent=item[1];const p=document.createElement('p');p.textContent=item[2];const small=document.createElement('small');small.textContent=item[3];const a=document.createElement('a');a.href='/'+item[4]+'.html';a.textContent='수행 범위 및 프로젝트 보기';a.target='_blank';a.rel='noopener';article.append(h,p,small,a);results.append(article)});
- count.textContent=chosen.length?chosen.length+'개':'';
- empty.hidden=chosen.length>0;action.hidden=!chosen.length;
- const query=new URLSearchParams();chosen.forEach(item=>query.append('projectType',item[0]));contact.href='/contact.html?'+query.toString();
- status.textContent=chosen.length?chosen.length+'개 분야 선택됨':'선택한 분야 없음';
-}
-trigger.addEventListener('click',()=>{const open=trigger.getAttribute('aria-expanded')!=='true';trigger.setAttribute('aria-expanded',String(open));root.classList.toggle('is-open',open);options.inert=!open;selection.hidden=!open;trigger.querySelector('.nw-plan-trigger-label').textContent=open?'사업계획서 닫기 −':'사업계획서 열기 +';root.querySelector('#nw-plan-instruction').textContent=open?'필요한 작업을 여러 개 선택할 수 있습니다.':'사업계획서를 열고, 지금 필요한 작업을 선택해 보세요.';if(open){render();requestAnimationFrame(layout);setTimeout(layout,650)}});
-nodes.forEach(node=>node.addEventListener('click',()=>{const key=node.dataset.key;if(selected.has(key))selected.delete(key);else selected.add(key);render()}));
-root.querySelector('.nw-plan-reset').addEventListener('click',()=>{selected.clear();render()});
-window.addEventListener('resize',layout,{passive:true});if('ResizeObserver' in window)new ResizeObserver(layout).observe(stage);
-})();
-</script>
+
 <script defer src="/assets/js/about-film.js?v=20261223.1"></script>
 </body></html>
