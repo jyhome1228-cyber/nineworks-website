@@ -1,6 +1,6 @@
 /* Provisional historical view estimates for the existing Branding / Package catalog.
  * Range supplied by the site owner; individual Behance measurements were not supplied.
- * Fixed project-ID hash, rounded to 100. New work and independent concepts are excluded.
+ * Fixed project-ID hash, rounded to 100. New work is excluded; independent concepts have explicitly labelled synthetic starting values.
  * A saved administrator setting always takes precedence over the estimate.
  */
 const eligible=new Set([
@@ -280,9 +280,12 @@ const eligible=new Set([
   "world-cross",
   "yoriko"
 ]);
+// Synthetic concept starting values; never recorded as real engagement.
+const conceptEligible=new Set(["blackpool-fc","reading-fc","west-bromwich-albion","coventry-city-fc","tythonic-industries"]);
+export const isConceptBaseline=id=>conceptEligible.has(id);
 const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
 export function estimateLegacyViews(id){
- if(!eligible.has(id))return 0;
+ if(!eligible.has(id)&&!conceptEligible.has(id))return 0;
  let hash=2166136261;
  for(const ch of id){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619)}
  return 8000+((hash>>>0)%81)*100;
@@ -295,7 +298,7 @@ export function legacyViewSettings(id,data){
 
 // Separate, deterministic estimates: never write these to the live engagement counters.
 export function estimateLegacyLikes(id){
- if(!eligible.has(id))return 0;
+ if(!eligible.has(id)&&!conceptEligible.has(id))return 0;
  let hash=2166136261;
  for(const ch of 'likes:'+id){hash^=ch.charCodeAt(0);hash=Math.imul(hash,16777619)}
  return 500+((hash>>>0)%151)*10;

@@ -1,7 +1,7 @@
 /* All portfolio categories, including lightbox-only package work. */
 import {collection,getDocsFromServer,doc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {auth,db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
-import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261222.2';
+import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261223.concept1';
 
 const $=id=>document.getElementById(id);
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
@@ -100,7 +100,7 @@ export async function refresh(){
    if(generation!==token||!admin())return;
    settings=new Map(config.docs.map(d=>[d.id,normalize(d.id,d.data())]));
    counters=new Map(live.docs.map(d=>[d.id,d.data()]));
-   loaded=true;announce('기존 브랜딩·패키지 작업에는 조회수와 좋아요의 추정 기본값이 표시됩니다. 실측 수치를 확인했다면 입력 후 해당 추정값 체크를 해제하세요. 신규 집계는 별도입니다.');
+   loaded=true;announce('기존 브랜딩·패키지 및 콘셉트 작업에는 기준값이 표시됩니다. 콘셉트 기준값은 임의로 설정한 수치입니다. 실측 수치를 확인했다면 입력 후 해당 추정값 체크를 해제하세요. 신규 집계는 별도입니다.');
  }catch(error){if(generation===token){announce('통계 서버에 연결하지 못했습니다. Firebase 규칙 및 연결을 확인해 주세요.',true);console.warn('[Portfolio stats admin] load',error.code||error.message)}}
  finally{if(generation===token){loading=false;$('pa-stats-reload').disabled=false;render()}}
 }

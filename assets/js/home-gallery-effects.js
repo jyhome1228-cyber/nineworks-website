@@ -85,7 +85,8 @@
   const source=window.nwHomeBrandSource;
   if(grid && source && window.NW_FEATURED_SYNC){
     const {brandPresentation,autoPreview,brandingDisplayName}=source;
-    const ids=Object.keys(autoPreview).filter(id=>brandPresentation[id]?.[1]);
+    const isConcept=work=>window.nwIsConceptWork?.(work)===true;
+    const ids=Object.keys(autoPreview).filter(id=>brandPresentation[id]?.[1]&&!isConcept(id));
     for(let i=ids.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [ids[i],ids[j]]=[ids[j],ids[i]];
@@ -93,7 +94,7 @@
     let first=true;
     window.NW_FEATURED_SYNC.connect({
       root:section,target:grid,flag:'featured',includeAll:true,
-      filter:w=>ids.includes(w.id)&&[w.primaryCategory,...(w.filters||[]),...(w.categories||[])].some(c=>c==='branding'||c==='localbranding'),
+      filter:w=>!isConcept(w)&&ids.includes(w.id)&&[w.primaryCategory,...(w.filters||[]),...(w.categories||[])].some(c=>c==='branding'||c==='localbranding'),
       render(works,{base}){
         const byId=new Map(works.map(w=>[w.id,w]));
         const eligible=ids.filter(id=>byId.has(id));

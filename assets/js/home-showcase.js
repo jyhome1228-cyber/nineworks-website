@@ -292,6 +292,7 @@
   if (sync?.connect) {
     sync.connect({
       root, target: viewport, flag: 'homeFeatured',
+      filter: work => window.nwIsConceptWork?.(work) !== true,
       order: ['hollys', 'wooje-stay', 'fineb', 'centellian-24', 'relim', 'recelleclore'],
       buttonClass: 'nw-showcase-control',
       emptyText: '메인에 소개할 포트폴리오를 준비하고 있습니다.',

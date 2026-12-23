@@ -2,7 +2,7 @@
 import {doc,getDocFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
 import {likeState,setLiked,LIKE_KEY} from './portfolio-likes.js?v=20261222.1';
-import {legacyViewSettings,legacyLikeSettings} from './portfolio-stat-baseline.js?v=20261222.2';
+import {legacyViewSettings,legacyLikeSettings,isConceptBaseline} from './portfolio-stat-baseline.js?v=20261223.concept1';
 
 const validId=id=>typeof id==='string'&&/^[a-z0-9][a-z0-9_-]{0,159}$/.test(id);
 const count=value=>Number.isSafeInteger(value)&&value>=0?value:0;
@@ -99,6 +99,8 @@ export async function mountPortfolioStats(host,id,item={}){
   const like=document.createElement('button');like.type='button';like.className='nw-portfolio-stat nw-portfolio-like';like.disabled=true;like.setAttribute('aria-pressed','false');
   const likeText=document.createElement('span');like.append(icon('like'),likeText);
   const baselineNote=document.createElement('span');baselineNote.className='nw-portfolio-stat-status';baselineNote.hidden=true;baselineNote.textContent='공개 포트폴리오 집계 합산 · 기준치 포함';baselineNote.title='기존 기준치와 신규 실제 집계의 합계입니다.';
+  const syntheticConcept=isConceptBaseline(id);
+  if(syntheticConcept){baselineNote.textContent='임의 기준치 포함 · 실제 누적 별도';baselineNote.title='임의로 설정된 기준치에 실제 조회 및 좋아요 누적값을 더한 표시 수치입니다. 기준치는 실제 활동 기록이 아닙니다.';}
   const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
   const tasteHintKey='nw.portfolio.tasteHint.dismissed.v1';
   let hintDismissed=false;
@@ -120,8 +122,8 @@ export async function mountPortfolioStats(host,id,item={}){
     views.hidden=!data.showViews;like.hidden=!data.showLikes;hint.hidden=!data.showLikes||hintDismissed;
     const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
     baselineNote.hidden=!(viewEstimated||likeEstimated);
-    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (공개 포트폴리오 집계 합산, 기존 기준치 포함)':''));
-    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (공개 포트폴리오 집계 합산, 기존 기준치 포함)':''));
+    viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (공개 포트폴리오 집계 합산, 기준치 포함)':''));
+    likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (공개 포트폴리오 집계 합산, 기준치 포함)':''));
     like.setAttribute('aria-pressed',String(data.liked));like.disabled=busy;
     wrap.hidden=!data.showViews&&!data.showLikes;
   };
