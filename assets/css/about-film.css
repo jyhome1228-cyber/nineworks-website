@@ -30,7 +30,7 @@ html body.nw-about-film-page .nw-about-film{
 html body.nw-about-film-page .nw-film-scene{
  position:relative;isolation:isolate;display:flex!important;align-items:center!important;justify-content:center;
  min-height:78svh!important;padding:clamp(70px,10vh,115px) 0!important;
- border:0!important;text-align:center;scroll-margin-top:72px
+ border:0!important;text-align:center;scroll-margin-top:0
 }
 html body.nw-about-film-page .nw-film-hero{min-height:calc(100svh - 72px)!important}
 html body.nw-about-film-page .nw-film-wrap{
@@ -51,8 +51,16 @@ html body.nw-about-film-page .nw-film-copy{
 html body.nw-about-film-page .nw-film-rotating-line{
  min-height:2.8em;display:flex!important;align-items:center;justify-content:center
 }
-.nw-film-rotating-line span{display:block;transition:opacity .35s ease,transform .35s ease}
-.nw-film-rotating-line span.is-changing{opacity:0;transform:translateY(7px)}
+.nw-film-rotating-line [data-film-rotator]{display:grid;align-items:center;justify-items:center;width:100%;overflow:hidden}
+.nw-film-roll-line{grid-area:1/1;display:block;width:100%;opacity:0;visibility:hidden;transform:translateY(0)}
+.nw-film-roll-line.is-active{opacity:1;visibility:visible}
+.nw-film-roll-line.is-entering{animation:nw-film-roll-in .72s cubic-bezier(.22,.61,.36,1) both}
+.nw-film-roll-line.is-leaving{visibility:visible;animation:nw-film-roll-out .72s cubic-bezier(.22,.61,.36,1) both}
+@keyframes nw-film-roll-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nw-film-roll-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
+#nw-about-exit{position:fixed;inset:0;z-index:2147483646;background:#080808;opacity:0;pointer-events:auto;transition:opacity .32s cubic-bezier(.22,.61,.36,1)}
+#nw-about-exit.is-covering{opacity:1}
+@media(prefers-reduced-motion:reduce){#nw-about-exit{display:none!important}}
 .nw-film-equation{
  display:flex;justify-content:center;align-items:center;gap:clamp(16px,3vw,40px);margin:44px auto 0;
  font-variant-numeric:tabular-nums
@@ -94,7 +102,7 @@ html body.nw-about-film-page .nw-film-cta:hover{background:#080808!important;col
 .nw-film-ready .nw-film-scene.is-visible [data-delay="1"]{transition-delay:.12s}
 @media(max-width:650px){
  html body.nw-about-film-page .nw-film-wrap{width:calc(100% - 36px)!important}
- html body.nw-about-film-page .nw-film-scene{min-height:70svh!important;padding:72px 0!important;scroll-margin-top:60px}
+ html body.nw-about-film-page .nw-film-scene{min-height:70svh!important;padding:72px 0!important;scroll-margin-top:0}
  html body.nw-about-film-page .nw-film-hero{min-height:calc(100svh - 60px)!important}
  html body.nw-about-film-page .nw-film-title{font-size:clamp(24px,6.5vw,34px)!important;line-height:1.45!important}
  html body.nw-about-film-page .nw-film-copy{font-size:15px!important;margin-top:16px!important}
