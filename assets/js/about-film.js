@@ -30,10 +30,10 @@
   const rotator=root.querySelector('[data-film-rotator]');
   if(rotator){
     const lines=[
-      '누구나 이미지를 만들 수 있습니다.',
-      '누구나 로고를 만들 수 있습니다.',
-      '누구나 웹사이트를 만들 수 있습니다.',
-      '누구나 콘텐츠를 만들 수 있습니다.'
+      '누구나 만들 수 있는 시대입니다.',
+      'AI는 더 적은 자원으로 더 많은 일을 가능하게 합니다.',
+      '작은 시작도 더 큰 사업으로 확장할 수 있습니다.',
+      '중요한 것은 가능성을 실제 결과로 만드는 일입니다.'
     ];
     let index=0,timer=null,active=false;
     const rotate=()=>{
