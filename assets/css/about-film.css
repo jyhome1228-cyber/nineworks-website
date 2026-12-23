@@ -123,3 +123,23 @@
  .nw-about-film *, .nw-about-film *:before,.nw-about-film *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
  .nw-film-scene [data-film-reveal]{opacity:1;transform:none}
 }
+
+
+/* The film is a continuous black canvas, including the shared global header and footer. */
+html body.nw-about-film-page{background:#080808!important;color:#f4f4f1!important}
+html body.nw-about-film-page .nw-header[data-nw-shell]{
+ background:#080808!important;border-bottom:1px solid #292929!important;color:#f4f4f1!important
+}
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-brand img{filter:invert(1)!important}
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top,
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub{color:#f4f4f1!important}
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top:after{background:#f4f4f1!important}
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-menu span{background:#f4f4f1!important}
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-submenu{background:#111!important;border-color:#333!important}
+html body.nw-about-film-page .nw-footer[data-nw-shell]{background:#080808!important;color:#f4f4f1!important;border-top:1px solid #292929!important}
+html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-brand .nw-brand img{filter:invert(1)!important}
+html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-col h2,
+html body.nw-about-film-page .nw-footer[data-nw-shell] a,
+html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-bottom{color:#c8c8c8!important}
+html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-bottom{border-color:#333!important}
+html body.nw-about-film-page .nw-footer[data-nw-shell] a:hover{color:#fff!important}
