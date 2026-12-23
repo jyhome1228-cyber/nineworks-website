@@ -75,7 +75,7 @@ async function getStats(id){
 function style(){
   if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261223.editorial1';link.dataset.nwPortfolioStatsStyle='';
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261224.taste2';link.dataset.nwPortfolioStatsStyle='';
   document.head.append(link);
 }
 function icon(kind){
@@ -105,8 +105,8 @@ export async function mountPortfolioStats(host,id,item={}){
   const tasteHintKey='nw.portfolio.tasteHint.dismissed.v1';
   let hintDismissed=false;
   try{hintDismissed=localStorage.getItem(tasteHintKey)==='1'}catch{}
-  const hint=document.createElement('aside');hint.className='nw-portfolio-taste-hint';hint.setAttribute('aria-label','브랜드 취향 분석 안내');
-  const hintCopy=document.createElement('p');hintCopy.textContent='좋아요를 누르면 포트폴리오가 저장됩니다.'; const hintDetail=document.createElement('p');hintDetail.textContent='저장된 작업을 바탕으로 선호하는 브랜드와 심미적 스타일을 분석해 드립니다.';
+  const hint=document.createElement('div');hint.className='nw-portfolio-taste-hint';hint.setAttribute('role','note');hint.setAttribute('aria-label','브랜드 취향 분석 안내');hint.hidden=true;
+  const hintCopy=document.createElement('span');hintCopy.className='nw-portfolio-taste-title';hintCopy.textContent='좋아요로 포트폴리오를 저장하세요.'; const hintDetail=document.createElement('span');hintDetail.className='nw-portfolio-taste-copy';hintDetail.textContent='저장한 작업을 바탕으로 선호하는 브랜드와 디자인 스타일을 분석해 드립니다.';
   const tasteLink=document.createElement('a');tasteLink.href='/my.html#taste';tasteLink.textContent='나의 브랜드 취향 보기';
   const closeHint=document.createElement('button');closeHint.type='button';closeHint.className='nw-portfolio-taste-close';closeHint.textContent='×';closeHint.setAttribute('aria-label','취향 분석 안내 닫기');
   const neverHint=document.createElement('button');neverHint.type='button';neverHint.className='nw-portfolio-taste-never';neverHint.textContent='다시 보지 않기';
@@ -126,6 +126,7 @@ export async function mountPortfolioStats(host,id,item={}){
     likeText.textContent=format(data.likes+data.legacyLikes);like.setAttribute('aria-label',(data.liked?'좋아요 취소 ':'좋아요 ')+likeText.textContent+(likeEstimated?' (공개 포트폴리오 집계 합산, 기준치 포함)':''));
     like.setAttribute('aria-pressed',String(data.liked));like.disabled=busy;
     wrap.hidden=!data.showViews&&!data.showLikes;
+    if(!hint.hidden){const heart=like.querySelector('svg')?.getBoundingClientRect(),box=hint.getBoundingClientRect();if(heart&&box.width)hint.style.setProperty('--taste-pointer',(heart.left+heart.width/2-box.left-5)+'px');}
   };
   try{
     // Count every successful project detail/modal entry, independently of visibility settings.
