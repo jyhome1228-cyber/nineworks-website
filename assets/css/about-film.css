@@ -406,3 +406,79 @@ html body.nw-about-film-page .nw-film-closing-bottom{max-width:1000px!important;
  html body.nw-about-film-page .nw-film-work-card,.html body.nw-about-film-page .nw-film-work-card:first-child{min-height:210px!important}
  html body.nw-about-film-page .nw-film-closing-bottom{align-items:center!important}
 }
+
+
+/* Six-scene BM Developer narrative — unified cinematic typography and restrained layouts. */
+html body.nw-about-film-page .nw-film-scene{min-height:82svh!important;padding:clamp(90px,12vh,145px) 0!important}
+html body.nw-about-film-page .nw-film-hero{min-height:calc(100svh - 72px)!important;padding:64px 0!important}
+html body.nw-about-film-page .nw-film-hero-title,
+html body.nw-about-film-page .nw-film-statement h2,
+html body.nw-about-film-page .nw-film-shift-copy h3,
+html body.nw-about-film-page .nw-film-rotating-line,
+html body.nw-about-film-page .nw-film-mission{
+ width:100%!important;max-width:1080px!important;margin:0 auto!important;
+ font-size:clamp(34px,4.1vw,62px)!important;line-height:1.28!important;
+ letter-spacing:-.065em!important;font-weight:550!important;text-align:center!important;
+ word-break:keep-all!important;
+}
+html body.nw-about-film-page .nw-film-hero-title span,
+html body.nw-about-film-page .nw-film-statement h2 span,
+html body.nw-about-film-page .nw-film-shift-copy h3 span,
+html body.nw-about-film-page .nw-film-mission span{color:#858585!important}
+html body.nw-about-film-page .nw-film-statement{max-width:1120px!important;margin:0 auto!important;text-align:center!important}
+html body.nw-about-film-page .nw-film-statement p,
+html body.nw-about-film-page .nw-film-shift-copy>p{
+ max-width:700px!important;margin:24px auto 0!important;font-size:14px!important;
+ line-height:1.95!important;color:#aaa!important;text-align:center!important;word-break:keep-all!important
+}
+html body.nw-about-film-page .nw-film-shift{min-height:88svh!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html body.nw-about-film-page .nw-film-shift-inner{width:calc(100% - 64px)!important;max-width:1250px!important;margin:0 auto!important}
+html body.nw-about-film-page .nw-film-rotating-line{min-height:1.4em!important;margin-bottom:22px!important;color:#f4f4f1!important}
+html body.nw-about-film-page .nw-film-rotating-line span{transition:opacity .38s ease,transform .38s ease}
+html body.nw-about-film-page .nw-film-rotating-line span.is-changing{opacity:0;transform:translateY(10px)}
+html body.nw-about-film-page .nw-film-shift-copy h3{font-size:clamp(30px,3.5vw,52px)!important;color:#777!important}
+html body.nw-about-film-page .nw-film-equation{display:flex;justify-content:center;align-items:center;gap:24px;margin:48px auto 0}
+html body.nw-about-film-page .nw-film-equation span,
+html body.nw-about-film-page .nw-film-equation strong{font-size:clamp(48px,7vw,100px);line-height:1;font-weight:550;letter-spacing:-.07em;color:#f4f4f1}
+html body.nw-about-film-page .nw-film-equation i{font-style:normal;font-size:clamp(30px,4vw,54px);color:#777}
+html body.nw-about-film-page .nw-film-bm-line,
+html body.nw-about-film-page .nw-film-ai-flow{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;
+ max-width:1100px;margin:58px auto 0;padding:22px 0;border-top:1px solid #444;border-bottom:1px solid #444;
+ color:#aaa;font-size:12px;letter-spacing:.04em;text-align:center
+}
+html body.nw-about-film-page .nw-film-bm-line i,
+html body.nw-about-film-page .nw-film-ai-flow i{font-style:normal;color:#666}
+html body.nw-about-film-page .nw-film-bm-line strong,
+html body.nw-about-film-page .nw-film-ai-flow strong{color:#fff;font-weight:600}
+html body.nw-about-film-page .nw-film-core-list{max-width:1000px!important;margin:58px auto 0!important;border-top:1px solid #555;text-align:center!important}
+html body.nw-about-film-page .nw-film-core-item{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:9px!important;padding:23px 0!important;text-align:center!important}
+html body.nw-about-film-page .nw-film-core-item h3{font-size:19px!important;line-height:1.5!important;font-weight:550!important}
+html body.nw-about-film-page .nw-film-core-item p{max-width:680px!important;margin:0 auto!important;font-size:13px!important;line-height:1.85!important;color:#aaa!important}
+html body.nw-about-film-page .nw-film-mission{margin-top:68px!important;font-size:clamp(26px,3vw,42px)!important;line-height:1.45!important}
+html body.nw-about-film-page .nw-film-closing{min-height:88svh!important;display:flex!important;align-items:center!important;text-align:center!important}
+html body.nw-about-film-page .nw-film-closing-inner{width:100%!important;max-width:1200px!important;margin:0 auto!important}
+html body.nw-about-film-page .nw-film-closing-bottom{max-width:1100px!important;margin:58px auto 0!important;padding-top:22px!important;border-top:1px solid #444!important}
+html body.nw-about-film-page .nw-film-cta{border-bottom:1px solid #aaa!important;border-radius:0!important;padding:14px 0!important;font-size:14px!important}
+@media(max-width:900px){
+ html body.nw-about-film-page .nw-film-scene{min-height:76svh!important}
+ html body.nw-about-film-page .nw-film-bm-line,html body.nw-about-film-page .nw-film-ai-flow{gap:12px}
+}
+@media(max-width:650px){
+ html body.nw-about-film-page .nw-film-scene{min-height:78svh!important;padding:78px 0!important}
+ html body.nw-about-film-page .nw-film-hero{min-height:calc(100svh - 60px)!important}
+ html body.nw-about-film-page .nw-film-hero-title,
+ html body.nw-about-film-page .nw-film-statement h2,
+ html body.nw-about-film-page .nw-film-rotating-line,
+ html body.nw-about-film-page .nw-film-shift-copy h3{font-size:clamp(27px,7.2vw,36px)!important;line-height:1.38!important}
+ html body.nw-about-film-page .nw-film-statement p,html body.nw-about-film-page .nw-film-shift-copy>p{font-size:12px!important;margin-top:18px!important}
+ html body.nw-about-film-page .nw-film-shift-inner{width:calc(100% - 36px)!important}
+ html body.nw-about-film-page .nw-film-equation{margin-top:34px;gap:18px}
+ html body.nw-about-film-page .nw-film-equation span,html body.nw-about-film-page .nw-film-equation strong{font-size:64px}
+ html body.nw-about-film-page .nw-film-bm-line,html body.nw-about-film-page .nw-film-ai-flow{gap:8px 12px;margin-top:34px;padding:16px 0;font-size:10px}
+ html body.nw-about-film-page .nw-film-core-list{margin-top:34px!important}
+ html body.nw-about-film-page .nw-film-core-item h3{font-size:16px!important}
+ html body.nw-about-film-page .nw-film-core-item p{font-size:12px!important}
+ html body.nw-about-film-page .nw-film-mission{font-size:23px!important;margin-top:42px!important}
+ html body.nw-about-film-page .nw-film-closing-bottom{align-items:center!important;flex-direction:column;gap:24px}
+}
