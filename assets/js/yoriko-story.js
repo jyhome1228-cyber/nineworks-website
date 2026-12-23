@@ -14,8 +14,9 @@ a.classList.add('bc-yoriko');const css=el('style');css.textContent=`
 .bc-yoriko .yo-lockup{width:100%;display:grid;justify-items:center;align-content:center;gap:clamp(10px,1.2vw,20px)}
 .bc-yoriko .yo-lockup .yo-mark{width:clamp(80px,12%,170px);aspect-ratio:201/180}
 .bc-yoriko .yo-mark svg{display:block;width:100%;height:100%;overflow:visible}
-.bc-yoriko .yo-word{display:flex;align-items:center;justify-content:center;white-space:nowrap;font:800 clamp(32px,6vw,90px)/.95 SinkRegular,Sink,Impact,'Arial Narrow',Pretendard,sans-serif;letter-spacing:-.055em}
+.bc-yoriko .yo-word{display:flex;align-items:center;justify-content:center;white-space:nowrap;font:400 clamp(32px,6vw,90px)/.95 SinkRegular,Sink,Impact,'Arial Black',Pretendard,sans-serif;letter-spacing:0;gap:.035em;font-kerning:none}
 .bc-yoriko .yo-word span,.bc-yoriko .yo-slogan span{display:inline-block}
+.bc-yoriko .yo-word span{flex:0 0 auto;padding-inline:.012em;letter-spacing:0}
 .bc-yoriko .yo-running .yo-word span,.bc-yoriko .yo-running .yo-slogan span{animation:yoLetters 7s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i)*.065s)}
 @keyframes yoLetters{0%,5%{opacity:0;transform:translateY(.7em)}18%,84%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-.32em)}}
 .bc-yoriko .yo-running .yo-lids{animation:yoBlink 4.8s linear infinite}
@@ -31,7 +32,7 @@ a.classList.add('bc-yoriko');const css=el('style');css.textContent=`
 .bc-yoriko .yo-pair>div{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden}
 .bc-yoriko .yo-pair .yo-mark{width:32%;max-width:180px}
 .bc-yoriko .yo-pair>div:nth-child(1){background:var(--yo-cream);color:var(--yo-red)}
-.bc-yoriko .yo-pair>div:nth-child(2){background:var(--yo-red);color:var(--yo-cream)}
+.bc-yoriko .yo-pair>div:nth-child(2){background:var(--yo-blue);color:var(--yo-cream)}
 .bc-yoriko .yo-pattern{display:grid;gap:14px;align-content:center;aspect-ratio:16/6;background:var(--yo-cream);color:var(--yo-red);overflow:hidden}
 .bc-yoriko .yo-track{display:flex;width:max-content;gap:clamp(35px,5vw,85px);align-items:center}
 .bc-yoriko .yo-track .yo-mark{width:clamp(55px,8vw,118px);flex:none}
@@ -73,10 +74,10 @@ const pair=panel('yo-pair yo-motion');for(let i=0;i<2;i++){const tile=el('div');
 gallery(['d334d79cf0b48.png','916a01920804f.png']);gallery(['1624b7b47711b.png','30d6113e16989.jpeg']);
 copy('Graphic System','캐릭터에서 확장된 반복의 리듬','캐릭터를 단색 심볼로 전환하고 반복 배치하여 포장지와 공간 그래픽에 적용할 수 있는 패턴으로 확장했습니다.\n스티커의 레드 포인트는 밝은 블루와 크림의 조합에 활기를 더합니다.');
 const pat=panel('yo-pattern yo-motion');for(let row=0;row<2;row++){const track=el('div','yo-track');track.setAttribute('aria-hidden','true');for(let j=0;j<18;j++)track.append(mark());pat.append(track)}
-copy('Color System','블루와 크림, 레드의 대비','선명한 블루를 중심에 두고 크림화이트로 요거트의 부드러운 질감을 나타냈습니다.\n레드는 캐릭터와 스티커 등 작은 요소에 대비를 만들며 배색을 전환해도 동일한 형태를 유지합니다.');
+copy('Color System','블루와 크림, 레드의 대비','선명한 블루를 중심에 두고 크림화이트로 요거트의 부드러운 질감을 나타냈습니다.\n레드는 배경으로 사용하지 않고 캐릭터, 스티커 등 작은 요소에 포인트 컬러로 적용합니다.');
 const colors=panel('yo-colors yo-motion'),stage=el('div','yo-color-stage'),sw=el('div','yo-swatches');stage.append(mark(true));colors.append(stage,sw);
-const palette=[['Yoriko Blue','#3184C6','#FFFCF1'],['Cream White','#FFFCF1','#3184C6'],['Yogurt Red','#E7353D','#FFFCF1']];
-palette.forEach(([name,bg,fg],i)=>{const b=el('button');b.type='button';b.style.background=bg;b.style.color=fg;b.append(el('span','',name),el('strong','',bg));b.setAttribute('aria-pressed','false');b.onclick=()=>{stage.style.background=bg;stage.style.color=fg;[...sw.children].forEach(n=>n.setAttribute('aria-pressed',String(n===b)))};sw.append(b);if(!i)b.click()});
+const palette=[['Yoriko Blue','#3184C6','#FFFCF1'],['Cream White','#FFFCF1','#3184C6'],['Yogurt Red · Accent','#FFFCF1','#E7353D','#E7353D']];
+palette.forEach(([name,bg,fg,accent],i)=>{const b=el('button');b.type='button';b.style.background=bg;b.style.color=fg;if(accent)b.style.borderBottom='4px solid '+accent;b.append(el('span','',name),el('strong','',accent||bg));b.setAttribute('aria-pressed','false');b.onclick=()=>{stage.style.background=bg;stage.style.color=fg;[...sw.children].forEach(n=>n.setAttribute('aria-pressed',String(n===b)))};sw.append(b);if(!i)b.click()});
 gallery(['54b927b6667ef.png','2f9f306291c5f.png'],true);
 copy('Typography','짧고 경쾌한 브랜드의 목소리','원본 대지의 Sink 서체를 사용한 대문자 레터링과 짧은 문장으로 친근한 인상을 만들었습니다.\n웹에서는 제공된 문구를 순차적으로 등장시키고 원본 스티커 그래픽과 연결했습니다.');
 const type=panel('yo-type yo-motion');type.append(words('YORIKO'),words('A Spoonful of Joy.','yo-slogan'),pic(base+'badge.svg','YOGURT!! 원본 스티커'));
