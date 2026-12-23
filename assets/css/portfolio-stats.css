@@ -13,4 +13,14 @@ button.nw-portfolio-stat:focus-visible{outline:1px solid currentColor;outline-of
 .nw-social-rolling-footer .nw-portfolio-stat-status{color:inherit}
 @media(max-width:760px){.nw-portfolio-stats{font-size:12px}.nw-portfolio-stats-metrics{gap:4px 12px}button.nw-portfolio-stat{min-height:36px}}
 
-.nw-portfolio-taste-hint{font-size:12px;line-height:1.7;margin-top:8px;word-break:keep-all;overflow-wrap:anywhere}.nw-portfolio-taste-hint a{display:inline-block;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.nw-portfolio-taste-hint{position:relative;box-sizing:border-box;width:100%;max-width:340px;margin:9px 0 8px;padding:14px 32px 12px 14px;border:1px solid #d6d6d6;background:#fff;color:#171717;box-shadow:0 5px 20px #0000000d;font:400 12px/1.65 Pretendard,sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere}
+.nw-portfolio-taste-hint::before{content:"";position:absolute;top:-6px;left:min(88px,30%);width:10px;height:10px;border-top:1px solid #d6d6d6;border-left:1px solid #d6d6d6;background:#fff;transform:rotate(45deg)}
+.nw-portfolio-taste-hint p{margin:0!important;font:inherit!important;color:inherit!important}
+.nw-portfolio-taste-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:9px}
+.nw-portfolio-taste-hint a{display:inline-block;color:inherit;font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.nw-portfolio-taste-hint button{border:0;border-radius:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.nw-portfolio-taste-hint .nw-portfolio-taste-close{position:absolute;right:7px;top:6px;width:26px;height:26px;line-height:1;font-size:20px;color:#444}
+.nw-portfolio-taste-hint .nw-portfolio-taste-never{color:#555;font-size:11px;text-decoration:underline;text-underline-offset:3px;min-height:26px}
+.nw-portfolio-taste-hint :is(button,a):focus-visible{outline:1px solid currentColor;outline-offset:2px}
+@media(max-width:760px){.nw-portfolio-taste-hint{max-width:100%;padding:12px 32px 10px 12px}.nw-portfolio-taste-hint .nw-portfolio-taste-close{width:30px;height:30px}.nw-portfolio-taste-hint .nw-portfolio-taste-never{min-height:30px}}

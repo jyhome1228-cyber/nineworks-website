@@ -75,7 +75,7 @@ async function getStats(id){
 function style(){
   if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261223.taste1';link.dataset.nwPortfolioStatsStyle='';
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261223.taste2';link.dataset.nwPortfolioStatsStyle='';
   document.head.append(link);
 }
 function icon(kind){
@@ -100,12 +100,24 @@ export async function mountPortfolioStats(host,id,item={}){
   const likeText=document.createElement('span');like.append(icon('like'),likeText);
   const baselineNote=document.createElement('span');baselineNote.className='nw-portfolio-stat-status';baselineNote.hidden=true;baselineNote.textContent='공개 포트폴리오 집계 합산 · 기준치 포함';baselineNote.title='기존 기준치와 신규 실제 집계의 합계입니다.';
   const status=document.createElement('span');status.className='nw-portfolio-stat-status';status.setAttribute('role','status');
-  const hint=document.createElement('div');hint.className='nw-portfolio-taste-hint';hint.append(document.createTextNode('좋아요를 누르면 포트폴리오가 저장됩니다. 저장된 작업을 바탕으로 선호하는 브랜드와 심미적 스타일을 분석해 드립니다. '));const tasteLink=document.createElement('a');tasteLink.href='/my.html#taste';tasteLink.textContent='나의 브랜드 취향 보기';hint.append(tasteLink);
-  metrics.append(views,like);wrap.append(metrics,baselineNote,hint,status);host.append(wrap);
+  const tasteHintKey='nw.portfolio.tasteHint.dismissed.v1';
+  let hintDismissed=false;
+  try{hintDismissed=localStorage.getItem(tasteHintKey)==='1'}catch{}
+  const hint=document.createElement('aside');hint.className='nw-portfolio-taste-hint';hint.setAttribute('aria-label','브랜드 취향 분석 안내');
+  const hintCopy=document.createElement('p');hintCopy.textContent='좋아요를 누르면 포트폴리오가 저장됩니다. 저장된 작업을 바탕으로 선호하는 브랜드와 심미적 스타일을 분석해 드립니다.';
+  const tasteLink=document.createElement('a');tasteLink.href='/my.html#taste';tasteLink.textContent='나의 브랜드 취향 보기';
+  const closeHint=document.createElement('button');closeHint.type='button';closeHint.className='nw-portfolio-taste-close';closeHint.textContent='×';closeHint.setAttribute('aria-label','취향 분석 안내 닫기');
+  const neverHint=document.createElement('button');neverHint.type='button';neverHint.className='nw-portfolio-taste-never';neverHint.textContent='다시 보지 않기';
+  const hintActions=document.createElement('div');hintActions.className='nw-portfolio-taste-actions';hintActions.append(tasteLink,neverHint);
+  hint.append(closeHint,hintCopy,hintActions);
+  const dismissHint=()=>{hintDismissed=true;hint.hidden=true;like.focus({preventScroll:true})};
+  closeHint.addEventListener('click',dismissHint);
+  neverHint.addEventListener('click',()=>{try{localStorage.setItem(tasteHintKey,'1')}catch{}dismissHint()});
+  metrics.append(views,like);wrap.append(metrics,hint,baselineNote,status);host.append(wrap);
   let data,busy=false;
   const project={...item,id};
   const render=()=>{
-    views.hidden=!data.showViews;like.hidden=!data.showLikes;hint.hidden=!data.showLikes;
+    views.hidden=!data.showViews;like.hidden=!data.showLikes;hint.hidden=!data.showLikes||hintDismissed;
     const viewEstimated=data.showViews&&data.legacyViewsEstimated,likeEstimated=data.showLikes&&data.legacyLikesEstimated;
     baselineNote.hidden=!(viewEstimated||likeEstimated);
     viewText.textContent=format(data.views+data.legacyViews);views.setAttribute('aria-label','누적 조회수 '+viewText.textContent+(viewEstimated?' (공개 포트폴리오 집계 합산, 기존 기준치 포함)':''));
