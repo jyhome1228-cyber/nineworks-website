@@ -237,4 +237,4 @@ window.nwShelf={bind,read,mount,key};
 })();
 
 /* Public assistant, mounted only on the common public shell. */
-if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261224.2').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
+if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261224.3').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
