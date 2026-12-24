@@ -75,7 +75,7 @@ async function getStats(id){
 function style(){
   if(document.querySelector('[data-nw-portfolio-stats-style]'))return;
   const link=document.createElement('link');
-  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261224.taste2';link.dataset.nwPortfolioStatsStyle='';
+  link.rel='stylesheet';link.href='/assets/css/portfolio-stats.css?v=20261224.taste3';link.dataset.nwPortfolioStatsStyle='';
   document.head.append(link);
 }
 function icon(kind){
