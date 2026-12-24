@@ -1,4 +1,4 @@
-import {profiles} from './portfolio-taste-profiles.js?v=20261224.report1';
+import {profiles} from './portfolio-taste-profiles.js?v=20261224.report2';
 
 const guidance={
 '절제된 미니멀':'여백과 명확한 정보 위계를 우선하고, 로고와 핵심 컬러를 간결하게 운용해 보세요.',
@@ -19,7 +19,7 @@ function hexInfo(hex){
  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2,s=d?d/(1-Math.abs(2*l-1)):0;
  let h=0;if(d)h=60*(max===r?((g-b)/d+6)%6:max===g?(b-r)/d+2:(r-g)/d+4);
  // Brown is a low-light warm hue, not a separate hue angle.
- const family=s<.12||l<.10||l>.94?'뉴트럴':h<15||h>=345?'레드':h<48&&l<.53?'브라운':h<42?'오렌지':h<68?'옐로·골드':h<165?'그린':h<255?'블루':h<295?'퍼플':'핑크';
+ const family=s<.12||l<.15||l>.94||(l>.86&&s<.55)?'뉴트럴':h<15||h>=345?'레드':h<48&&l<.53?'브라운':h<42?'오렌지':h<68?'옐로·골드':h<165?'그린':h<255?'블루':h<295?'퍼플':'핑크';
  const tone=family==='뉴트럴'?'무채색·뉴트럴':l<.32?'딥·다크':l>.70?'라이트·파스텔':s>.65?'선명·고채도':'차분·저채도';
  return {family,tone};
 }

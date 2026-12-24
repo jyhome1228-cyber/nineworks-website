@@ -19,7 +19,7 @@ function draw(){
  for(const p of all)card(box,p,()=>likes.setLiked(p,false));
  if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';box.append(p)}
 }
-if($('#tasteResult'))import('./portfolio-taste.js?v=20261224.report1').then(module=>{taste=module;draw()}).catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
+if($('#tasteResult'))import('./portfolio-taste.js?v=20261224.report2').then(module=>{taste=module;draw()}).catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
 if($('#items'))import('./portfolio-likes.js?v=20261222.1').then(module=>{likes=module;draw();window.addEventListener('pageshow',draw);window.addEventListener('storage',draw);window.addEventListener('nw:likes',draw)}).catch(()=>{$('#items').textContent='좋아요 목록을 불러오지 못했습니다.'});
 const form=$('#authForm'),note=$('.member-form-note')||$('#identity'),signup=$('[data-signup-form]');
 let busy=false;

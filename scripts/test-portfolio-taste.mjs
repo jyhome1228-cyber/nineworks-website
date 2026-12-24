@@ -9,6 +9,7 @@ let r=analyze(sample);
 assert.equal(r.total,5);assert.equal(r.known,5);assert.equal(r.concept,1);assert.equal(r.ready,true);
 assert.equal(r.axes.styles.rows[0].name,'선명한 그래픽');assert.equal(r.axes.styles.rows[0].pct,80);
 assert.equal(analyze([sample[0],sample[0]]).total,1);
+assert.deepEqual(analyze([sample[0]]).axes.colors.rows.map(x=>x.name).sort(),['뉴트럴','옐로·골드'].sort());
 assert.equal(analyze([item('unknown')]).axes.styles.coverage,0);
 assert.equal(analyze([sample[0],{...sample[1],active:false}]).total,1);
 assert.equal(analyze([{...item('package-261218-37'),url:'/portfolio.html?filter=package&package=package-261218-37'}]).axes.colors.coverage,1);
