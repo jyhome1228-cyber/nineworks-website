@@ -129,28 +129,36 @@ export async function mountPortfolioStats(host,id,item={}){
     if(!hint.hidden){const heart=like.querySelector('svg')?.getBoundingClientRect(),box=hint.getBoundingClientRect();if(heart&&box.width)hint.style.setProperty('--taste-pointer',(heart.left+heart.width/2-box.left-5)+'px');}
   };
   try{
-    // Count every successful project detail/modal entry, independently of visibility settings.
-    const [stat,view]=await Promise.all([getStats(id),recordView(id)]);
+    // A slow/failed view event must not block local portfolio saving.
+    const viewTask=recordView(id).catch(error=>{console.warn('[Portfolio stats] view unavailable',error.code||error.message);return null});
+    const stat=await getStats(id);
     if(!wrap.isConnected)return;
     const local=likeState(id);
-    data={...stat,views:Math.max(stat.views,view.views),likes:Math.max(stat.likes,view.likes),liked:local??stat.liked,recorded:stat.liked};
+    data={...stat,liked:local??stat.liked,recorded:stat.liked};
     if(local===null&&stat.liked){try{setLiked(project,true)}catch{}}
     render();
     const sync=()=>{if(!wrap.isConnected)return;const state=likeState(id);if(state!==null){data.liked=state;render()}};
-    window.addEventListener('nw:likes',sync,{signal:(wrap._likeController=new AbortController()).signal});
-    window.addEventListener('storage',e=>{if(!e.key||e.key===LIKE_KEY)sync()},{signal:wrap._likeController.signal});
-    like.addEventListener('click',async()=>{
-      if(!data||busy)return;busy=true;render();status.textContent='';
+    const controller=wrap._likeController=new AbortController();
+    window.addEventListener('nw:likes',sync,{signal:controller.signal});
+    window.addEventListener('storage',e=>{if(!e.key||e.key===LIKE_KEY)sync()},{signal:controller.signal});
+    const updateTotals=next=>{if(!next)return;data.views=Math.max(data.views,next.views);data.likes=Math.max(data.likes,next.likes);if(wrap.isConnected)render()};
+    viewTask.then(updateTotals);
+    const syncLikeCount=async()=>{if(data.recorded)return;try{const next=await record(id,'like');data.recorded=true;updateTotals(next)}catch(error){console.warn('[Portfolio stats] public like sync failed',error.code||error.message);if(wrap.isConnected&&data.liked)status.textContent='마이페이지에 저장했습니다. 공개 집계는 나중에 다시 동기화됩니다.'}};
+    // Retry an interrupted public count on revisit; the receipt deduplicates it.
+    if(data.liked&&data.showLikes&&!data.recorded)void syncLikeCount();
+    like.addEventListener('click',()=>{
+      if(!data||busy||!data.showLikes)return;
+      const active=!data.liked;busy=true;
       try{
-        const active=!data.liked;
-        if(active&&!data.recorded){const next=await record(id,'like');data={...data,...next,recorded:true}}
+        // Save immediately, before waiting on the public counter transaction.
         setLiked(project,active);data.liked=active;
         status.textContent=active?'좋아요한 포트폴리오에 저장했습니다.':'좋아요 목록에서 제거했습니다.';
-      }catch(error){status.textContent='좋아요를 변경하지 못했습니다. 다시 시도해 주세요.';console.warn('[Portfolio stats] like failed',error.code||error.message)}
+        if(active)void syncLikeCount();
+      }catch(error){status.textContent='좋아요를 저장하지 못했습니다. 브라우저 저장 설정을 확인해 주세요.';console.warn('[Portfolio stats] like failed',error.code||error.message)}
       finally{busy=false;render()}
     });
   }catch(error){
-    // Never display a fabricated zero or block project content when stats cannot connect.
+    // Keep administrator visibility settings authoritative; do not invent counters.
     wrap.remove();console.warn('[Portfolio stats] unavailable',error.code||error.message);
   }
 }

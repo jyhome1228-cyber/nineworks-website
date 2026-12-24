@@ -41,3 +41,38 @@
 .account #tasteResult .taste-examples{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .account #tasteResult .taste-link{display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:600}
 @media(max-width:760px){.account #tasteResult .taste-grid{grid-template-columns:minmax(0,1fr);gap:12px}.account #tasteResult .taste-swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.account #tasteResult .taste-lead{padding:18px 0}.account #tasteResult .taste-lead h3{font-size:20px}.account #tasteResult .taste-chip{height:58px}}
+
+/* Evidence-based brand preference report */
+.account #tasteResult{overflow-wrap:anywhere;word-break:keep-all}
+.account #tasteResult .taste-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid #ddd;margin:0 0 22px}
+.account #tasteResult .taste-summary-cell{display:grid;align-content:start;gap:6px;padding:16px 18px 16px 0;min-width:0;border-right:1px solid #ddd}
+.account #tasteResult .taste-summary-cell+div{padding-left:18px}
+.account #tasteResult .taste-summary-cell:last-child{border-right:0}
+.account #tasteResult .taste-summary-cell span{font-size:12px;color:#555}
+.account #tasteResult .taste-summary-cell strong{font-size:19px;font-weight:650;line-height:1.45}
+.account #tasteResult .taste-evidence{font-size:14px;font-weight:600}
+.account #tasteResult .taste-grid{gap:16px 52px}
+.account #tasteResult .taste-grid .taste-block{border-top:1px solid #ddd;padding-top:18px}
+.account #tasteResult .taste-grid .taste-meta{margin:0 0 18px;line-height:1.55}
+.account #tasteResult .taste-missing{font-size:13px;color:#555}
+.account #tasteResult .taste-row-head span:first-child{min-width:0}
+.account #tasteResult .taste-row-head span:last-child{flex:none}
+.account #tasteResult .taste-direction{border-block:1px solid #ddd;padding:22px 0;margin:14px 0 26px}
+.account #tasteResult .taste-direction-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px;border-top:1px solid #eee;padding:13px 0;font-size:14px}
+.account #tasteResult .taste-direction-row p{margin:0}
+.account #tasteResult .taste-reference-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.account #tasteResult .taste-reference{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:14px;font-weight:600}
+.account #tasteResult .taste-reference img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:4px}
+.account #tasteResult .taste-reference small{font-size:12px;font-weight:400;line-height:1.4;color:#444}
+.account #tasteResult .taste-reference:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .account #tasteResult .taste-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .account #tasteResult .taste-summary-cell:nth-child(2n){border-right:0}
+ .account #tasteResult .taste-summary-cell:nth-child(3){padding-left:0}
+ .account #tasteResult .taste-summary-cell:nth-child(n+3){border-top:1px solid #ddd}
+ .account #tasteResult .taste-summary-cell strong{font-size:16px}
+ .account #tasteResult .taste-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .account #tasteResult .taste-direction-row{grid-template-columns:minmax(0,1fr);gap:3px}
+ .account #tasteResult .taste-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .account #tasteResult .taste-row-head{font-size:13px;gap:8px}
+}

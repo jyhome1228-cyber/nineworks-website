@@ -25,7 +25,7 @@
   function activateStats(host,id,item={}){
     if(!host||!id)return;
     host.dataset.nwStatsWork=id;const previous=host.querySelector('.nw-portfolio-stats');previous?._likeController?.abort();previous?.remove();
-    import('/assets/js/portfolio-stats.js?v=20261224.taste3').then(stats=>{
+    import('/assets/js/portfolio-stats.js?v=20261224.report1').then(stats=>{
       if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id,item);
     }).catch(error=>console.warn('[Portfolio stats] module unavailable',error.message));
   }
