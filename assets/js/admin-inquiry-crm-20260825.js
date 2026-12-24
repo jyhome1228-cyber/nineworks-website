@@ -4,7 +4,7 @@ import { auth, db, firebaseConfigReady } from './firebase-client.js';
 
 const ADMIN_EMAIL = 'info@9works.kr';
 const SERVICE_META = [
-  ['CONTACT','메인 컨택'],['EDITORIAL PRINT','인쇄물 제작'],['PACKAGE PRODUCTION','패키지 양산'],['PACKAGE SAMPLE','샘플 제작'],['PRINT PARTNER','파트너 요청'],['MEMBERSHIP','멤버십'],['DEVELOP','웹 · 개발'],['CLIENT REGISTRATION','클라이언트 등록'],['PROJECT','프로젝트 문의'],['OTHER','기타']
+  ['CONTACT','메인 컨택'],['CHATBOT','챗봇 상담'],['EDITORIAL PRINT','인쇄물 제작'],['PACKAGE PRODUCTION','패키지 양산'],['PACKAGE SAMPLE','샘플 제작'],['PRINT PARTNER','파트너 요청'],['MEMBERSHIP','멤버십'],['DEVELOP','웹 · 개발'],['CLIENT REGISTRATION','클라이언트 등록'],['PROJECT','프로젝트 문의'],['OTHER','기타']
 ];
 const SERVICE_LABEL = new Map(SERVICE_META);
 let allItems = [];
