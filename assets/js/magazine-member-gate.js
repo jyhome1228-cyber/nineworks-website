@@ -9,11 +9,11 @@
   const currentReturn = `${location.pathname.split('/').pop() || 'magazine-detail.html'}${location.search}`;
 
   const showLock = () => {
-    root.innerHTML = `<section class="member-lock magazine-member-lock container"><p class="eyebrow">MEMBERS ONLY</p><h2>This article is for<br>Nineworks Members.</h2><p>무료 멤버십에 가입하면 디자인 아티클 전체 글을 읽을 수 있습니다.</p><div class="member-lock__actions"><a class="member-button member-button--inline" href="register.html?return=${encodeURIComponent(currentReturn)}"><span>JOIN NINEWORKS</span><span>↗</span></a><a class="member-text-link" href="join.html?mode=login&return=${encodeURIComponent(currentReturn)}">LOGIN</a></div></section>`;
+    root.innerHTML = `<section class="member-lock magazine-member-lock container"><p class="eyebrow">MEMBERS ONLY</p><h1>로그인하고 글을 이어서 읽으세요.</h1><p>나인웍스 회원은 매거진 전문을 무료로 읽을 수 있습니다. 처음 방문하셨다면 이메일로 가입해 주세요.</p><div class="member-lock__actions"><a class="member-button member-button--inline" href="register.html?return=${encodeURIComponent(currentReturn)}">무료 회원가입</a><a class="member-text-link" href="join.html?mode=login&return=${encodeURIComponent(currentReturn)}">로그인</a></div></section>`;
   };
 
   const showError = (message) => {
-    root.innerHTML = `<section class="member-lock magazine-member-lock container"><p class="eyebrow">MEMBER ACCESS</p><h2>Access unavailable.</h2><p>${escapeHTML(message)}</p><div class="member-lock__actions"><a class="member-text-link" href="magazine.html">BACK TO DESIGN ARTICLES</a></div></section>`;
+    root.innerHTML = `<section class="member-lock magazine-member-lock container"><p class="eyebrow">MEMBER ACCESS</p><h1>지금은 글을 열 수 없습니다.</h1><p>${escapeHTML(message)}</p><div class="member-lock__actions"><a class="member-button member-button--inline" href="${escapeHTML(currentReturn)}">다시 시도</a><a class="member-text-link" href="magazine.html">매거진 목록</a></div></section>`;
   };
 
   const loadScript = (src) => new Promise((resolve, reject) => {
@@ -68,6 +68,6 @@
     })
     .catch((error) => {
       console.error('[NINEWORKS Design Articles] member gate failed', error);
-      showError('멤버십 인증 연결을 확인해 주세요.');
+      showError('회원 정보를 확인하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
     });
 })();

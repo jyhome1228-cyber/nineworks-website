@@ -263,3 +263,23 @@
  .nw-supporting-page main *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .nw-supporting-page.nw-performance-page .pf-motion-ready{opacity:1;transform:none}
 }
+
+.nw-recruit-page.dna-modal-open #nw-chatbot{visibility:hidden;pointer-events:none}
+.nw-recruit-page .dna-modal-card{scroll-padding-top:62px;overflow-anchor:none}
+.nw-recruit-page .dna-modal-top{position:sticky;top:-24px;z-index:2;background:#fff;padding:4px 0}
+.nw-recruit-page .dna-modal-top:before{content:"";position:absolute;inset:-25px 0 100%;background:#fff}
+.nw-recruit-page .dna-modal-close{min-width:48px}
+.nw-recruit-page .dna-panel h3:focus{outline:none}
+@media(max-width:760px){
+ .nw-recruit-page .dna-modal-top{top:-16px}
+ .nw-recruit-page .dna-head{margin-top:14px;gap:8px;flex-wrap:wrap}
+ .nw-recruit-page .dna-options{margin-block:16px}
+ .nw-recruit-page .dna-option{padding:12px;line-height:1.7}
+ .nw-recruit-page .apply-form :is(input,select,textarea){font-size:16px}
+}
+@media(max-height:450px){
+ .nw-recruit-page .dna-modal{padding:6px 12px}
+ .nw-recruit-page .dna-modal-card{max-height:calc(100dvh - 12px)}
+ .nw-recruit-page .dna-head{margin-top:10px}
+ .nw-recruit-page .dna-panel h3{margin-top:12px}
+}

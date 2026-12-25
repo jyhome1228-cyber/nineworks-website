@@ -6,6 +6,7 @@ html body.nw-about-film-page .nw-header[data-nw-shell]{
 }
 html body.nw-about-film-page .nw-header[data-nw-shell] .nw-brand img{filter:invert(1)!important}
 html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top,
+html body.nw-about-film-page .nw-header[data-nw-shell] .nw-account-links a,
 html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub{color:#f4f4f1!important}
 html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top:after{background:#f4f4f1!important}
 html body.nw-about-film-page .nw-header[data-nw-shell] .nw-menu span{background:#f4f4f1!important}
@@ -129,4 +130,23 @@ html:has(body.nw-about-film-page){scroll-padding-top:var(--nw-header-height,72px
 }
 @media(prefers-reduced-motion:reduce){
  html:has(body.nw-about-film-page){scroll-snap-type:none;scroll-behavior:auto}
+}
+
+.nw-about-film-page .nw-header[data-nw-shell]{--line:#303030}
+.nw-about-film-page .nw-header[data-nw-shell] .nw-account-links{border-color:#454545}
+.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub:is(:hover,:focus-visible,.is-current){background:#292929}
+.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-business span{color:#bbb}
+.nw-about-film-page .nw-film-progress{z-index:35}
+.nw-about-film-page .nwcb-launch{outline:1px solid #666}
+@media(max-width:900px){
+ .nw-about-film-page .nw-header[data-nw-shell] .nw-nav{background:#080808}
+ .nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub{border-left-color:#444}
+ .nw-about-film-page .nw-film-progress{right:0;gap:0}
+ .nw-about-film-page .nw-film-progress button{width:24px;height:28px;border-radius:0;background:transparent}
+ .nw-about-film-page .nw-film-progress button::after{content:"";display:block;margin:auto;width:5px;height:5px;border-radius:50%;background:#777}
+ .nw-about-film-page .nw-film-progress button[aria-current=true]::after{background:#fff}
+ .nw-about-film-page .nw-film-progress button:focus-visible{outline-offset:-2px}
+}
+@media(max-height:420px){
+ .nw-about-film-page .nw-film-progress{display:none}
 }

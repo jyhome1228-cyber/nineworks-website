@@ -1,4 +1,4 @@
-/* Public site: eight direct destinations, shared by every primary page. */
+/* Public navigation and footer shared by primary pages. */
 :root{--nw-header-height:72px;--nw-page-gutter:44px}
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--nw-header-height) + 16px)}
 .nw-skip{position:fixed}
@@ -77,7 +77,7 @@ html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--nw-header-height) + 1
  .nw-footer[data-nw-shell] .nw-footer-col:last-child{grid-column:1/-1}
  .nw-footer[data-nw-shell] .nw-footer-links{grid-template-columns:1fr}
 }
-@media(max-width:360px){.nw-footer[data-nw-shell] .nw-footer-main{grid-template-columns:1fr}.nw-footer[data-nw-shell] .nw-footer-col:last-child{grid-column:auto}}
+
 
 /* Keyboard focus remains visible without drawing a rectangular logo frame. */
 .nw-header[data-nw-shell] .nw-brand:focus-visible{outline:none;box-shadow:0 2px 0 currentColor}
@@ -197,7 +197,7 @@ html body.magazine-detail-page .source-archive .shell{
   html body main :is(.nw-grid,.nw-work-grid,.nw-selected-grid,.nw-magazine-grid,
     .nw-home-project-grid,.nw-featured-grid,.nw-showcase-viewport,.nw-showcase-skeleton,
     .nw-fields-grid,.nw-ability-grid,.pg-type-grid,.pg-fit-grid,.pg-qa-grid,
-    .nw-company-case-grid,.nw-company-collaboration,.nw-contact-directory,.nw-choice-grid,
+    .nw-company-case-grid,.nw-company-collaboration,.nw-contact-directory,
     .nw-work-media.is-feed,.bc-gallery.trio,.bc-principles,.cov-values,.ty-values,
     .nw-lab-research-list,.pf-summary__grid){
     grid-template-columns:minmax(0,1fr)!important;
@@ -222,7 +222,7 @@ html body.magazine-detail-page .source-archive .shell{
 .nw-header[data-nw-shell] .nw-account-links a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:901px) and (max-width:1150px){.nw-header[data-nw-shell] .nw-nav{gap:10px}.nw-header[data-nw-shell] .nw-account-links{gap:9px;padding-left:11px}.nw-header[data-nw-shell] .nw-account-links a{font-size:12px}.nw-header[data-nw-shell] .nw-header-inner{gap:12px}}
 @media(max-width:900px){.nw-header[data-nw-shell] .nw-account-links{border:0;padding:0;gap:12px}.nw-header[data-nw-shell] .nw-header-inner{gap:10px}.nw-header[data-nw-shell] .nw-account-links a{font-size:12px;min-height:44px}}
-@media(max-width:380px){.nw-header[data-nw-shell] .nw-header-inner{gap:5px}.nw-header[data-nw-shell] .nw-brand img{width:105px}.nw-header[data-nw-shell] .nw-account-links{gap:8px}.nw-header[data-nw-shell] .nw-account-links a{font-size:11px}}
+@media(max-width:380px){.nw-header[data-nw-shell] .nw-header-inner{gap:5px}.nw-header[data-nw-shell] .nw-brand img{width:105px}.nw-header[data-nw-shell] .nw-account-links{gap:8px}.nw-header[data-nw-shell] .nw-account-links a{font-size:12px}}
 
 .nw-magazine-subscribe{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid #ddd}.nw-magazine-subscribe p{font-size:14px;line-height:1.6;margin:0}.nw-magazine-subscribe a{font-size:13px;display:inline-flex;padding:9px 13px;background:#171717;color:#fff;border:1px solid #171717;white-space:nowrap}
 
@@ -249,3 +249,57 @@ html body.magazine-detail-page .source-archive .shell{
 
 /* Additional top-level destination: fit the full desktop nav at compact widths. */
 @media(min-width:901px) and (max-width:1050px){.nw-header[data-nw-shell] .nw-nav{gap:9px}.nw-header[data-nw-shell] .nw-nav-top{font-size:12px}.nw-header[data-nw-shell] .nw-brand img{width:118px}.nw-header[data-nw-shell] .nw-header-inner{gap:10px}.nw-header[data-nw-shell] .nw-account-links{gap:8px;padding-left:9px}}
+
+/* The navigation must work on detail templates that don't load white-gallery.css. */
+.nw-header[data-nw-shell] .nw-header-inner{display:flex;align-items:center;justify-content:space-between}
+.nw-header[data-nw-shell] .nw-menu{border:0;background:transparent;color:inherit;cursor:pointer}
+.nw-header[data-nw-shell] .nw-menu span{display:block;width:22px;height:1px;margin:5px auto;background:currentColor}
+.nw-header[data-nw-shell] .nw-brand{display:inline-flex;align-items:center;min-height:44px;flex:none}
+.nw-header[data-nw-shell] .nw-brand img{height:auto}
+.nw-header[data-nw-shell] a,.nw-footer[data-nw-shell] a{text-decoration:none}
+.nw-header[data-nw-shell] .nw-nav a:active{opacity:.8}
+@media(min-width:901px){
+ .nw-header[data-nw-shell] .nw-menu{display:none}
+ .nw-header[data-nw-shell] .nw-nav{display:flex;align-items:center}
+}
+@media(max-width:900px){
+ .nw-header[data-nw-shell]{position:sticky;top:0}
+ .nw-header[data-nw-shell] .nw-nav-sub{border-bottom:1px solid var(--line)}
+ .nw-header[data-nw-shell] .nw-menu{touch-action:manipulation}
+ .nw-header[data-nw-shell] .nw-account-links a{justify-content:center;min-width:40px}
+ .nw-header[data-nw-shell] .nw-brand img{max-width:100%}
+ .nw-header[data-nw-shell] .nw-nav a:hover{opacity:1}
+ /* Keep floating controls clear of the last menu entry in landscape. */
+ body:has(.nw-header.has-open-menu) :is(#nw-chatbot,.nw-film-progress),
+ body:has(main :is(input,textarea,select,[contenteditable="true"]):focus) #nw-chatbot .nwcb-launch,
+ body:has(dialog[open]) #nw-chatbot{visibility:hidden;pointer-events:none}
+ .nw-footer[data-nw-shell] :is(.nw-footer-links,.nw-footer-contact,.nw-footer-company-links){row-gap:0}
+ .nw-footer[data-nw-shell] .nw-footer-col a{display:flex;align-items:center;min-height:42px;line-height:1.45}
+ .nw-footer[data-nw-shell] .nw-footer-col h2{margin-bottom:5px}
+ .nw-footer[data-nw-shell] .nw-footer-col:last-child{grid-column:1/-1}
+ .nw-footer[data-nw-shell] .nw-footer-utility{padding-right:56px}
+ .nw-footer[data-nw-shell]{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:520px){
+ .nw-footer[data-nw-shell] .nw-footer-main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+@media(min-width:381px) and (max-width:900px){
+ .nw-footer[data-nw-shell] .nw-footer-contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+}
+/* Keep a slow defer script from briefly expanding all navigation above the fold. */
+@media(max-width:900px) and (scripting:enabled){
+ .nw-header[data-nw-shell]:not(.is-ready) .nw-nav{display:none}
+ .nw-header[data-nw-shell]:not(.is-ready) .nw-header-inner{height:60px;flex-wrap:nowrap;padding:0}
+ .nw-header[data-nw-shell]:not(.is-ready) .nw-menu{display:block}
+}
+/* Older templates with an in-flow header no longer need the fixed-header spacer. */
+html body:is(.client-register-page,.portfolio-detail-page):not(.magazine-detail-page)>.site-shell:has(>.nw-header[data-nw-shell]){padding-top:0!important}
+body>.site-shell>.nw-header[data-nw-shell]{position:sticky;top:0}
+body>.site-shell>.nw-footer[data-nw-shell]{border-top:1px solid #e3e3e3;background:#fff}
+body>.site-shell>.nw-footer[data-nw-shell] a{color:#171717}
+@media(max-width:900px){
+ body.client-register-page .intake-field :is(input,textarea,select){font-size:16px}
+ body.client-register-page .intake-consent input{width:20px;height:20px;flex-shrink:0}
+ body.client-register-page .intake-note a{text-decoration:underline;text-underline-offset:3px}
+ body.ty-lang-en .nw-page-language{width:var(--nw-page-width);margin-inline:auto}
+}

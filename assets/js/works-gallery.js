@@ -18,6 +18,11 @@
     website: { href: '/website-projects.html', title: '웹사이트·커머스' },
     system: { href: '/system-projects.html', title: '업무 시스템' },
     package: { href: '/package-projects.html', title: '패키지·제품 출시' },
+    content: { href: '/content-projects.html', title: '콘텐츠 디자인' },
+    editorial: { href: '/editorial-projects.html', title: '편집·IR 디자인' },
+    exhibition: { href: '/exhibition-projects.html', title: '엑시비션 디자인' },
+    company: { href: '/company-build-projects.html', title: '컴퍼니 빌드' },
+    service: { href: '/service-creation-projects.html', title: '서비스 크리에이팅' },
     operation: { href: '/ongoing-projects.html', title: '브랜드·디지털 지속 운영' }
   };
   const PAGE_SIZE = 24;
@@ -3275,9 +3280,9 @@
     if (isConceptWork(p)) params.set('from', 'concept');
     return DETAIL_PATH + '?' + params.toString();
   }
-  function backHref(id) {
+  function backHref(project) {
+    const id = project.id;
     const params = contextParams();
-    if (/^(?:s2h|aimingj)-social-/.test(String(id)) && !params.has('filter')) params.set('filter','instagram');
     if (params.get('from') === 'home') return '/';
     if (params.get('from') === 'about') return '/about.html';
     if (params.get('from') === 'lab') return '/lab.html';
@@ -3285,6 +3290,8 @@
     if (params.get('from') === 'development') return '/development-projects.html';
     if (params.get('from') === 'selected') return '/selected-works.html' + (id ? '#work-' + encodeURIComponent(id) : '');
     if (params.get('from') === 'projects') return projectGuides[params.get('type')]?.href || '/projects.html';
+    const filter = visibleFilters(project)[0];
+    if (filter && !params.has('filter')) params.set('filter', filter);
     return INDEX_PATH + (params.toString() ? '?' + params.toString() : '') + (id ? '#work-' + encodeURIComponent(id) : '');
   }
   function backLabel(full = false) {
@@ -3298,7 +3305,7 @@
   function contactHref(project) {
     const params = new URLSearchParams();
     const context = contextParams();
-    const categories = { branding: 'branding', localbranding: 'branding', package: 'package', detailpage: 'detailpage', content: 'visual', website: 'website', system: 'system' };
+    const categories = { branding: 'branding', localbranding: 'branding', package: 'package', detailpage: 'detailpage', content: 'visual', website: 'website', system: 'system', editorial: 'editorial', ir: 'editorial', instagram: 'content' };
     const type = context.get('type') || categories[project.primaryCategory];
     if (type) params.set('projectType', type);
     params.set('work', project.id);
@@ -3872,7 +3879,7 @@
     const anchor = link('', p.packageOnly ? imageUrl(p) : detailHref(p), 'nw-work-card-link');
     anchor.dataset.workId = p.id;
     if (packageMode) {
-      if(p.packageDetails||p.detailInfo)anchor.href=packageUrl(p.id);
+      if (p.packageDetails || p.detailInfo || socialMode) anchor.href = previewUrl(p);
       if (!socialMode) article.classList.add('nw-package-card');
       anchor.setAttribute('aria-haspopup','dialog');
       anchor.setAttribute('aria-label', p.title + ' 이미지 확대 보기');
@@ -3927,7 +3934,7 @@
     } else fallback();
     const meta = el('div', 'nw-card-meta nw-work-card-meta');
     meta.append(el('h3', '', p.title));
-    if (p.subtitle && !packageMode) meta.append(el('p', 'nw-work-card-description', p.subtitle));
+    if (p.subtitle && !packageMode && !repeatedCategory(p, p.subtitle)) meta.append(el('p', 'nw-work-card-description', p.subtitle));
     if (packageMode && !socialMode) meta.append(el('p', 'nw-work-card-category', p.subtitle || p.title));
     else if (categoryText(p)) meta.append(el('p', 'nw-work-card-category', categoryText(p)));
     anchor.append(media, meta);
@@ -3935,11 +3942,20 @@
     return article;
   }
   const packageIds=new Set(packageProjects.map(p=>p.id));
-  function packageUrl(id){
-    const link=new URL('/portfolio.html',location.href);
-    if(String(id).startsWith('growfarmers-')){link.searchParams.set('filter','localbranding');link.searchParams.set('local',id);}
-    else{link.searchParams.set('filter','package');link.searchParams.set('package',id);}
-    return link.href;
+  function repeatedCategory(project, value) {
+    const category = norm(categoryText(project));
+    return category && (norm(value) === category || norm(value) === category + '디자인');
+  }
+  function previewFilter(project) {
+    const filters = visibleFilters(project);
+    return project.packageGallery ? 'package' : filters.includes('instagram') ? 'instagram'
+      : filters.includes('localbranding') ? 'localbranding' : 'detailpage';
+  }
+  // Opening in a new tab, sharing and saving a like must reopen the same viewer.
+  function previewUrl(project) {
+    const filter = previewFilter(project);
+    const key = filter === 'localbranding' ? 'local' : filter === 'package' ? 'package' : 'preview';
+    return INDEX_PATH + '?' + new URLSearchParams({ filter, [key]: project.id });
   }
   function packageTools(info,details){
     const chart=el('section','nw-colors');
@@ -3959,7 +3975,7 @@
     const actions=el('div','nw-collect'),status=el('div','nw-save-status');
     status.setAttribute('role','status');
     const share=button('공유하기','',async()=>{
-      const url=packageUrl(details.id);
+      const url=new URL(details.url,location.href).href;
       status.replaceChildren();
       if(navigator.share){
         try{await navigator.share({title:details.title,url});return}
@@ -4035,9 +4051,9 @@
       const entries = urls.map((url,index) => ({src:safeUrl(url),alt:p.title + (urls.length > 1 ? ' · ' + (index+1) + ' / ' + urls.length : '')})).filter(entry => entry.src);
       if (!entries.length) return false;
       packageLightbox ||= viewer(true);
-      const params=new URLSearchParams({filter:p.detailInfo?(visibleFilters(p).includes('localbranding')?'localbranding':(visibleFilters(p).includes('detailpage')?'detailpage':'all')):'package'});
-      params.set(p.detailInfo?(visibleFilters(p).includes('localbranding')?'local':'preview'):'package',p.id);
-      return packageLightbox.openSet(anchor, entries, p.detailInfo ? {...p.detailInfo} : (p.packageDetails && {...p.packageDetails,id:p.id,title:p.title}),p.id,{title:p.title,image:entries[0].src,url:'/portfolio.html?'+params});
+      const url = previewUrl(p);
+      const details = p.packageDetails || p.detailInfo;
+      return packageLightbox.openSet(anchor, entries, details && {...details,id:p.id,title:p.title,url,shareable:true},p.id,{title:p.title,image:entries[0].src,url});
     }
     function indexRecords(next) {
       records = orderItems(next.filter(p => !isWebsiteWork(p) && !isConceptWork(p)).map(detailPreview).map(localBrandingPreview));
@@ -4072,6 +4088,15 @@
       if (category === 'all' && p.id === 'centellian-24') return false;
       return category === 'all' || list(p.filters).includes(category);
     }
+    const itemsPerPage = () => category === 'instagram' ? 60 : PAGE_SIZE;
+    function revealCard(id) {
+      const pos = filtered.findIndex(item => 'work-' + item.id === id);
+      if (pos >= page * itemsPerPage()) {
+        page = Math.floor(pos / itemsPerPage()) + 1;
+        render();
+      }
+      return document.getElementById(id);
+    }
     function render(append = false, moveFocus = false) {
       if (disposed) return;
       const previousCount = grid.children.length;
@@ -4080,14 +4105,15 @@
       const focusedIndex = focusedId ? [...grid.querySelectorAll('[data-work-id]')].indexOf(focusedCard) : -1;
       const query = input.value.trim(), wholeQuery = norm(query);
       const words = query.split(/\s+/).map(norm).filter(Boolean);
-      const matchingQuery = (category === 'all' || category === 'package' ? renewalRecords : records).filter(p => {
+      const source = category === 'all' || category === 'package' ? renewalRecords : records;
+      const categoryRecords = source.filter(matchesCategory);
+      // Exclude the four retired entries once, before narrowing the visible archive by keyword.
+      const visible = category === 'editorial' ? categoryRecords.slice(4) : categoryRecords;
+      filtered = visible.filter(p => {
         if (!words.length) return true;
         const haystack = norm([searchIndex.get(p.id), p.title, p.client, p.subtitle, p.scope, ...list(p.keywords)].filter(Boolean).join(' '));
         return haystack.includes(wholeQuery) || words.every(word => haystack.includes(word));
       });
-      filtered = matchingQuery.filter(p=>matchesCategory(p));
-      // Editorial archive: hide the first four legacy entries as requested.
-      if (category === 'editorial') filtered = filtered.slice(4);
       bar.hidden=!['all','package'].includes(category);
       const groups=filtered.map(p=>list(p.packageDetails?.palette).map(toneOf));
       const available=new Set(groups.flat());
@@ -4098,7 +4124,7 @@
       });
       if(tone)filtered=filtered.filter((p,i)=>groups[i].includes(tone));
       caption.textContent=tone?tones.find(t=>t[0]===tone)[1]+' · '+filtered.length+'개':'패키지 색상';
-      const pageSize = category === 'instagram' ? 60 : PAGE_SIZE;
+      const pageSize = itemsPerPage();
       const maxPage = Math.max(1, Math.ceil(filtered.length / pageSize));
       page = Math.min(page, maxPage);
       const end = Math.min(page * pageSize, filtered.length);
@@ -4109,9 +4135,9 @@
       });
       explanation.textContent = catalog?.categories.find(item => item.id === category)?.description || '분야를 선택하거나 브랜드명으로 필요한 작업을 찾아보세요.';
       grid.dataset.category = category;
-      count.textContent = query ? '“' + query + '” 검색 결과' : '';
+      count.textContent = query ? '“' + query + '” 검색 결과 ' + filtered.length + '건' : '';
       count.hidden = !query;
-      count.parentElement.hidden = false;
+      count.parentElement.hidden = bar.hidden && !query;
       const fragment = document.createDocumentFragment();
       const start = append ? previousCount : 0;
       filtered.slice(start, end).forEach((p, index) => fragment.append(card(p, start + index, category === 'instagram' || category === 'package' || category === 'localbranding' || category === 'editorial' || p.packageGallery || p.detailGallery ? openPackage : null)));
@@ -4126,7 +4152,7 @@
       more.hidden = end >= filtered.length;
       if (pagination) pagination.hidden = more.hidden;
       more.textContent = '프로젝트 더 보기';
-      if (reset) reset.hidden = category === 'all' && !query && !tone;
+      if (reset) reset.hidden = !query && !tone;
       if (clear) clear.hidden = !query;
       root.setAttribute('aria-busy', 'false');
       if ((moveFocus || (more.hidden && document.activeElement === more)) && grid.children[previousCount]) {
@@ -4139,7 +4165,7 @@
     }
     function resetAll() {
       clearTimeout(debounce);
-      tone=''; category = 'package'; input.value = ''; page = 1;
+      tone=''; input.value = ''; page = 1;
       updateUrl(); render(); input.focus({ preventScroll: true });
     }
     Object.entries(labels).forEach(([key, label]) => {
@@ -4186,7 +4212,7 @@
         }
         waitingModal?.removeEventListener('close', afterModalClose);
         waitingModal = null;
-        const target = document.getElementById(id);
+        const target = revealCard(id);
         target?.scrollIntoView({ block: 'center', behavior: 'instant' });
         target?.querySelector('a')?.focus({ preventScroll: true });
       });
@@ -4195,14 +4221,17 @@
     function sharedProject(){
       if(disposed)return;
       const params=new URLSearchParams(location.search),preview=params.get('preview'),local=params.get('local'),id=preview||local||params.get('package');
-      if(!id||(!preview&&!local&&!packageIds.has(id)))return;
+      if(!id)return;
       const notice=document.querySelector('dialog[open]');
       if(notice){notice.addEventListener('close',sharedProject,{once:true});return}
-      const item=(preview||local?records:renewalRecords).find(p=>p.id===id&&(!preview&&!local||p.detailInfo||visibleFilters(p).includes('instagram')));
+      // Earlier detail-page cards used the package parameter even for non-package work.
+      const isPackage = !preview && !local && packageIds.has(id);
+      const item = isPackage ? renewalRecords.find(p=>p.id===id) :
+        records.find(p=>p.id===id&&(p.detailInfo||visibleFilters(p).includes('instagram')));
       if(!item)return;
-      const pos=filtered.indexOf(item);
-      if(pos>=page*PAGE_SIZE){page=Math.floor(pos/PAGE_SIZE)+1;render()}
-      const link=document.getElementById('work-'+id)?.querySelector('a');
+      const filter = previewFilter(item);
+      if (filter !== category) { category=filter; tone=''; page=1; render(); }
+      const link=revealCard('work-'+id)?.querySelector('a');
       link?.scrollIntoView({block:'center'});
       if(openPackage(item,link))updateUrl();
     }
@@ -4311,7 +4340,7 @@
         urls=[];index=0;hovered=false;drag=null;paused=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
-        activateStats(footer,p.id,{title:p.title,image:candidates[0],url:'/portfolio.html?filter=instagram&preview='+encodeURIComponent(p.id)});
+        activateStats(footer,p.id,{title:p.title,image:candidates[0],url:previewUrl(p)});
         const ready=valid=>{if(disposed||!dialog.open||current!==version)return;urls=valid;buildDots();if(!urls.length){stage.replaceChildren(el('p','','4:5 비율의 이미지가 없습니다.'));return}show(0);start()};
         if(isKnownSocial(p))ready(candidates);
         else Promise.all(candidates.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(socialRatio(im)?src:null);im.onerror=()=>resolve(null);im.src=src}))).then(values=>ready(values.filter(Boolean)));
@@ -4378,8 +4407,14 @@
       if (packageMode) counter.textContent = (current + 1) + ' / ' + entries.length;
       if (picture.complete && picture.naturalWidth > 0) settle(false);
     }
-    const previous = button(packageMode ? '‹' : '이전 이미지', 'nw-work-viewer-prev', () => { show(current - 1); startRolling(); });
-    const next = button(packageMode ? '›' : '다음 이미지', 'nw-work-viewer-next', () => { show(current + 1); startRolling(); });
+    function step(delta) {
+      if (entries.length < 2) return;
+      if (scrollContent && dialog.classList.contains('nw-detail-viewer')) scrollContent.scrollTop = 0;
+      show(current + delta);
+      startRolling();
+    }
+    const previous = button(packageMode ? '‹' : '이전 이미지', 'nw-work-viewer-prev', () => step(-1));
+    const next = button(packageMode ? '›' : '다음 이미지', 'nw-work-viewer-next', () => step(1));
     previous.setAttribute('aria-label','이전 이미지'); next.setAttribute('aria-label','다음 이미지');
     const controls = el('div', 'nw-work-viewer-controls');
     const counter = el('span','nw-package-slide-counter');
@@ -4407,6 +4442,20 @@
       mediaColumn.append(stage, controls);
       content.append(mediaColumn, info);
       dialog.append(close, content);
+      // The browser retains vertical scrolling and pinch zoom on long product images.
+      let swipe = null;
+      stage.addEventListener('pointerdown', event => {
+        swipe = event.isPrimary && event.pointerType === 'touch' && entries.length > 1
+          ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+      });
+      stage.addEventListener('pointercancel', () => { swipe = null; });
+      stage.addEventListener('pointerup', event => {
+        const start = swipe;
+        swipe = null;
+        if (!start || event.pointerId !== start.id) return;
+        const dx = event.clientX - start.x;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > 1.5 * Math.abs(event.clientY - start.y)) step(dx < 0 ? 1 : -1);
+      });
     } else dialog.append(toolbar, stage, controls);
     function renderPackageInfo(details) {
       info.replaceChildren();
@@ -4424,7 +4473,7 @@
       specs.append(facts);
       if (!details.facts) specs.append(el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
       const story = el('section','nw-package-story');
-      story.append(el('h3','',details.storyTitle || (details.facts ? '상세페이지 후킹 포인트' : '디자인 설명')));
+      story.append(el('h3','',details.storyTitle || (details.facts ? '상세페이지 구성 의도' : '디자인 설명')));
       for (const line of list(details.description)) story.append(copyParagraph(String(line)));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
@@ -4432,8 +4481,8 @@
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (entries.length > 1 && event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); startRolling(); }
-      if (entries.length > 1 && event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); startRolling(); }
+      if (entries.length > 1 && event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
+      if (entries.length > 1 && event.key === 'ArrowRight') { event.preventDefault(); step(1); }
       if (event.key === 'Tab') {
         const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex="0"]')].filter(node => !node.closest('[hidden]'));
         const first = focusable[0], last = focusable[focusable.length - 1];
@@ -4546,7 +4595,7 @@
     if (isConceptWork(p)) rows.splice(1, 0, ['프로젝트 유형', '독립 콘셉트 연구 (비의뢰)']);
     if (data.role && norm(data.role) !== norm(data.scope)) rows.push(['담당 업무', data.role]);
     rows.forEach(([label, value]) => {
-      if (!text(value)) return;
+      if (!text(value) || (label === '수행 범위' && repeatedCategory(p, value))) return;
       const row = el('div', 'nw-work-fact');
       if (label === '수행 범위' || label === '담당 업무') row.classList.add('is-wide');
       row.append(el('dt', '', label), el('dd', '', value)); facts.append(row);
@@ -5009,11 +5058,11 @@
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     const top = el('nav', 'nw-work-back', null); top.setAttribute('aria-label', '포트폴리오 이동');
     const brandBack = isBrandCase(p) && !contextParams().get('from');
-    top.append(link(brandBack ? '브랜딩' : backLabel(), brandBack ? '/selected-works.html#work-' + encodeURIComponent(p.id) : backHref(p.id)), link('프로젝트 문의', contactHref(p)));
+    top.append(link(brandBack ? '브랜딩' : backLabel(), brandBack ? '/selected-works.html#work-' + encodeURIComponent(p.id) : backHref(p)), link('프로젝트 문의', contactHref(p)));
     const intro = el('header', 'nw-work-intro');
-    intro.append(el('p', 'nw-work-category', categoryText(p)), el('h1', '', data.title));
+    intro.append(el('h1', '', data.title));
     const saveBottom = null;
-    appendCopy(intro, data.subtitle, 'nw-work-subtitle');
+    if (!repeatedCategory(p, data.subtitle)) appendCopy(intro, data.subtitle, 'nw-work-subtitle');
     if (text(data.notice)) appendCopy(intro, data.notice, 'nw-work-notice');
     intro.append(projectFacts(p, data));
     const live = safeUrl(data.liveUrl);
@@ -5115,7 +5164,7 @@
     if (grid.childElementCount) { related.append(grid); navigation.append(link('관련 작업', '#related-works', '')); } else related.hidden = true;
     [overview, projectSections, implementation, related].filter(Boolean).forEach(section => { section.tabIndex = -1; });
     const end = el('section', 'nw-work-next-step');
-    end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', contactHref(p)), link(backLabel(true), backHref(p.id)));
+    end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', contactHref(p)), link(backLabel(true), backHref(p)));
     const layout = el('div', 'nw-work-layout');
     const sidebar = el('aside', 'nw-work-sidebar');
     sidebar.setAttribute('aria-label', '프로젝트 정보');

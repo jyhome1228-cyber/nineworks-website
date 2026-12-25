@@ -19,12 +19,12 @@
 
 
 <link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261214">
-<link rel="stylesheet" href="/assets/css/site-shell.css?v=20261222.designerconsult1">
+<link rel="stylesheet" href="/assets/css/site-shell.css?v=20261225.1">
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214">
 <link rel="stylesheet" href="/assets/css/site-pages.css?v=20261214.6">
-<link rel="stylesheet" href="/assets/css/contact-page.css?v=20261214.8">
-<script defer src="/assets/js/site-shell.js?v=20261224.chat3"></script>
-<script defer src="/assets/js/contact-form.js?v=20261222.designerconsult1"></script>
+<link rel="stylesheet" href="/assets/css/contact-page.css?v=20261225.1">
+<script defer src="/assets/js/site-shell.js?v=20261225.1"></script>
+<script defer src="/assets/js/contact-form.js?v=20261225.1"></script>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://9works.kr/contact.html">
@@ -51,26 +51,25 @@
 <header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"></nav></div></header>
 <main id="main">
 <section class="nw-page-heading"><div class="nw-wrap">
-<p class="nw-page-label">Contact</p>
-<h1>필요한 일을 함께 정리합니다.</h1>
-<p>현재 상황과 해결하고 싶은 문제를 알려주세요.<br>필요한 작업의 범위와 일정, 우선순위를 함께 살펴봅니다.</p>
+<p class="nw-page-label">Contact <a href="#projectInquiry">문의서 바로 작성하기</a></p>
+<h1>프로젝트 및 협업 문의</h1>
+<p>어떤 제품이나 서비스를 준비하고 계신가요?<br>현재 상황과 목표를 알려주시면 필요한 작업과 진행 순서를 제안합니다.</p>
 </div></section>
 <section class="nw-inquiry-section"><div class="nw-wrap nw-inquiry-layout">
 <aside class="nw-inquiry-guide" aria-label="문의 안내">
-<h2>프로젝트 및 협업 문의</h2>
-<p>기획 단계부터 구체적인 제작 요청까지 편하게 남겨주세요.<br>준비된 자료나 참고 링크가 있다면 함께 보내주시면 좋습니다.</p>
+<h2>문의 안내</h2>
+<p>기획서나 제품 사진은 이메일로 보내주세요.<br>메일 제목에 문의서의 회사명이나 성함을 적어 주세요.</p>
 <dl class="nw-contact-directory">
 <div><dt>이메일</dt><dd><a href="mailto:info@9works.kr">info@9works.kr</a></dd></div>
 <div><dt>전화</dt><dd><a href="tel:01054225650">010-5422-5650</a></dd></div>
 <div><dt>회신 안내</dt><dd>영업일 기준 2–3일 이내</dd></div>
 </dl>
 <div class="nw-inquiry-process"><h3>문의 이후에는</h3><ol><li>현재 상황과 필요한 작업을 확인합니다.</li><li>업무 범위와 우선순위를 정리합니다.</li><li>일정과 예산에 맞는 진행 방향을 제안합니다.</li></ol></div>
-<p class="nw-inquiry-guide-note">이메일로 바로 문의하실 수도 있습니다.<br>포트폴리오·제안서 등 파일은 이메일로 보내주세요.</p>
 </aside>
-<form class="contact-panel nw-inquiry-form" id="projectInquiry" data-contact-form autocomplete="on" action="/contact.html" method="post" aria-describedby="contactFormHint">
+<form class="contact-panel nw-inquiry-form" id="projectInquiry" tabindex="-1" data-contact-form autocomplete="on" action="/contact.html" method="post" aria-labelledby="inquiryTitle" aria-describedby="contactFormHint">
 <div data-contact-editor>
-<div class="nw-form-intro"><h2>프로젝트 문의서</h2>
-<p class="nw-form-hint" id="contactFormHint">필수 항목을 작성해 주세요.<br>아직 정해지지 않은 내용은 ‘협의 필요’로 남겨도 괜찮습니다.</p>
+<div class="nw-form-intro"><h2 id="inquiryTitle">프로젝트 문의서</h2>
+<p class="nw-form-hint" id="contactFormHint" tabindex="-1">예산과 일정이 정해지지 않았다면 필수 항목만 작성해 주세요.</p>
 </div>
 <div class="nw-contact-context" data-contact-context hidden><p data-contact-context-message></p><button type="button" data-contact-context-clear>미리 선택한 내용 지우기</button></div>
 <div class="nw-form-errors" id="contactErrors" tabindex="-1" aria-labelledby="contactErrorsTitle" data-contact-errors hidden><h3 id="contactErrorsTitle">입력 내용을 확인해 주세요.</h3><p>아래 항목을 선택하면 해당 입력란으로 이동합니다.</p><ul data-contact-error-list></ul></div>
@@ -94,6 +93,7 @@
 <label><input type="checkbox" name="projectType" value="상세페이지 디자인"><span>상세페이지 디자인</span></label>
 <label><input type="checkbox" name="projectType" value="제품 이미징"><span>제품 이미징</span></label>
 <label><input type="checkbox" name="projectType" value="웹사이트 구축"><span>웹사이트·커머스</span></label>
+<label><input type="checkbox" name="projectType" value="SV 최적화"><span>SV 최적화</span></label>
 <label><input type="checkbox" name="projectType" value="프로그램 및 시스템"><span>프로그램·시스템</span></label>
 <label><input type="checkbox" name="projectType" value="편집·IR 디자인"><span>편집·IR 디자인</span></label>
 <label><input type="checkbox" name="projectType" value="콘텐츠 디자인"><span>콘텐츠 디자인</span></label>
@@ -103,9 +103,9 @@
 <label><input type="checkbox" name="projectType" value="디자이너 컨설팅"><span>디자이너 컨설팅</span></label>
 <label><input type="checkbox" name="projectType" value="협의 필요"><span>함께 정하고 싶어요</span></label>
 </div></fieldset>
-<div class="nw-field nw-field-wide"><label for="requirements">요청 내용 <span>필수</span></label><textarea id="requirements" name="requirements" required maxlength="3000" rows="6" aria-describedby="requirementsHint requirementsCount" placeholder="필요한 작업과 해결할 문제, 원하는 결과물을 알려주세요."></textarea><div class="nw-field-meta"><span id="requirementsHint">필요한 결과물과 우선순위를 알려주세요.</span><span id="requirementsCount" data-contact-character-count>0 / 3,000</span></div></div>
+<div class="nw-field nw-field-wide"><label for="requirements">요청 내용 <span>필수</span></label><textarea id="requirements" name="requirements" required maxlength="3000" rows="6" aria-describedby="requirementsHint requirementsCount" placeholder="예) 신제품 3종을 온라인에 출시합니다. 패키지를 먼저 디자인하고 상세페이지도 함께 만들고 싶습니다."></textarea><div class="nw-field-meta"><span id="requirementsHint">필요한 결과물과 우선순위를 알려주세요.</span><span id="requirementsCount" data-contact-character-count>0 / 3,000</span></div></div>
 <div class="nw-field nw-field-wide"><label for="situation">프로젝트 배경 및 현재 상황</label><textarea id="situation" name="situation" maxlength="3000" rows="3" placeholder="현재 진행 상황과 준비된 자료를 알려주세요."></textarea></div>
-<div class="nw-field nw-field-wide"><label for="reference">참고 링크</label><input id="reference" name="reference" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="1500" placeholder="홈페이지, Instagram, Notion, Figma 등"></div>
+<div class="nw-field nw-field-wide"><label for="reference">참고 링크</label><input id="reference" name="reference" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="1500" placeholder="홈페이지, 노션, 피그마 등" aria-describedby="referenceHint"><p id="referenceHint" class="nw-field-hint">공유 문서는 링크를 받은 사람이 열람할 수 있는지 확인해 주세요.</p></div>
 </div></fieldset>
 <fieldset class="nw-form-group"><legend>예산과 일정</legend>
 <div class="nw-field-grid">

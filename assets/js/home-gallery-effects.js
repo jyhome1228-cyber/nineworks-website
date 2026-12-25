@@ -16,7 +16,7 @@
     if(!url)return;
     const preview=document.createElement('img');
     preview.className='nw-home-brand-preview';preview.alt='';preview.setAttribute('aria-hidden','true');
-    preview.loading=index<3?'eager':'lazy';preview.decoding='async';
+    preview.loading='lazy';preview.decoding='async';
     const record={frame,start:0,offset:(brandingOffsets[id]??0)*1000};
     const ready=()=>{record.start=Date.now();frame.classList.add('nw-brand-preview-ready')};
     preview.addEventListener('load',ready,{once:true});
@@ -119,7 +119,9 @@
           article.querySelector('h3').textContent=brandingDisplayName(work);
           article.querySelector('p').textContent=window.NW_FEATURED_SYNC.describe(work,base.find(b=>b.id===id)).scope;
           const img=article.querySelector('img');
-          img.loading=index<3?'eager':'lazy';
+          img.loading=index===0?'eager':'lazy';
+          if(index===0)img.fetchPriority='high';
+          img.decoding='async';
           [img.src,img.dataset.homeFrames]=brandPresentation[id];
           setupBrand(article,img.parentElement,img,img.dataset.homeFrames,index);
           return article;
@@ -143,16 +145,28 @@
     });
   },{threshold:.08}):null;
   if(observer)cards.forEach(card=>observer.observe(card));else cards.forEach(card=>visible.add(card));
-  const timer=window.setInterval(rotate,4200);
-  const brandTimer=window.setInterval(()=>{
+  let timer=0,brandTimer=0;
+  function rotateBrands(){
     if(document.hidden)return;
     const now=Date.now();
     brandRecords.forEach(({frame,start,offset})=>{
       const show=!!start&&!reduced.matches&&Math.floor(Math.max(0,now-start-offset)/5000)%2===1;
       frame.classList.toggle('nw-brand-preview-visible',show);
     });
-  },100);
-  document.addEventListener('visibilitychange',rotate);
-  reduced.addEventListener?.('change',rotate);
-  window.addEventListener('pagehide',()=>{active=false;window.clearInterval(timer);window.clearInterval(brandTimer);observer?.disconnect()},{once:true});
+  }
+  // A browser back navigation can restore this document and its cleared timers.
+  function syncMotion(){
+    clearInterval(timer);
+    clearInterval(brandTimer);
+    if(!active||document.hidden)return;
+    rotateBrands();
+    if(reduced.matches)return;
+    if(records.length)timer=setInterval(rotate,4200);
+    if(grid)brandTimer=setInterval(rotateBrands,250);
+  }
+  document.addEventListener('visibilitychange',syncMotion);
+  reduced.addEventListener?.('change',syncMotion);
+  window.addEventListener('pagehide',()=>{active=false;syncMotion()});
+  window.addEventListener('pageshow',event=>{if(event.persisted){active=true;syncMotion()}});
+  syncMotion();
 })();

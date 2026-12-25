@@ -65,3 +65,24 @@
 @media(max-width:350px){#nw-chatbot .nwcb-options.grid{grid-template-columns:1fr}#nw-chatbot .nwcb-head strong{font-size:13px}#nw-chatbot .nwcb-icon{width:32px;height:32px}#nw-chatbot .nwcb-avatar{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){#nw-chatbot *,#nw-chatbot *:before,#nw-chatbot *:after{animation:none!important;transition:none!important}}
 #nw-chatbot .nwcb-taste{padding:14px;border:1px solid #e4e4e4;border-radius:16px;display:grid;gap:9px;flex:none}#nw-chatbot .nwcb-taste-title{font-size:14px;font-weight:700}#nw-chatbot .nwcb-taste-row{display:grid;gap:2px;border-top:1px solid #eee;padding-top:7px}#nw-chatbot .nwcb-taste-row small{color:#666;font-size:11px}#nw-chatbot .nwcb-taste-row span{font-size:12px;font-weight:550;overflow-wrap:anywhere}#nw-chatbot .nwcb-taste-colors{display:flex;gap:5px;flex-wrap:wrap;padding-top:4px}#nw-chatbot .nwcb-taste-colors span{width:29px;height:29px;border-radius:50%;border:1px solid #0002}
+
+#nw-chatbot .nwcb-launch,#nw-chatbot .nwcb-icon,#nw-chatbot .nwcb-compose button{touch-action:manipulation}
+#nw-chatbot .nwcb-body{overflow-x:hidden;scroll-padding-block:10px}
+#nw-chatbot .nwcb-form,#nw-chatbot .nwcb-form input,#nw-chatbot .nwcb-form textarea{min-width:0}
+@media(max-width:900px){
+ #nw-chatbot .nwcb-icon{width:40px;height:40px}
+ #nw-chatbot .nwcb-options button,#nw-chatbot .nwcb-options a{min-height:44px}
+ #nw-chatbot .nwcb-head strong{overflow-wrap:anywhere}
+ #nw-chatbot .nwcb-context{padding-block:3px}
+ #nw-chatbot .nwcb-change{min-width:42px;min-height:38px}
+ #nw-chatbot .nwcb-check{min-height:38px}
+}
+#nw-chatbot.nwcb-short .nwcb-panel{height:var(--nwcb-height)}
+#nw-chatbot.nwcb-short .nwcb-head{min-height:46px;padding:3px 10px}
+#nw-chatbot.nwcb-short .nwcb-head small,#nw-chatbot.nwcb-short .nwcb-footnote,
+#nw-chatbot.nwcb-short .nwcb-avatar,#nw-chatbot.nwcb-short .nwcb-footer:has(.nwcb-compose[hidden]){display:none}
+#nw-chatbot.nwcb-short .nwcb-footer{padding:4px 8px}
+#nw-chatbot.nwcb-short .nwcb-body{padding:8px 12px;gap:8px}
+#nw-chatbot.nwcb-short .nwcb-context{padding:0 10px}
+#nw-chatbot.nwcb-short .nwcb-change{min-height:32px}
+#nw-chatbot.nwcb-short:focus-within .nwcb-context:has(.nwcb-change:disabled){display:none}

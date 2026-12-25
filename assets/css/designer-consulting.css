@@ -66,3 +66,17 @@
  .nw-designer-consulting .dc-training p:not(.dc-duration),
  .nw-designer-consulting .dc-bottom p{font-size:12.5px;line-height:1.85}
 }
+
+.nw-designer-consulting .dc-grid article .dc-detail{font-size:13px}
+.nw-designer-consulting .dc-training p{margin:0}
+.nw-designer-consulting .dc-training .dc-duration{font-size:14px;font-weight:600}
+.nw-designer-consulting .dc-training .dc-status{border:1px solid #171717;padding:9px 16px;font-size:14px;font-weight:550;white-space:nowrap}
+.nw-designer-consulting .dc-training p:not(.dc-duration),.nw-designer-consulting .dc-bottom p{font-size:14px;line-height:1.8}
+.nw-designer-consulting .dc-training p+p{margin-top:8px}
+.nw-designer-consulting .dc-email{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){
+ .nw-designer-consulting .dc-intro{padding-block:28px}
+ .nw-designer-consulting .dc-intro p:first-of-type{font-size:17px;line-height:1.6}
+ .nw-designer-consulting .dc-grid article .dc-program-title{margin-bottom:10px}
+ .nw-designer-consulting .dc-cta{width:100%;white-space:normal;text-align:center}
+}

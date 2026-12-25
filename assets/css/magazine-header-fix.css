@@ -65,13 +65,13 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
 @media(max-width:900px){
  html body.magazine-detail-page header.nw-header[data-nw-shell]{height:60px!important;min-height:60px!important}
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{
-  width:var(--nw-page-width)!important;height:60px!important;min-height:60px!important;gap:12px!important
+  position:static!important;width:var(--nw-page-width)!important;height:60px!important;min-height:60px!important;gap:10px!important
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] nav.nw-nav{
   position:absolute!important;inset:60px 0 auto 0!important;display:none!important;
   flex-flow:column nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
-  width:100%!important;height:auto!important;max-height:calc(100dvh - 60px)!important;
-  overflow-y:auto!important;margin:0!important;padding:8px 20px 20px!important;
+  width:100%!important;height:auto!important;max-height:var(--nw-menu-available,calc(100dvh - 60px))!important;
+  overflow-y:auto!important;margin:0!important;padding:8px var(--nw-page-gutter) calc(12px + env(safe-area-inset-bottom,0px))!important;
   gap:0!important;background:#fff!important;border-bottom:1px solid #e3e3e3!important;
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] nav.nw-nav.open{display:flex!important}
@@ -80,10 +80,10 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-top{
   justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:48px!important;
-  padding:12px 0!important;font-size:15px!important;border-bottom:1px solid #e3e3e3!important
+  padding:10px 0!important;font-size:15px!important;border-bottom:1px solid #e3e3e3!important
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-submenu{
-  position:static!important;display:block!important;padding:0 0 8px 14px!important;border:0!important
+  position:static!important;display:block!important;padding:0 0 0 14px!important;border:0!important
  }
  html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-menu{
   display:block!important;position:static!important;flex:0 0 44px!important;
@@ -112,3 +112,24 @@ html body.magazine-detail-page .site-shell{padding-top:72px!important}
   width:20px!important;height:20px!important;
  }
 }
+
+@media(max-width:900px){
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-brand img{width:120px!important}
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-menu{padding:10px!important}
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-backdrop:not([hidden]){display:block!important}
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-nav-sub{color:#171717}
+}
+@media(max-width:380px){
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-brand img{width:105px!important}
+ html body.magazine-detail-page header.nw-header[data-nw-shell] .nw-header-inner{gap:5px!important}
+}
+body.magazine-detail-page .magazine-member-lock{
+ display:block;width:var(--nw-page-width);max-width:660px;min-height:0;
+ margin:0 auto;padding:clamp(44px,10vh,100px) 0!important;word-break:keep-all;overflow-wrap:anywhere
+}
+body.magazine-detail-page .magazine-member-lock h1{margin:12px 0;font-size:clamp(20px,4vw,26px);font-weight:600;line-height:1.45;letter-spacing:-.03em}
+body.magazine-detail-page .magazine-member-lock p:not(.eyebrow){font-size:15px;line-height:1.75;margin:0}
+body.magazine-detail-page .magazine-member-lock .member-lock__actions{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:26px}
+body.magazine-detail-page .magazine-member-lock .member-lock__actions a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;letter-spacing:-.03em}
+body.magazine-detail-page .magazine-member-lock .member-button{background:#171717;color:#fff;border:0;border-radius:0;width:auto;padding:0 22px;justify-content:center}
+body.magazine-detail-page .magazine-member-lock .member-text-link{color:#171717}

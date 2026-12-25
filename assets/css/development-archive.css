@@ -35,3 +35,8 @@
  .nw-development-archive .nw-development-description{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.nw-development-archive .nw-selected-media img{transition:none}.nw-development-archive .nw-selected-card-link:hover .nw-selected-media img{transform:none}}
+
+.nw-development-archive .nw-selected-grid .nw-selected-card-link{display:block;padding:20px 0;border-top:1px solid #222;word-break:keep-all;overflow-wrap:anywhere}
+.nw-development-archive .nw-selected-grid h2{font-weight:600;font-size:17px;line-height:1.45;margin:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nw-development-archive .nw-selected-grid p{max-width:35em;font-size:14px;line-height:1.8;margin:12px 0 0}
+@media(max-width:760px){.nw-development-archive .nw-selected-grid{row-gap:0!important}}

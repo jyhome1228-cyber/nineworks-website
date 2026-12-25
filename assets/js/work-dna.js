@@ -8,11 +8,29 @@ const scenarios=[
 {category:'업무의 지속가능성과 경계',question:'중요한 프로젝트 마감이 다가왔지만 팀의 업무량이 이미 많습니다. 클라이언트가 추가 요구를 전달했고, 무리하게 수용하면 일정과 품질에 영향을 줄 수 있습니다. 당신은 어떻게 대응하겠습니까?',options:[['업무 범위와 우선순위를 재협의하고, 가능한 일정과 대안을 제시한다.','범위와 일정 조율'],['동료들과 업무를 재배분하고 검수 시간을 확보해 품질을 지킨다.','협업과 품질 유지'],['추가 요구의 효과를 확인하고 꼭 필요한 부분만 단계적으로 적용한다.','효과 중심의 단계적 실행'],["일정을 맞추기 위해 추가 요구를 모두 수용하고 이후에 회복한다.","무리한 수용","책임감 있는 대응 의도는 이해되지만 지속가능한 일정과 품질을 함께 지키는 방식이 더 중요합니다."],["추가 요구는 모두 거절하고 기존 계획만 고수한다.","변경 회피","범위를 보호하는 장점은 있지만 요구의 목적을 파악하고 대안을 제시하는 유연성이 필요할 수 있습니다."]]}
 ];
 const $=id=>document.getElementById(id),bubbles=$('dnaBubbles');if(!bubbles)return;
-let selected=[],answers={},step=-1,previousFocus=null;const modal=$('dnaModal'),card=modal?.querySelector('.dna-modal-card');const closeModal=()=>{modal.hidden=true;document.body.classList.remove('dna-modal-open');previousFocus?.focus()};$('dnaOpen')?.addEventListener('click',()=>{previousFocus=document.activeElement;modal.hidden=false;document.body.classList.add('dna-modal-open');$('dnaClose')?.focus()});$('dnaClose')?.addEventListener('click',closeModal);modal?.querySelector('[data-dna-close]')?.addEventListener('click',closeModal);modal?.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Tab'){const focusable=[...modal.querySelectorAll('button:not(:disabled):not([hidden])')].filter(x=>x.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+let selected=[],answers={},step=-1,previousFocus=null;const modal=$('dnaModal'),card=modal?.querySelector('.dna-modal-card');const closeModal=()=>{modal.hidden=true;document.body.classList.remove('dna-modal-open');previousFocus?.focus({preventScroll:true})};$('dnaOpen')?.addEventListener('click',()=>{previousFocus=document.activeElement;modal.hidden=false;document.body.classList.add('dna-modal-open');$('dnaClose')?.focus({preventScroll:true})});$('dnaClose')?.addEventListener('click',closeModal);modal?.querySelector('[data-dna-close]')?.addEventListener('click',closeModal);modal?.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Tab'){const focusable=[...modal.querySelectorAll('button:not(:disabled):not([hidden])')].filter(x=>x.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 const phase=$('dnaPhase'),progress=$('dnaProgress'),bar=$('dnaProgressBar'),valuesView=$('dnaValuesView'),questionView=$('dnaQuestionView'),resultView=$('dnaResultView');
+// Each step starts at its own heading, even after scrolling through a long list.
+function startStep(view){
+  const title=view.querySelector('h3');
+  if(title){
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+  }
+  if(card)card.scrollTop=0;
+}
 function updateHeader(){phase.textContent=step===-1?'WORK DNA 테스트 · 가치 성향 탐색':step===5?'나의 WORK DNA':'사고방식 진단';progress.textContent=step===-1?selected.length+' / 5':step===5?'결과보고서':step+1+' / 5';const pct=step===-1?selected.length*10:step===5?100:50+(step+1)*10;bar.style.width=pct+'%';$('dnaProgressTrack')?.setAttribute('aria-valuenow',String(pct))}
-function renderValues(){bubbles.replaceChildren();values.forEach(value=>{const b=document.createElement('button');b.type='button';b.className='dna-bubble';b.textContent=value;b.setAttribute('aria-pressed',String(selected.includes(value)));b.disabled=selected.length===5&&!selected.includes(value);b.addEventListener('click',()=>{selected=selected.includes(value)?selected.filter(x=>x!==value):[...selected,value];renderValues()});bubbles.append(b)});$('dnaSelected').textContent=selected.length?selected.join(' · '):'아직 선택한 가치가 없습니다.';$('dnaStart').disabled=selected.length!==5;updateHeader()}
-function renderQuestion(){valuesView.hidden=true;resultView.hidden=true;questionView.hidden=false;const q=scenarios[step];$('dnaQuestionCategory').textContent=q.category;$('dnaQuestionTitle').replaceChildren();q.question.split(/(?<=[.!?])\s+/u).filter(Boolean).forEach(sentence=>{const line=document.createElement('span');line.className='dna-question-sentence';line.textContent=sentence;$('dnaQuestionTitle').append(line)});const box=$('dnaOptions');box.replaceChildren();q.options.forEach(([text],i)=>{const b=document.createElement('button');b.type='button';b.className='dna-option';b.textContent=text;b.setAttribute('role','radio');b.setAttribute('aria-checked',String(answers[step]===i));b.addEventListener('click',()=>{answers[step]=i;renderQuestion()});box.append(b)});$('dnaNext').disabled=answers[step]===undefined;$('dnaNext').textContent=step===4?'결과 보기':'다음';updateHeader()}
+function renderValues(){bubbles.replaceChildren();values.forEach(value=>{const b=document.createElement('button');b.type='button';b.className='dna-bubble';b.textContent=value;b.setAttribute('aria-pressed',String(selected.includes(value)));b.disabled=selected.length===5&&!selected.includes(value);b.addEventListener('click',()=>{selected=selected.includes(value)?selected.filter(x=>x!==value):[...selected,value];
+  for(const option of bubbles.children){
+    const chosen=selected.includes(option.textContent);
+    option.disabled=selected.length===5&&!chosen;
+    option.setAttribute('aria-pressed',String(chosen));
+  }
+  updateSelection()});bubbles.append(b)});updateSelection()}
+function updateSelection(){$('dnaSelected').textContent=selected.length?selected.join(' · '):'아직 선택한 가치가 없습니다.';$('dnaStart').disabled=selected.length!==5;updateHeader()}
+function renderQuestion(){valuesView.hidden=true;resultView.hidden=true;questionView.hidden=false;const q=scenarios[step];$('dnaQuestionCategory').textContent=q.category;$('dnaQuestionTitle').replaceChildren();q.question.split(/(?<=[.!?])\s+/u).filter(Boolean).forEach(sentence=>{const line=document.createElement('span');line.className='dna-question-sentence';line.textContent=sentence;$('dnaQuestionTitle').append(line)});const box=$('dnaOptions');box.replaceChildren();q.options.forEach(([text],i)=>{const b=document.createElement('button');b.type='button';b.className='dna-option';b.textContent=text;b.setAttribute('role','radio');b.setAttribute('aria-checked',String(answers[step]===i));b.addEventListener('click',()=>{answers[step]=i;
+  for(const option of box.children)option.setAttribute('aria-checked',String(option===b));
+  $('dnaNext').disabled=false;});box.append(b)});$('dnaNext').disabled=answers[step]===undefined;$('dnaNext').textContent=step===4?'결과 보기':'다음';updateHeader()}
 function renderResult(){
 valuesView.hidden=true;questionView.hidden=true;resultView.hidden=false;
 const body=$('dnaResultBody');body.replaceChildren();
@@ -52,10 +70,10 @@ add('p','','다섯 가지 상황에서 '+differences+'개 영역의 접근 방�
 window.nwDnaSummary={percentage,values:[...selected],choices,differences};
 updateHeader();
 }
-$('dnaStart').addEventListener('click',()=>{if(selected.length!==5)return;step=0;renderQuestion()});
-$('dnaPrev').addEventListener('click',()=>{if(step===0){step=-1;questionView.hidden=true;valuesView.hidden=false;updateHeader()}else{step--;renderQuestion()}});
-$('dnaNext').addEventListener('click',()=>{if(answers[step]===undefined)return;step++;step===5?renderResult():renderQuestion()});
-$('dnaReset').addEventListener('click',()=>{selected=[];answers={};step=-1;window.nwDnaSummary=null;resultView.hidden=true;questionView.hidden=true;valuesView.hidden=false;renderValues();card?.scrollTo({top:0,behavior:'smooth'})});
+$('dnaStart').addEventListener('click',()=>{if(selected.length!==5)return;step=0;renderQuestion();startStep(questionView)});
+$('dnaPrev').addEventListener('click',()=>{if(step===0){step=-1;questionView.hidden=true;valuesView.hidden=false;updateHeader();startStep(valuesView)}else{step--;renderQuestion();startStep(questionView)}});
+$('dnaNext').addEventListener('click',()=>{if(answers[step]===undefined)return;step++;if(step===5){renderResult();startStep(resultView)}else{renderQuestion();startStep(questionView)}});
+$('dnaReset').addEventListener('click',()=>{selected=[];answers={};step=-1;window.nwDnaSummary=null;resultView.hidden=true;questionView.hidden=true;valuesView.hidden=false;renderValues();startStep(valuesView)});
 const attachToApplication=()=>{const panel=$('applicationSection'),button=$('showApplication');if(panel){if(window.nwDnaSummary){const box=$('applyDnaBox'),summary=$('applyDnaSummary');if(box&&summary){const d=window.nwDnaSummary;summary.textContent='업무 방식 일치도 '+d.percentage+'%\n핵심 가치: '+d.values.join(' · ')+'\n'+d.choices.map(x=>x.area+': '+x.choice).join('\n')+'\n차이가 있는 영역: '+(d.choices.filter(x=>!x.aligned).map(x=>x.area).join(' · ')||'없음');box.hidden=false;}}closeModal();panel.hidden=false;button?.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}};
 $('dnaApply').addEventListener('click',attachToApplication);
 $('dnaAttachTop')?.addEventListener('click',attachToApplication);

@@ -62,7 +62,7 @@
   };
 
   const renderNotFound = () => {
-    root.innerHTML = `<section class="portfolio-not-found"><p class="eyebrow">LOCAL BRANDING</p><h1>Project not found.</h1><a class="text-link" href="local-branding.html">BACK TO LOCAL BRANDING <span>↗</span></a></section>`;
+    root.innerHTML = `<section class="portfolio-not-found"><p class="eyebrow">LOCAL BRANDING</p><h1>프로젝트를 찾을 수 없습니다.</h1><a class="text-link" href="/portfolio.html?filter=localbranding">로컬 브랜딩 목록으로</a></section>`;
   };
 
   const render = ({ title, subtitle, scope, no, paragraphs, images }) => {
@@ -75,7 +75,7 @@
       ['Partner','GROW FARMERS'],
       ['Scope',scope || 'LOCAL BRANDING · PACKAGE'],
       ['Category','Local Branding'],
-      ['Project',`GF ${String(no || '').padStart(2,'0')}`]
+      ...(no ? [['Project',`GF ${String(no).padStart(2,'0')}`]] : [])
     ];
 
     document.title = `${title} — NINEWORKS`;
@@ -88,7 +88,7 @@
       <div class="portfolio-detail-story"><p class="portfolio-detail-story__lead">${escapeHTML(lead)}</p><p class="portfolio-detail-story__summary">${escapeHTML(summary)}</p></div>
       <dl class="portfolio-detail-facts">${facts.map(([key,value]) => `<div><dt>${escapeHTML(key)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('')}</dl>
       <nav class="portfolio-detail-index" aria-label="프로젝트 섹션"><a href="#local-overview"><span>01</span>Project Overview</a><a href="#local-visuals"><span>02</span>Visual Archive</a></nav>
-      <a class="portfolio-detail-back" href="local-branding.html">← Back to Local Branding</a>
+      <a class="portfolio-detail-back" href="/portfolio.html?filter=localbranding">로컬 브랜딩 목록으로</a>
     </div></aside>
     <article class="portfolio-detail-scroll">
       ${hero ? `<figure class="portfolio-scroll-media portfolio-scroll-media--hero reveal"><img src="${escapeHTML(hero)}" alt="${escapeHTML(title)} main visual"></figure>` : ''}

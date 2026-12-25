@@ -48,6 +48,8 @@
       content: { title: '콘텐츠 디자인', values: ['콘텐츠 디자인'] },
       exhibition: { title: '엑시비션 디자인', values: ['엑시비션 디자인'] },
       operation: { title: '브랜드·디지털 지속 운영', values: ['운영 및 유지관리'] },
+      print: { title: '인쇄·출력 및 제작', values: ['인쇄·출력 및 제작'] },
+      sv: { title: 'SV 최적화', values: ['SV 최적화'] },
       detailpage: { title: '상세페이지 디자인', values: ['상세페이지 디자인'] },
       visual: { title: '제품·브랜드 비주얼', values: ['제품 이미징'] }
     };
@@ -85,7 +87,7 @@
       syncChoiceValidity();
       updateDraftProtection();
       if (validationAttempted) validateForm();
-      choices[0]?.focus({ preventScroll: true });
+      form.querySelector('#contactFormHint')?.focus({ preventScroll: true });
     });
     syncChoiceValidity();
   }
@@ -110,7 +112,8 @@
 
   function focusElement(element) {
     element?.focus({ preventScroll: true });
-    element?.scrollIntoView?.({ block: 'center' });
+    const block = element === errorSummary || element === success ? 'start' : 'center';
+    element?.scrollIntoView?.({ block, behavior: 'instant' });
   }
 
   function draftSignature() {

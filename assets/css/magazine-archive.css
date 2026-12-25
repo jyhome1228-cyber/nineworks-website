@@ -36,13 +36,24 @@
  .nw-magazine-intro{padding:32px 0 24px}
  .nw-magazine-intro h1{font-size:22px}
  .nw-magazine-intro p{font-size:13px}
- .nw-magazine-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
- .nw-magazine-filter::-webkit-scrollbar{display:none}
- .nw-magazine-filter button{flex:none;min-height:46px;padding-right:14px;margin-right:18px;font-size:11px}
- .nw-magazine-count{display:none}
+ .nw-magazine-filter{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;column-gap:8px}
+ .nw-magazine-filter button{min-width:0;min-height:46px;padding:0;margin:0;font-size:12px;white-space:normal;text-align:left}
+ .nw-magazine-filter button:after{right:0}
+ .nw-magazine-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .nw-magazine-archive{padding:22px 0 44px}
  .nw-magazine-grid{grid-template-columns:1fr;gap:30px}
  .nw-magazine-card h2{font-size:16px}
  .nw-magazine-card-summary{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.nw-magazine-card-media img,.nw-magazine-filter button:after{transition:none}.nw-magazine-card>a:hover .nw-magazine-card-media img{transform:none}}
+
+@media(max-width:500px){
+ .nw-magazine-filter{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+ .nw-magazine-filter button{font-size:clamp(11px,3.25vw,13px)}
+ .nw-magazine-filter button:after{bottom:0}
+ .nw-magazine-filter button:nth-child(-n+2){border-bottom:1px solid #ededed}
+ .nw-magazine-card-summary{font-size:14px;color:#505050}
+ .nw-magazine-subscribe a,.nw-magazine-card>button{min-height:44px;align-items:center}
+}
+.nw-magazine-card-media.is-missing{display:none}
+.nw-magazine-card-media.is-missing+.nw-magazine-card-meta{border-top:1px solid #dedede;padding-top:14px}

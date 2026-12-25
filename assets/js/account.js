@@ -5,7 +5,7 @@ function card(box,item,remove){
  const row=make('article'),link=make('a');link.href=item.url;
  if(item.image){const img=make('img');img.alt='';img.loading='lazy';img.src=item.image;link.append(img)}
  link.append(make('span',item.title));row.append(link);box.append(row);
- if(remove){const b=make('button','좋아요 취소');b.setAttribute('aria-label',item.title+' 좋아요 취소');b.onclick=()=>{try{remove();draw()}catch{b.textContent='저장 설정을 확인해 주세요.'}};row.append(b)}
+ if(remove){const b=make('button','좋아요 취소');b.setAttribute('aria-label',item.title+' 좋아요 취소');b.onclick=()=>{try{remove()}catch{b.textContent='저장 설정을 확인해 주세요.'}};row.append(b)}
  else window.nwShelf?.mount?.(row,item);
 }
 if($('#mag')){
@@ -19,9 +19,50 @@ function draw(){
  for(const p of all)card(box,p,()=>likes.setLiked(p,false));
  if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';box.append(p)}
 }
-if($('#tasteResult'))import('./portfolio-taste.js?v=20261224.report2').then(module=>{taste=module;draw()}).catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
-if($('#items'))import('./portfolio-likes.js?v=20261222.1').then(module=>{likes=module;draw();window.addEventListener('pageshow',draw);window.addEventListener('storage',draw);window.addEventListener('nw:likes',draw)}).catch(()=>{$('#items').textContent='좋아요 목록을 불러오지 못했습니다.'});
-const form=$('#authForm'),note=$('.member-form-note')||$('#identity'),signup=$('[data-signup-form]');
+if($('#items')){
+ // A previously liked project may have a retired thumbnail. Keep its text link usable.
+ for(const box of [$('#items'),$('#tasteResult')]){
+  box?.addEventListener('error',event=>{if(event.target.tagName==='IMG')event.target.remove()},true);
+ }
+ const report=import('./portfolio-taste.js?v=20261224.report2').then(module=>{taste=module;draw()})
+  .catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
+ const library=import('./portfolio-likes.js?v=20261222.1').then(module=>{
+  likes=module;draw();
+  window.addEventListener('pageshow',event=>{if(event.persisted)draw()});
+  window.addEventListener('storage',event=>{if(!event.key||event.key===likes.LIKE_KEY)draw()});
+  window.addEventListener('nw:likes',draw)
+ }).catch(()=>{
+  $('#items').textContent='좋아요 목록을 불러오지 못했습니다.';
+  $('#tasteResult').textContent='목록을 불러온 뒤 취향을 분석할 수 있습니다. 페이지를 새로고침해 주세요.';
+ });
+ // The report can move the initial fragment several screens below the browser's first scroll.
+ const anchor=location.hash;
+ if(['#taste','#saved','#subscription'].includes(anchor)){
+  const section=$(anchor);
+  const events=['pointerdown','touchstart','wheel','keydown','hashchange','pagehide'];
+  let observer,stopped=false;
+  const stop=()=>{
+   stopped=true;
+   observer?.disconnect();
+   events.forEach(event=>window.removeEventListener(event,stop));
+  };
+  const align=()=>{
+   if(!stopped&&location.hash===anchor)section.scrollIntoView({behavior:'instant',block:'start'});
+  };
+  events.forEach(event=>window.addEventListener(event,stop,{passive:true}));
+  Promise.all([report,library]).then(()=>{
+   if(stopped)return;
+   align();
+   // Signing in can resize the profile above the target after the report is ready.
+   if(window.ResizeObserver){
+    observer=new ResizeObserver(align);
+    for(let node=section.previousElementSibling;node;node=node.previousElementSibling)observer.observe(node);
+   }
+   setTimeout(stop,5000);
+  });
+ }
+}
+const form=$('#authForm'),note=$('#identity')||$('#authForm .member-form-note'),signup=$('[data-signup-form]');
 let busy=false;
 const dest=new URLSearchParams(location.search).get('return')||'my.html';
 let target='/my.html';try{const url=new URL(dest,location.href);if(url.origin===location.origin&&url.protocol==='https:')target=url.href}catch{}
@@ -46,12 +87,20 @@ if(form){
  $('#alternate').search='?return='+encodeURIComponent(target);
  if(signup){
  const select=()=>{for(const role of ['partner','creator']){const block=$('[data-'+role+'-fields]');block.hidden=form.elements.role.value!==role;block.querySelectorAll('input,select').forEach(e=>e.disabled=block.hidden)}};
+ form.addEventListener('input',event=>{
+  if(event.target.name==='name')event.target.setCustomValidity('');
+  if(['password','passwordConfirm'].includes(event.target.name))form.elements.passwordConfirm.setCustomValidity('');
+ });
  form.onchange=select;select()
  }
  form.onsubmit=async ev=>{
  ev.preventDefault();if(busy)return;
  const data=new FormData(form),val=k=>String(data.get(k)||'').trim(),email=val('email'),password=data.get('password');
- if(signup&&(!val('name')||password!==data.get('passwordConfirm'))){note.textContent='이름과 비밀번호 확인란을 확인해 주세요.';return}
+ if(signup){
+  form.elements.namedItem('name').setCustomValidity(val('name')?'':'이름을 입력해 주세요.');
+  form.elements.passwordConfirm.setCustomValidity(password===data.get('passwordConfirm')?'':'비밀번호가 일치하지 않습니다.');
+  if(!form.reportValidity())return;
+ }
  busy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;note.textContent='확인 중입니다.';
  let created=false;
  try{
@@ -139,7 +188,8 @@ ready.then(([{auth,db},a,d])=>{
  }catch{receipt.textContent='신청이 접수되지 않았습니다. 다시 시도하거나 info@9works.kr로 문의해 주세요.'}finally{button.disabled=false}
  };
  try{const snap=await d.getDoc(d.doc(db,'members',user.uid));if(auth.currentUser?.uid!==user.uid||!snap.exists())return;
- const profile=snap.data();$('#member').textContent=profile.name||'나인웍스 회원';$('#identity').textContent=user.email+' · '+({active:'일반 회원',pending:'파트너 검토 중',approved:'승인 완료',blocked:'이용 제한'})[profile.status];
+ const profile=snap.data(),status=({active:'일반 회원',pending:'파트너 검토 중',approved:'승인 완료',blocked:'이용 제한'})[profile.status];
+ $('#member').textContent=profile.name||'나인웍스 회원';$('#identity').textContent=[user.email,status].filter(Boolean).join(' · ');
  if(profile.status==='blocked'&&request)request.hidden=true
  }catch{}
  });

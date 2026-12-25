@@ -73,7 +73,9 @@ window.nwShelf={bind,read,mount,key};
   account.innerHTML=guestMenu;
   const wide=matchMedia('(min-width:901px)');
   function place(){if(wide.matches){nav.append(account);account.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto'}}
-  place();wide.addEventListener('change',place);
+  place();
+  if (wide.addEventListener) wide.addEventListener('change',place);
+  else wide.addListener(place);
   Promise.all([import('/assets/js/firebase-client.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js')]).then(([{auth},a])=>{
     if(!auth)return;
     a.onAuthStateChanged(auth,user=>{account.innerHTML=user?'<a href="/my.html">마이페이지</a>':guestMenu;});
@@ -123,7 +125,7 @@ window.nwShelf={bind,read,mount,key};
   }
   followOldHomeSection();
   window.addEventListener('hashchange', followOldHomeSection);
-  const desktop = matchMedia('(min-width: 901px)');
+  const desktop = wide;
   const backdrop = document.createElement('div');
   backdrop.className = 'nw-nav-backdrop';
   backdrop.hidden = true;
@@ -187,7 +189,9 @@ window.nwShelf={bind,read,mount,key};
     // A touch gesture or browser chrome interaction may report no related target.
     if (event.relatedTarget && !header.contains(event.relatedTarget)) closeNav();
   });
-  desktop.addEventListener?.('change', () => closeNav());
+  const closeOnResize = () => closeNav();
+  if (desktop.addEventListener) desktop.addEventListener('change',closeOnResize);
+  else desktop.addListener(closeOnResize);
   window.addEventListener('pagehide', () => closeNav());
   window.addEventListener('pageshow', event => { if (event.persisted) closeNav(); });
   let current = location.pathname === '/index.html' ? '/' : location.pathname;
@@ -196,7 +200,8 @@ window.nwShelf={bind,read,mount,key};
     const origin = params.get('from');
     current = window.nwIsConceptWork(params.get('work')) || origin === 'concept' ? '/concept.html' : origin === 'selected' || origin === 'home' ? '/selected-works.html'
       : origin === 'development' ? '/development-projects.html' : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
-  } else if (current === '/magazine-detail.html') current = '/magazine.html';
+  } else if (current === '/local-branding-detail.html') current = '/portfolio.html';
+  else if (current === '/magazine-detail.html') current = '/magazine.html';
   else if (['/portfolio-west-bromwich-albion.html','/portfolio-coventry-city.html','/portfolio-tythonic-industries.html','/portfolio-tythonic-industries-en.html'].includes(current)) current = '/concept.html';
   else if (['/sv-optimization.html','/website-development.html','/commerce-development.html','/system-development.html','/package-design.html','/branding-design.html','/product-detail-design.html','/brand-business-consulting.html','/product-development.html','/product-visualization.html','/ux-ui-design.html','/visual-content-production.html','/corporate-ir-design.html','/print-graphic-design.html','/spatial-environmental-design.html'].includes(current)) current = '/ability.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
@@ -237,4 +242,4 @@ window.nwShelf={bind,read,mount,key};
 })();
 
 /* Public assistant, mounted only on the common public shell. */
-if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261224.3').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
+if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261225.1').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}

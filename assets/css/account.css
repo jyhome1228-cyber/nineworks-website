@@ -21,7 +21,7 @@
 @media(min-width:761px){.account-home .links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Brand taste report */
-#taste{scroll-margin-top:100px}#tasteResult{margin-top:24px;min-width:0}
+#tasteResult{margin-top:24px;min-width:0}
 .account #tasteResult h3{font-size:16px;line-height:1.5;margin:0 0 12px;font-weight:650}
 .account #tasteResult .taste-meta,.account #tasteResult .taste-foot{font-size:13px;color:#444;margin:12px 0}
 .account #tasteResult .taste-lead{padding:24px 0;border-block:1px solid #ddd;margin:12px 0 24px}
@@ -75,4 +75,39 @@
  .account #tasteResult .taste-direction-row{grid-template-columns:minmax(0,1fr);gap:3px}
  .account #tasteResult .taste-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .account #tasteResult .taste-row-head{font-size:13px;gap:8px}
+}
+
+/* Keep forms first in reading order, with the introduction alongside on desktop. */
+.account.nw-wrap{width:var(--nw-page-width);max-width:none}
+.account-auth .member-intro h2{font-size:22px;line-height:1.5}
+.account-auth .member-inline-link{margin:12px 16px 0 0}
+.account-auth .entry,.account-auth .member-field,.account-auth .member-fields,.account-auth .member-conditional{min-width:0}
+.account-auth .member-field :is(input,select){min-width:0;font-size:16px}
+.account-auth .member-consent input,.account-auth .role-card input{width:18px;height:18px;flex:none;margin:2px 0 0}
+.account-auth .role-card{display:flex;align-items:flex-start;gap:8px}
+.account-auth .role-card strong{margin:0}
+.account-auth .role-card__body{line-height:1.35}
+.account-auth .member-plain-button:hover{color:inherit;background:none}
+.account-auth .member-plain-button,.account-auth #alternate,.account-auth .member-inline-link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.account-home .member-profile>div,.account-home .library article>a{min-width:0;overflow-wrap:anywhere}
+.account-home .member-profile>div{max-width:100%}
+.account-home :is(#taste,#saved,#subscription){scroll-margin-top:24px}
+.account-home .member-page-heading nav a,.account-home .account-row>a,.account-home .member-inline-link,.account-home #tasteResult .taste-link{display:inline-flex;align-items:center;min-height:44px}
+.account-home .member-subscription .member-inline-link{margin-top:0}
+.account-home button,.account-home .action,.account-home .actions a{min-height:44px}
+@media(min-width:761px){
+ .account-auth .member-intro{grid-column:1;grid-row:1}
+ .account-auth .entry{grid-column:2;grid-row:1}
+}
+@media(min-width:761px) and (max-width:980px){
+ .account-auth .role-grid,.account-auth .member-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .account-auth .account-auth-grid{grid-template-columns:minmax(0,1fr)}
+ .account-auth .member-intro{padding:24px 0 0;border:0;border-top:1px solid #ddd}
+ .account-auth .member-login-meta{margin-block:-8px}
+ .account-auth form{margin-bottom:4px}
+ .account-home .member-page-heading nav{gap:0 16px}
+ .account-home .account-row{gap:8px 16px}
+ .account-home .member-subscription .member-inline-link{margin-inline:4px}
 }
