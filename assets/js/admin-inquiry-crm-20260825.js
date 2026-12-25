@@ -112,7 +112,7 @@ const renderActive = () => {
 };
 
 const renderTrash = () => {
-  const items=allItems.filter(isTrashed).sort((a,b)=>timestampMs(b.trashedAt)-timestampMs(a.trashedAt)); const box=document.querySelector('[data-trash-list]'); const count=document.querySelector('[data-trash-count]'); if(count)count.textContent=`${items.length}건`;
+  const items=allItems.filter(item=>isTrashed(item)&&String(item.service||'').trim().toUpperCase()!=='FREELANCER PARTNER REGISTRATION').sort((a,b)=>timestampMs(b.trashedAt)-timestampMs(a.trashedAt)); const box=document.querySelector('[data-trash-list]'); const count=document.querySelector('[data-trash-count]'); if(count)count.textContent=`${items.length}건`;
   if(!box)return; if(!items.length){box.innerHTML='<div class="admin-empty-live">휴지통이 비어 있습니다.</div>';return;}
   box.innerHTML=items.map((item)=>`<article class="admin-trash-row"><div class="admin-trash-row__top"><div><strong>${escapeHTML(item.company||item.projectName||item.contactName||'문의')}</strong><span>${escapeHTML(item.contactName||'')} · ${escapeHTML(formatDate(item.trashedAt))}</span></div><div><span>${isRecruit(item)?'RECRUIT':escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><p>${escapeHTML(item.source||'-')}</p></div><div><span>${escapeHTML(item.email||'-')}</span><p>${escapeHTML(item.phone||'-')}</p></div><div class="admin-trash-row__actions"><button type="button" data-inquiry-restore="${escapeHTML(item.id)}">복구</button><button type="button" data-inquiry-delete="${escapeHTML(item.id)}">영구삭제</button></div></div><details><summary>내용 보기</summary><pre>${escapeHTML(item.details||item.message||'상세 내용 없음')}</pre></details></article>`).join('');
 };

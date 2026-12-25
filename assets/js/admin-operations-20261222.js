@@ -2,8 +2,8 @@ import {onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www
 import {doc,updateDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import {auth,db,firebaseConfigReady,firebaseInitError} from './firebase-client.js';
 const $=id=>document.getElementById(id), adminEmail='info@9works.kr', isAdmin=()=>auth?.currentUser?.email?.toLowerCase()===adminEmail;
-const labels={dashboard:'대시보드',inquiry:'문의 관리',visitors:'방문 통계','portfolio-stats':'포트폴리오 통계',members:'회원 관리',trash:'문의 휴지통'};
-const aliases={'portfolio-views':'portfolio-stats',applications:'dashboard',preregistration:'dashboard',clients:'dashboard',proposals:'dashboard',partners:'dashboard'};
+const labels={dashboard:'대시보드',inquiry:'문의 관리',visitors:'방문 통계','portfolio-stats':'포트폴리오 통계',members:'회원 관리',partners:'파트너 관리',trash:'문의 휴지통'};
+const aliases={'portfolio-views':'portfolio-stats',applications:'dashboard',preregistration:'dashboard',clients:'dashboard',proposals:'dashboard'};
 function route(key,replace=true){key=aliases[key]||key;if(!Object.hasOwn(labels,key))key='dashboard';document.querySelectorAll('[data-admin-panel]').forEach(p=>p.classList.toggle('is-active',p.dataset.adminPanel===key));document.querySelectorAll('[data-admin-tab]').forEach(b=>{const active=b.dataset.adminTab===(key==='trash'?'inquiry':key);b.classList.toggle('is-active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.querySelector('[data-admin-title]').textContent=labels[key];if(replace&&location.hash!=='#'+key)history.replaceState(null,'','#'+key);window.scrollTo({top:0,behavior:'auto'});}
 window.NINEWORKS_ADMIN_OPEN_PANEL=route;window.NINEWORKS_ADMIN_ROUTE=route;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-admin-tab],[data-open-panel]');if(b){route(b.dataset.adminTab||b.dataset.openPanel);return}if(e.target.closest('[data-open-trash]'))route('trash')});

@@ -58,6 +58,7 @@ window.nwShelf={bind,read,mount,key};
         '<a class="nw-nav-sub" href="/projects.html">Services</a>' +
         '<a class="nw-nav-sub" href="/ability.html">Ability</a>' +
         '<a class="nw-nav-sub" href="/designer.html">Designer</a>' +
+        '<a class="nw-nav-sub" href="/partner-network.html">Partner Network</a>' +
       '</div>' +
     '</div>',
     ['Branding', '/selected-works.html'],
@@ -101,7 +102,7 @@ window.nwShelf={bind,read,mount,key};
       </nav></div>
       <div class="nw-footer-col"><h2>Company</h2><nav class="nw-footer-company-links" aria-label="회사 안내">
         <a href="/performance.html">기업현황</a><a href="/recruit.html">채용 안내</a>
-        <a href="/designer.html">대표 디자이너</a>
+        <a href="/designer.html">대표 디자이너</a><a href="/partner-network.html">협업 파트너 등록</a>
         <a href="https://www.behance.net/the9works" target="_blank" rel="noopener noreferrer">Behance</a>
       </nav></div>
       <div class="nw-footer-col"><h2>Contact</h2><div class="nw-footer-contact">
@@ -116,7 +117,7 @@ window.nwShelf={bind,read,mount,key};
 
   const homeSections = {
     '#about': '/about.html', '#business': '/projects.html', '#services': '/projects.html',
-    '#projects': '/selected-works.html', '#research': '/about.html', '#contact': '/contact.html'
+    '#projects': '/selected-works.html', '#research': '/about.html', '#contact': '/contact.html', '#freelancer-registration': '/partner-network.html'
   };
   function followOldHomeSection() {
     if (!['/', '/index.html'].includes(location.pathname)) return;
@@ -212,7 +213,7 @@ window.nwShelf={bind,read,mount,key};
   nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {
     const path = new URL(anchor.href).pathname;
     const active = path === current;
-    const aboutChild = path === '/about.html' && ['/projects.html', '/ability.html', '/designer.html'].includes(current);
+    const aboutChild = path === '/about.html' && ['/projects.html', '/ability.html', '/designer.html', '/partner-network.html'].includes(current);
     anchor.classList.toggle('is-current', active || aboutChild);
     if (active) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
@@ -242,4 +243,4 @@ window.nwShelf={bind,read,mount,key};
 })();
 
 /* Public assistant, mounted only on the common public shell. */
-if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261225.assistant2').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
+if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261226.partner1').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
