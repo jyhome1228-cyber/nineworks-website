@@ -1893,7 +1893,8 @@
     if (publicPromise && !options.retry) return publicPromise;
     publicPromise = (async () => {
       let failure;
-      const deadline = Date.now() + Math.min(8000, Math.max(100, Number(options.timeoutMs) || 8000));
+      const limit = Math.min(8000, Math.max(100, Number(options.timeoutMs) || 8000));
+      let deadline = Date.now() + limit;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const milliseconds = Math.max(1, deadline - Date.now());
@@ -1907,7 +1908,12 @@
           window.dispatchEvent(new CustomEvent('nw:portfolio-public-updated', { detail: result }));
           return result;
         } catch (error) { failure = error; }
-        if (Date.now() >= deadline) break;
+        if (Date.now() >= deadline) {
+          // On a cold home visit the first attempt can exhaust the entire budget.
+          // Give the existing second attempt its own window only if no public cache can be used.
+          if (attempt || options.retry || options.timeoutMs || !document.querySelector('[data-home-branding]') || getCachedPublicRecords()) break;
+          deadline = Date.now() + limit;
+        }
       }
       const cached = getCachedPublicRecords();
       const result = { records: cached?.records || [], updatedAt: cached?.updatedAt || null, status: cached ? 'cached' : 'unavailable', error: failure?.message || '공개 목록 연결을 확인해 주세요.' };
