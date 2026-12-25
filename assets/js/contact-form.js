@@ -22,6 +22,7 @@
   const originalDescriptions = new WeakMap();
   let pending = false;
   let submitted = false;
+  let assistantSource = false;
   let firebasePromise = null;
   let validationAttempted = false;
   let draftBaseline = '';
@@ -90,6 +91,51 @@
       form.querySelector('#contactFormHint')?.focus({ preventScroll: true });
     });
     syncChoiceValidity();
+  }
+
+  // Carry an explicitly shared consultation brief within this tab. No identity or
+  // taste fields are transferred and the brief is consumed immediately.
+  function applyAssistantBrief() {
+    if (new URLSearchParams(location.search).get('assistant') !== '1') return;
+    let data;
+    try {
+      const raw = sessionStorage.getItem('nw-assistant-brief-v1');
+      sessionStorage.removeItem('nw-assistant-brief-v1');
+      data = raw ? JSON.parse(raw) : null;
+    } catch { return; }
+    if (!data || !Number.isFinite(data.createdAt) || Date.now()-data.createdAt > 30*60*1000 || data.createdAt > Date.now()+10000 || !Array.isArray(data.types)) return;
+    assistantSource = true;
+    const applied = [];
+    const chosen = choices.filter(input => !input.checked && data.types.includes(input.value));
+    if (!choices.some(input=>input.checked)) {
+      (chosen.length ? chosen : choices.filter(input=>input.value==='협의 필요')).forEach(input=>{
+        input.checked=true;
+        applied.push([input,true]);
+      });
+    }
+    const set = (name,value) => {
+      const field=form.elements.namedItem(name);
+      if (!field || typeof value!=='string' || !value.trim() || (field.value && field.value!=='협의 필요')) return;
+      const previous=field.value;
+      field.value=value;
+      if (field.value===value && previous!==value) applied.push([field,value,previous]);
+    };
+    set('requirements',typeof data.message==='string'?data.message.slice(0,3000):'');
+    set('budget',typeof data.budget==='string'?data.budget:'');
+    set('endDate',/^\d{4}-\d{2}-\d{2}$/.test(data.deadline||'')?data.deadline:'');
+    const box=form.querySelector('[data-contact-context]');
+    if (box) {
+      box.hidden=false;
+      box.querySelector('[data-contact-context-message]').textContent='챗봇에서 선택한 업무와 상담 내용을 가져왔습니다. 확인·수정 후 개인정보 수집에 동의하고 접수해 주세요.';
+      box.querySelector('[data-contact-context-clear]').addEventListener('click',()=>{
+        for(const [field,value,previous] of applied){
+          if(field.type==='checkbox'&&field.checked===value)field.checked=false;
+          else if(field.type!=='checkbox'&&field.value===value)field.value=previous||'';
+        }
+        box.hidden=true;syncChoiceValidity();syncDateValidity();updateCounter();updateDraftProtection();
+      },{once:true});
+      form.addEventListener('reset',()=>{box.hidden=true;});
+    }
   }
 
   function feedback(message, state = '') {
@@ -271,8 +317,8 @@
     const details = [...grouped].map(([key, values]) => `${labels[key] || key}: ${values.join(', ')}`).join('\n').slice(0, 15000);
     return {
       status: 'new',
-      source: `${location.pathname}${location.search}`.slice(0, 500),
-      service: 'CONTACT',
+      source: assistantSource ? 'CHATBOT /contact.html' : `${location.pathname}${location.search}`.slice(0, 500),
+      service: assistantSource ? 'CHATBOT' : 'CONTACT',
       company: read('company', 200),
       contactName: read('name', 120),
       email: read('email', 240),
@@ -364,6 +410,7 @@
   form.querySelector('[data-contact-new]').addEventListener('click', () => {
     if (pending) return;
     submitted = false;
+    assistantSource = false;
     form.reset();
     success.hidden = true;
     editor.hidden = false;
@@ -373,11 +420,13 @@
     const address = new URL(location.href);
     address.searchParams.delete('projectType');
     address.searchParams.delete('work');
+    address.searchParams.delete('assistant');
     history.replaceState(null, '', address.href);
     focusElement(form.querySelector('[name="company"]'));
   });
   form.noValidate = true;
   applyProjectContext();
+  applyAssistantBrief();
   syncChoiceValidity();
   syncDateValidity();
   updateCounter();
