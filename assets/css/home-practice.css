@@ -17,3 +17,21 @@
  .nw-home-page .nw-home-inquiry p{font-size:14px}
  .nw-home-page .nw-home-practice-more{gap:8px 20px}
 }
+
+/* Reserve the first screen for the public branding feed instead of briefly showing package work. */
+@media (scripting:enabled){
+  .nw-home-page [data-home-branding]:is(:not([data-catalog-state]),[data-catalog-state="loading"]):has(.nw-home-project-grid[hidden]){
+    min-height:calc(100svh - var(--nw-header-height));
+  }
+  .nw-home-page [data-home-branding]:is(:not([data-catalog-state]),[data-catalog-state="loading"]):has(.nw-home-project-grid[hidden])::after{
+    content:"";display:block;width:100%;aspect-ratio:3/2;background:#f5f5f5;
+  }
+  .nw-home-page [data-home-branding][data-catalog-state="loading"] .nw-featured-notice{
+    position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;padding:0;
+  }
+}
+@media (scripting:enabled) and (min-width:768px){
+  .nw-home-page [data-home-branding]:is(:not([data-catalog-state]),[data-catalog-state="loading"]):has(.nw-home-project-grid[hidden])::after{
+    aspect-ratio:9/2;background:linear-gradient(to right,#f5f5f5 calc(100% - 18px),transparent 0) left / calc((100% + 18px) / 3) 100%;
+  }
+}

@@ -8,6 +8,19 @@
 
   const records=[];
   const brandRecords=[];
+  const visibleBrands = new Set();
+  const brandObserver = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (isIntersecting && target.isConnected) visibleBrands.add(target);
+      else visibleBrands.delete(target);
+    }
+    rotateBrands();
+  });
+  function resetBrands(){
+    brandObserver?.disconnect();
+    visibleBrands.clear();
+    brandRecords.length=0;
+  }
   // Match the Branding archive: one representative preview, 5-second alternation, staggered starts.
   const brandingOffsets=window.nwHomeBrandSource?.autoPreview||{};
   function setupBrand(card,frame,primary,url,index){
@@ -18,7 +31,8 @@
     preview.className='nw-home-brand-preview';preview.alt='';preview.setAttribute('aria-hidden','true');
     preview.loading='lazy';preview.decoding='async';
     const record={frame,start:0,offset:(brandingOffsets[id]??0)*1000};
-    const ready=()=>{record.start=Date.now();frame.classList.add('nw-brand-preview-ready')};
+    const ready=()=>{frame.classList.add('nw-brand-preview-ready')};
+    brandObserver?.observe(frame);
     preview.addEventListener('load',ready,{once:true});
     preview.addEventListener('error',()=>{frame.classList.remove('nw-brand-preview-ready','nw-brand-preview-visible');preview.remove();record.start=0},{once:true});
     frame.append(preview);preview.src=url.startsWith('http')||url.startsWith('/')?url:'/assets/images/'+url;
@@ -109,7 +123,7 @@
           sessionStorage.setItem(key,signature());
         }catch{}
         first=false;
-        brandRecords.length=0;
+        resetBrands();
         grid.replaceChildren(...eligible.slice(0,9).map((id,index)=>{
           const work=byId.get(id);
           const article=document.createElement('article');
@@ -128,7 +142,7 @@
         }));
         grid.hidden=false;
       },
-      suspend(){brandRecords.length=0;grid.replaceChildren()}
+      suspend(){resetBrands();grid.replaceChildren()}
     });
   }
   let active=true;
@@ -149,8 +163,16 @@
   function rotateBrands(){
     if(document.hidden)return;
     const now=Date.now();
-    brandRecords.forEach(({frame,start,offset})=>{
-      const show=!!start&&!reduced.matches&&Math.floor(Math.max(0,now-start-offset)/5000)%2===1;
+    const paused=reduced.matches||document.getElementById('nw-opening');
+    brandRecords.forEach(record=>{
+      const {frame,offset}=record;
+      if(paused||(brandObserver&&!visibleBrands.has(frame))||!frame.classList.contains('nw-brand-preview-ready')){
+        if(record.start)frame.classList.remove('nw-brand-preview-visible');
+        record.start=0;
+        return;
+      }
+      if(!record.start)record.start=now;
+      const show=Math.floor(Math.max(0,now-record.start-offset)/5000)%2===1;
       frame.classList.toggle('nw-brand-preview-visible',show);
     });
   }

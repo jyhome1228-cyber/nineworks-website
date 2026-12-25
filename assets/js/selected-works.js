@@ -136,14 +136,14 @@
     else image.removeAttribute('src');
     attachImageFallback(image);
     const presentation = brandPresentation[view.id];
-    const automatic = Object.prototype.hasOwnProperty.call(autoPreview, view.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const automatic = Object.prototype.hasOwnProperty.call(autoPreview, view.id);
     if (presentation) media.classList.add('nw-logo-cover');
     if (presentation?.[1]) {
       const preview = document.createElement('img');
       preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true');
       preview.loading = index < firstRow ? 'eager' : 'lazy'; preview.decoding='async';
       if (automatic) { media.classList.add('nw-auto-preview'); media.dataset.previewOffset = autoPreview[view.id]; }
-      preview.onload=()=>{media.classList.add('woo-preview-ready'); media.dataset.previewStart = Date.now();};
+      preview.onload=()=>{media.classList.add('woo-preview-ready');};
       preview.onerror=()=>{media.classList.remove('woo-preview-ready'); preview.remove();};
       preview.src=presentation[1]; media.append(preview); if(preview.complete && preview.naturalWidth) preview.onload();
     }
@@ -169,7 +169,9 @@
     const views = orderedWorks.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work) }));
     for (const view of views) if (brandPresentation[view.id]) { view.thumbnail = brandPresentation[view.id][0]; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
+    stopPreviews();
     grid.replaceChildren(...cards);
+    watchPreviews();
     updateMetadata(views);
     if (hadFocus && cards.length) {
       const destination = cards.find(card => card.dataset.selectedProject === focusedId) || cards[Math.min(previousIndex, cards.length - 1)];
@@ -180,17 +182,57 @@
   // Transition the class rather than canceling an opacity animation on hover.
   // This keeps pointer entry and exit smooth even during an automatic fade.
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  window.setInterval(() => {
-    if (document.hidden || grid.hidden) return;
-    const now=Date.now();
-    for(const media of grid.querySelectorAll('.nw-auto-preview.woo-preview-ready')){
-      const elapsed=now-Number(media.dataset.previewStart);
-      const offset=Number(media.dataset.previewOffset)*1000;
-      const show=!reducedMotion.matches && elapsed>=0 && Math.floor(Math.max(0,elapsed-offset)/5000)%2===1;
-      media.classList.toggle('nw-preview-visible',show);
+  const visiblePreviews = new Set();
+  let previewClock = 0;
+  const previewObserver = window.IntersectionObserver && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting && grid.contains(target)) visiblePreviews.add(target);
+      else {
+        visiblePreviews.delete(target);
+        target.classList.remove('nw-preview-visible');
+        delete target.dataset.previewStart;
+      }
     }
-  },100);
+    syncClock();
+  });
+  function rotatePreviews() {
+    const now = Date.now();
+    for (const media of visiblePreviews) {
+      if (!media.classList.contains('woo-preview-ready')) continue;
+      // A newly scrolled-into project always starts on its logo.
+      if (!media.dataset.previewStart) media.dataset.previewStart = now;
+      const elapsed = now - Number(media.dataset.previewStart) - Number(media.dataset.previewOffset)*1000;
+      media.classList.toggle('nw-preview-visible',Math.floor(Math.max(0,elapsed)/5000)%2 === 1);
+    }
+  }
+  function syncClock() {
+    clearInterval(previewClock);
+    if (reducedMotion.matches || document.hidden || !visiblePreviews.size) return;
+    rotatePreviews();
+    previewClock = setInterval(rotatePreviews,250);
+  }
+  function stopPreviews() {
+    clearInterval(previewClock);
+    previewObserver?.disconnect();
+    visiblePreviews.clear();
+  }
+  function watchPreviews() {
+    stopPreviews();
+    for (const media of grid.querySelectorAll('.nw-auto-preview')) {
+      media.classList.remove('nw-preview-visible');
+      delete media.dataset.previewStart;
+      if (reducedMotion.matches) continue;
+      if (previewObserver) previewObserver.observe(media);
+      else visiblePreviews.add(media);
+    }
+    syncClock();
+  }
+  reducedMotion.addEventListener?.('change',watchPreviews);
+  document.addEventListener('visibilitychange',syncClock);
+  addEventListener('pagehide',stopPreviews);
+  addEventListener('pageshow',e => { if (e.persisted) watchPreviews(); });
   function suspendWorks() {
+    stopPreviews();
     cancelAnimationFrame(anchorFrame);
     grid.replaceChildren();
     updateMetadata([]);

@@ -303,3 +303,108 @@ body>.site-shell>.nw-footer[data-nw-shell] a{color:#171717}
  body.client-register-page .intake-note a{text-decoration:underline;text-underline-offset:3px}
  body.ty-lang-en .nw-page-language{width:var(--nw-page-width);margin-inline:auto}
 }
+
+/* Motion for public pages. The layout and focus order never depend on animation. */
+:root{
+  --nw-ease:cubic-bezier(.22,1,.36,1);
+  --nw-type-time:600ms;
+  --nw-copy-time:520ms;
+  --nw-step:72ms;
+  --nw-rise:16px;
+}
+@media(max-width:760px){:root{--nw-rise:12px}}
+@keyframes nw-type-rise{
+  from{opacity:0;transform:translateY(var(--nw-rise));clip-path:inset(-.25em -.35em 96%)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(-.25em -.35em -.25em)}
+}
+@keyframes nw-copy-rise{
+  from{opacity:0;transform:translateY(calc(var(--nw-rise) * .7))}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes nw-ink-in{from{opacity:0}to{opacity:1}}
+@keyframes nw-menu-down{from{opacity:.35;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nw-link-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  /* These headings are already in the HTML. Start at first paint, even on a slow connection. */
+  html:not(.nw-restored) main :is(.pg-index-intro,.pg-detail-copy,.nw-works-intro,.nw-selected-intro,
+    .nw-magazine-intro,.nw-page-heading,.dc-intro,.nd-intro,.pf-hero,.recruit-hero,
+    .nw-supporting-intro,.nw-not-found-copy,.sector-hero__title,.account-auth-grid,
+    .member-page-heading,.magazine-member-lock,.portfolio-detail-sidebar__top) h1{
+    animation:nw-type-rise var(--nw-type-time) var(--nw-ease) backwards;
+  }
+  html:not(.nw-restored) main :is(.pg-index-intro,.pg-detail-copy,.nw-works-intro,.nw-selected-intro,
+    .nw-magazine-intro,.nw-page-heading,.dc-intro,.nd-intro,.pf-hero,.recruit-hero,
+    .nw-supporting-intro,.nw-not-found-copy,.account-auth-grid,.magazine-member-lock,
+    .portfolio-detail-sidebar__top) h1 + p{
+    animation:nw-copy-rise var(--nw-copy-time) var(--nw-ease) var(--nw-step) backwards;
+  }
+  html:not(.nw-restored) main :is(.pg-detail-copy,.pg-index-intro) .pg-lead + .pg-description,
+  html:not(.nw-restored) main :is(.nd-lead,.nw-magazine-subscribe,.recruit-period,.portfolio-detail-story){
+    animation:nw-copy-rise var(--nw-copy-time) var(--nw-ease) calc(2 * var(--nw-step)) backwards;
+  }
+  html:not(.nw-restored) main :is(.nd-description,.nd-intro-aside,.pg-intro-figure,.recruit-hero-content nav){
+    animation:nw-copy-rise var(--nw-copy-time) var(--nw-ease) calc(3 * var(--nw-step)) backwards;
+  }
+  html:not(.nw-restored) main :is(.nw-magazine-eyebrow,.pg-detail-copy .pg-label,.nd-eyebrow,.portfolio-detail-kicker,.pf-kicker){
+    animation:nw-ink-in 380ms var(--nw-ease) backwards;
+  }
+  /* Static lead rows move on first paint. JS only observes the rows below the fold. */
+  html:not(.nw-restored) main :is(.nw-ability-entry,.nw-ability-card,.nw-field-card,.dc-grid > article):nth-child(2){--nw-row:1}
+  html:not(.nw-restored) main :is(.nw-ability-entry,.nw-ability-card,.nw-field-card,.dc-grid > article):nth-child(3){--nw-row:2}
+  html:not(.nw-restored) main :is(
+    .nw-projects-page .nw-field-card:nth-child(-n+3),.nw-ability-entry:nth-child(-n+3),
+    .nw-ability-detail .pg-index-intro + .nw-ability-grid > .nw-ability-card,
+    .nw-inquiry-guide,.nw-form-intro,.dc-intro + .dc-section,.recruit-hero + .recruit-section
+  ):not(.nw-scroll-entry) :is(h2,h3,.nw-field-title):not(.nw-inquiry-process h3){
+    animation:nw-type-rise var(--nw-type-time) var(--nw-ease) calc((2 + var(--nw-row,0)) * var(--nw-step)) backwards;
+  }
+  html:not(.nw-restored) main :is(
+    .nw-projects-page .nw-field-card:nth-child(-n+3),.nw-ability-entry:nth-child(-n+3),
+    .nw-ability-detail .pg-index-intro + .nw-ability-grid > .nw-ability-card,
+    .nw-inquiry-guide,.nw-form-intro,.dc-intro + .dc-section
+  ):not(.nw-scroll-entry) p{
+    animation:nw-copy-rise var(--nw-copy-time) var(--nw-ease) calc((3 + var(--nw-row,0)) * var(--nw-step)) backwards;
+  }
+  html:not(.nw-restored) .nw-projects-page main .nw-field-card:nth-child(-n+3):not(.nw-scroll-entry) .nw-field-scope{
+    animation-delay:calc((4 + var(--nw-row,0)) * var(--nw-step));
+  }
+  .nw-header[data-nw-shell] .nw-menu span{transition:transform 240ms var(--nw-ease)}
+}
+@media screen and (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .nw-header[data-nw-shell] .nw-nav-backdrop:not([hidden]){animation:nw-ink-in 200ms ease-out}
+  .nw-header[data-nw-shell] .nw-nav.open{animation:nw-menu-down 260ms var(--nw-ease)}
+  .nw-header[data-nw-shell] .nw-nav.open > :is(.nw-nav-group,.nw-nav-top){
+    animation:nw-link-in 290ms var(--nw-ease) var(--nw-link-delay,96ms) backwards;
+  }
+  .nw-header[data-nw-shell] .nw-nav.open > :nth-child(1){--nw-link-delay:0ms}
+  .nw-header[data-nw-shell] .nw-nav.open > :nth-child(2){--nw-link-delay:18ms}
+  .nw-header[data-nw-shell] .nw-nav.open > :nth-child(3){--nw-link-delay:36ms}
+  .nw-header[data-nw-shell] .nw-nav.open > :nth-child(4){--nw-link-delay:54ms}
+  .nw-header[data-nw-shell] .nw-nav.open > :nth-child(5){--nw-link-delay:72ms}
+  .nw-header[data-nw-shell] .nw-nav.open > :focus-within{animation:none}
+}
+@media screen and (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .nw-header[data-nw-shell] .nw-nav-submenu{animation:nw-menu-down 230ms var(--nw-ease)}
+  .nw-header[data-nw-shell] .nw-nav .nw-nav-top{position:relative;box-shadow:none}
+  .nw-header[data-nw-shell] .nw-nav-top::after{
+    content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;pointer-events:none;
+    transform:scaleX(0);transform-origin:right;transition:transform 280ms var(--nw-ease);
+  }
+  .nw-header[data-nw-shell] .nw-nav-top:is(:hover,:focus-visible,.is-current)::after{
+    transform:scaleX(1);transform-origin:left;
+  }
+}
+/* Newly visible copy and media. Temporary attributes are removed after the first pass. */
+@keyframes nw-frame-in{
+  from{opacity:.12;clip-path:inset(0 0 82% 0)}
+  to{opacity:1;clip-path:inset(0 0 0 0)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html body main#main [data-nw-enter]{
+    animation:nw-copy-rise var(--nw-copy-time) var(--nw-ease) var(--nw-lag,0ms) backwards;
+  }
+  html body main#main [data-nw-enter="title"]{animation-name:nw-type-rise;animation-duration:var(--nw-type-time)}
+  html body main#main [data-nw-enter="frame"]{animation-name:nw-frame-in;animation-duration:640ms}
+  html body main#main [data-nw-enter="caption"]{animation-name:nw-link-in;animation-duration:460ms}
+  html body main#main [data-nw-enter="figure"]{animation-name:nw-ink-in;animation-duration:540ms}
+}

@@ -1,13 +1,23 @@
 /* Services index. Keep each disclosure in the same grid as its trigger. */
 .nw-projects-page .nw-field-card{position:relative;min-width:0}
-.nw-projects-page .nw-field-card>a{position:relative;min-height:190px;padding:22px 18px 24px;transition:background .25s}
-.nw-projects-page .nw-field-symbol{width:46px;height:46px;margin-bottom:18px;transition:transform .35s ease}
-.nw-projects-page .nw-field-card>a[aria-expanded]::after{content:'＋';position:absolute;right:18px;top:22px;display:grid;place-items:center;width:30px;height:46px;font-size:17px;line-height:1;font-weight:400;color:#111}
-.nw-projects-page .nw-field-card>a[aria-expanded=true]::after{content:'−'}
+.nw-projects-page .nw-field-card>a{position:relative;min-height:190px;padding:22px 18px 24px;transition:background-color .22s var(--nw-ease,cubic-bezier(.22,1,.36,1))}
+.nw-projects-page .nw-field-symbol{width:46px;height:46px;margin-bottom:18px;transition:transform .32s var(--nw-ease,cubic-bezier(.22,1,.36,1))}
+.nw-projects-page .nw-field-card>a[aria-expanded]::before,
+.nw-projects-page .nw-field-card>a[aria-expanded]::after{content:'';position:absolute;right:27px;top:44px;width:12px;height:1px;background:currentColor;pointer-events:none}
+.nw-projects-page .nw-field-card>a[aria-expanded]::after{transform:rotate(90deg);transition:transform .26s var(--nw-ease,cubic-bezier(.22,1,.36,1))}
+.nw-projects-page .nw-field-card>a[aria-expanded=true]::after{transform:rotate(0)}
 .nw-projects-page .nw-field-card.is-selected{border-top-color:#111}
 .nw-projects-page .nw-field-card.is-selected .nw-field-symbol{transform:translateY(-2px)}
-.nw-projects-page .nw-field-detail{grid-column:1/-1;min-width:0;list-style:none;padding:28px 0 24px;background:#fff;color:#171717;border-top:1px solid #171717;opacity:0;transform:translateY(8px);transition:opacity .24s ease,transform .24s ease}
-.nw-projects-page .nw-field-detail.is-open{opacity:1;transform:translateY(0)}
+.nw-projects-page .nw-field-detail{grid-column:1/-1;min-width:0;min-height:0;list-style:none;background:#fff;color:#171717}
+.nw-projects-page .nw-field-detail.is-changing{overflow:hidden}
+.nw-projects-page .nw-field-detail-content{padding:28px 0 24px;border-top:1px solid #171717}
+@media screen and (prefers-reduced-motion:no-preference){
+ .nw-projects-page .nw-field-detail:not([hidden]) :is(.nw-field-detail-copy,.nw-field-detail-lower>div){animation:nw-field-rise var(--nw-copy-time,520ms) var(--nw-ease,cubic-bezier(.22,1,.36,1)) backwards}
+ .nw-projects-page .nw-field-detail:not([hidden]) .nw-field-detail-lower>div:first-child{animation-delay:var(--nw-step,72ms)}
+ .nw-projects-page .nw-field-detail:not([hidden]) .nw-field-detail-lower>div:last-child{animation-delay:calc(2 * var(--nw-step,72ms))}
+ .nw-projects-page .nw-field-detail-close{transition:color .2s,background-color .2s,border-color .2s}
+}
+@keyframes nw-field-rise{from{opacity:0;transform:translateY(12px)}}
 .nw-projects-page .nw-field-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .nw-projects-page .nw-field-detail-copy{max-width:860px;min-width:0}
 .nw-projects-page .nw-field-detail-eyebrow,.nw-projects-page .nw-field-detail-label{font-size:12px;line-height:1.5;font-weight:600;letter-spacing:-.02em;color:#555;margin:0 0 10px}
@@ -26,14 +36,16 @@
 }
 @media(max-width:760px){
  .nw-projects-page .nw-field-card>a{padding:20px 0 22px}
- .nw-projects-page .nw-field-card>a[aria-expanded]::after{top:16px;right:0}
+ .nw-projects-page .nw-field-card>a[aria-expanded]::before,
+ .nw-projects-page .nw-field-card>a[aria-expanded]::after{top:39px;right:9px}
  .nw-projects-page .nw-field-symbol{width:40px;height:40px;margin-bottom:13px}
  .nw-projects-page .nw-fields-grid .nw-field-scope{font-size:13px;margin-top:8px}
- .nw-projects-page .nw-field-detail{padding:20px 0 16px}
+ .nw-projects-page .nw-field-detail-content{padding:20px 0 16px}
  .nw-projects-page .nw-field-detail-head{gap:14px}
  .nw-projects-page .nw-field-detail-lower{grid-template-columns:1fr;gap:18px;margin-top:18px}
  .nw-projects-page .nw-field-detail-list{grid-template-columns:1fr;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
- .nw-projects-page .nw-field-card>a,.nw-projects-page .nw-field-symbol,.nw-projects-page .nw-field-detail{transition:none}
+ .nw-projects-page .nw-field-card>a[aria-expanded]::after{transition:none}
+ .nw-projects-page .nw-field-card.is-selected .nw-field-symbol,.nw-projects-page .nw-field-card>a:hover .nw-field-symbol{transform:none}
 }

@@ -23,6 +23,40 @@ panel.setAttribute('role', 'region');
 panel.setAttribute('aria-labelledby', 'nw-field-heading');
 grid.append(panel);
 let active = -1;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+let transition = null;
+
+// A single reusable panel can be retargeted before the previous gesture finishes.
+function stopTransition() {
+  if (!transition) return;
+  transition.onfinish = null;
+  transition.cancel();
+  transition = null;
+  panel.classList.remove('is-changing');
+}
+
+function resizePanel(opening) {
+  const height = panel.getBoundingClientRect().height;
+  stopTransition();
+  if (reduced.matches || !panel.animate || !height) {
+    panel.hidden = !opening;
+    return;
+  }
+
+  panel.classList.add('is-changing');
+  const collapsed = {height:'0px', opacity:0};
+  const expanded = {height:height + 'px', opacity:1};
+  transition = panel.animate(opening ? [collapsed, expanded] : [expanded, collapsed], {
+    duration: opening ? 340 : 220,
+    easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,.3,1)',
+    fill:'both'
+  });
+  transition.onfinish = () => {
+    panel.hidden = !opening;
+    stopTransition();
+  };
+}
+reduced.addEventListener?.('change', () => { if (reduced.matches) transition?.finish(); });
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -50,16 +84,23 @@ function close(restoreFocus = true) {
   card.classList.remove('is-selected');
   trigger.setAttribute('aria-expanded', 'false');
   panel.classList.remove('is-open');
-  panel.hidden = true;
+  panel.inert = true;
   if (restoreFocus) {
+    resizePanel(false);
     trigger.focus({ preventScroll: true });
+    // 'nearest' alone can leave the opening scroll running if Escape is pressed early.
+    window.scrollTo({ top:window.scrollY, behavior:'instant' });
     card.scrollIntoView({ block: 'nearest' });
+  } else {
+    stopTransition();
+    panel.hidden = true;
   }
 }
 
 function open(i) {
   if (active === i) return close();
   close(false);
+  stopTransition();
   active = i;
   const trigger = cards[i].querySelector('a');
   const name = cards[i].querySelector('.nw-field-title').textContent;
@@ -90,13 +131,17 @@ function open(i) {
   const link = el('a', 'nw-field-detail-link', name + ' 진행 방식 보기');
   link.href = trigger.href;
   bottom.append(link);
-  panel.replaceChildren(head, lower, bottom);
+  const content = el('div', 'nw-field-detail-content');
+  content.append(head, lower, bottom);
+  panel.replaceChildren(content);
   placePanel();
   panel.hidden = false;
+  panel.inert = false;
+  panel.classList.add('is-open');
   panel.focus({ preventScroll: true });
   // The shared header sets scroll-padding and the user's motion preference.
   panel.scrollIntoView({ block: 'start' });
-  requestAnimationFrame(() => { if (active === i) panel.classList.add('is-open'); });
+  resizePanel(true);
 }
 
 cards.forEach((card, i) => {

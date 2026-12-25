@@ -5,7 +5,6 @@
   if(!root)return;
   const scenes=[...root.querySelectorAll('[data-film-scene]')];
   const progress=root.querySelector('[data-film-progress]');
-  root.classList.add('nw-film-ready');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const wheelMotion=matchMedia('(pointer:fine) and (hover:hover)');
   if(progress){
@@ -39,12 +38,12 @@
     const initial=scrollY, distance=target.top-initial;
     if(Math.abs(distance)<2)return;
     if(reduce.matches){scrollTo({top:target.top,behavior:'instant'});return}
-    if(scenes.includes(node))activate(node);
-    const begin=performance.now(),duration=680;
+    const begin=performance.now(),duration=Math.abs(distance)>1.5*innerHeight?730:610;
     moving=true;
     const tick=now=>{
-      const t=Math.min(1,(now-begin)/duration);
-      const eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+      // A continuous velocity curve avoids the abrupt acceleration at halfway.
+      const t=Math.max(0,Math.min(1,(now-begin)/duration));
+      const eased=t*t*(3-2*t);
       scrollTo({top:initial+distance*eased,behavior:'instant'});
       if(t<1)motionFrame=requestAnimationFrame(tick);
       else{motionFrame=0;moving=false}
@@ -98,12 +97,13 @@
   addEventListener('pointerdown',()=>{if(moving)cancelSlide()},{passive:true});
   addEventListener('touchstart',cancelSlide,{passive:true});
   addEventListener('pagehide',cancelSlide);
+  addEventListener('resize',cancelSlide,{passive:true});
   reduce.addEventListener?.('change',()=>{if(reduce.matches)cancelSlide()});
   // Progress follows the scene at viewport center.
   let progressFrame=0,previous=-1;
   const updateProgress=()=>{
     progressFrame=0;
-    const middle=innerHeight*.5;
+    const middle=(innerHeight+(header?.offsetHeight||0))*.5;
     let nearest=0,distance=Infinity;
     scenes.forEach((scene,i)=>{
       const rect=scene.getBoundingClientRect();
@@ -118,14 +118,22 @@
   addEventListener('scroll',scheduleProgress,{passive:true});
   addEventListener('resize',scheduleProgress,{passive:true});
   scheduleProgress();
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)activate(entry.target)}),{threshold:0.02,rootMargin:'0px 0px 6% 0px'});
-    scenes.forEach(scene=>observer.observe(scene));
+  // Observe content, not the full-height scene whose edge is already on screen.
+  // The opening lines animate in CSS without waiting for the deferred script.
+  if('IntersectionObserver' in window&&!reduce.matches){
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        activate(entry.target.closest('[data-film-scene]'));
+        observer.unobserve(entry.target);
+      }
+    },{rootMargin:'-60px 0px -20px'});
+    root.querySelectorAll('.nw-film-wrap').forEach(wrap=>observer.observe(wrap));
+    root.classList.add('nw-film-ready');
   }else scenes.forEach(activate);
-  if(scenes[0])activate(scenes[0]);
 
   const counter=root.querySelector('[data-film-count]');
-  if(counter&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(counter&&!reduce.matches){
     let counted=false;
     const count=()=>{
       if(counted)return;
@@ -133,22 +141,23 @@
       const start=performance.now();
       counter.textContent='1';
       const tick=now=>{
-        const progress=Math.min((now-start)/1250,1);
-        counter.textContent=String(Math.min(10,1+Math.floor(9*(1-Math.pow(1-progress,2)))));
-        if(progress<1)requestAnimationFrame(tick);else counter.textContent='10';
+        const progress=reduce.matches?1:Math.max(0,Math.min((now-start)/1100,1));
+        const value=String(1+Math.round(9*(1-Math.pow(1-progress,2))));
+        if(counter.textContent!==value)counter.textContent=value;
+        if(progress<1)requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
     if('IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>{
-        if(entries.some(entry=>entry.isIntersecting)){count();observer.disconnect()}
+        if(entries.some(entry=>entry.intersectionRatio>=.35)){count();observer.disconnect()}
       },{threshold:.35});
       observer.observe(counter);
     }else count();
   }
 
   const rotator=root.querySelector('[data-film-rotator]');
-  if(rotator&&!reduce.matches){
+  if(rotator){
     const lines=[
       '지금은, 누구나 만들 수 있는 시대입니다.',
       '아이디어를 직접 실현할 수 있는 시대입니다.',
@@ -163,9 +172,8 @@
     });
     // Grid layers reserve the tallest headline's height, even on narrow screens.
     rotator.replaceChildren(...slides);
-    let index=0,timer=0,cleanup=0,visible=false;
+    let index=0,timer=0,visible=false;
     const normalize=()=>{
-      clearTimeout(cleanup);
       slides.forEach((slide,i)=>{
         slide.className='nw-film-roll-line'+(i===index?' is-active':'');
         slide.setAttribute('aria-hidden',i===index?'false':'true');
@@ -182,13 +190,15 @@
       old.setAttribute('aria-hidden','true');
       next.classList.add('is-active','is-entering');
       next.setAttribute('aria-hidden','false');
-      cleanup=setTimeout(normalize,760);
     };
+    rotator.addEventListener('animationend',event=>{
+      if(event.target===slides[index])normalize();
+    });
     const start=()=>{if(!timer&&visible&&!document.hidden&&!reduce.matches)timer=setInterval(rotate,4200)};
     const stop=()=>{clearInterval(timer);timer=0;normalize()};
     if('IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>{
-        visible=entries[0].isIntersecting;
+        visible=entries[entries.length-1].intersectionRatio>=.25;
         if(visible)start();else stop();
       },{threshold:.25});
       observer.observe(rotator);

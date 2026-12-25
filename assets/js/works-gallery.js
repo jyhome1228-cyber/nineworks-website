@@ -4268,6 +4268,7 @@
     const last = endings[endings.length - 1];
     return copy.slice(0, last.index + last[0].length);
   }
+  const viewerMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   function socialViewer() {
     const dialog=el('dialog','nw-work-viewer nw-package-viewer nw-social-viewer nw-social-rolling nw-social-sleek');
     const close=button('×','nw-package-close',()=>dialog.close());close.setAttribute('aria-label','팝업 닫기');
@@ -4280,6 +4281,8 @@
     footer.append(title,dots);dialog.append(close,stage,footer,prev,next);document.body.append(dialog);
     let opener=null,workId='',disposed=false,urls=[],index=0,timer=0,paused=false,version=0,hovered=false,drag=null;
     function stop(){clearInterval(timer);timer=0}
+    function respectMotion(){if(viewerMotion.matches){paused=true;stop()}}
+    viewerMotion?.addEventListener?.('change',respectMotion);
     function sync(){
       const single=urls.length<2;prev.hidden=next.hidden=dots.hidden=single;prev.disabled=next.disabled=single;
       [...dots.children].forEach((dot,i)=>{dot.setAttribute('aria-current',i===index?'true':'false');dot.tabIndex=i===index?0:-1});
@@ -4337,7 +4340,7 @@
         if(disposed||typeof dialog.showModal!=='function')return false;
         const candidates=socialSources(p);if(!candidates.length)return false;
         version++;const current=version;opener=anchor;workId=p.id;title.textContent=p.title;dialog.setAttribute('aria-label',p.title+' SNS 콘텐츠');
-        urls=[];index=0;hovered=false;drag=null;paused=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
+        urls=[];index=0;hovered=false;drag=null;paused=Boolean(viewerMotion?.matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
         activateStats(footer,p.id,{title:p.title,image:candidates[0],url:previewUrl(p)});
@@ -4346,7 +4349,7 @@
         else Promise.all(candidates.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(socialRatio(im)?src:null);im.onerror=()=>resolve(null);im.src=src}))).then(values=>ready(values.filter(Boolean)));
         return true;
       },
-      destroy(){disposed=true;version++;stop();if(dialog.open)dialog.close();dialog.remove();release()}
+      destroy(){disposed=true;version++;stop();viewerMotion?.removeEventListener?.('change',respectMotion);if(dialog.open)dialog.close();dialog.remove();release()}
     };
   }
   function viewer(packageMode = false) {
@@ -4385,21 +4388,21 @@
       current = (index + entries.length) % entries.length;
       const entry = entries[current];
       const nextPicture = image(entry.src, entry.alt, 'eager');
-      nextPicture.hidden = true;
+      // Keep the current slide in place until its replacement can be painted.
+      const previous = stage.querySelector('img');
       const settle = failed => {
-        if (picture !== nextPicture || disposed) return;
+        if (picture !== nextPicture || disposed || !dialog.open || nextPicture.isConnected) return;
+        previous?.remove();
+        if (!failed) stage.prepend(nextPicture);
         loading.hidden = true;
         error.hidden = !failed;
-        picture.hidden = failed;
         stage.setAttribute('aria-busy', 'false');
       };
       nextPicture.addEventListener('load', () => settle(false), { once: true });
       nextPicture.addEventListener('error', () => settle(true), { once: true });
-      picture?.remove();
       picture = nextPicture;
-      error.hidden = true; loading.hidden = false;
+      error.hidden = true; loading.hidden = Boolean(previous);
       stage.setAttribute('aria-busy', 'true');
-      stage.prepend(picture);
       stage.scrollTop = 0; stage.scrollLeft = 0;
       caption.textContent = entry.alt || '이미지 확대';
       open.href = entry.src;
@@ -4419,10 +4422,15 @@
     const controls = el('div', 'nw-work-viewer-controls');
     const counter = el('span','nw-package-slide-counter');
     counter.setAttribute('aria-live','off');
-    const toggleRolling = button('정지','nw-package-slide-toggle',() => {
-      rollingPaused = !rollingPaused;
+    function setPaused(value) {
+      rollingPaused = value;
       toggleRolling.textContent = rollingPaused ? '재생' : '정지';
       toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
+    }
+    function respectMotion(){if(viewerMotion.matches){setPaused(true);stopRolling()}}
+    viewerMotion?.addEventListener?.('change',respectMotion);
+    const toggleRolling = button('정지','nw-package-slide-toggle',() => {
+      setPaused(!rollingPaused);
       startRolling();
     });
     if (packageMode) controls.append(previous,counter,next,toggleRolling);
@@ -4503,7 +4511,10 @@
       if (!document.querySelector('.nw-work-viewer[open]')) document.documentElement.classList.remove('nw-image-viewer-open');
     };
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
       stopRolling(); releaseScroll();
+      picture = null;
+      stage.querySelector('img')?.remove();
       if (!disposed && opener?.isConnected) opener.focus({ preventScroll: true });
       opener = null;
     });
@@ -4519,9 +4530,7 @@
           if(workId){info.hidden=false;activateStats(info,workId,likeItem);}
           scrollContent.scrollTop = 0;
         }
-        rollingPaused = !!details?.facts || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        toggleRolling.textContent = rollingPaused ? '재생' : '정지';
-        toggleRolling.setAttribute('aria-label',rollingPaused ? '자동 롤링 시작' : '자동 롤링 정지');
+        setPaused(Boolean(details?.facts || viewerMotion?.matches));
         opener = anchor; show(0); startRolling();
         document.documentElement.classList.add('nw-image-viewer-open');
         (packageMode ? scrollContent : close).focus({ preventScroll:true });
@@ -4540,6 +4549,7 @@
       destroy() {
         const hadFocus = dialog.contains(document.activeElement);
         disposed = true; opener = null; stopRolling();
+        viewerMotion?.removeEventListener?.('change',respectMotion);
         if (dialog.open) dialog.close();
         dialog.remove(); releaseScroll();
         return hadFocus;
