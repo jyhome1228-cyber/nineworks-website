@@ -1,0 +1,28 @@
+/* Inherit the established monochrome operations dashboard. */
+.nw-journey-section{margin-top:24px}
+.nw-journey-funnels{margin:18px 0}
+.nw-journey-funnels dl{margin:0}
+.nw-journey-funnels dl>div,.nw-journey-drop>div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid #e5e5e5}
+.nw-journey-funnels dt,.nw-journey-drop span{font-size:13px;line-height:1.5}
+.nw-journey-funnels dd{font-weight:650;margin:0;font-variant-numeric:tabular-nums}
+.nw-journey-drop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0}
+.nw-journey-drop>div{padding:14px;border:1px solid #e5e5e5;flex-wrap:wrap}
+.nw-journey-drop strong{font-size:20px}
+.nw-journey-section .nw-ops-rank{grid-template-columns:minmax(0,1fr) auto}
+.nw-journey-work{border:0;background:transparent;padding:0;color:inherit;cursor:pointer;text-align:left;font:inherit;overflow-wrap:anywhere}
+.nw-journey-work:hover{text-decoration:underline}
+.nw-journey-fields{margin-top:24px;min-width:0}
+.nw-journey-fields h3{margin-bottom:12px}
+.nw-journey-scroll{overflow-x:auto}
+.nw-journey-scroll table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.nw-journey-scroll th,.nw-journey-scroll td{padding:12px 8px;border-bottom:1px solid #e5e5e5}
+.nw-journey-scroll th:not(:first-child),.nw-journey-scroll td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.nw-journey-scroll th{font-weight:600}
+@media(max-width:760px){.nw-journey-drop{grid-template-columns:1fr;gap:8px}.nw-journey-scroll th,.nw-journey-scroll td{padding:8px 4px;font-size:12px;word-break:keep-all}}
+
+.nw-journey-rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.nw-journey-rank-grid{grid-template-columns:1fr}}
+.nw-journey-section .nw-ops-period-metrics strong{min-height:1.4em}
+.nw-operations .nw-journey-rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nw-operations .nw-journey-rank-grid>section:last-child{grid-column:auto}
+@media(max-width:760px){.nw-operations .nw-journey-rank-grid{grid-template-columns:1fr}}

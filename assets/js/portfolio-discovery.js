@@ -10,7 +10,13 @@ const normalized = value => String(value || '').normalize('NFKC').toLowerCase().
 const categories = item => unique([item.primaryCategory, ...array(item.categories), ...array(item.filters)].filter(Boolean));
 const shared = (a, b) => unique(a).filter(x => unique(b).includes(x));
 const baseOrder = (a, b) => a.index - b.index;
-export function relatedRank(source, candidates, limit = 3) {
+export function relatedRank(source, candidates, limit = 3, saved = likedWorks()) {
+  // Only locally saved public work traits affect recommendations; no profile is uploaded.
+  const likes = [...new Set(saved.filter(x=>x?.active!==false).map(x=>x?.id).filter(Boolean))];
+  const known = likes.map(ownProfile).filter(Boolean);
+  const likedSet = new Set(likes);
+  const preference = candidate => candidate && known.length
+    ? Object.entries(axisWeights).reduce((sum,[key,weight])=>sum+weight*known.reduce((n,p)=>n+(shared(candidate[key],p[key]).length?1:0),0)/known.length,0) : 0;
   const sourceProfile = ownProfile(source.id);
   const sourceClient = normalized(source.client || source.title);
   return candidates.filter(item => item.id !== source.id).map((item, index) => {
@@ -20,7 +26,7 @@ export function relatedRank(source, candidates, limit = 3) {
     const candidate = ownProfile(item.id);
     const similarity = sourceProfile && candidate
       ? Object.entries(axisWeights).reduce((sum, [key, weight]) => sum + (shared(sourceProfile[key], candidate[key]).length ? weight : 0), 0) : 0;
-    return { item, index, score: (sameClient ? 30 : 0) + common.length * 4 + similarity + (item.kind === source.kind ? 1 : 0) };
+    return { item, index, score: (sameClient ? 30 : 0) + common.length * 4 + similarity + (item.kind === source.kind ? 1 : 0) + (likedSet.has(item.id) ? -2 : Math.min(12,preference(candidate))) };
   }).filter(row => row.score > 0).sort((a, b) => b.score - a.score || baseOrder(a, b)).slice(0, limit);
 }
 export function tasteRank(items, saved = likedWorks()) {

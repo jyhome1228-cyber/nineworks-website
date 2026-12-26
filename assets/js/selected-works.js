@@ -49,7 +49,7 @@
     if(sort.value==='match'){
       if(discovery){const rank=discovery.tasteRank(views);views=rank.items;note.textContent=discovery.tasteMessage(rank);}
       else if(discoveryFailed){note.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.';}
-      else{note.textContent='좋아요 기반 취향을 확인하고 있습니다.';loading ||= import('/assets/js/portfolio-discovery.js?v=20261226.discovery4').then(module=>{discovery=module;applySearch()}).catch(()=>{discoveryFailed=true;if(sort.value==='match')note.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.';});}
+      else{note.textContent='좋아요 기반 취향을 확인하고 있습니다.';loading ||= import('/assets/js/portfolio-discovery.js?v=20261226.journey7').then(module=>{discovery=module;applySearch()}).catch(()=>{discoveryFailed=true;if(sort.value==='match')note.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.';});}
     }
     const cards=new Map([...grid.querySelectorAll('[data-selected-project]')].map(card=>[card.dataset.selectedProject,card]));
     const visible=new Set(views.map(view=>view.id));

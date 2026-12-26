@@ -29,6 +29,7 @@
   // Load statistics only for a successfully opened project, not card impressions.
   function activateStats(host,id,item={}){
     if(!host||!id)return;
+    window.dispatchEvent(new CustomEvent('nw:journey-work',{detail:{id}}));
     host.dataset.nwStatsWork=id;const previous=host.querySelector('.nw-portfolio-stats');previous?._likeController?.abort();previous?.remove();
     import('/assets/js/portfolio-stats.js?v=20261224.report1').then(stats=>{
       if(host.isConnected&&host.dataset.nwStatsWork===id)stats.mountPortfolioStats(host,id,item);
@@ -4002,7 +4003,7 @@
     const sortNote = root.querySelector('[data-work-sort-note]');
     let sortMode = 'default', discovery = null, discoveryLoading = null, discoveryFailed = false;
     function loadDiscovery() {
-      if (!discoveryLoading) discoveryLoading = import('/assets/js/portfolio-discovery.js?v=20261226.discovery4').then(module => { discovery=module; if (!disposed && sortMode === 'match') render(); }).catch(() => { discoveryFailed=true; if (!disposed && sortMode === 'match' && sortNote) { sortNote.hidden=false; sortNote.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.'; } });
+      if (!discoveryLoading) discoveryLoading = import('/assets/js/portfolio-discovery.js?v=20261226.journey7').then(module => { discovery=module; if (!disposed && sortMode === 'match') render(); }).catch(() => { discoveryFailed=true; if (!disposed && sortMode === 'match' && sortNote) { sortNote.hidden=false; sortNote.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.'; } });
       return discoveryLoading;
     }
     const clear = root.querySelector('[data-work-clear]');
@@ -5224,7 +5225,7 @@
     relatedHead.append(el('h2', '', '함께 살펴볼 작업'), link('전체 작업', isConceptWork(p) ? '/concept.html' : isBrandCase(p) ? '/selected-works.html' : INDEX_PATH)); related.append(relatedHead);
     const candidates = items.filter(item => item.id !== p.id && !isWebsiteWork(item) && isConceptWork(item) === isConceptWork(p));
     let matching;
-    try { const discovery = await import('/assets/js/portfolio-discovery.js?v=20261226.discovery4'); matching=discovery.relatedRank(p,candidates); }
+    try { const discovery = await import('/assets/js/portfolio-discovery.js?v=20261226.journey7'); matching=discovery.relatedRank(p,candidates); }
     catch (_) { matching=candidates.map((item,index)=>({item,index,score:(norm(item.client||item.title)===norm(p.client||p.title)?10:0)+projectCategories(item).filter(key=>projectCategories(p).includes(key)).length*2+(item.kind===p.kind?1:0)})).filter(x=>x.score>1).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,3); }
     if (revision !== hubRevision || hub.state.remoteStatus === 'unavailable') return false;
     const grid = el('div', 'nw-grid nw-work-grid'); matching.forEach(({ item }, index) => grid.append(card(item, index)));

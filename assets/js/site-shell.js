@@ -278,5 +278,10 @@ window.nwShelf={bind,read,mount,key};
 })();
 
 /* Public assistant, mounted only on the common public shell. */
-if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261226.partner1').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
+if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261226.journey7').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
 
+
+/* Public behavioral analytics is independent from the existing traffic counters. */
+if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner(?:[./-]|$)|join\.html|register\.html|verify\.html|my\.html)/i.test(location.pathname)){
+  import('/assets/js/journey-tracker.js?v=20261226.journey7').catch(()=>{});
+}

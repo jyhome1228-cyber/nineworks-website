@@ -107,6 +107,7 @@
     } catch { return; }
     if (!data || !Number.isFinite(data.createdAt) || Date.now()-data.createdAt > 30*60*1000 || data.createdAt > Date.now()+10000 || !Array.isArray(data.types)) return;
     assistantSource = true;
+    form.dataset.journeyAssistant='1';
     const applied = [];
     const chosen = choices.filter(input => !input.checked && data.types.includes(input.value));
     if (!choices.some(input=>input.checked)) {
@@ -350,6 +351,11 @@
       return;
     }
     const fd = new FormData(form);
+    try {
+      window.nwJourney?.track('contact_form');
+      window.nwJourney?.track('contact_started');
+      window.nwJourney?.services('service_interest',fd.getAll('projectType'));
+    } catch (_) { /* measurement must never block an inquiry */ }
     pending = true;
     setBusy(true);
     button.textContent = '접수 중…';
@@ -360,6 +366,11 @@
     try {
       const { db, collection, addDoc, serverTimestamp } = await getFirebase();
       await addDoc(collection(db, 'inquiries'), makePayload(fd, serverTimestamp));
+      try {
+        window.nwJourney?.track('contact_success');
+        if (assistantSource) window.nwJourney?.track('chat_success');
+        window.nwJourney?.services('service_success',fd.getAll('projectType'));
+      } catch (_) { /* inquiry already saved; analytics is optional */ }
       submitted = true;
       setDirty(false);
       form.reset();
