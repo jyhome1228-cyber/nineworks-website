@@ -14,6 +14,7 @@
       if (isIntersecting && target.isConnected) visibleBrands.add(target);
       else visibleBrands.delete(target);
     }
+    syncMotion();
     rotateBrands();
   });
   function resetBrands(){
@@ -29,7 +30,7 @@
     if(!url)return;
     const preview=document.createElement('img');
     preview.className='nw-home-brand-preview';preview.alt='';preview.setAttribute('aria-hidden','true');
-    preview.loading='lazy';preview.decoding='async';
+    preview.loading='lazy';preview.decoding='async';preview.fetchPriority='low';
     const record={frame,start:0,offset:(brandingOffsets[id]??0)*1000};
     const ready=()=>{frame.classList.add('nw-brand-preview-ready')};
     brandObserver?.observe(frame);
@@ -59,6 +60,7 @@
       img.setAttribute('aria-hidden','true');
       img.loading='lazy';
       img.decoding='async';
+      img.fetchPriority='low';
       img.dataset.frameIndex=String(n);
       img.addEventListener('load',()=>{img.classList.add('is-loaded');if(record.index===n){img.classList.add('is-active');frame.classList.add('is-preview-visible')}},{once:true});
       img.addEventListener('error',()=>img.classList.add('is-failed'),{once:true});
@@ -141,8 +143,9 @@
           return article;
         }));
         grid.hidden=false;
+        queueMicrotask(syncMotion);
       },
-      suspend(){resetBrands();grid.replaceChildren()}
+      suspend(){resetBrands();grid.replaceChildren();queueMicrotask(syncMotion)}
     });
   }
   let active=true;
@@ -157,8 +160,9 @@
     entries.forEach(({target,isIntersecting})=>{
       if(isIntersecting)visible.add(target);else visible.delete(target);
     });
+    syncMotion();
   },{threshold:.08}):null;
-  if(observer)cards.forEach(card=>observer.observe(card));else cards.forEach(card=>visible.add(card));
+  if(observer)records.forEach(({card})=>observer.observe(card));else records.forEach(({card})=>visible.add(card));
   let timer=0,brandTimer=0;
   function rotateBrands(){
     if(document.hidden)return;
@@ -178,13 +182,20 @@
   }
   // A browser back navigation can restore this document and its cleared timers.
   function syncMotion(){
-    clearInterval(timer);
-    clearInterval(brandTimer);
-    if(!active||document.hidden)return;
-    rotateBrands();
-    if(reduced.matches)return;
-    if(records.length)timer=setInterval(rotate,4200);
-    if(grid)brandTimer=setInterval(rotateBrands,250);
+    const run=active&&!document.hidden&&!reduced.matches;
+    const packageActive=run&&records.some(r=>r.card.isConnected&&visible.has(r.card));
+    const brandsInView=()=>brandRecords.some(r=>r.frame.isConnected&&(!brandObserver||visibleBrands.has(r.frame)));
+    const brandActive=run&&brandsInView();
+    if(!packageActive){clearInterval(timer);timer=0}
+    else if(!timer)timer=setInterval(rotate,4200);
+    if(!brandActive){clearInterval(brandTimer);brandTimer=0;if(!document.hidden)rotateBrands()}
+    else if(!brandTimer){
+      rotateBrands();
+      brandTimer=setInterval(()=>{
+        rotateBrands();
+        if(!brandsInView()){clearInterval(brandTimer);brandTimer=0}
+      },250);
+    }
   }
   document.addEventListener('visibilitychange',syncMotion);
   reduced.addEventListener?.('change',syncMotion);

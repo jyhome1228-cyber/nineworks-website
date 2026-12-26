@@ -12,6 +12,7 @@
   const step = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nw-step')) || 72;
   const active = new Set();
   const watched = new WeakSet();
+  const observed = new Set();
   const played = new Set();
   const grids = '.nw-home-project,.nw-selected-card,.nw-work-card,.nw-magazine-card';
   const pictures = '.nw-home-project-image,.nw-selected-media,.nw-work-thumbnail,.nw-magazine-card-media';
@@ -41,6 +42,7 @@
   main.addEventListener('animationcancel',settle);
   function cancel() { active.forEach(clear); }
   addEventListener('pagehide',cancel);
+  document.addEventListener('visibilitychange',() => { if (document.hidden) cancel(); });
   reduce.addEventListener?.('change',cancel);
   main.addEventListener('focusin',e => {
     const block = e.target.closest(selector);
@@ -114,6 +116,7 @@
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
+      observed.delete(target);
       reveal(target,Math.min(3,order++)*step);
     }
   }, {rootMargin:'0px 0px 20px'});
@@ -135,6 +138,7 @@
     }
     deferred.forEach(el => {
       if (initial && el.matches(groups)) el.classList.add('nw-scroll-entry');
+      observed.add(el);
       observer.observe(el);
     });
     entering.forEach((el,i) => reveal(el,Math.min(i,3)*step));
@@ -145,6 +149,7 @@
     new MutationObserver(records => {
       const list=[];
       for (const record of records) record.addedNodes.forEach(node => collect(node,list));
+      observed.forEach(el => { if (!el.isConnected) { observer.unobserve(el); observed.delete(el); } });
       if (active.size) active.forEach(el => { if (!el.isConnected) clear(el); });
       if (list.length) register(list,false);
     }).observe(main,{childList:true,subtree:true});
