@@ -1,0 +1,65 @@
+/* NINEWORKS phase 3: services and capabilities only. */
+.nw-phase3 #main .pg-index-intro{padding-bottom:28px}
+.nw-phase3 #main .pg-index-intro .pg-lead{margin-top:14px}
+.nw-phase3 #main .pg-index-intro .pg-description{color:#333}
+.nw-phase3 #main .nw-service-link{
+  display:inline-flex;align-items:center;align-self:flex-start;
+  min-height:36px;font-size:14px;line-height:1.55;font-weight:500;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+  text-decoration-color:#999;color:#171717;word-break:keep-all;overflow-wrap:anywhere;
+}
+.nw-phase3 #main .nw-service-link:hover{text-decoration-color:currentColor}
+.nw-phase3 #main .nw-service-link:focus-visible{outline:2px solid #171717;outline-offset:4px}
+.nw-phase3 #main .nw-service-overview-nav{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:12px;align-items:center}
+.nw-phase3 #main .nw-service-options{padding:30px 0 0;border-top:1px solid var(--line,#ddd);margin-top:20px}
+.nw-phase3 #main .nw-service-options>p,.nw-phase3 #main .nw-service-delivery-head>p{
+  margin:10px 0 22px;color:#333;max-width:56em;font-size:14px;line-height:1.8;
+}
+.nw-phase3 #main .nw-service-option-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;
+}
+.nw-phase3 #main .nw-service-option{min-width:0;display:flex;flex-direction:column;padding:18px 0 22px;border-top:1px solid var(--line,#ddd)}
+.nw-phase3 #main .nw-service-option h3{font-size:18px;line-height:1.5}
+.nw-phase3 #main .nw-service-option p{font-size:14px;line-height:1.8;margin:10px 0 0;color:#333}
+.nw-phase3 #main .nw-service-option .nw-service-scope{font-weight:500;margin-bottom:14px}
+.nw-phase3 #main .nw-service-option .nw-service-link{margin-top:auto}
+.nw-phase3 #main .pg-index-note{margin-top:26px;padding-block:30px}
+.nw-phase3 #main .nw-service-ability-group{padding:18px 0 10px}
+.nw-phase3 #main .nw-service-ability-group>h2{font-size:21px;line-height:1.45;margin:0 0 16px;font-weight:600}
+.nw-phase3 #main .nw-ability-entry .pg-lead{font-size:19px;font-weight:600}
+.nw-phase3 #main .nw-ability-entry .pg-description{font-size:14px;color:#333}
+.nw-phase3 #main .nw-ability-entry .nw-ability-actions{padding-top:12px}
+.nw-phase3 #main .nw-service-related-links{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:4px 24px;min-width:0}
+.nw-phase3 #main .nw-service-related.pg-section{align-items:start}
+.nw-phase3 #main .nw-service-related .pg-section-heading>p{color:#444}
+.nw-phase3 #main .nw-service-delivery{margin-top:30px;padding:28px 0 10px;border-top:1px solid var(--line,#ddd)}
+.nw-phase3 #main .nw-service-delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.nw-phase3 #main .nw-service-delivery-grid>div{min-width:0;border-top:1px solid var(--line,#ddd);padding-top:16px}
+.nw-phase3 #main .nw-service-delivery-grid h3{font-size:17px}
+.nw-phase3 #main .nw-service-delivery-grid ul{list-style:none;padding:0;margin:10px 0 0}
+.nw-phase3 #main .nw-service-delivery-grid li{font-size:14px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere;padding:8px 0;border-bottom:1px solid #e8e8e8}
+.nw-phase3 #main .nw-service-delivery-grid li:last-child{border-bottom:0}
+.nw-phase3 #main .nw-service-ability-related{padding:24px 0 0;margin-top:22px;border-top:1px solid var(--line,#ddd)}
+.nw-phase3 #main .nw-service-ability-related h2{font-size:20px;margin-bottom:10px}
+.nw-phase3 #main :is(#project-options,#ability-brand-product,#ability-digital,#ability-content-production,#ability-delivery-title,#ability-related-title,#project-ability-title){scroll-margin-top:calc(var(--nw-header-height,72px) + 14px)}
+@media(max-width:1024px){
+  .nw-phase3 #main .nw-service-option-grid{gap:0 22px}
+}
+@media(max-width:760px){
+  .nw-phase3 #main .pg-index-intro{padding-bottom:20px}
+  .nw-phase3 #main .pg-index-intro .pg-lead{margin-top:10px}
+  .nw-phase3 #main .nw-service-link{min-height:44px;font-size:14px}
+  .nw-phase3 #main .nw-service-overview-nav{gap:0 18px;margin-top:8px}
+  .nw-phase3 #main .nw-service-option-grid,.nw-phase3 #main .nw-service-delivery-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .nw-phase3 #main .nw-service-option{padding:16px 0 20px}
+  .nw-phase3 #main .nw-service-option h3{font-size:17px}
+  .nw-phase3 #main .nw-service-options{margin-top:12px;padding-top:24px}
+  .nw-phase3 #main .nw-service-ability-group{padding:14px 0 0}
+  .nw-phase3 #main .nw-service-ability-group>h2{font-size:19px;margin-bottom:12px}
+  .nw-phase3 #main .nw-ability-entry .pg-lead{font-size:18px}
+  .nw-phase3 #main .nw-service-related-links{gap:0 20px}
+  .nw-phase3 #main .nw-service-delivery{margin-top:22px;padding-top:24px}
+  .nw-phase3 #main .nw-service-delivery-grid>div{padding:14px 0 18px}
+  .nw-phase3 #main .nw-service-ability-related{margin-top:6px;padding-top:18px}
+  .nw-phase3 #main .pg-index-note{margin-top:18px;padding-block:24px}
+}
