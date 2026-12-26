@@ -304,6 +304,7 @@ function renderMagazine(){
  const active=eligibleMagazine(),pending=magazineRequests();
  const ready=magazineReady&&magazineMembersReady;
  count.textContent=magazineReady?'구독 신청 '+pending.length+'명 · 기존 인증 구독자 '+(ready?active.length+'명':'확인 중'):'구독 정보를 불러오지 못했거나 연결 중입니다.';
+ if(magazineReady&&String(auth?.currentUser?.email||'').toLowerCase()===ADMIN_EMAIL)window.NW_ADMIN_MAGAZINE_COUNTS={pending:pending.length};else delete window.NW_ADMIN_MAGAZINE_COUNTS;window.dispatchEvent(new Event('nw-admin-magazine-metrics'));
  if(dashboard)dashboard.textContent=magazineReady?'구독 신청 '+pending.length+'명':'구독 신청 확인 중';
  if(nav){nav.hidden=!magazineReady||!pending.length;nav.textContent=String(pending.length);}
  button.disabled=!ready||!active.length;

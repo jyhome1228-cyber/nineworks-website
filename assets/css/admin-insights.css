@@ -1,0 +1,38 @@
+/* Compact monochrome operational overview, scoped to the existing admin. */
+.nw-operations .nw-ops-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.nw-operations .nw-ops-section-head h2{font-size:17px;font-weight:650;letter-spacing:-.03em;margin:0;line-height:1.5}
+.nw-operations .nw-ops-section-head p{font-size:12px;color:#505050;margin:0;line-height:1.6}
+.nw-operations .nw-ops-queue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.nw-operations .nw-ops-task{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;background:#fff;border:1px solid #d8d8d8;border-radius:0;padding:16px;text-align:left;cursor:pointer;line-height:1.45;letter-spacing:-.03em}
+.nw-operations .nw-ops-task span:first-child{font-size:13px;font-weight:600}
+.nw-operations .nw-ops-task strong{font-size:27px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.3}
+.nw-operations .nw-ops-task span:last-child{font-size:12px;color:#444}
+.nw-operations .nw-ops-task:not(:disabled):hover,.nw-operations .nw-ops-task:not(:disabled):focus-visible{border-color:#111;outline:1px solid #111;outline-offset:-1px}
+.nw-operations .nw-ops-task:disabled{cursor:default;opacity:.7}
+.nw-operations .nw-ops-period-section{padding:20px;margin-bottom:24px}
+.nw-operations .nw-ops-period{display:flex;flex-wrap:wrap;gap:4px}
+.nw-operations .nw-ops-period button{min-height:36px}
+.nw-operations .nw-ops-period-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.nw-operations .nw-ops-period-metrics article{min-width:0;display:flex;flex-direction:column;gap:7px;padding:14px 12px;border-right:1px solid #ddd}
+.nw-operations .nw-ops-period-metrics article:last-child{border-right:0}
+.nw-operations .nw-ops-period-metrics span{font-size:12px;line-height:1.5;word-break:keep-all}
+.nw-operations .nw-ops-period-metrics strong{font-size:22px;line-height:1.4;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.nw-operations .nw-ops-note{font-size:12px;color:#444;line-height:1.65;margin:10px 0 0;word-break:keep-all}
+.nw-operations .nw-ops-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.nw-operations .nw-ops-insight-grid>section{min-width:0;border-top:1px solid #111;padding-top:14px}
+.nw-operations .nw-ops-insight-grid h3{font-size:14px;margin:0 0 8px;font-weight:650}
+.nw-operations .nw-ops-insight-grid .nw-ops-note{margin:0 0 8px}
+.nw-operations .nw-ops-rank{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 8px;width:100%;border:0;background:transparent;text-align:left;padding:9px 0 7px;font:inherit;font-size:13px;letter-spacing:inherit}
+.nw-operations button.nw-ops-rank{cursor:pointer}
+.nw-operations button.nw-ops-rank:hover span:first-child{text-decoration:underline}
+.nw-operations button.nw-ops-rank:focus-visible{outline:2px solid #111;outline-offset:2px}
+.nw-operations .nw-ops-rank>span:first-child{overflow-wrap:anywhere;line-height:1.45;min-width:0}
+.nw-operations .nw-ops-rank strong{font-variant-numeric:tabular-nums}
+.nw-operations .nw-ops-rank-track{grid-column:1/-1;height:3px;background:#e6e6e6}
+.nw-operations .nw-ops-rank-track i{display:block;background:#171717;height:100%}
+.nw-operations .nw-ops-empty{font-size:13px;line-height:1.6;color:#444;padding:10px 0;margin:0}
+.nw-operations .nw-ops-existing-head{margin-top:8px}
+.nw-operations .nw-ops-existing-metrics{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:1240px){.nw-operations .nw-ops-period-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.nw-operations .nw-ops-period-metrics article:nth-child(3){border-right:0}.nw-operations .nw-ops-period-metrics article:nth-child(-n+3){border-bottom:1px solid #ddd}.nw-operations .nw-ops-existing-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){.nw-operations .nw-ops-queue{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-operations .nw-ops-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-operations .nw-ops-insight-grid>section:last-child{grid-column:1/-1}}
+@media(max-width:760px){.nw-operations .nw-ops-period-section{padding:14px}.nw-operations .nw-ops-task{padding:13px}.nw-operations .nw-ops-task strong{font-size:24px}.nw-operations .nw-ops-period-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.nw-operations .nw-ops-period-metrics article:nth-child(3){border-right:1px solid #ddd}.nw-operations .nw-ops-period-metrics article:nth-child(2n){border-right:0}.nw-operations .nw-ops-period-metrics article:nth-child(-n+4){border-bottom:1px solid #ddd}.nw-operations .nw-ops-period-metrics strong{font-size:20px}.nw-operations .nw-ops-insight-grid{grid-template-columns:minmax(0,1fr);gap:16px}.nw-operations .nw-ops-existing-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nw-operations .nw-ops-section-head h2{font-size:16px}.nw-operations .nw-ops-period{width:100%}.nw-operations .nw-ops-period button{flex:1 1 auto}}

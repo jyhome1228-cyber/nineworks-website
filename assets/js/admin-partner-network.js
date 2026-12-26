@@ -20,6 +20,7 @@ if(root){
  function count(){
   const active=rows.filter(x=>!x.archived),fmt=n=>n.toLocaleString('ko-KR');
   for(const [k,v] of Object.entries({total:active.length,pending:active.filter(x=>x.review==='pending').length,review:active.filter(x=>x.review==='review').length,approved:active.filter(x=>x.review==='approved').length}))metric(k,ready?fmt(v):'—');
+  if(ready&&admin())window.NW_ADMIN_PARTNER_COUNTS={pending:active.filter(x=>x.review==='pending').length};else delete window.NW_ADMIN_PARTNER_COUNTS;window.dispatchEvent(new Event('nw-admin-partner-metrics'));
   if(dashboard)dashboard.textContent=ready?'전체 '+fmt(active.length)+'건 · 검토 대기 '+fmt(active.filter(x=>x.review==='pending').length)+'건':'파트너 등록 기록 연결 중 또는 연결 실패';
  }
  function field(grid,label,value){const div=el('div');div.append(el('dt',label),el('dd',value||'미입력'));grid.append(div)}
@@ -71,6 +72,7 @@ if(root){
  }
  function clear(){epoch++;if(unsubscribe)unsubscribe();unsubscribe=null;ready=false;rows=[];drafts.clear();expanded.clear();saving.clear();messages.clear();list.replaceChildren();count();status.textContent='관리자 연결 확인 중'}
  for(const control of Object.values(filters))control.addEventListener(control.type==='search'?'input':'change',render);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-pn-quick-filter]');if(!b||!ready||!admin())return;for(const [key,control] of Object.entries(filters))control.value=key==='search'?'':'all';filters.review.value=b.dataset.pnQuickFilter;render()});
  if(!auth||!db||!firebaseConfigReady){status.textContent='데이터 연결 설정을 확인해 주세요.'}
  else onAuthStateChanged(auth,()=>{
   clear();if(!admin())return;

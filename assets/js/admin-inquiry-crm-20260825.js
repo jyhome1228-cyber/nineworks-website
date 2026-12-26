@@ -1,6 +1,7 @@
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js';
 import { addDoc, collection, deleteDoc, deleteField, doc, onSnapshot, orderBy, query, serverTimestamp, updateDoc } from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
 import { auth, db, firebaseConfigReady } from './firebase-client.js';
+import {insightRecord} from './admin-insights-core.js?v=20261226.ops5';
 
 const ADMIN_EMAIL = 'info@9works.kr';
 const SERVICE_META = [
@@ -8,6 +9,8 @@ const SERVICE_META = [
 ];
 const SERVICE_LABEL = new Map(SERVICE_META);
 let allItems = [];
+let snapshotReady=false, epoch=0;
+const admin=()=>String(auth?.currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;
 let started = false;
 let unsubscribe = null;
 let activeService = 'ALL';
@@ -43,11 +46,6 @@ const loadStyle = () => {
   const link=document.createElement('link'); link.rel='stylesheet'; link.href='assets/css/admin-inquiry-crm-20260825.css?v=20260825-1'; link.dataset.inquiryCrmStyle='true'; document.head.appendChild(link);
 };
 
-const renumberNav = () => {
-  const order=['dashboard','inquiry','recruits','members','partners','visitors','trash'];
-  order.forEach((key,index)=>{ const n=document.querySelector(`[data-admin-tab="${key}"] span`); if(n) n.textContent=String(index+1).padStart(2,'0'); });
-};
-
 const ensureUI = () => {
   const inquiryPanel=document.querySelector('[data-admin-panel="inquiry"]');
   const head=inquiryPanel?.querySelector('.admin-section-head');
@@ -76,7 +74,7 @@ const ensureUI = () => {
     </div><div class="admin-inquiry-crm-footer"><button type="button" data-manual-inquiry-close>취소</button><button type="submit">문의 등록</button></div><p class="admin-inquiry-crm-note" data-manual-inquiry-note></p></form></div>`;
     document.body.appendChild(modal);
   }
-  renumberNav(); window.setTimeout(renumberNav,300); window.setTimeout(renumberNav,1000);
+
 };
 
 const inquiryRow = (item) => {
@@ -94,9 +92,10 @@ const filteredActive = () => activeInquiries().filter((item)=>{
 });
 
 const renderActive = () => {
+  if(!snapshotReady||!admin())return;
   const items=activeInquiries();
   const daily={};for(const item of items){const ms=timestampMs(item.createdAt);if(!ms)continue;const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));daily[key]=(daily[key]||0)+1;}
-  window.NW_ADMIN_CRM_READY=true;window.NW_ADMIN_INQUIRY_DAILY=daily;window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
+  window.NW_ADMIN_CRM_READY=true;window.NW_ADMIN_INQUIRY_DAILY=daily;window.NW_ADMIN_INSIGHT_RECORDS=items.map(item=>insightRecord(item,normalizeStatus(item.status),serviceKeyFor(item)));window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
   const counts=items.reduce((a,i)=>{a[normalizeStatus(i.status)]+=1;return a;},{new:0,open:0,done:0});
   document.querySelectorAll('[data-status-summary]').forEach((card)=>{ const s=card.querySelector('strong'); if(s) s.textContent=String(card.dataset.statusSummary==='all'?items.length:counts[card.dataset.statusSummary]||0);card.setAttribute('aria-pressed',String(card.dataset.statusSummary===activeStatus)); });
   const serviceCounts=new Map(); items.forEach((i)=>serviceCounts.set(serviceKeyFor(i),(serviceCounts.get(serviceKeyFor(i))||0)+1));
@@ -112,6 +111,7 @@ const renderActive = () => {
 };
 
 const renderTrash = () => {
+  if(!snapshotReady||!admin())return;
   const items=allItems.filter(item=>isTrashed(item)&&String(item.service||'').trim().toUpperCase()!=='FREELANCER PARTNER REGISTRATION').sort((a,b)=>timestampMs(b.trashedAt)-timestampMs(a.trashedAt)); const box=document.querySelector('[data-trash-list]'); const count=document.querySelector('[data-trash-count]'); if(count)count.textContent=`${items.length}건`;
   if(!box)return; if(!items.length){box.innerHTML='<div class="admin-empty-live">휴지통이 비어 있습니다.</div>';return;}
   box.innerHTML=items.map((item)=>`<article class="admin-trash-row"><div class="admin-trash-row__top"><div><strong>${escapeHTML(item.company||item.projectName||item.contactName||'문의')}</strong><span>${escapeHTML(item.contactName||'')} · ${escapeHTML(formatDate(item.trashedAt))}</span></div><div><span>${isRecruit(item)?'RECRUIT':escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><p>${escapeHTML(item.source||'-')}</p></div><div><span>${escapeHTML(item.email||'-')}</span><p>${escapeHTML(item.phone||'-')}</p></div><div class="admin-trash-row__actions"><button type="button" data-inquiry-restore="${escapeHTML(item.id)}">복구</button><button type="button" data-inquiry-delete="${escapeHTML(item.id)}">영구삭제</button></div></div><details><summary>내용 보기</summary><pre>${escapeHTML(item.details||item.message||'상세 내용 없음')}</pre></details></article>`).join('');
@@ -146,7 +146,7 @@ const bind = () => {
     const other=event.target.closest('[data-admin-tab]'); if(other&&other.dataset.adminTab!=='trash') document.querySelector('[data-admin-panel="trash"]')?.classList.remove('is-active');
     const s=event.target.closest('[data-inquiry-service-filter]'); if(s){activeService=s.dataset.inquiryServiceFilter||'ALL';window.setTimeout(renderActive,0);return;}
     const st=event.target.closest('[data-inquiry-status-filter],[data-status-summary]'); if(st){activeStatus=st.dataset.inquiryStatusFilter||st.dataset.statusSummary||'all';window.setTimeout(renderActive,0);return;}
-    const dash=event.target.closest('[data-dashboard-service]'); if(dash){activeService=dash.dataset.dashboardService||'ALL';activeStatus='all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
+    const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
     const trash=event.target.closest('[data-inquiry-trash]'); if(trash){try{await moveToTrash(trash.dataset.inquiryTrash);}catch(e){console.error(e);window.alert('휴지통 이동에 실패했습니다.');}return;}
     const restore=event.target.closest('[data-inquiry-restore]'); if(restore){try{await restoreItem(restore.dataset.inquiryRestore);}catch(e){console.error(e);window.alert('복구에 실패했습니다.');}return;}
     const del=event.target.closest('[data-inquiry-delete]'); if(del){if(!window.confirm('영구 삭제하면 복구할 수 없습니다. 정말 삭제할까요?'))return;try{await deleteDoc(doc(db,'inquiries',del.dataset.inquiryDelete));}catch(e){console.error(e);window.alert('영구 삭제에 실패했습니다.');}return;}
@@ -157,6 +157,24 @@ const bind = () => {
 };
 
 let bound=false;
-const start = () => { if(started)return;started=true;loadStyle();ensureUI();if(!bound){bind();bound=true;}unsubscribe?.();unsubscribe=onSnapshot(query(collection(db,'inquiries'),orderBy('createdAt','desc')),(snapshot)=>{allItems=snapshot.docs.map(d=>({id:d.id,...d.data()}));refresh();if(location.hash==='#trash')openTrash();},(error)=>{window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));document.querySelectorAll('[data-stat="new-inquiries"],[data-stat="total-inquiries"],[data-stat="chatbot-inquiries"],[data-status-summary] strong').forEach(n=>n.textContent='—');const list=document.querySelector('[data-inquiry-list]');if(list)list.textContent='문의 기록을 불러오지 못했습니다.';const recent=document.querySelector('[data-dashboard-recent]');if(recent)recent.textContent='문의 기록을 불러오지 못했습니다.';console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)}); };
-
-if(firebaseConfigReady&&auth&&db){onAuthStateChanged(auth,(user)=>{if(String(user?.email||'').toLowerCase()===ADMIN_EMAIL)start();else{unsubscribe?.();unsubscribe=null;started=false;allItems=[];window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;}});}
+function clearRecords(message){
+ snapshotReady=false;allItems=[];window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;delete window.NW_ADMIN_INSIGHT_RECORDS;
+ window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
+ document.querySelectorAll('[data-stat="new-inquiries"],[data-stat="total-inquiries"],[data-stat="chatbot-inquiries"],[data-status-summary] strong').forEach(n=>n.textContent='—');
+ for(const selector of ['[data-inquiry-list]','[data-dashboard-recent]','[data-trash-list]']){const node=document.querySelector(selector);if(node)node.textContent=message;}
+ for(const selector of ['[data-inquiry-service-filters]','[data-trash-count]','[data-inquiry-filter-total]']){const node=document.querySelector(selector);if(node)node.replaceChildren();}
+}
+const start=()=>{
+ if(started)return;started=true;loadStyle();ensureUI();if(!bound){bind();bound=true;}
+ const session=++epoch;unsubscribe?.();clearRecords('문의 기록을 불러오는 중입니다.');
+ // Client-side sorting keeps legacy records without createdAt visible; date metrics exclude undated records.
+ unsubscribe=onSnapshot(collection(db,'inquiries'),snapshot=>{
+  if(session!==epoch||!admin())return;
+  allItems=snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>timestampMs(b.createdAt)-timestampMs(a.createdAt)||a.id.localeCompare(b.id));
+  snapshotReady=true;refresh();if(location.hash==='#trash')openTrash();
+ },error=>{if(session!==epoch)return;clearRecords('문의 기록을 불러오지 못했습니다.');console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)});
+};
+if(firebaseConfigReady&&auth&&db){onAuthStateChanged(auth,user=>{
+ if(String(user?.email||'').toLowerCase()===ADMIN_EMAIL)start();
+ else{epoch++;unsubscribe?.();unsubscribe=null;started=false;activeService='ALL';activeStatus='all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';clearRecords('관리자 연결 대기');}
+});}

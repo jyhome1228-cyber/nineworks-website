@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const dateKey=d=>{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);const p=Object.fromEntries(parts.filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
 const formatTime=value=>{const d=value?.toDate?.()||null;return d?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'시간 기록 중'};
-const pastDays=n=>{const dates=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);dates.push(dateKey(d))}return dates};
+const pastDays=n=>Array.from({length:n},(_,i)=>dateKey(new Date(Date.now()-(n-1-i)*86400000)));
 const data={site:[],home:[],pv:[]};
 const errors={};const loaded=new Set();
 let unsubs=[];
@@ -29,6 +29,7 @@ function render(){
  $('trafficSiteThirty').textContent=loaded.has('site')?data.site.filter(x=>days30.has(x.date)).length:'—';
  for(const [key,value] of [['today-visitors',loaded.has('site')?data.site.filter(x=>x.date===today).length:'—'],['today-pv',loaded.has('pv')?data.pv.filter(x=>x.date===today).length:'—']])document.querySelectorAll('[data-stat="'+key+'"]').forEach(n=>n.textContent=typeof value==='number'?value.toLocaleString('ko-KR'):value);
  if(loaded.has('site')){window.NW_ADMIN_TRAFFIC_DAILY=data.site.reduce((a,x)=>{if(x.date)a[x.date]=(a[x.date]||0)+1;return a},{});}else delete window.NW_ADMIN_TRAFFIC_DAILY;
+ if(loaded.has('pv'))window.NW_ADMIN_PV_DAILY=data.pv.reduce((a,x)=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x.date||''))a[x.date]=(a[x.date]||0)+1;return a},{});else delete window.NW_ADMIN_PV_DAILY;
  window.dispatchEvent(new Event('nw-admin-traffic-metrics'));
  const metric=$('trafficMetric').value,range=Number($('trafficRange').value),days=pastDays(range),items=rows(metric);
  const counts=days.map(day=>items.filter(i=>i.date===day).length),top=Math.max(1,...counts);
@@ -36,7 +37,7 @@ function render(){
  $('mainDaily').style.gridTemplateColumns='repeat('+range+',minmax(25px,1fr))';
  $('mainDaily').style.overflowX='auto';
  const known=Object.keys(errors).filter(key=>errors[key]);
- $('trafficQuality').textContent=known.length?'일부 통계를 불러오지 못했습니다: '+known.join(', ')+'. Firebase 읽기 권한을 확인해 주세요.':loaded.size<3?'통계를 불러오는 중입니다.':'방문 통계는 브라우저 기준 추정치입니다. 신규 PV 기록은 추적 코드 적용 이후부터 집계됩니다.';
+ $('trafficQuality').textContent=known.length?'일부 통계를 불러오지 못했습니다: '+known.join(', ')+'. Firebase 읽기 권한을 확인해 주세요.':loaded.size<3?'통계를 불러오는 중입니다.':'방문 통계는 브라우저 단위로 실제 기록된 건수입니다. PV는 추적 코드 적용 이후부터 집계되며, 기록 누락은 소급 생성하지 않습니다.';
  if(loaded.has('pv')){breakdown(data.pv.filter(i=>days30.has(i.date)),'referrer','trafficReferrers');breakdown(data.pv.filter(i=>days30.has(i.date)),'path','trafficPages')}else{for(const id of ['trafficReferrers','trafficPages'])$(id).textContent='기록 연결 중 또는 읽기 실패';}
  const logType=$('trafficLogType').value,query=$('mainSearch').value.trim().toLowerCase();
  const listing=rows(logType).filter(x=>[x.date,x.path,x.firstPath,x.referrer].some(v=>String(v||'').toLowerCase().includes(query))).sort(sortByTime);
