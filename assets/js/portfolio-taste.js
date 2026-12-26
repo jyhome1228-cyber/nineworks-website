@@ -74,6 +74,7 @@ export function renderTaste(root,items){
  lead.append(make('p',evidence,'taste-evidence'),make('p',r.ready?'저장한 작업의 공통된 디자인 특성을 기준으로 정리한 결과입니다.':'현재 결과는 초기 참고 정보입니다. 스타일 분류가 가능한 작업을 3개 이상 모으면 비교가 더 유용해집니다.'));
  if(r.concept)lead.append(make('p','독립 콘셉트 작업 '+r.concept+'개가 포함되어 있습니다. 실제 브랜드 수행 여부와는 별개의 디자인 관심입니다.','taste-foot'));
  root.append(lead);
+ const discovery=make('section','','taste-block taste-discovery');discovery.append(make('h3','비슷한 디자인 더 살펴보기'),make('p','저장한 사례의 등록 디자인 특성을 기준으로 현재 공개된 작업을 정렬합니다. 기본 순서로 돌아갈 수 있습니다.','taste-meta'),link('브랜딩 취향순','/selected-works.html?sort=match'),link('패키지 취향순','/portfolio.html?filter=package&sort=match'));root.append(discovery);
  const grid=make('div','','taste-grid');
  for(const [key] of definitions){const a=r.axes[key],section=make('section','','taste-block');section.append(make('h3',a.title),make('p',a.description+' · 분류 '+a.coverage+'/'+r.total+'개','taste-meta'));if(!a.coverage){section.append(make('p','분류 근거가 아직 충분하지 않습니다.','taste-missing'));grid.append(section);continue}
  for(const x of a.rows.slice(0,6)){const row=make('div','','taste-row'),head=make('div','','taste-row-head'),track=make('div','','taste-track'),fill=make('span');head.append(make('span',x.name),make('span',x.n+'/'+a.coverage+'개 · '+x.pct+'%'));fill.style.width=x.pct+'%';track.setAttribute('aria-hidden','true');track.append(fill);row.append(head,track);section.append(row)}grid.append(section)}

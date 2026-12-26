@@ -69,7 +69,9 @@
       });
     }
     const reference = form.querySelector('[name="reference"]');
-    const workUrl = validWork ? 'https://9works.kr/portfolio-detail.html?work=' + encodeURIComponent(work) : '';
+    const viewerRoutes = {package:['package','package'],detailpage:['detailpage','preview'],localbranding:['localbranding','local'],instagram:['instagram','preview']};
+    const mode=params.get('view');const viewer=Object.hasOwn(viewerRoutes,mode)?viewerRoutes[mode]:null;
+    const workUrl = validWork ? (viewer ? 'https://9works.kr/portfolio.html?' + new URLSearchParams({filter:viewer[0],[viewer[1]]:work}) : 'https://9works.kr/portfolio-detail.html?work=' + encodeURIComponent(work)) : '';
     const referenceApplied = Boolean(workUrl && reference && !reference.value.trim());
     if (referenceApplied) reference.value = workUrl;
     if (!chosen.length && !referenceApplied) return;
@@ -83,7 +85,7 @@
       if (referenceApplied && reference.value === workUrl) reference.value = '';
       box.hidden = true;
       const address = new URL(location.href);
-      address.searchParams.delete('projectType'); address.searchParams.delete('work');
+      address.searchParams.delete('projectType'); address.searchParams.delete('work'); address.searchParams.delete('view');
       history.replaceState(null, '', address.href);
       syncChoiceValidity();
       updateDraftProtection();
@@ -420,6 +422,7 @@
     const address = new URL(location.href);
     address.searchParams.delete('projectType');
     address.searchParams.delete('work');
+    address.searchParams.delete('view');
     address.searchParams.delete('assistant');
     history.replaceState(null, '', address.href);
     focusElement(form.querySelector('[name="company"]'));
@@ -433,3 +436,4 @@
   draftBaseline = draftSignature();
   button.disabled = false;
 })();
+

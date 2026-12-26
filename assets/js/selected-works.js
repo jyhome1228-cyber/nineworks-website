@@ -30,6 +30,34 @@
   const conceptPage = document.body.classList.contains('nw-concept-page');
   const isConcept = work => window.nwIsConceptWork?.(work) === true;
   const origin = conceptPage ? 'concept' : 'selected';
+  const tools = !conceptPage && root.querySelector('[data-brand-tools]');
+  const search = tools && tools.querySelector('[data-brand-search]');
+  const sort = tools && tools.querySelector('[data-brand-sort]');
+  const clear = tools && tools.querySelector('[data-brand-clear]');
+  const count = tools && tools.querySelector('[data-brand-count]');
+  const note = tools && tools.querySelector('[data-brand-sort-note]');
+  const empty = tools && root.querySelector('[data-brand-empty]');
+  let latestViews=[], discovery=null, loading=null, composing=false, discoveryFailed=false;
+  const normalize = value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+  function readSearch(){ if(!tools)return; const params=new URLSearchParams(location.search); search.value=params.get('q')||'';sort.value=['name','match'].includes(params.get('sort'))?params.get('sort'):'default'; }
+  function writeSearch(){const url=new URL(location.href);url.hash='';if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');if(sort.value!=='default')url.searchParams.set('sort',sort.value);else url.searchParams.delete('sort');history.replaceState(history.state,'',url.href);}
+  function applySearch(){
+    if(!tools || tools.hidden)return;const query=search.value.trim(), words=query.split(/\s+/).map(normalize).filter(Boolean), whole=normalize(query);
+    let views=latestViews.filter(view=>!words.length || view.searchText.includes(whole)||words.every(word=>view.searchText.includes(word)));
+    note.hidden=sort.value!=='match';note.textContent='';
+    if(sort.value==='name')views.sort((a,b)=>a.title.localeCompare(b.title,'ko',{numeric:true,sensitivity:'base'}));
+    if(sort.value==='match'){
+      if(discovery){const rank=discovery.tasteRank(views);views=rank.items;note.textContent=discovery.tasteMessage(rank);}
+      else if(discoveryFailed){note.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.';}
+      else{note.textContent='좋아요 기반 취향을 확인하고 있습니다.';loading ||= import('/assets/js/portfolio-discovery.js?v=20261226.discovery4').then(module=>{discovery=module;applySearch()}).catch(()=>{discoveryFailed=true;if(sort.value==='match')note.textContent='취향 정보를 불러오지 못했습니다. 기본 순서로 표시합니다.';});}
+    }
+    const cards=new Map([...grid.querySelectorAll('[data-selected-project]')].map(card=>[card.dataset.selectedProject,card]));
+    const visible=new Set(views.map(view=>view.id));
+    for(const [id,card] of cards){card.hidden=!visible.has(id);const anchor=card.querySelector('.nw-selected-card-link');const url=new URL(anchor.href,location.origin);if(query)url.searchParams.set('q',query);else url.searchParams.delete('q');if(sort.value!=='default')url.searchParams.set('sort',sort.value);else url.searchParams.delete('sort');anchor.href=url.pathname+url.search;}
+    for(const view of views){const card=cards.get(view.id);if(card)grid.append(card);}
+    count.textContent=(query?'검색 결과 ':'전체 ')+views.length+'건';clear.hidden=!query;empty.hidden=views.length!==0;
+  }
+  if(tools){readSearch();search.addEventListener('compositionstart',()=>{composing=true});search.addEventListener('compositionend',()=>{composing=false;writeSearch();applySearch()});search.addEventListener('input',e=>{if(!composing&&!e.isComposing){writeSearch();applySearch()}});clear.addEventListener('click',()=>{search.value='';writeSearch();applySearch();search.focus()});sort.addEventListener('change',()=>{writeSearch();applySearch()});window.addEventListener('popstate',()=>{readSearch();applySearch()});window.addEventListener('nw:likes',()=>{if(sort.value==='match')applySearch()});}
   let anchorPending = Boolean(location.hash), anchorFrame = 0, waitingModal = null;
   function afterModalClose() { waitingModal = null; restoreAnchor(); }
   function restoreAnchor() {
@@ -39,6 +67,7 @@
     if (!id.startsWith('work-')) { anchorPending = false; return; }
     const target = document.getElementById(id), hash = location.hash;
     if (!target || !grid.contains(target)) return;
+    if (target.hidden && tools){search.value='';const address=new URL(location.href);address.searchParams.delete('q');history.replaceState(history.state,'',address.href);applySearch();}
     cancelAnimationFrame(anchorFrame);
     anchorFrame = requestAnimationFrame(() => {
       if (grid.hidden || !target.isConnected || location.hash !== hash) return;
@@ -166,11 +195,12 @@
     // Preserve CMS ordering and visibility within each group.
     const hasCompletedCover = work => Object.prototype.hasOwnProperty.call(brandPresentation, work.id) || work.id === 'taepyung-branding';
     const orderedWorks = [...works.filter(hasCompletedCover), ...works.filter(work => !hasCompletedCover(work))];
-    const views = orderedWorks.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work) }));
+    const views = orderedWorks.map(work => ({ ...window.NW_FEATURED_SYNC.describe(work, base.get(work.id), originals.get(work.id)), title: brandingDisplayName(work), searchText:normalize([brandingDisplayName(work),work.id,work.title,work.client,work.scope,work.subtitle,...(Array.isArray(work.aliases)?work.aliases:[]),...(Array.isArray(work.keywords)?work.keywords:[])].filter(Boolean).join(' ')) }));
     for (const view of views) if (brandPresentation[view.id]) { view.thumbnail = brandPresentation[view.id][0]; view.coverFit = 'cover'; view.coverPosition = 'center'; }
     const cards = views.map(createCard);
     stopPreviews();
     grid.replaceChildren(...cards);
+    if(tools){latestViews=views;tools.hidden=false;applySearch();}
     watchPreviews();
     updateMetadata(views);
     if (hadFocus && cards.length) {
@@ -235,6 +265,7 @@
     stopPreviews();
     cancelAnimationFrame(anchorFrame);
     grid.replaceChildren();
+    if(tools){tools.hidden=true;empty.hidden=true;latestViews=[];}
     updateMetadata([]);
   }
   grid.hidden = true;

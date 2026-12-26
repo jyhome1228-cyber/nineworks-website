@@ -24,7 +24,7 @@ if($('#items')){
  for(const box of [$('#items'),$('#tasteResult')]){
   box?.addEventListener('error',event=>{if(event.target.tagName==='IMG')event.target.remove()},true);
  }
- const report=import('./portfolio-taste.js?v=20261224.report2').then(module=>{taste=module;draw()})
+ const report=import('./portfolio-taste.js?v=20261226.discovery4').then(module=>{taste=module;draw()})
   .catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
  const library=import('./portfolio-likes.js?v=20261222.1').then(module=>{
   likes=module;draw();
