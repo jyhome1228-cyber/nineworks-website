@@ -1,26 +1,6 @@
 /* NINEWORKS — six focused scenes, independent of legacy company layouts. */
 /* The film is a continuous black canvas, including the shared global header and footer. */
 html body.nw-about-film-page{background:#080808!important;color:#f4f4f1!important}
-html body.nw-about-film-page .nw-header[data-nw-shell]{
- background:#080808!important;border-bottom:1px solid #292929!important;color:#f4f4f1!important
-}
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-brand img{filter:invert(1)!important}
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top,
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-account-links a,
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub{color:#f4f4f1!important}
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-top:after{background:#f4f4f1!important}
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-menu span{background:#f4f4f1!important}
-html body.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-submenu{background:#111!important;border-color:#333!important}
-html body.nw-about-film-page .nw-footer[data-nw-shell]{background:#080808!important;color:#f4f4f1!important;border-top:1px solid #292929!important}
-html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-brand .nw-brand img{filter:invert(1)!important}
-html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-col h2,
-html body.nw-about-film-page .nw-footer[data-nw-shell] a,
-html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-bottom{color:#c8c8c8!important}
-html body.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-bottom{border-color:#333!important}
-html body.nw-about-film-page .nw-footer[data-nw-shell] a:hover{color:#fff!important}
-
-
-
 html body.nw-about-film-page .nw-about-film{
  --film-white:#f4f4f1;--film-muted:#aaa;
  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
@@ -155,14 +135,8 @@ html:has(body.nw-about-film-page){scroll-padding-top:calc(var(--nw-header-height
  html:has(body.nw-about-film-page){scroll-snap-type:none;scroll-behavior:auto}
 }
 
-.nw-about-film-page .nw-header[data-nw-shell]{--line:#303030}
-.nw-about-film-page .nw-header[data-nw-shell] .nw-account-links{border-color:#454545}
-.nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub:is(:hover,:focus-visible,.is-current){background:#292929}
-.nw-about-film-page .nw-footer[data-nw-shell] .nw-footer-business span{color:#bbb}
 .nw-about-film-page .nwcb-launch{outline:1px solid #666}
 @media(max-width:900px){
- .nw-about-film-page .nw-header[data-nw-shell] .nw-nav{background:#080808}
- .nw-about-film-page .nw-header[data-nw-shell] .nw-nav-sub{border-left-color:#444}
  .nw-film-progress{right:0}
  .nw-film-progress button{height:28px}
  .nw-film-progress button::after{width:5px;height:5px}
@@ -170,3 +144,4 @@ html:has(body.nw-about-film-page){scroll-padding-top:calc(var(--nw-header-height
 @media(max-height:420px){
  .nw-about-film-page .nw-film-progress{display:none}
 }
+

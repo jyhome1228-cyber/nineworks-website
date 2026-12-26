@@ -53,8 +53,9 @@ window.nwShelf={bind,read,mount,key};
   // Keep one consistent information architecture across every public page.
   nav.innerHTML = [
     '<div class="nw-nav-group nw-nav-about">' +
-      '<a class="nw-nav-top" href="/about.html" aria-haspopup="true">About</a>' +
-      '<div class="nw-nav-submenu" aria-label="About 메뉴">' +
+      '<a class="nw-nav-top" href="/about.html">About</a>' +
+      '<button class="nw-nav-disclosure" type="button" aria-label="About 하위 메뉴 열기" aria-controls="nw-about-submenu" aria-expanded="false"><span aria-hidden="true"></span></button>' +
+      '<div class="nw-nav-submenu" id="nw-about-submenu" aria-label="About 메뉴">' +
         '<a class="nw-nav-sub" href="/projects.html">Services</a>' +
         '<a class="nw-nav-sub" href="/ability.html">Ability</a>' +
         '<a class="nw-nav-sub" href="/designer.html">Designer</a>' +
@@ -72,7 +73,7 @@ window.nwShelf={bind,read,mount,key};
   account.className='nw-account-links';account.setAttribute('aria-label','회원 메뉴');
   const guestMenu='<a href="/join.html">로그인</a><a href="/register.html">회원가입</a>';
   account.innerHTML=guestMenu;
-  const wide=matchMedia('(min-width:901px)');
+  const wide=matchMedia('(min-width:1025px)');
   function place(){if(wide.matches){nav.append(account);account.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto'}}
   place();
   if (wide.addEventListener) wide.addEventListener('change',place);
@@ -112,7 +113,12 @@ window.nwShelf={bind,read,mount,key};
         <a href="https://parkjaeyoung.me" target="_blank" rel="noopener noreferrer">parkjaeyoung.me</a>
       </div></div>`;
     const bottom = footer.querySelector('.nw-footer-bottom');
-    if (bottom) bottom.innerHTML = `<span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main">맨 위로</a></nav>`;
+    if (bottom) {
+      bottom.innerHTML = `<span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main" data-nw-back-to-top>맨 위로</a></nav>`;
+      bottom.querySelector('[data-nw-back-to-top]').addEventListener('click', event => {
+        event.preventDefault(); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      });
+    }
   }
 
   const homeSections = {
@@ -127,6 +133,28 @@ window.nwShelf={bind,read,mount,key};
   followOldHomeSection();
   window.addEventListener('hashchange', followOldHomeSection);
   const desktop = wide;
+  const aboutGroup = nav.querySelector('.nw-nav-about');
+  const disclosure = aboutGroup.querySelector('.nw-nav-disclosure');
+  const submenu = aboutGroup.querySelector('.nw-nav-submenu');
+  function setSubmenu(open, restoreFocus=false) {
+    aboutGroup.classList.toggle('is-submenu-open', open);
+    disclosure.setAttribute('aria-expanded', String(open));
+    disclosure.setAttribute('aria-label', 'About 하위 메뉴 '+(open?'닫기':'열기'));
+    if (restoreFocus) disclosure.focus();
+  }
+  disclosure.addEventListener('click', () => {
+    setSubmenu(disclosure.getAttribute('aria-expanded') !== 'true');
+    sizeOpenNav();
+  });
+  aboutGroup.addEventListener('pointerenter', event => {
+    if (desktop.matches && event.pointerType === 'mouse') setSubmenu(true);
+  });
+  aboutGroup.addEventListener('pointerleave', event => {
+    if (desktop.matches && event.pointerType === 'mouse' && !aboutGroup.contains(document.activeElement)) setSubmenu(false);
+  });
+  aboutGroup.addEventListener('focusout', event => {
+    if (desktop.matches && event.relatedTarget && !aboutGroup.contains(event.relatedTarget)) setSubmenu(false);
+  });
   const backdrop = document.createElement('div');
   backdrop.className = 'nw-nav-backdrop';
   backdrop.hidden = true;
@@ -155,6 +183,7 @@ window.nwShelf={bind,read,mount,key};
   window.visualViewport?.addEventListener('scroll', sizeOpenNav);
   function closeNav(restoreFocus = false) {
     nav.classList.remove('open');
+    setSubmenu(false);
     nav.style.removeProperty('--nw-menu-available');
     header.classList.remove('has-open-menu');
     backdrop.hidden = true;
@@ -172,6 +201,7 @@ window.nwShelf={bind,read,mount,key};
     backdrop.hidden = false;
     restoreMenuScroll = lockMenuScroll();
     nav.scrollTop = 0;
+    if (submenu.querySelector('.is-current')) setSubmenu(true);
     sizeOpenNav();
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', '메뉴 닫기');
@@ -180,9 +210,13 @@ window.nwShelf={bind,read,mount,key};
   nav.querySelectorAll('a').forEach(anchor => anchor.addEventListener('click', () => closeNav()));
   document.addEventListener('pointerdown', event => {
     if (!header.contains(event.target)) closeNav();
+    else if (desktop.matches && !aboutGroup.contains(event.target)) setSubmenu(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key !== 'Escape') return;
+    if (disclosure.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault(); setSubmenu(false, true);
+    } else if (nav.classList.contains('open')) {
       event.preventDefault(); closeNav(true);
     }
   });
@@ -206,8 +240,9 @@ window.nwShelf={bind,read,mount,key};
   else if (['/portfolio-west-bromwich-albion.html','/portfolio-coventry-city.html','/portfolio-tythonic-industries.html','/portfolio-tythonic-industries-en.html'].includes(current)) current = '/concept.html';
   else if (['/sv-optimization.html','/website-development.html','/commerce-development.html','/system-development.html','/package-design.html','/branding-design.html','/product-detail-design.html','/brand-business-consulting.html','/product-development.html','/product-visualization.html','/ux-ui-design.html','/visual-content-production.html','/corporate-ir-design.html','/print-graphic-design.html','/spatial-environmental-design.html'].includes(current)) current = '/ability.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
+  else if (current.startsWith('/portfolio-') || current === '/project-lorve.html') current = '/portfolio.html';
   else if (current.startsWith('/news-') || current.startsWith('/news/')) current = '/portfolio.html';
-  else if (['/website-projects.html', '/system-projects.html'].includes(current)) current = '/projects.html';
+  else if (['/website-projects.html', '/system-projects.html', '/development-projects.html'].includes(current)) current = '/projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {
@@ -244,3 +279,4 @@ window.nwShelf={bind,read,mount,key};
 
 /* Public assistant, mounted only on the common public shell. */
 if(document.querySelector('.nw-header[data-nw-shell]')&&!/^\/(?:admin(?:[./2-]|$)|proposal\/|partner\/|join\.html|register\.html|verify\.html)/i.test(location.pathname)){import('/assets/js/nw-chatbot.js?v=20261226.partner1').catch(e=>console.warn('[NINEWORKS] assistant unavailable',e?.message));}
+
