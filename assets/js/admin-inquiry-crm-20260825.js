@@ -4,6 +4,8 @@ import { auth, db, firebaseConfigReady } from './firebase-client.js';
 import {insightRecord} from './admin-insights-core.js?v=20261226.ops5';
 import {salesState,salesFingerprint} from './admin-sales-core.js?v=20261227.sales8';
 import {createSalesUI,salesRow} from './admin-sales-ui.js?v=20261227.sales8';
+import {readRecommendation} from './project-recommendation-core.js?v=20261227.match9';
+import {paintRecommendations,recommendationBadge} from './admin-recommendation-ui.js?v=20261227.match9';
 
 const ADMIN_EMAIL = 'info@9works.kr';
 const SERVICE_META = [
@@ -19,6 +21,7 @@ let activeService = 'ALL';
 let activeStatus = 'all';
 let searchTerm = '';
 let salesUI=null;
+let recommendationOnly=false;
 
 const escapeHTML = (value='') => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#039;');
 const normalizeStatus = (value='') => ['new','open','done'].includes(value) ? value : 'new';
@@ -83,14 +86,14 @@ const ensureUI = () => {
 
 const inquiryRow = (item) => {
   const status=normalizeStatus(item.status); const company=item.company||item.projectName||'회사명 미입력'; const contact=item.contactName||'담당자 미입력'; const detail=typeof item.details==='string'?item.details:item.message||'상세 내용 없음';
-  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}"><option value="new"${status==='new'?' selected':''}>신규</option><option value="open"${status==='open'?' selected':''}>진행 중</option><option value="done"${status==='done'?' selected':''}>완료</option></select></div><details class="nw-inquiry-detail"><summary>문의 상세</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source||'-')}</p><button class="admin-inquiry-trash-button" type="button" data-inquiry-trash="${escapeHTML(item.id)}">휴지통으로 이동</button></details>${salesRow(item)}</article>`;
+  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}"><option value="new"${status==='new'?' selected':''}>신규</option><option value="open"${status==='open'?' selected':''}>진행 중</option><option value="done"${status==='done'?' selected':''}>완료</option></select></div><details class="nw-inquiry-detail"><summary>문의 상세</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source||'-')}</p><button class="admin-inquiry-trash-button" type="button" data-inquiry-trash="${escapeHTML(item.id)}">휴지통으로 이동</button></details>${recommendationBadge(item)}${salesRow(item)}</article>`;
 };
 const recentRow = (item) => `<article class="admin-inquiry-row"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(item.company||item.projectName||'회사명 미입력')}</strong><span>${escapeHTML(item.contactName||'담당자 미입력')} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><span class="admin-service-badge">${({new:"신규",open:"진행 중",done:"완료"})[normalizeStatus(item.status)]}</span></div></article>`;
 
 const filteredActive = () => activeInquiries().filter((item)=>{
   const serviceMatch=activeService==='ALL'||serviceKeyFor(item)===activeService||(activeService==='OTHER'&&['OTHER','PROJECT'].includes(serviceKeyFor(item)));
   const statusMatch=activeStatus==='all'||normalizeStatus(item.status)===activeStatus;
-  if(!serviceMatch||!statusMatch||!(salesUI?.matches(item)??true)) return false;
+  if(!serviceMatch||!statusMatch||(recommendationOnly&&!readRecommendation(item.source))||!(salesUI?.matches(item)??true)) return false;
   if(!searchTerm) return true;
   return [item.company,item.contactName,item.email,item.phone,item.projectName,item.projectType,item.message,item.details,item.source].join(' ').toLowerCase().includes(searchTerm);
 });
@@ -98,7 +101,7 @@ const filteredActive = () => activeInquiries().filter((item)=>{
 const renderActive = () => {
   if(!snapshotReady||!admin())return;
   const items=activeInquiries();
-  salesUI?.paint(items);
+  salesUI?.paint(items);paintRecommendations(items,recommendationOnly);
   const daily={};for(const item of items){const ms=timestampMs(item.createdAt);if(!ms)continue;const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));daily[key]=(daily[key]||0)+1;}
   window.NW_ADMIN_CRM_READY=true;window.NW_ADMIN_INQUIRY_DAILY=daily;window.NW_ADMIN_INSIGHT_RECORDS=items.map(item=>insightRecord(item,normalizeStatus(item.status),serviceKeyFor(item)));window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
   const counts=items.reduce((a,i)=>{a[normalizeStatus(i.status)]+=1;return a;},{new:0,open:0,done:0});
@@ -151,7 +154,9 @@ const bind = () => {
     const other=event.target.closest('[data-admin-tab]'); if(other&&other.dataset.adminTab!=='trash') document.querySelector('[data-admin-panel="trash"]')?.classList.remove('is-active');
     const s=event.target.closest('[data-inquiry-service-filter]'); if(s){activeService=s.dataset.inquiryServiceFilter||'ALL';window.setTimeout(renderActive,0);return;}
     const st=event.target.closest('[data-inquiry-status-filter],[data-status-summary]'); if(st){activeStatus=st.dataset.inquiryStatusFilter||st.dataset.statusSummary||'all';window.setTimeout(renderActive,0);return;}
-    const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;salesUI?.reset();activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
+    if(event.target.closest('[data-rec-inquiry-filter]')){if(snapshotReady&&admin()){recommendationOnly=!recommendationOnly;renderActive();}return;}
+    if(event.target.closest('[data-rec-dashboard-open]')){if(!snapshotReady||!admin())return;recommendationOnly=true;salesUI?.reset();activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
+    const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;recommendationOnly=false;salesUI?.reset();activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
     const trash=event.target.closest('[data-inquiry-trash]'); if(trash){try{await moveToTrash(trash.dataset.inquiryTrash);}catch(e){console.error(e);window.alert('휴지통 이동에 실패했습니다.');}return;}
     const restore=event.target.closest('[data-inquiry-restore]'); if(restore){try{await restoreItem(restore.dataset.inquiryRestore);}catch(e){console.error(e);window.alert('복구에 실패했습니다.');}return;}
     const del=event.target.closest('[data-inquiry-delete]'); if(del){if(!window.confirm('영구 삭제하면 복구할 수 없습니다. 정말 삭제할까요?'))return;try{await deleteDoc(doc(db,'inquiries',del.dataset.inquiryDelete));}catch(e){console.error(e);window.alert('영구 삭제에 실패했습니다.');}return;}
@@ -163,7 +168,7 @@ const bind = () => {
 
 let bound=false;
 function clearRecords(message){
- snapshotReady=false;allItems=[];salesUI?.paint(null,message);window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;delete window.NW_ADMIN_INSIGHT_RECORDS;
+ snapshotReady=false;allItems=[];recommendationOnly=false;salesUI?.paint(null,message);paintRecommendations(null,false,message);window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;delete window.NW_ADMIN_INSIGHT_RECORDS;
  window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
  document.querySelectorAll('[data-stat="new-inquiries"],[data-stat="total-inquiries"],[data-stat="chatbot-inquiries"],[data-status-summary] strong').forEach(n=>n.textContent='—');
  for(const selector of ['[data-inquiry-list]','[data-dashboard-recent]','[data-trash-list]']){const node=document.querySelector(selector);if(node)node.textContent=message;}
@@ -190,7 +195,7 @@ const start=()=>{
  if(started)return;started=true;loadStyle();ensureUI();
  if(!salesUI)salesUI=createSalesUI({
    getItems:activeInquiries,isReady:()=>snapshotReady&&admin(),rerender:renderActive,
-   openInquiry:()=>{activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');},
+   openInquiry:()=>{recommendationOnly=false;activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');},
    save:saveSales
  });
  if(!bound){bind();bound=true;}

@@ -60,6 +60,7 @@
     const preset = selectedPresets.length ? { title: selectedPresets.map(item => item.title).join(' · '), values: [...new Set(selectedPresets.flatMap(item => item.values))] } : null;
     const work = params.get('work') || '';
     const validWork = /^[a-z0-9][a-z0-9_-]{0,159}$/i.test(work);
+    const fromRecommendation = validWork && Boolean(preset) && params.get('recommend') === 'match9' && ['likes','field','related'].includes(params.get('basis'));
     const box = form.querySelector('[data-contact-context]');
     if (!box || (!preset && !validWork)) return;
     const chosen = [];
@@ -77,15 +78,18 @@
     if (!chosen.length && !referenceApplied) return;
     const adjustedChoices = new Set();
     chosen.forEach(input => input.addEventListener('change', () => adjustedChoices.add(input), { once: true }));
-    box.querySelector('[data-contact-context-message]').textContent = (chosen.length ? preset.title + ' 분야를 미리 선택했습니다. ' : '') + (referenceApplied ? '살펴보신 포트폴리오를 참고 링크에 넣었습니다. ' : '') + '필요한 내용에 맞게 바꾸실 수 있습니다.';
+    box.querySelector('[data-contact-context-message]').textContent = (fromRecommendation ? '추천 사례에서 선택한 문의입니다. ' : '') + (chosen.length ? preset.title + ' 분야를 미리 선택했습니다. ' : '') + (referenceApplied ? '살펴보신 포트폴리오를 참고 링크에 넣었습니다. ' : '') + '필요한 내용에 맞게 바꾸실 수 있습니다.';
     box.hidden = false;
-    form.addEventListener('reset', () => { box.hidden = true; });
+    form.addEventListener('reset', () => {
+      box.hidden = true;
+      if(fromRecommendation){const address = new URL(location.href);for(const key of ['projectType','work','view','recommend','basis'])address.searchParams.delete(key);history.replaceState(null,'',address.href);}
+    });
     box.querySelector('[data-contact-context-clear]').addEventListener('click', () => {
       chosen.forEach(input => { if (!adjustedChoices.has(input)) input.checked = false; });
       if (referenceApplied && reference.value === workUrl) reference.value = '';
       box.hidden = true;
       const address = new URL(location.href);
-      address.searchParams.delete('projectType'); address.searchParams.delete('work'); address.searchParams.delete('view');
+      address.searchParams.delete('projectType'); address.searchParams.delete('work'); address.searchParams.delete('view'); address.searchParams.delete('recommend'); address.searchParams.delete('basis');
       history.replaceState(null, '', address.href);
       syncChoiceValidity();
       updateDraftProtection();
