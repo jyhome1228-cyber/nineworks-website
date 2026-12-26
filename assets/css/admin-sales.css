@@ -1,0 +1,40 @@
+/* Phase 8: scoped, monochrome panels inside the existing admin. */
+.nw-sales{margin:0 0 20px;min-width:0;color:#171717}
+.nw-sales h3{font-size:17px;font-weight:700;letter-spacing:-.03em;margin:0}
+.nw-sales-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.nw-sales small,.nw-sales-note{font-size:12px;color:#626262;line-height:1.65;letter-spacing:-.02em}
+.nw-sales-note{margin:8px 0 0}
+.nw-sales-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #161616;border-left:1px solid #e5e5e5;gap:0}
+[data-sales-stage-grid]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nw-sales-grid button{appearance:none;background:white;text-align:left;color:#171717;border:0;border-right:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;border-radius:0;min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px;padding:12px 14px;cursor:pointer;font:inherit}
+.nw-sales-grid button span{font-size:12px;line-height:1.4;word-break:keep-all}
+.nw-sales-grid button strong{font-size:21px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}
+.nw-sales-grid button[aria-pressed=true]{background:#151515;color:white}
+.nw-sales-grid button:disabled{cursor:default;color:#777}
+.nw-sales-grid button:not(:disabled):hover{box-shadow:inset 0 0 0 1px #171717}
+.nw-sales-grid button:focus-visible,.nw-sales-row button:focus-visible{outline:2px solid #1f3d62;outline-offset:-2px}
+.nw-sales-filterbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:14px 0 0}
+.nw-sales-filterbar label{font-size:12px;display:grid;gap:4px;min-width:0}
+.nw-sales-filterbar select,.nw-sales-filterbar button,.nw-sales-row button{font:inherit;font-size:13px;border:1px solid #cfcfcf;border-radius:0;background:white;color:#111;padding:8px 10px;min-height:36px;max-width:100%}
+.nw-sales-filterbar select{min-width:145px}
+.nw-sales-filterbar button,.nw-sales-row button{cursor:pointer}
+.nw-sales-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #eee;padding:9px 0 0;margin-top:10px;flex-wrap:wrap;font-size:12px}
+.nw-sales-row-info{display:flex;align-items:baseline;gap:5px 12px;flex-wrap:wrap;min-width:0}
+.nw-sales-row-info strong{font-weight:650}
+.nw-sales-row .nw-sales-overdue{color:#ab2323;font-weight:650}
+.nw-sales-row .nw-sales-today{color:#161616;font-weight:650}
+.nw-sales-dialog{width:min(510px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #151515;border-radius:0;padding:24px;background:white;color:#171717;font-family:inherit;box-sizing:border-box}
+.nw-sales-dialog::backdrop{background:rgba(0,0,0,.45)}
+.nw-sales-dialog h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.03em}
+.nw-sales-dialog h2,.nw-sales-dialog p{overflow-wrap:anywhere}
+.nw-sales-dialog form{display:grid;gap:14px;margin:16px 0 0}
+.nw-sales-dialog label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.nw-sales-dialog select,.nw-sales-dialog input,.nw-sales-dialog textarea{width:100%;min-width:0;font:inherit;font-weight:400;padding:10px;box-sizing:border-box;border:1px solid #c9c9c9;border-radius:0;background:#fff;color:#171717}
+.nw-sales-dialog textarea{min-height:100px;resize:vertical}
+.nw-sales-dialog .nw-sales-note{margin:0}
+.nw-sales-dialog .nw-sales-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.nw-sales-dialog button{background:white;color:#171717;border:1px solid #161616;border-radius:0;padding:10px 18px;cursor:pointer;font:inherit;font-size:13px}
+.nw-sales-dialog button[type=submit]{background:#171717;color:white}
+.nw-sales-dialog button:disabled{opacity:.5;cursor:wait}
+.nw-sales-dialog [role=status]{min-height:1.5em;color:#a02020;font-size:13px;margin:0}
+@media(max-width:760px){.nw-sales-grid,[data-sales-stage-grid]{grid-template-columns:repeat(2,minmax(0,1fr))}[data-sales-stage-grid] button:last-child{grid-column:1/-1}.nw-sales-grid button{padding:11px;min-height:60px}.nw-sales-filterbar{gap:8px}.nw-sales-filterbar label{flex:1 1 130px}.nw-sales-filterbar select{min-width:0;width:100%}.nw-sales-dialog{padding:18px}.nw-sales-row button{font-size:12px}}
