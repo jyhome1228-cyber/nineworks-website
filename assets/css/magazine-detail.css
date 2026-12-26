@@ -103,3 +103,15 @@
  }
 }
 
+
+/* Member gate uses the same page gutter as the shared header and footer. */
+html body.magazine-detail-page .magazine-member-lock.container{
+  box-sizing:border-box;
+  padding-inline:var(--nw-page-gutter,16px);
+}
+html body.magazine-detail-page .magazine-member-lock h1{
+  font-family:var(--nw-font-sans,Pretendard,sans-serif);
+  font-size:var(--nw-title-size,28px);
+  line-height:1.4;
+  letter-spacing:-.03em;
+}
