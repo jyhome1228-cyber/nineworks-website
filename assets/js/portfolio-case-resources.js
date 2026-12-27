@@ -177,7 +177,7 @@
   ],
   "muscovy-duvet": [
     [
-      "/assets/js/muscovy-story.js?v=20261227.muscovy-guide4",
+      "/assets/js/muscovy-story.js?v=20261227.muscovy-mobile5",
       "nwMuscovyCase"
     ]
   ],
