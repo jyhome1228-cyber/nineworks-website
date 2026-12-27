@@ -16,8 +16,14 @@ function valid(r){
   if(!m||!clean(r.title)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date))return null;
   return {id:m[1],date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:r.url,cover:safeImage(r.cover)};
 }
-const CATEGORY_LABELS={career:'커리어저널',daily:'일상저널',business:'비즈니스저널'};
-const CATEGORY_OVERRIDES={"44":"career","186":"career","187":"business","188":"career","191":"career","192":"business","195":"daily","196":"daily","197":"daily","201":"career","202":"daily","203":"business","205":"daily","208":"career","210":"business","213":"career","214":"daily","215":"career","216":"business","217":"career","218":"daily"};
+const CATEGORY_LABELS={career:'커리어저널',daily:'일상저널',business:'비즈니스저널',expert:'전문가저널'};
+const CATEGORY_OVERRIDES={"44":"career","186":"career","187":"business","188":"career","191":"career","192":"business","195":"daily","196":"daily","197":"daily","201":"career","202":"daily","203":"business","208":"career","210":"business","213":"career","215":"career","216":"business","217":"career","218":"daily"};
+// Editorial exclusion: omit equity-trading articles from the public Nineworks archive, not from Brunch.
+function excludedStock(a){
+  if(['205','214'].includes(String(a.id)))return true;
+  const text=[a.title,a.subtitle,a.series].join(' ').replace(/주식회사/g,'');
+  return /주식|주가|증시|해외주식|증권투자|코스피|코스닥|나스닥|S\s*&\s*P\s*500|\bETF\b|배당주|단타\s*(?:매매|투자)|종목\s*(?:추천|분석)/i.test(text);
+}
 function categoryFor(a){
   if(Object.hasOwn(CATEGORY_LABELS,a.category))return a.category;
   if(Object.hasOwn(CATEGORY_OVERRIDES,a.id))return CATEGORY_OVERRIDES[a.id];
@@ -85,13 +91,15 @@ if(!process.argv.includes('--render-only')){
     if(!rows.length)throw new Error('Empty archive rejected.');
   }finally{await browser.close()}
 }
+// Keep excluded topics out of both the generated metadata and visible archive, even after future feed sync.
+rows=rows.filter(a=>!excludedStock(a));
 // Manually published articles are independent of the feed and always keep their local URL.
 const localRows=JSON.parse(await readFile(LOCAL,'utf8')).map(validLocal);
 const combined=new Map(rows.map(a=>[a.id,a]));
 for(const a of localRows){
   await readFile(a.page.slice(1),'utf8'); // fail before touching the archive if the article file is missing
   if(a.url){const sourceId=a.url.split('/').pop();if(sourceId!==a.id)combined.delete(sourceId)}
-  combined.set(a.id,a);
+  if(!excludedStock(a))combined.set(a.id,a);
 }
 const cards=[...combined.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id,'en',{numeric:true})*-1);
 const page=await readFile(PAGE,'utf8');
