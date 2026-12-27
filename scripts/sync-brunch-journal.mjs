@@ -1,0 +1,74 @@
+// Synchronize public article-card metadata only; never open a members-only article.
+import { readFile, writeFile } from 'node:fs/promises';
+const SOURCE='https://brunch.co.kr/@jaeywriter';
+const DATA='assets/data/journal-brunch.json', PAGE='journal.html';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const dateISO=s=>{
+  const m=clean(s).match(/^([A-Za-z]{3})\s+(\d{1,2})\.?\s+(\d{4})$/);
+  if(!m)return '';
+  const month=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1])+1;
+  return month && +m[2]>=1 && +m[2]<=31 ? m[3]+'-'+String(month).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0') : '';
+};
+const safeImage=value=>{try{const u=new URL(value);return u.protocol==='https:'&&['img1.kakaocdn.net','t1.kakaocdn.net','t2.kakaocdn.net','t3.kakaocdn.net','t4.kakaocdn.net'].includes(u.hostname)?u.href:''}catch{return ''}};
+function valid(r){
+  const m=String(r.url||'').match(/^https:\/\/brunch\.co\.kr\/@jaeywriter\/(\d+)$/);
+  if(!m||!clean(r.title)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date))return null;
+  return {id:m[1],date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:r.url,cover:safeImage(r.cover)};
+}
+function renderCard(a){
+  return '<article class="nw-journal-card" data-series="'+esc(a.series||'기타')+'"><a class="nw-journal-link" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer"><div class="nw-journal-cover">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" width="560" height="560" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div><div class="nw-journal-meta">'+(a.series?'<p class="nw-journal-series">'+esc(a.series)+'</p>':'')+'<h2>'+esc(a.title)+'</h2>'+(a.subtitle?'<p class="nw-journal-subtitle">'+esc(a.subtitle)+'</p>':'')+'<time datetime="'+esc(a.date)+'">'+esc(a.date.replaceAll('-','.'))+'</time></div></a></article>';
+}
+const old=JSON.parse(await readFile(DATA,'utf8'));
+let rows=old;
+if(!process.argv.includes('--render-only')){
+  const {chromium}=await import('playwright');
+  const browser=await chromium.launch({headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:900},locale:'en-US'});
+    await page.goto(SOURCE,{waitUntil:'domcontentloaded',timeout:45000});
+    const titleSelector='a[href^="/@jaeywriter/"] strong';
+    await page.locator(titleSelector).first().waitFor({state:'attached',timeout:25000});
+    const raw=await page.evaluate(()=>({
+      total:Number((Array.from(document.querySelectorAll('[role="tab"],button')).map(e=>e.innerText).find(s=>/^글\s*\d+$/.test(s.trim()))||'').match(/\d+/)?.[0]||0)
+    }));
+    // The author list is lazy-loaded. Scroll the public cards, without opening any article.
+    for(let i=0;i<12;i++){
+      const before=await page.locator(titleSelector).count();
+      if((raw.total&&before>=raw.total)||before>=240)break;
+      await page.locator(titleSelector).last().scrollIntoViewIfNeeded();
+      await page.mouse.wheel(0,1400);
+      try{await page.waitForFunction(({selector,before})=>document.querySelectorAll(selector).length>before,{selector:titleSelector,before},{timeout:6500})}catch{break}
+    }
+    const result=await page.evaluate(()=>Array.from(document.querySelectorAll('li')).flatMap(li=>{
+      const a=Array.from(li.querySelectorAll('a')).find(a=>/^\/@jaeywriter\/\d+$/.test(a.getAttribute('href')||'')&&a.querySelector('strong'));
+      if(!a)return [];
+      const image=Array.from(li.querySelectorAll('a')).find(x=>x.href===a.href&&x.querySelector('img'))?.querySelector('img');
+      // Exclude explicitly marked members-only cards; do not query private APIs or article bodies.
+      const accessLabel=Array.from(li.querySelectorAll('[aria-label],[title],img[alt]')).map(e=>[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('alt')].join(' ')).join(' ');
+      const locked=/멤버십\s*(전용|글)|회원\s*전용/.test(li.innerText+' '+accessLabel);
+      return [{url:a.href,title:a.querySelector('strong').innerText,subtitle:a.querySelector('em')?.innerText||'',series:li.querySelector('a[href^="/magazine/"],a[href^="/brunchbook/"]')?.innerText||'',date:[...a.querySelectorAll('span')].at(-1)?.innerText||'',cover:image?.src||'',locked}];
+    }));
+    if(!result.length)throw new Error('Public Brunch article list was not detected; previous archive preserved.');
+    const parsed=result.filter(r=>!r.locked).map(r=>valid({...r,date:dateISO(r.date)})).filter(Boolean);
+    if(parsed.length<Math.min(12,result.filter(r=>!r.locked).length))throw new Error('Unexpected article format; previous archive preserved.');
+    // On partial pagination preserve previously verified records; replace with the
+    // current complete public list when the author count was actually reached.
+    const complete=raw.total>0&&new Set(result.map(r=>r.url)).size>=raw.total;
+    const merged=new Map((complete?[]:old).map(r=>[r.id,r]));
+    for(const r of parsed)merged.set(r.id,r);
+    // A card now explicitly identified as locked must not remain in the public archive.
+    for(const r of result.filter(r=>r.locked))merged.delete(r.url.split('/').pop());
+    rows=[...merged.values()].map(valid).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
+    console.log('Fetched '+parsed.length+' public cards, archive '+rows.length+', full list: '+complete);
+    if(!rows.length)throw new Error('Empty archive rejected.');
+  }finally{await browser.close()}
+}
+const page=await readFile(PAGE,'utf8');
+const block=/<!-- JOURNAL_CARDS_BEGIN -->[\s\S]*?<!-- JOURNAL_CARDS_END -->/;
+if(!block.test(page))throw new Error('Journal page markers missing.');
+const rendered='<!-- JOURNAL_CARDS_BEGIN -->\n'+rows.map(renderCard).join('\n')+'\n<!-- JOURNAL_CARDS_END -->';
+const next=page.replace(block,()=>rendered);
+const json=JSON.stringify(rows,null,2)+'\n';
+if(next!==page)await writeFile(PAGE,next);
+if(json!==JSON.stringify(old,null,2)+'\n')await writeFile(DATA,json);
