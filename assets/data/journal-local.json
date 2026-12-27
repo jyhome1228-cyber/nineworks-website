@@ -7,6 +7,18 @@
     "series": "",
     "url": "https://brunch.co.kr/@jaeywriter/197",
     "cover": "https://img1.kakaocdn.net/thumb/C560x560.fpng/?fname=http://t1.kakaocdn.net/brunch/service/user/e6MY/image/TiSNbqdW7FxtHnO3hT_E3mgfKWk.png",
-    "page": "/journal/197.html"
+    "page": "/journal/197.html",
+    "category": "daily"
+  },
+  {
+    "id": "44",
+    "date": "2023-09-16",
+    "title": "대학을 졸업하고 뭘 해야 할지 모르겠을 때",
+    "subtitle": "당신은 흐름에 따라 막연하게 직장을 들어갈 것인가?",
+    "series": "작은 디자인회사 대표의 고찰",
+    "url": "https://brunch.co.kr/@jaeywriter/44",
+    "cover": "https://img1.kakaocdn.net/thumb/R1280x0/?fname=http://t1.kakaocdn.net/brunch/service/user/e6MY/image/LFrl2kMUn2WRxejsLUB0q0Pko9c.png",
+    "page": "/journal/44.html",
+    "category": "career"
   }
 ]
