@@ -32,7 +32,7 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 <script defer src="/assets/js/archive-motion.js?v=20261226.perf6"></script>
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214"><link rel="stylesheet" href="/assets/css/works-gallery.css?v=20261225.motion1"><script defer src="/assets/js/site-shell.js?v=20261226.journey7"></script><script defer src="/assets/js/portfolio-catalog.js?v=20261223.brandtrim1"></script>
 <script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261223.1616v1"></script>
-<script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><script defer src="/assets/js/works-gallery.js?v=20261227.muscovy-guide3"></script><title>패키지·상세페이지·편집 디자인 포트폴리오 | NINEWORKS 나인웍스</title><meta name="description" content="나인웍스의 패키지 디자인, 상품 상세페이지, 제품 콘텐츠와 회사소개서·편집 디자인 포트폴리오를 확인하세요."><meta name="robots" content="index,follow,max-image-preview:large">
+<script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><script defer src="/assets/js/works-gallery.js?v=20261227.popupqa2"></script><title>패키지·상세페이지·편집 디자인 포트폴리오 | NINEWORKS 나인웍스</title><meta name="description" content="나인웍스의 패키지 디자인, 상품 상세페이지, 제품 콘텐츠와 회사소개서·편집 디자인 포트폴리오를 확인하세요."><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://9works.kr/portfolio.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.imweb.me" crossorigin>
@@ -106,17 +106,23 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 
 
 <style>
-.nw-package-info .nw-colors{display:grid;gap:10px;border-top:1px solid #ddd;margin-top:16px;padding-top:12px}
-.nw-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.nw-package-info .nw-collect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0}
-.nw-package-viewer .nw-package-info .nw-collect>:is(a,button){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:40px;margin:0;padding:8px 10px;border:1px solid #171717;border-radius:0;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center;text-decoration:none;cursor:pointer;word-break:keep-all}
-.nw-package-viewer .nw-package-info .nw-collect>:only-child{grid-column:1/-1}
-.nw-package-viewer .nw-package-info .nw-collect>.nw-discovery-view-inquiry{background:#171717;color:#fff}
-.nw-package-viewer .nw-package-info .nw-collect>.nw-package-share{background:#fff;color:#171717}
-@media(hover:hover){.nw-package-viewer .nw-package-info .nw-collect>.nw-discovery-view-inquiry:hover{background:#353535}.nw-package-viewer .nw-package-info .nw-collect>.nw-package-share:hover{background:#f3f3f3}}
-.nw-package-viewer .nw-package-info .nw-collect>:is(a,button):focus-visible{outline:2px solid #171717;outline-offset:2px}
-@media(max-width:760px){.nw-package-viewer .nw-package-info .nw-collect>:is(a,button){min-height:44px}}
-
+.nw-package-viewer{--nw-popup-bottom:24px;--nw-popup-action-size:40px}
+.nw-package-viewer .nw-colors{display:grid;gap:10px;border-top:1px solid #ddd;margin-top:16px;padding-top:12px;width:100%;min-width:0}
+.nw-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.nw-package-viewer .nw-collect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;min-width:0;margin:0}
+body.nw-works-page .nw-package-viewer .nw-collect>:is(a,button){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:var(--nw-popup-action-size);margin:0;padding:8px 10px;border:1px solid #171717;border-radius:0;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center;text-decoration:none;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere}
+.nw-package-viewer .nw-collect>:only-child{grid-column:1/-1}
+body.nw-works-page .nw-package-viewer .nw-collect>.nw-discovery-view-inquiry{background:#171717;color:#fff}
+body.nw-works-page .nw-package-viewer .nw-collect>.nw-package-share{background:#fff;color:#171717}
+@media(hover:hover){body.nw-works-page .nw-package-viewer .nw-collect>.nw-discovery-view-inquiry:hover{background:#353535}body.nw-works-page .nw-package-viewer .nw-collect>.nw-package-share:hover{background:#f3f3f3}}
+body.nw-works-page .nw-package-viewer .nw-collect>:is(a,button):focus-visible{outline:2px solid #171717;outline-offset:2px}
+.nw-package-viewer .nw-save-status:empty{display:none}
+.nw-package-viewer .nw-save-status:not(:empty){margin-top:10px;font-size:13px;text-align:left;overflow-wrap:anywhere}
+/* Match the final inset in landscape, tall detail galleries and mobile. */
+body.nw-works-page .nw-package-viewer:not(.nw-social-viewer) .nw-package-info{padding-bottom:var(--nw-popup-bottom);scroll-padding-bottom:var(--nw-popup-bottom)}
+body.nw-works-page .nw-package-viewer .nw-package-content{scroll-padding-bottom:var(--nw-popup-bottom)}
+body.nw-works-page .nw-package-viewer .nw-portfolio-stats{margin:12px 0 0;width:100%;min-width:0;text-align:left}
+@media(max-width:760px){.nw-package-viewer{--nw-popup-bottom:max(20px,env(safe-area-inset-bottom));--nw-popup-action-size:44px}}
 .nw-swatches .nw-chip{appearance:none;position:relative;display:block;border:1px solid #0002;box-sizing:border-box;width:24px;height:24px;aspect-ratio:1;padding:0;border-radius:0;cursor:pointer;overflow:visible}
 .nw-chip code{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#191919;color:white;padding:5px 8px;font:500 12px/1.4 Pretendard,sans-serif;letter-spacing:0;visibility:hidden;pointer-events:none;z-index:2}
 .nw-chip:first-child code{left:0;transform:none}
@@ -125,8 +131,7 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 .nw-saved-filter{appearance:none;cursor:pointer;background:white;color:#191919;border:1px solid #bbb;border-radius:0;padding:0 11px;min-height:32px;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em}
 .nw-saved-filter[aria-pressed=true]{background:#191919;color:white;border-color:#191919}
 .nw-saved-filter[hidden]{display:none}
-.nw-save-status:not(:empty){margin-top:12px;font-size:14px;text-align:right}
-.nw-save-status input{display:block;width:100%;box-sizing:border-box;padding:8px}
+.nw-save-status input{display:block;width:100%;box-sizing:border-box;padding:8px;margin-top:5px}
 @media(max-width:650px){.nw-saved-filter{font-size:12px;padding:0 7px;min-height:30px}.nw-swatches{gap:4px}}
 
 /* Package-only desktop viewer: edge-to-edge imagery, independent information panel. */
@@ -176,6 +181,23 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 <style>#nw-brand-entry img{scale:1}</style>
 <link rel="stylesheet" href="/assets/css/site-shell.css?v=20261226.system1">
 <link rel="stylesheet" href="/assets/css/portfolio-phase4.css?v=20261226.discovery4">
+<style>
+/* Actual SNS media and its footer share the modal height; long statistics never spill out of the viewport. */
+body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{display:flex;flex-direction:column;align-items:stretch;min-height:0;height:fit-content;width:min(530px,max(240px,calc((90dvh - 156px) * .8)),calc(100% - 132px));max-height:90dvh;overflow:visible}
+body.nw-works-page .nw-social-sleek .nw-social-media{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+body.nw-works-page .nw-social-sleek .nw-social-rolling-stage{flex:1 1 auto;min-height:0;min-width:0}
+body.nw-works-page .nw-social-sleek .nw-social-rolling-stage img{min-height:0;max-height:100%;max-width:100%}
+body.nw-works-page .nw-social-sleek .nw-social-arrow{top:50%}
+body.nw-works-page .nw-social-sleek .nw-social-rolling-footer{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;flex:0 0 auto;flex-wrap:nowrap;gap:10px;min-height:0;max-height:46dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 18px var(--nw-popup-bottom);scroll-padding-bottom:var(--nw-popup-bottom)}
+body.nw-works-page .nw-social-sleek .nw-social-rolling-footer>:is(.nw-social-popup-title,.nw-social-dots,.nw-social-actions-slot,.nw-portfolio-stats){flex:none;min-width:0;max-width:100%}
+body.nw-works-page .nw-social-sleek .nw-social-actions-slot{width:100%;min-width:0}
+body.nw-works-page .nw-social-sleek .nw-social-actions-slot .nw-colors{margin-top:0}
+body.nw-works-page .nw-social-sleek .nw-social-rolling-footer>.nw-portfolio-stats{margin:0}
+@media(max-width:760px){
+  body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{width:min(calc(100% - 24px),max(220px,calc((92dvh - 156px) * .8)));max-height:92dvh}
+  body.nw-works-page .nw-social-sleek .nw-social-rolling-footer{max-height:48dvh;padding:12px 16px var(--nw-popup-bottom)}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://9works.kr/portfolio.html#webpage","url":"https://9works.kr/portfolio.html","name":"패키지·상세페이지·편집 디자인 포트폴리오","description":"나인웍스의 패키지 디자인, 상품 상세페이지, 제품 콘텐츠와 회사소개서·편집 디자인 포트폴리오를 확인하세요.","inLanguage":"ko-KR","isPartOf":{"@id":"https://9works.kr/#website"},"publisher":{"@id":"https://9works.kr/#organization"}}</script>
 <link rel="stylesheet" href="/assets/css/project-recommendation.css?v=20261227.match9"><script type="module" src="/assets/js/project-recommendation-ui.js?v=20261227.match9"></script></head><body class="nw-works-page">
 <script src="/assets/js/portfolio-return.js?v=20261222.1"></script><a class="nw-skip" href="#main">본문 바로가기</a><header class="nw-header" data-nw-shell><div class="nw-wrap nw-header-inner"><a class="nw-brand" href="/" aria-label="NINEWORKS 홈"><img src="/assets/nineworks-renewal-logo.svg" alt="NINEWORKS" width="138"></a><button class="nw-menu" type="button" aria-controls="nw-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button><nav class="nw-nav" id="nw-navigation" aria-label="주 메뉴"><a class="nw-nav-top" href="/about.html">About</a><a class="nw-nav-top" href="/selected-works.html">Branding</a><a class="nw-nav-top" href="/portfolio.html">Portfolio</a><a class="nw-nav-top" href="/concept.html">Concept</a><a class="nw-nav-top" href="/magazine.html">Magazine</a><a class="nw-nav-top" href="/designer-consulting.html">Designer Consulting</a><a class="nw-nav-top" href="/contact.html">Contact</a></nav></div></header><main id="main" class="nw-wrap">
