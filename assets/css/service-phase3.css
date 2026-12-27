@@ -63,3 +63,8 @@
   .nw-phase3 #main .nw-service-ability-related{margin-top:6px;padding-top:18px}
   .nw-phase3 #main .pg-index-note{margin-top:18px;padding-block:24px}
 }
+
+/* Services: keep Korean copy together and avoid orphaned last lines. */
+.nw-projects-page.nw-phase3 #main :is(.pg-description,.nw-field-description,.nw-field-scope,.nw-field-detail-description,.nw-field-detail-output,.nw-service-options>p,.nw-service-option p,.pg-index-note p){
+  word-break:keep-all;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty;
+}
