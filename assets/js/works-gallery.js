@@ -3959,12 +3959,14 @@
     const key = filter === 'localbranding' ? 'local' : filter === 'package' ? 'package' : 'preview';
     return INDEX_PATH + '?' + new URLSearchParams({ filter, [key]: project.id });
   }
-  function packageTools(info,details){
+  function packageTools(info,details,inquiry){
+    const shareable=Boolean(details?.id&&(details.palette?.length||details.shareable));
+    if(!inquiry&&!shareable)return;
     const chart=el('section','nw-colors');
     const strip=el('div','nw-swatches');
     strip.setAttribute('role','group');
     strip.setAttribute('aria-label','주요 색상 · 목업 기준 화면용 HEX 참고값');
-    for(const color of list(details.palette)){
+    for(const color of list(details?.palette)){
       const chip=button('','nw-chip',()=>{
         chip.focus({preventScroll:true});
         chip.toggleAttribute('data-show');
@@ -3976,7 +3978,11 @@
     }
     const actions=el('div','nw-collect'),status=el('div','nw-save-status');
     status.setAttribute('role','status');
-    const share=button('공유하기','',async()=>{
+    actions.setAttribute('role','group');
+    actions.setAttribute('aria-label','프로젝트 문의 및 공유');
+    if(inquiry)actions.append(link('이 작업으로 문의',inquiry,'nw-discovery-view-inquiry'));
+    if(shareable){
+    const share=button('공유하기','nw-package-share',async()=>{
       const url=new URL(details.url,location.href).href;
       status.replaceChildren();
       if(navigator.share){
@@ -3989,7 +3995,11 @@
         status.append('링크를 복사해 주세요.',field);field.focus();field.select();
       }
     });
-    actions.append(share);if(strip.childElementCount)chart.append(strip);chart.append(actions);info.append(chart,status);
+    actions.append(share);
+    }
+    if(strip.childElementCount)chart.append(strip);
+    chart.append(actions);info.append(chart);
+    if(shareable)info.append(status);
   }
   function renderIndex(items) {
     const tabs = root.querySelector('[data-work-filters]');
@@ -4509,7 +4519,6 @@
       for (const line of list(details.description)) story.append(copyParagraph(String(line)));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
-      if(details.id&&(details.palette?.length||details.shareable))packageTools(info,details);
     }
     dialog.addEventListener('keydown', event => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -4551,7 +4560,7 @@
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
           renderPackageInfo(details);
-          if(workId){info.hidden=false;if(inquiry)info.append(link('이 작업으로 문의',inquiry,'nw-discovery-view-inquiry'));activateStats(info,workId,likeItem);}
+          if(workId){info.hidden=false;packageTools(info,details,inquiry);activateStats(info,workId,likeItem);}
           scrollContent.scrollTop = 0;
         }
         setPaused(Boolean(details?.facts || viewerMotion?.matches));
