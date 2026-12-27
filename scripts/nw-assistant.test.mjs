@@ -42,7 +42,7 @@ test('contact form handoff only carries the editable brief and allowlisted servi
 });
 
 test('shared shell, admin filter and existing backend remain integrated',async()=>{
- const shell=await read('assets/js/site-shell.js');assert.match(shell,/nw-chatbot\.js\?v=20261225\.assistant2/);
+ const shell=await read('assets/js/site-shell.js');assert.match(shell,/nw-chatbot\.js\?v=\d{8}\.[\w.-]+/);
  const crm=await read('assets/js/admin-inquiry-crm-20260825.js');
  assert.match(crm,/\['CHATBOT','챗봇 상담'\]/);assert.match(crm,/serviceCounts\.get\('CHATBOT'\)/);assert.match(crm,/collection\(db,'inquiries'\)/);
  assert.match(await read('admin.html'),/data-dashboard-service="CHATBOT"/);

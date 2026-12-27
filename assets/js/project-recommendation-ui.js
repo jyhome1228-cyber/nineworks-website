@@ -68,7 +68,7 @@ if(detailRoot){
    card.append(action);
   }
  }
- const observer=new MutationObserver(attachRelated);observer.observe(detailRoot,{childList:true,subtree:true});
+ const observer=new MutationObserver(attachRelated);observer.observe(detailRoot,{childList:true});
  window.addEventListener('nw:portfolio-hub-updated',attachRelated);hub?.ready?.then(attachRelated,()=>{});attachRelated();
 }
 document.addEventListener('click',event=>{

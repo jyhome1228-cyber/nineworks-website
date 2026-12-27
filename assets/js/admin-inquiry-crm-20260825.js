@@ -13,8 +13,14 @@ const SERVICE_META = [
 ];
 const SERVICE_LABEL = new Map(SERVICE_META);
 let allItems = [];
-let snapshotReady=false, epoch=0;
+let snapshotReady=false, epoch=0, authEpoch=0;
 const admin=()=>String(auth?.currentUser?.email||'').toLowerCase()===ADMIN_EMAIL;
+let connectionState='waiting';
+function connection(state,message){
+ connectionState=state;document.querySelectorAll('[data-crm-connection]').forEach(n=>n.textContent=message);
+ document.querySelectorAll('[data-crm-retry]').forEach(n=>{n.hidden=state!=='error'&&state!=='cache';n.disabled=!admin()});
+ document.querySelectorAll('[data-manual-inquiry-open]').forEach(n=>n.disabled=state!=='live'||!admin());
+}
 let started = false;
 let unsubscribe = null;
 let activeService = 'ALL';
@@ -60,6 +66,7 @@ const ensureUI = () => {
     const actions=document.createElement('div'); actions.className='admin-inquiry-crm-actions'; actions.dataset.inquiryCrmActions='true';
     actions.innerHTML='<button type="button" data-manual-inquiry-open>+ 문의 등록</button><button type="button" data-open-trash>휴지통</button>';
     head.appendChild(actions);
+    actions.querySelector('[data-manual-inquiry-open]').disabled=true;
   }
   if(!document.querySelector('[data-admin-panel="trash"]')){
     const panel=document.createElement('section'); panel.className='admin-panel admin-trash-panel'; panel.dataset.adminPanel='trash';
@@ -131,23 +138,24 @@ const decorateRecruits = () => {
 const refresh = () => { ensureUI(); renderActive(); renderTrash(); window.setTimeout(decorateRecruits,60); window.setTimeout(decorateRecruits,300); };
 
 const openTrash = () => { window.NINEWORKS_ADMIN_OPEN_PANEL?.('trash'); renderTrash(); };
-const openModal = () => { const m=document.querySelector('[data-inquiry-crm-modal]'); if(m)m.hidden=false; };
+const openModal = () => { if(!snapshotReady||!admin())return;const m=document.querySelector('[data-inquiry-crm-modal]'); if(m)m.hidden=false; };
 const closeModal = () => { const m=document.querySelector('[data-inquiry-crm-modal]'); if(m)m.hidden=true; };
 
 const moveToTrash = async (id) => {
-  const item=allItems.find(i=>i.id===id); if(!item)return; if(!window.confirm('이 항목을 휴지통으로 이동할까요?'))return;
+  if(!snapshotReady||!admin())return;const item=allItems.find(i=>i.id===id); if(!item||isTrashed(item))return; if(!window.confirm('이 항목을 휴지통으로 이동할까요?'))return;
   const patch={trashedAt:serverTimestamp(),trashedBy:ADMIN_EMAIL,updatedAt:serverTimestamp()};
   if(item.assignedPartnerEmail){patch.trashAssignedPartnerEmail=item.assignedPartnerEmail;patch.trashAssignedPartnerName=item.assignedPartnerName||'';patch.assignedPartnerEmail=deleteField();patch.assignedPartnerName=deleteField();patch.partnerAssignedAt=deleteField();}
   await updateDoc(doc(db,'inquiries',id),patch);
 };
 const restoreItem = async (id) => {
-  const item=allItems.find(i=>i.id===id); if(!item)return; const patch={trashedAt:deleteField(),trashedBy:deleteField(),updatedAt:serverTimestamp(),trashAssignedPartnerEmail:deleteField(),trashAssignedPartnerName:deleteField()};
+  if(!snapshotReady||!admin())return;const item=allItems.find(i=>i.id===id); if(!item||!isTrashed(item))return; const patch={trashedAt:deleteField(),trashedBy:deleteField(),updatedAt:serverTimestamp(),trashAssignedPartnerEmail:deleteField(),trashAssignedPartnerName:deleteField()};
   if(item.trashAssignedPartnerEmail){patch.assignedPartnerEmail=item.trashAssignedPartnerEmail;patch.assignedPartnerName=item.trashAssignedPartnerName||'';patch.partnerAssignedAt=serverTimestamp();}
   await updateDoc(doc(db,'inquiries',id),patch);
 };
 
 const bind = () => {
   document.addEventListener('click',async(event)=>{
+    if(event.target.closest('[data-crm-retry]')){if(admin()&&['error','cache'].includes(connectionState))connect();return;}
     if(event.target.closest('[data-manual-inquiry-open]')){openModal();return;}
     if(event.target.closest('[data-manual-inquiry-close]')||event.target.matches('[data-inquiry-crm-modal]')){closeModal();return;}
     if(event.target.closest('[data-open-trash],[data-admin-tab="trash"]')){openTrash();return;}
@@ -159,11 +167,11 @@ const bind = () => {
     const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;recommendationOnly=false;salesUI?.reset();activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
     const trash=event.target.closest('[data-inquiry-trash]'); if(trash){try{await moveToTrash(trash.dataset.inquiryTrash);}catch(e){console.error(e);window.alert('휴지통 이동에 실패했습니다.');}return;}
     const restore=event.target.closest('[data-inquiry-restore]'); if(restore){try{await restoreItem(restore.dataset.inquiryRestore);}catch(e){console.error(e);window.alert('복구에 실패했습니다.');}return;}
-    const del=event.target.closest('[data-inquiry-delete]'); if(del){if(!window.confirm('영구 삭제하면 복구할 수 없습니다. 정말 삭제할까요?'))return;try{await deleteDoc(doc(db,'inquiries',del.dataset.inquiryDelete));}catch(e){console.error(e);window.alert('영구 삭제에 실패했습니다.');}return;}
+    const del=event.target.closest('[data-inquiry-delete]'); if(del){if(!snapshotReady||!admin()||!allItems.some(i=>i.id===del.dataset.inquiryDelete&&isTrashed(i)))return;if(!window.confirm('영구 삭제하면 복구할 수 없습니다. 정말 삭제할까요?'))return;try{await deleteDoc(doc(db,'inquiries',del.dataset.inquiryDelete));}catch(e){console.error(e);window.alert('영구 삭제에 실패했습니다.');}return;}
     if(event.target.closest('[data-admin-tab="recruits"]')) window.setTimeout(decorateRecruits,120);
   });
   document.querySelector('[data-inquiry-search]')?.addEventListener('input',(e)=>{searchTerm=String(e.target.value||'').trim().toLowerCase();window.setTimeout(renderActive,0);});
-  document.addEventListener('submit',async(event)=>{const form=event.target.closest('[data-manual-inquiry-form]');if(!form)return;event.preventDefault();if(!form.reportValidity())return;const note=form.querySelector('[data-manual-inquiry-note]');const button=form.querySelector('button[type="submit"]');button.disabled=true;if(note){note.textContent='등록 중입니다.';note.className='admin-inquiry-crm-note';}try{const fd=new FormData(form);const channel=String(fd.get('channel')||'기타').trim();const message=String(fd.get('message')||'').trim();const details=[`유입 경로: ${channel}`,`회사 / 브랜드: ${String(fd.get('company')||'').trim()}`,`담당자명: ${String(fd.get('contactName')||'').trim()}`,`이메일: ${String(fd.get('email')||'').trim()}`,`연락처: ${String(fd.get('phone')||'').trim()}`,`프로젝트명: ${String(fd.get('projectName')||'').trim()}`,`작업 유형: ${String(fd.get('projectType')||'').trim()}`,`문의 내용: ${message}`].filter(line=>!line.endsWith(': ')).join('\n');await addDoc(collection(db,'inquiries'),{status:'new',source:`ADMIN / ${channel}`.slice(0,500),service:String(fd.get('service')||'OTHER').slice(0,160),company:String(fd.get('company')||'').trim().slice(0,200),contactName:String(fd.get('contactName')||'').trim().slice(0,120),email:String(fd.get('email')||'').trim().slice(0,240),phone:String(fd.get('phone')||'').trim().slice(0,80),projectName:String(fd.get('projectName')||'').trim().slice(0,200),projectType:String(fd.get('projectType')||'').trim().slice(0,500),message:message.slice(0,3000),details:details.slice(0,15000),pageTitle:'Admin Manual Inquiry',createdAt:serverTimestamp()});form.reset();if(note){note.textContent='문의가 등록되었습니다.';note.className='admin-inquiry-crm-note is-success';}window.setTimeout(closeModal,700);}catch(e){console.error(e);if(note){note.textContent='등록에 실패했습니다.';note.className='admin-inquiry-crm-note is-error';}}finally{button.disabled=false;}});
+  document.addEventListener('submit',async(event)=>{const form=event.target.closest('[data-manual-inquiry-form]');if(!form)return;event.preventDefault();if(!snapshotReady||!admin()||!form.reportValidity())return;const session=authEpoch;const note=form.querySelector('[data-manual-inquiry-note]');const button=form.querySelector('button[type="submit"]');if(button.disabled)return;button.disabled=true;if(note){note.textContent='등록 중입니다.';note.className='admin-inquiry-crm-note';}try{const fd=new FormData(form);const channel=String(fd.get('channel')||'기타').trim();const message=String(fd.get('message')||'').trim();const details=[`유입 경로: ${channel}`,`회사 / 브랜드: ${String(fd.get('company')||'').trim()}`,`담당자명: ${String(fd.get('contactName')||'').trim()}`,`이메일: ${String(fd.get('email')||'').trim()}`,`연락처: ${String(fd.get('phone')||'').trim()}`,`프로젝트명: ${String(fd.get('projectName')||'').trim()}`,`작업 유형: ${String(fd.get('projectType')||'').trim()}`,`문의 내용: ${message}`].filter(line=>!line.endsWith(': ')).join('\n');await addDoc(collection(db,'inquiries'),{status:'new',source:`ADMIN / ${channel}`.slice(0,500),service:String(fd.get('service')||'OTHER').slice(0,160),company:String(fd.get('company')||'').trim().slice(0,200),contactName:String(fd.get('contactName')||'').trim().slice(0,120),email:String(fd.get('email')||'').trim().slice(0,240),phone:String(fd.get('phone')||'').trim().slice(0,80),projectName:String(fd.get('projectName')||'').trim().slice(0,200),projectType:String(fd.get('projectType')||'').trim().slice(0,500),message:message.slice(0,3000),details:details.slice(0,15000),pageTitle:'Admin Manual Inquiry',createdAt:serverTimestamp()});if(session!==authEpoch||!admin())return;form.reset();if(note){note.textContent='문의가 등록되었습니다.';note.className='admin-inquiry-crm-note is-success';}window.setTimeout(()=>{if(session===authEpoch&&admin())closeModal()},700);}catch(e){console.error(e);if(session===authEpoch&&admin()&&note){note.textContent='등록에 실패했습니다.';note.className='admin-inquiry-crm-note is-error';}}finally{button.disabled=false;}});
 };
 
 let bound=false;
@@ -198,16 +206,22 @@ const start=()=>{
    openInquiry:()=>{recommendationOnly=false;activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');},
    save:saveSales
  });
- if(!bound){bind();bound=true;}
- const session=++epoch;unsubscribe?.();clearRecords('문의 기록을 불러오는 중입니다.');
+ if(!bound){bind();window.addEventListener('nw-admin-inquiry-refresh',()=>{if(snapshotReady&&admin())refresh()});window.addEventListener('nw-admin-session',()=>{if(document.body.dataset.adminSession==='locked')lock()});bound=true;}
+ connect();
+};
+function connect(){
+ if(!admin())return;const session=++epoch;unsubscribe?.();unsubscribe=null;clearRecords('문의 기록을 불러오는 중입니다.');connection('loading','문의 기록 연결 중');
  // Client-side sorting keeps legacy records without createdAt visible; date metrics exclude undated records.
- unsubscribe=onSnapshot(collection(db,'inquiries'),snapshot=>{
+ unsubscribe=onSnapshot(collection(db,'inquiries'),{includeMetadataChanges:true},snapshot=>{
   if(session!==epoch||!admin())return;
+  if(snapshot.metadata.fromCache){clearRecords('서버 문의 기록을 확인하는 중입니다.');connection('cache','서버 기록 확인 중 · 네트워크 연결 확인');return;}
+  if(snapshot.metadata.hasPendingWrites)return;
   allItems=snapshot.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>timestampMs(b.createdAt)-timestampMs(a.createdAt)||a.id.localeCompare(b.id));
-  snapshotReady=true;refresh();if(location.hash==='#trash')openTrash();
- },error=>{if(session!==epoch)return;clearRecords('문의 기록을 불러오지 못했습니다.');console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)});
+  snapshotReady=true;connection('live','서버 문의 기록 연결됨');refresh();if(location.hash==='#trash')openTrash();
+ },error=>{if(session!==epoch)return;unsubscribe?.();unsubscribe=null;clearRecords('문의 기록을 불러오지 못했습니다.');connection('error','문의 기록 연결 실패 · 다시 연결해 주세요');console.error('[NINEWORKS Admin] inquiry CRM stream failed',error)});
 };
 if(firebaseConfigReady&&auth&&db){onAuthStateChanged(auth,user=>{
  if(String(user?.email||'').toLowerCase()===ADMIN_EMAIL)start();
- else{epoch++;unsubscribe?.();unsubscribe=null;started=false;activeService='ALL';activeStatus='all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';clearRecords('관리자 연결 대기');}
-});}
+ else{lock();}
+},lock);}
+function lock(){epoch++;authEpoch++;unsubscribe?.();unsubscribe=null;started=false;closeModal();const form=document.querySelector('[data-manual-inquiry-form]');form?.reset();const note=form?.querySelector('[data-manual-inquiry-note]');if(note)note.textContent='';activeService='ALL';activeStatus='all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';clearRecords('관리자 연결 대기');connection('waiting','관리자 연결 대기');}
