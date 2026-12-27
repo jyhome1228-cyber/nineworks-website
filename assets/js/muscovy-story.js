@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const base='https://cdn.imweb.me/upload/S2023030963558ef55ba8e/';
 const vector='/assets/images/muscovy-duvet/';
-const mark=vector+'cover.svg';
+const mark=vector+'cover.svg?v=guide-original';
 const el=(tag,cls='',str='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
 window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
  a.classList.add('bc-muscovy');
@@ -23,8 +23,8 @@ window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
 .md-symbol{aspect-ratio:3/2;background:var(--md-yellow);display:grid;place-content:center;text-align:center;gap:18px;min-width:0;overflow:hidden}
 .md-crop{position:relative;overflow:hidden;isolation:isolate;background:var(--md-yellow);margin:auto}
 .md-crop img{position:absolute!important;inset:0;width:100%!important;max-width:100%!important;height:100%!important;object-fit:contain;display:block!important}
-.md-duck{width:clamp(72px,10vw,148px);aspect-ratio:160/195}
-.md-word{width:clamp(170px,24vw,370px);aspect-ratio:515/65}
+.md-duck{width:clamp(68px,8vw,116px);aspect-ratio:20.6276/34.7568}
+.md-word{width:clamp(170px,24vw,370px);aspect-ratio:76.1/7.79}
 .md-active .md-duck{animation:mdDuck 4.8s ease-in-out infinite;transform-origin:50% 85%}
 @keyframes mdDuck{0%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-8px) rotate(-3deg)}24%{transform:translateY(0) rotate(3deg)}35%,90%{transform:none}}
 .md-symbol small{font:600 12px/1.4 Pretendard,sans-serif;letter-spacing:.11em}
@@ -50,14 +50,14 @@ window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
 `;a.prepend(st);
  const panel=cls=>{const n=el('div','md-panel md-motion '+cls);a.append(n);return n};
  const image=(src,alt)=>{const im=el('img');im.src=src;im.alt=alt;im.decoding='async';return im};
- const used=new Set([mark,base+'f41a34081603e.png']);const gallery=ids=>{const n=el('div','md-gallery');for(const id of ids){const src=/^(https?:|\/)/.test(id)?id:base+id;if(used.has(src))continue;used.add(src);const f=el('figure'),im=image(src,'MUSCOVY DÜVET 브랜드 디자인');im.loading='lazy';im.onerror=()=>{f.remove();if(!n.children.length)n.remove()};f.append(im);n.append(f)}if(n.children.length)a.append(n)};
+ const used=new Set([mark,vector+'cover.svg',base+'f41a34081603e.png']);const gallery=ids=>{const n=el('div','md-gallery');for(const id of ids){const src=/^(https?:|\/)/.test(id)?id:base+id;if(used.has(src))continue;used.add(src);const f=el('figure'),im=image(src,'MUSCOVY DÜVET 브랜드 디자인');im.loading='lazy';im.onerror=()=>{f.remove();if(!n.children.length)n.remove()};f.append(im);n.append(f)}if(n.children.length)a.append(n)};
  if(hero){hero.classList.add('md-panel','md-motion','md-hero');hero.replaceChildren(image(mark,'MUSCOVY DÜVET 브랜드 로고'))}else panel('md-hero').append(image(mark,'MUSCOVY DÜVET 브랜드 로고'));
  copy('Overview','포근한 순간을 만드는 침구 브랜드','머스코비 듀벳은 침실이라는 일상의 공간을 중심으로 포근함과 친근함을 표현한 침구 브랜드입니다.\n밝은 옐로우와 오리 캐릭터, 굵은 워드마크로 기억에 남는 시각적 인상을 구성했습니다.\n침구 제품부터 패키지, 매장까지 하나의 브랜드 경험으로 연결했습니다.');
  gallery(['d3559db284483.png']);gallery(['9cc43824a39b1.png','1f43ce91b204a.png']);
  copy('Brand Concept','Beyond Goose','Beyond Goose라는 브랜드 메시지를 중심으로 침구 제품의 인상을 친근한 캐릭터와 명료한 그래픽으로 풀어냈습니다.');
  const statement=panel('md-statement'),phrase=el('div','md-phrase');['Beyond','Goose.'].forEach((w,i)=>{const s=el('span','',w);s.style.setProperty('--i',i);phrase.append(s)});statement.append(phrase,el('p','','Create a cozy moment.'));
  copy('Visual Identity','친근한 오리 캐릭터와 묵직한 워드마크','오리 캐릭터의 원본 일러스트와 굵은 영문 레터링이 브랜드의 명확하고 유쾌한 인상을 만듭니다.');
- const symbols=panel('md-symbols');for(const [type,label] of [['duck','Character'],['word','Wordmark']]){const tile=el('div','md-symbol'),crop=el('div','md-crop md-'+type);crop.append(image(vector+(type==='duck'?'character.svg':'wordmark.svg'),label));tile.append(crop,el('small','',label));symbols.append(tile)}
+ const symbols=panel('md-symbols');for(const [type,label] of [['duck','Character'],['word','Wordmark']]){const tile=el('div','md-symbol'),crop=el('div','md-crop md-'+type);crop.append(image(vector+(type==='duck'?'character.svg?v=guide-original':'wordmark.svg?v=guide-original'),label));tile.append(crop,el('small','',label));symbols.append(tile)}
  gallery(['febb65a246b20.png','ee8145576d6c0.png']);
  copy('Color System','따뜻한 옐로우와 침구의 자연스러운 색감','브랜드 이미지의 밝은 노란색을 중심으로 짙은 잉크 컬러와 부드러운 린넨 톤을 조합했습니다. 아래 색상은 제공된 이미지에 기반한 웹 표현용 색상입니다.');
  const colors=panel('md-colors');[['Signature Yellow','#FFCB41','#211C16'],['Ink','#211C16','#FFFFFF'],['Linen','#F5F1E9','#211C16']].forEach(([name,bg,fg])=>{const n=el('div','md-color');n.style.background=bg;n.style.color=fg;n.append(el('strong','',name),el('span','',bg));colors.append(n)});
