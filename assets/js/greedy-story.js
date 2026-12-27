@@ -73,11 +73,12 @@ const play=add('gs-row gs-typeplay','<svg viewBox="96 124 490 150" role="img" ar
 play.querySelector('g').append(...letters.slice(0,6));play.querySelector('.gs-second').append(...letters.slice(6));
 photo('41','구겨진 금속 튜브에 감긴 그리디센트 라벨');
 copy('Scent Selection','기록지에 남기는 첫 번째 선택','시향을 마친 뒤 01부터 36까지의 번호 중 여섯 개를 고릅니다. 종이 브로셔에서 번호를 찾아 동그라미 치는 과정을 화면에 옮겼습니다. 번호를 여섯 개 고르면 선택 순서와 오늘 날짜가 담긴 나만의 향 라벨을 이미지로 저장할 수 있습니다.');
-const board=add('gs-row gs-board','<div><small>Choose 6 scents</small><strong>마음에 드는 향료를<br>여섯 개 골라보세요.</strong><div class="gs-line"><i></i></div><output aria-live="polite"></output><canvas hidden width="1440" height="800" role="img"></canvas><img hidden class="gs-preview"><a hidden class="gs-save" download>라벨 저장</a><button class="gs-reset" type="button">다시 고르기</button><p style="font-size:13px;color:white;margin-top:20px">웹 체험용 향료 예시로, 실제 매장의 번호와 다를 수 있습니다.</p></div><div class="gs-grid"></div>');
+const board=add('gs-row gs-board','<div><small>Choose 6 scents</small><strong>마음에 드는 향료를<br>여섯 개 골라보세요.</strong><div class="gs-line"><i></i></div><output aria-live="polite"></output><canvas hidden width="1440" height="800" role="img"></canvas><a hidden class="gs-save" download>라벨 저장</a><button class="gs-reset" type="button">다시 고르기</button><p style="font-size:13px;color:white;margin-top:20px">웹 체험용 향료 예시로, 실제 매장의 번호와 다를 수 있습니다.</p></div><div class="gs-grid"></div>');
 const grid=board.lastElementChild,chosen=new Set(),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canvas=board.querySelector('canvas'),save=board.querySelector('.gs-save'),title=board.querySelector('strong'),initial=title.innerHTML;
 const scents='레몬 라임 자몽 베르가못 오렌지 유자 민트 바질 로즈마리 녹차 대나무 무화과 장미 재스민 라벤더 네롤리 아이리스 은방울꽃 쑥 바다향 배 복숭아 사과 블랙커런트 시더우드 샌들우드 편백 파촐리 베티버 가죽 앰버 머스크 바닐라 통카빈 코튼 모스'.split(' ');
-const named=n=>n+' '+scents[Number(n)-1],preview=board.querySelector('.gs-preview');
+const named=n=>n+' '+scents[Number(n)-1],preview=document.createElement('img');
+preview.className='gs-preview';preview.decoding='async';
 function printLabel(nums){
  const ctx=canvas.getContext('2d'),day=new Date().toLocaleDateString('sv-SE');
  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillRect(0,0,1440,800);ctx.fillStyle='#000';
@@ -96,8 +97,8 @@ function refresh(){
  board.querySelector('.gs-line i').style.width=(nums.length/6*100)+'%';
  board.querySelector('output').textContent=done?'선택한 번호를 다시 누르면 바꿀 수 있어요.':(nums.length?nums.map(named).join(' · ')+'  ('+nums.length+'/6)':'향을 누르면 라벨에 담깁니다.');
  title.innerHTML=done?'나만의 향 라벨이 완성됐어요.':initial;
- preview.hidden=save.hidden=!done;if(!done){save.removeAttribute('href');preview.removeAttribute('src')}board.classList.toggle('gs-made',done);
- if(done){printLabel(nums);if(matchMedia('(max-width:720px)').matches)preview.scrollIntoView({behavior:motion?'smooth':'auto',block:'center'})}
+ save.hidden=!done;if(!done){save.removeAttribute('href');preview.remove();preview.removeAttribute('src')}board.classList.toggle('gs-made',done);
+ if(done){printLabel(nums);if(!preview.isConnected)save.before(preview);if(matchMedia('(max-width:720px)').matches)preview.scrollIntoView({behavior:motion?'smooth':'auto',block:'center'})}
 }
 for(let i=1;i<=36;i++){const b=document.createElement('button');b.type='button';const n=b.dataset.num=String(i).padStart(2,'0');b.innerHTML=n+'<span>'+scents[i-1]+'</span>';b.onclick=()=>{if(chosen.has(n))chosen.delete(n);else if(chosen.size<6)chosen.add(n);refresh()};grid.append(b)}
 board.querySelector('.gs-reset').onclick=()=>{chosen.clear();refresh()};refresh();

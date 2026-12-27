@@ -122,7 +122,7 @@
   ],
   "greedy-scent": [
     [
-      "/assets/js/greedy-story.js?v=20261221.1237",
+      "/assets/js/greedy-story.js?v=20261227.liveqa2",
       "nwGreedyContent"
     ]
   ],
@@ -201,7 +201,7 @@
   ],
   "pentagon": [
     [
-      "/assets/js/pentagon-story.js?v=20261221.pt3",
+      "/assets/js/pentagon-story.js?v=20261227.liveqa2",
       "nwPentagonCase"
     ]
   ],

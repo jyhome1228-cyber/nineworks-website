@@ -60,7 +60,7 @@ window.nwPentagonCase=({article,hero,data})=>{
  ptStyle.textContent=`
 .bc-pentagon .cf-application-slot:has(img[src*="-board-orange.svg"]){background:#FE8424}
 .bc-pentagon .cf-application-slot:has(img[src*="-board-white.svg"]){background:white;outline:1px solid #eee;outline-offset:-1px}
-.bc-pentagon .cf-application-slot img[src*="-board-"]{clip-path:inset(1%);scale:.7}
+.bc-pentagon .cf-application-slot img[src*="-board-"]{clip-path:none;object-fit:contain;scale:.7}
 .bc-pentagon .cf-application-slot img[src*="symbol-board-"]{scale:.79}
 @media(prefers-reduced-motion:no-preference){
 .bc-pentagon .pt-in img[src*="-board-"]{animation:ptShow .88s ease-out backwards}

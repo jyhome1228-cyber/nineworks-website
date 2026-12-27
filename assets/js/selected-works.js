@@ -115,17 +115,32 @@
       node.textContent = JSON.stringify(data);
     });
   }
-  function attachImageFallback(image) {
-    const showTitle = () => {
-      const media = image.closest('.nw-selected-media');
-      if (!media) return;
-      image.hidden = true;
+  function attachImageFallback(image, id) {
+    const media=image.closest('.nw-selected-media');
+    const title=media?.querySelector('.nw-selected-fallback');
+    if(!media||!title)return;
+    let attempted=false;
+    const original=image.getAttribute('src');
+    const known=brandPresentation[id]?.[0];
+    const safe=known&&/\.svg(?:\?|$)/i.test(known)&&!['blackpool-fc','reading-fc','west-bromwich-albion','tythonic-industries','coventry-city-fc'].includes(id)
+      ? id==='muscovy-duvet'?'/assets/images/muscovy-duvet/lockup.svg?v=guide-system':known.split('/').slice(0,-1).join('/')+'/logo-safe.svg?v=20261227.vectorqa1'
+      : null;
+    const showTitle=()=>{
+      image.hidden=true;
       media.classList.add('is-unavailable');
-      const title = media.querySelector('.nw-selected-fallback');
-      if (title) title.hidden = false;
+      title.hidden=false;
     };
-    image.addEventListener('error', showTitle, { once: true });
-    if (!image.getAttribute('src') || (image.complete && image.currentSrc && image.naturalWidth === 0)) showTitle();
+    const loaded=()=>{image.hidden=false;media.classList.remove('is-unavailable');title.hidden=true};
+    const fallback=()=>{
+      if(safe&&!attempted&&original!==safe){
+        attempted=true;
+        image.hidden=false;title.hidden=true;image.style.objectFit='contain';image.style.width='72%';image.style.height='72%';image.style.transform='none';
+        image.src=safe;
+      }else showTitle();
+    };
+    image.addEventListener('load',loaded);
+    image.addEventListener('error',fallback);
+    if(!original)showTitle();else if(image.complete&&image.currentSrc&&!image.naturalWidth)fallback();
   }
   function createCard(view, index) {
     const template = originals.get(view.id)?.template || originalCards[0];
@@ -163,7 +178,7 @@
     image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
     if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
-    attachImageFallback(image);
+    attachImageFallback(image,view.id);
     const presentation = brandPresentation[view.id];
     const automatic = Object.prototype.hasOwnProperty.call(autoPreview, view.id);
     if (presentation) media.classList.add('nw-logo-cover');
@@ -258,7 +273,7 @@
     syncClock();
   }
   reducedMotion.addEventListener?.('change',watchPreviews);
-  document.addEventListener('visibilitychange',syncClock);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const media of visiblePreviews){media.classList.remove('nw-preview-visible');delete media.dataset.previewStart}}syncClock()});
   addEventListener('pagehide',stopPreviews);
   addEventListener('pageshow',e => { if (e.persisted) watchPreviews(); });
   function suspendWorks() {
