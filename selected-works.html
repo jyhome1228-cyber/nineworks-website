@@ -22,9 +22,9 @@
 <meta name="twitter:image" content="https://9works.kr/assets/kakao-preview.png">
 <link rel="stylesheet" href="/assets/css/selected-works.css?v=20261222.reading6">
 <script defer src="/assets/js/portfolio-catalog.js?v=20261223.brandtrim1"></script>
-<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261227.alsole1"></script>
+<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261227.ink1"></script>
 <script defer src="/assets/js/portfolio-featured-sync.js?v=20261214.10"></script>
-<script defer src="/assets/js/selected-works.js?v=20261227.alsole1"></script>
+<script defer src="/assets/js/selected-works.js?v=20261227.ink1"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"주력 프로젝트","url":"https://9works.kr/selected-works.html","description":"나인웍스의 브랜드 전략, 브랜드 아이덴티티, BI·CI와 패키지 디자인 주요 프로젝트를 확인하세요.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"HOLLYS Stick Coffee","url":"https://9works.kr/portfolio-detail.html?work=hollys","image":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/470ed7d391269.png"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"WOOJE STAY","url":"https://9works.kr/portfolio-detail.html?work=wooje-stay","image":"/assets/images/wooje-stay/cover.svg"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"CENTELLIAN 24+","url":"https://9works.kr/portfolio-detail.html?work=centellian-24","image":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/bd7f0703ebd2e.png"}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"OUGA","url":"https://9works.kr/portfolio-detail.html?work=ouga","image":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/7b326d236b1ba.png"}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"GONG CHA Bread","url":"https://9works.kr/portfolio-detail.html?work=gong-cha","image":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/37e027779cef5.png"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"INK MEMORIES","url":"https://9works.kr/portfolio-detail.html?work=myungwon-museum","image":"https://cdn.imweb.me/upload/S2023030963558ef55ba8e/858cf65d39e8a.png"}}],"numberOfItems":6}}</script>
 <link rel="stylesheet" href="/assets/css/portfolio-update-notice.css?v=20261214.4">
 <script defer src="/assets/js/portfolio-update-notice.js?v=20261214.8"></script>
@@ -46,10 +46,13 @@
 #nw-brand-entry img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(min(41vw,44vh,268px) / var(--mark));max-width:none;height:auto;clip-path:inset(2%)}
 #nw-brand-entry img[src*="/muscovy-duvet/lockup.svg"]{clip-path:none;width:min(56vw,268px);max-width:calc(100% - 48px);max-height:46vh;max-height:46svh;object-fit:contain}
 #nw-brand-entry img[src*="/logo-safe.svg"]{clip-path:none;width:min(56vw,268px);max-width:calc(100% - 48px);max-height:46vh;max-height:46svh;object-fit:contain}
+#nw-brand-entry img[src*="/myungwon-museum/logo-safe.svg"]{width:min(22vw,132px);max-height:32vh;max-height:32svh;object-fit:contain;clip-path:none}
+
 </style>
 <script>
 (()=>{
   const covers={
+ "myungwon-museum":["/assets/images/myungwon-museum/logo-safe.svg","#242424",1],
  "alsole":["/assets/images/alsole/logo-safe.svg","#EC722A",1],
  "viva":["/assets/images/viva/logo-safe.svg","#CCFF00",1],
  "world-cross":["/assets/images/world-cross/logo-safe.svg","#1D2B6C",1],
@@ -153,7 +156,7 @@
   const started=performance.now();
   function reveal(now){
     if(active!==panel)return;
-    const elapsed=now-started,hero=document.querySelector('.bc > :is(.as-cover,.vv-cover,.wc-cover,.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover)');
+    const elapsed=now-started,hero=document.querySelector('.bc > :is(.im-cover,.as-cover,.vv-cover,.wc-cover,.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover)');
     const img=hero?.querySelector('img');
     if(elapsed<3200&&(elapsed<(resume?300:1200)||!hero?.offsetHeight||(img&&!img.complete)))return requestAnimationFrame(reveal);
     panel.animate([{transform:'translateY(0)'},{transform:'translateY(-101%)'}],{duration:430,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=clear;
@@ -194,7 +197,7 @@
 </a></article>
 <article class="nw-selected-card" id="work-myungwon-museum" data-selected-project="myungwon-museum">
 <a class="nw-selected-card-link" href="/portfolio-detail.html?work=myungwon-museum&amp;from=selected" aria-labelledby="selected-title-myungwon-museum" aria-describedby="selected-scope-myungwon-museum">
-<div class="nw-selected-media"><img data-selected-cover src="https://cdn.imweb.me/upload/S2023030963558ef55ba8e/858cf65d39e8a.png" alt="명원박물관 탁본 전시 인크 메모리즈 아이덴티티" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>INK MEMORIES</span></div>
+<div class="nw-selected-media"><img data-selected-cover src="/assets/images/myungwon-museum/cover.svg" alt="명원박물관 탁본 전시 INK MEMORIES 심볼" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>INK MEMORIES</span></div>
 <div class="nw-selected-copy"><h2 id="selected-title-myungwon-museum">INK MEMORIES</h2><p class="nw-selected-scope" id="selected-scope-myungwon-museum">전시 · 그래픽 디자인</p></div>
 </a></article>
 </div></div></section>
