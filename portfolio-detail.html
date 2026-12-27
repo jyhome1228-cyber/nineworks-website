@@ -1,10 +1,10 @@
 <!doctype html><html lang="ko"><head><script>if(new URLSearchParams(location.search).get("work")==="tne-epc")location.replace("/works/tne-epc/"+location.hash);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/css/white-gallery.css?v=20261214">
 <script defer src="/assets/js/archive-motion.js?v=20261226.perf6"></script>
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214"><link rel="stylesheet" href="/assets/css/works-gallery.css?v=20261225.motion1"><script defer src="/assets/js/site-shell.js?v=20261226.journey7"></script><script defer src="/assets/js/portfolio-catalog.js?v=20261223.brandtrim1"></script>
-<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261223.1616v1"></script>
-<script defer src="/assets/js/portfolio-case-resources.js?v=20261227.wc1"></script>
+<script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261227.wc2"></script>
+<script defer src="/assets/js/portfolio-case-resources.js?v=20261227.wc2"></script>
   <script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><link rel="stylesheet" href="/assets/css/privion.css?v=61"><link rel="stylesheet" href="/assets/css/paper-case.css?v=64"><link rel="stylesheet" href="/assets/css/wba-story.css?v=vector2"><link rel="stylesheet" href="/assets/css/reading-story.css?v=20261222.reading9"><link rel="stylesheet" href="/assets/css/blackpool-story.css?v=20261222.blackpool4">
-<script defer src="/assets/js/brand-vector-qa.js?v=20261227.vectorqa1"></script><script defer src="/assets/js/brand-live-quality.js?v=20261227.liveqa2"></script><script defer src="/assets/js/works-gallery.js?v=20261227.wc1"></script><link rel="stylesheet" href="/assets/css/selit-case.css?v=20261220.56"><title>Project | NINEWORKS</title><meta name="description" content="나인웍스 프로젝트 상세 소개"><meta name="robots" content="index,follow,max-image-preview:large">
+<script defer src="/assets/js/brand-vector-qa.js?v=20261227.vectorqa1"></script><script defer src="/assets/js/brand-live-quality.js?v=20261227.liveqa2"></script><script defer src="/assets/js/works-gallery.js?v=20261227.wc2"></script><link rel="stylesheet" href="/assets/css/selit-case.css?v=20261220.56"><title>Project | NINEWORKS</title><meta name="description" content="나인웍스 프로젝트 상세 소개"><meta name="robots" content="index,follow,max-image-preview:large">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.imweb.me" crossorigin>
@@ -31,7 +31,7 @@
 <script defer src="/assets/js/identity-motion.js?v=20261227.vectorqa1"></script>
 <style>
 /* Shared spacing below the header for branding covers. */
-body.nw-work-page #main .bc > :is(.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover){
+body.nw-work-page #main .bc > :is(.wc-cover,.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover){
   margin-top:clamp(18px, 2.5vw, 32px) !important;
 }
 </style>
@@ -56,6 +56,7 @@ body.nw-work-page #main .bc.bc-wba > .nw-work-hero img{display:block;width:100%;
 <script>
 (()=>{
   const covers={
+ "world-cross":["/assets/images/world-cross/logo-safe.svg","#1D2B6C",1],
  "muscovy-duvet":["/assets/images/muscovy-duvet/lockup.svg?v=guide-system","#E9CB34",0.97],
  "milk-please":["/assets/images/milk-please/logo-safe.svg?v=20261227.vectorqa1","#F8CC35",1],
  "pausenality":["/assets/images/pausenality/logo-safe.svg?v=20261227.vectorqa1","#696B53",1],
@@ -160,7 +161,7 @@ body.nw-work-page #main .bc.bc-wba > .nw-work-hero img{display:block;width:100%;
   const started=performance.now();
   function reveal(now){
     if(active!==panel)return;
-    const elapsed=now-started,hero=document.querySelector('.bc > :is(.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover)');
+    const elapsed=now-started,hero=document.querySelector('.bc > :is(.wc-cover,.nw-work-hero,.pt-cover,.cf-motion-hero,.woo-hero,.ae-hero,.rl-hero,.gs-cover,.sg-hero,.br-cover)');
     const img=hero?.querySelector('img');
     if(elapsed<3200&&(elapsed<(resume?300:1200)||!hero?.offsetHeight||(img&&!img.complete)))return requestAnimationFrame(reveal);
     panel.dataset.revealing='';
