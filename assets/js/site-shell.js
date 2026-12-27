@@ -238,6 +238,7 @@ window.nwShelf={bind,read,mount,key};
       : origin === 'development' ? '/development-projects.html' : origin === 'projects' ? '/projects.html' : origin === 'about' ? '/about.html' : origin === 'lab' ? '/' : '/portfolio.html';
   } else if (current === '/local-branding-detail.html') current = '/portfolio.html';
   else if (current === '/magazine-detail.html') current = '/magazine.html';
+  else if (current.startsWith('/journal/')) current = '/journal.html';
   else if (['/portfolio-west-bromwich-albion.html','/portfolio-coventry-city.html','/portfolio-tythonic-industries.html','/portfolio-tythonic-industries-en.html'].includes(current)) current = '/concept.html';
   else if (['/sv-optimization.html','/website-development.html','/commerce-development.html','/system-development.html','/package-design.html','/branding-design.html','/product-detail-design.html','/brand-business-consulting.html','/product-development.html','/product-visualization.html','/ux-ui-design.html','/visual-content-production.html','/corporate-ir-design.html','/print-graphic-design.html','/spatial-environmental-design.html'].includes(current)) current = '/ability.html';
   else if (current === '/development-bramer.html') current = '/development-projects.html';
