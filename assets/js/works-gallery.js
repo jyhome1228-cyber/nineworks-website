@@ -3959,8 +3959,8 @@
     const key = filter === 'localbranding' ? 'local' : filter === 'package' ? 'package' : 'preview';
     return INDEX_PATH + '?' + new URLSearchParams({ filter, [key]: project.id });
   }
-  function packageTools(info,details,inquiry){
-    const shareable=Boolean(details?.id&&(details.palette?.length||details.shareable));
+  function packageTools(info,details,inquiry,shareItem=details){
+    const shareable=Boolean(shareItem?.url);
     if(!inquiry&&!shareable)return;
     const chart=el('section','nw-colors');
     const strip=el('div','nw-swatches');
@@ -3983,10 +3983,10 @@
     if(inquiry)actions.append(link('이 작업으로 문의',inquiry,'nw-discovery-view-inquiry'));
     if(shareable){
     const share=button('공유하기','nw-package-share',async()=>{
-      const url=new URL(details.url,location.href).href;
+      const url=new URL(shareItem.url,location.href).href;
       status.replaceChildren();
       if(navigator.share){
-        try{await navigator.share({title:details.title,url});return}
+        try{await navigator.share({title:shareItem.title,url});return}
         catch(e){if(e.name==='AbortError')return}
       }
       try{await navigator.clipboard.writeText(url);status.textContent='공유 링크를 복사했습니다.'}
@@ -4311,8 +4311,10 @@
     const dots=el('div','nw-social-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label','콘텐츠 선택');
     const prev=button('','nw-social-arrow nw-social-arrow-prev',()=>move(-1)),next=button('','nw-social-arrow nw-social-arrow-next',()=>move(1));
     prev.setAttribute('aria-label','이전 이미지');next.setAttribute('aria-label','다음 이미지');
-    const inquiry=link('이 작업으로 문의','#','nw-discovery-view-inquiry');
-    footer.append(title,dots,inquiry);dialog.append(close,stage,footer,prev,next);document.body.append(dialog);
+    const media=el('div','nw-social-media');
+    const actionSlot=el('div','nw-social-actions-slot');
+    media.append(stage,prev,next);
+    footer.append(title,dots,actionSlot);dialog.append(close,media,footer);document.body.append(dialog);
     let opener=null,workId='',disposed=false,urls=[],index=0,timer=0,paused=false,version=0,hovered=false,drag=null;
     function stop(){clearInterval(timer);timer=0}
     function respectMotion(){if(viewerMotion.matches){paused=true;stop()}}
@@ -4373,7 +4375,7 @@
       open(p,anchor){
         if(disposed||typeof dialog.showModal!=='function')return false;
         const candidates=socialSources(p);if(!candidates.length)return false;
-        version++;const current=version;opener=anchor;workId=p.id;title.textContent=p.title;inquiry.href=contactHref(p,'instagram');dialog.setAttribute('aria-label',p.title+' SNS 콘텐츠');
+        version++;const current=version;opener=anchor;workId=p.id;title.textContent=p.title;actionSlot.replaceChildren();packageTools(actionSlot,null,contactHref(p,'instagram'),{title:p.title,url:previewUrl(p)});dialog.setAttribute('aria-label',p.title+' SNS 콘텐츠');
         urls=[];index=0;hovered=false;drag=null;paused=Boolean(viewerMotion?.matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
@@ -4560,7 +4562,7 @@
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
           renderPackageInfo(details);
-          if(workId){info.hidden=false;packageTools(info,details,inquiry);activateStats(info,workId,likeItem);}
+          if(workId){info.hidden=false;packageTools(info,details,inquiry,likeItem);activateStats(info,workId,likeItem);}
           scrollContent.scrollTop = 0;
         }
         setPaused(Boolean(details?.facts || viewerMotion?.matches));
