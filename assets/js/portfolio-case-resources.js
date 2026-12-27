@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const cases = Object.freeze({
-  "alsole": [["/assets/js/alsole-story.js?v=20261227.alsole1","nwAlsoleCase"]],
+  "alsole": [["/assets/js/alsole-story.js?v=20261227.alsole2","nwAlsoleCase"]],
   "viva": [["/assets/js/viva-story.js?v=20261227.viva1","nwVivaCase"]],
   "world-cross": [["/assets/js/world-cross-story.js?v=20261227.wc3","nwWorldCrossCase"]],
   "1616-brunch-coffee": [
