@@ -32,7 +32,7 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 <script defer src="/assets/js/archive-motion.js?v=20261226.perf6"></script>
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214"><link rel="stylesheet" href="/assets/css/works-gallery.css?v=20261225.motion1"><script defer src="/assets/js/site-shell.js?v=20261226.journey7"></script><script defer src="/assets/js/portfolio-catalog.js?v=20261223.brandtrim1"></script>
 <script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261223.1616v1"></script>
-<script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><script defer src="/assets/js/works-gallery.js?v=20261227.muscovy-original"></script><title>패키지·상세페이지·편집 디자인 포트폴리오 | NINEWORKS 나인웍스</title><meta name="description" content="나인웍스의 패키지 디자인, 상품 상세페이지, 제품 콘텐츠와 회사소개서·편집 디자인 포트폴리오를 확인하세요."><meta name="robots" content="index,follow,max-image-preview:large">
+<script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><script defer src="/assets/js/works-gallery.js?v=20261227.actions1"></script><title>패키지·상세페이지·편집 디자인 포트폴리오 | NINEWORKS 나인웍스</title><meta name="description" content="나인웍스의 패키지 디자인, 상품 상세페이지, 제품 콘텐츠와 회사소개서·편집 디자인 포트폴리오를 확인하세요."><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://9works.kr/portfolio.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.imweb.me" crossorigin>
@@ -106,20 +106,28 @@ html.nw-about-arrival.nw-about-reveal::before{animation:nw-about-curtain-up .82s
 
 
 <style>
-.nw-package-info .nw-colors{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ddd;margin-top:16px;padding-top:14px}
-.nw-swatches,.nw-collect{display:flex;align-items:center;gap:6px}
-.nw-collect{margin-left:auto}
+.nw-package-info .nw-colors{display:grid;gap:10px;border-top:1px solid #ddd;margin-top:16px;padding-top:12px}
+.nw-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nw-package-info .nw-collect{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0}
+.nw-package-viewer .nw-package-info .nw-collect>:is(a,button){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:40px;margin:0;padding:8px 10px;border:1px solid #171717;border-radius:0;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;text-align:center;text-decoration:none;cursor:pointer;word-break:keep-all}
+.nw-package-viewer .nw-package-info .nw-collect>:only-child{grid-column:1/-1}
+.nw-package-viewer .nw-package-info .nw-collect>.nw-discovery-view-inquiry{background:#171717;color:#fff}
+.nw-package-viewer .nw-package-info .nw-collect>.nw-package-share{background:#fff;color:#171717}
+@media(hover:hover){.nw-package-viewer .nw-package-info .nw-collect>.nw-discovery-view-inquiry:hover{background:#353535}.nw-package-viewer .nw-package-info .nw-collect>.nw-package-share:hover{background:#f3f3f3}}
+.nw-package-viewer .nw-package-info .nw-collect>:is(a,button):focus-visible{outline:2px solid #171717;outline-offset:2px}
+@media(max-width:760px){.nw-package-viewer .nw-package-info .nw-collect>:is(a,button){min-height:44px}}
+
 .nw-swatches .nw-chip{appearance:none;position:relative;display:block;border:1px solid #0002;box-sizing:border-box;width:24px;height:24px;aspect-ratio:1;padding:0;border-radius:0;cursor:pointer;overflow:visible}
 .nw-chip code{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:#191919;color:white;padding:5px 8px;font:500 12px/1.4 Pretendard,sans-serif;letter-spacing:0;visibility:hidden;pointer-events:none;z-index:2}
 .nw-chip:first-child code{left:0;transform:none}
 .nw-chip:focus-visible code,.nw-chip[data-show] code{visibility:visible}
 @media(hover:hover){.nw-chip:hover code{visibility:visible}.nw-swatches:has(.nw-chip:hover) .nw-chip:not(:hover) code{visibility:hidden}}
-.nw-collect button,.nw-saved-filter{appearance:none;cursor:pointer;background:white;color:#191919;border:1px solid #bbb;border-radius:0;padding:0 11px;min-height:32px;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em}
-.nw-collect button[aria-pressed=false],.nw-saved-filter[aria-pressed=true]{background:#191919;color:white;border-color:#191919}
+.nw-saved-filter{appearance:none;cursor:pointer;background:white;color:#191919;border:1px solid #bbb;border-radius:0;padding:0 11px;min-height:32px;font:500 13px/1.4 Pretendard,sans-serif;letter-spacing:-.03em}
+.nw-saved-filter[aria-pressed=true]{background:#191919;color:white;border-color:#191919}
 .nw-saved-filter[hidden]{display:none}
 .nw-save-status:not(:empty){margin-top:12px;font-size:14px;text-align:right}
 .nw-save-status input{display:block;width:100%;box-sizing:border-box;padding:8px}
-@media(max-width:650px){.nw-collect button,.nw-saved-filter{font-size:12px;padding:0 7px;min-height:30px}.nw-swatches,.nw-collect{gap:4px}}
+@media(max-width:650px){.nw-saved-filter{font-size:12px;padding:0 7px;min-height:30px}.nw-swatches{gap:4px}}
 
 /* Package-only desktop viewer: edge-to-edge imagery, independent information panel. */
 @media (min-width:960px){
