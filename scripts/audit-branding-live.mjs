@@ -1,7 +1,8 @@
 /* Read-only deployment QA. Run after GitHub Pages has published the branding changes. */
 import { chromium } from 'playwright';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 const base=process.env.BRANDING_QA_BASE || 'https://9works.kr';
+const galleryScript=(await readFile(new URL('../portfolio-detail.html',import.meta.url),'utf8')).match(/src="([^"]*\/works-gallery\.js\?[^"]+)"/)?.[1];
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
 const report={base,started:new Date().toISOString(),projects:[],list:null};
@@ -30,7 +31,7 @@ try{
  const probe=await fresh();
  while(true){
    await probe.goto(base+'/portfolio-detail.html?work=milk-please',{waitUntil:'domcontentloaded'});
-   try{await probe.locator('.bc[data-nw-brand-quality="milk-please"]').waitFor({timeout:6000});break}catch(e){if(Date.now()>deadline)throw Error('Updated branding deployment has not become available');await delay(8000)}
+   try{await probe.locator('.bc[data-nw-brand-quality="milk-please"]').waitFor({timeout:6000});if(galleryScript&&!await probe.locator('script[src="'+galleryScript+'"]').count())throw Error('Previous deployment still served');break}catch(e){if(Date.now()>deadline)throw Error('Updated branding deployment has not become available');await delay(8000)}
  }
  await probe.close();
  await list.goto(base+'/selected-works.html',{waitUntil:'domcontentloaded'});

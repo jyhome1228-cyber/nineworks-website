@@ -4591,11 +4591,18 @@
       }
     };
   }
+  // 2026-12-27: these original CDN assets returned HTTP 403 in the deployed audit.
+  // Keep their archive/bundle source records intact; remove this exclusion only after
+  // the exact original files are restored and verified. Do not substitute other artwork.
+  const unavailableBrandMedia = new Set([
+    'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/86004438133b.jpeg', // MODICUS
+    'https://cdn.imweb.me/upload/S2023030963558ef55ba8e/3162378ea7993.png'  // MYV
+  ]);
   function appendImages(parent, values, title, seen, layout = '') {
     const images = el('div', 'nw-work-media' + (layout ? ' ' + layout : ''));
     list(values).forEach(value => {
       const src = safeUrl(typeof value === 'string' ? value : value?.src || value?.url);
-      if (!src || seen.has(src)) return;
+      if (!src || seen.has(src) || unavailableBrandMedia.has(src)) return;
       seen.add(src);
       const figure = el('figure', 'nw-work-figure');
       figure.setAttribute('aria-busy', 'true');
