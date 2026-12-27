@@ -1,7 +1,7 @@
 // Synchronize public article-card metadata only; never open a members-only article.
 import { readFile, writeFile } from 'node:fs/promises';
 const SOURCE='https://brunch.co.kr/@jaeywriter';
-const DATA='assets/data/journal-brunch.json', PAGE='journal.html';
+const DATA='assets/data/journal-brunch.json', LOCAL='assets/data/journal-local.json', PAGE='journal.html';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const dateISO=s=>{
@@ -16,8 +16,17 @@ function valid(r){
   if(!m||!clean(r.title)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date))return null;
   return {id:m[1],date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:r.url,cover:safeImage(r.cover)};
 }
+function validLocal(r){
+  const id=String(r.id||'');
+  if(!/^[a-z0-9-]+$/.test(id)||r.page!=='/journal/'+id+'.html'||!clean(r.title)||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))throw new Error('Invalid local journal record: '+id);
+  const source=r.url?valid(r):null;
+  if(r.url&&(!source||source.id!==id))throw new Error('Local Brunch source does not match id: '+id);
+  const cover=safeImage(r.cover)||(/^\/assets\/[a-zA-Z0-9_./-]+$/.test(r.cover||'')&&!r.cover.includes('..')?r.cover:'');
+  return {id,date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:source?.url||'',cover,page:r.page};
+}
 function renderCard(a){
-  return '<article class="nw-journal-card" data-series="'+esc(a.series||'기타')+'"><a class="nw-journal-link" href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer"><div class="nw-journal-cover">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" width="560" height="560" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div><div class="nw-journal-meta">'+(a.series?'<p class="nw-journal-series">'+esc(a.series)+'</p>':'')+'<h2>'+esc(a.title)+'</h2>'+(a.subtitle?'<p class="nw-journal-subtitle">'+esc(a.subtitle)+'</p>':'')+'<time datetime="'+esc(a.date)+'">'+esc(a.date.replaceAll('-','.'))+'</time></div></a></article>';
+  const target=a.page?'':' target="_blank" rel="noopener noreferrer"';
+  return '<article class="nw-journal-card" data-series="'+esc(a.series||'기타')+'"><a class="nw-journal-link" href="'+esc(a.page||a.url)+'"'+target+'><div class="nw-journal-cover">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" width="560" height="560" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div><div class="nw-journal-meta">'+(a.series?'<p class="nw-journal-series">'+esc(a.series)+'</p>':'')+'<h2>'+esc(a.title)+'</h2>'+(a.subtitle?'<p class="nw-journal-subtitle">'+esc(a.subtitle)+'</p>':'')+'<time datetime="'+esc(a.date)+'">'+esc(a.date.replaceAll('-','.'))+'</time></div></a></article>';
 }
 const old=JSON.parse(await readFile(DATA,'utf8'));
 let rows=old;
@@ -64,10 +73,18 @@ if(!process.argv.includes('--render-only')){
     if(!rows.length)throw new Error('Empty archive rejected.');
   }finally{await browser.close()}
 }
+// Manually published articles are independent of the feed and always keep their local URL.
+const localRows=JSON.parse(await readFile(LOCAL,'utf8')).map(validLocal);
+const combined=new Map(rows.map(a=>[a.id,a]));
+for(const a of localRows){
+  await readFile(a.page.slice(1),'utf8'); // fail before touching the archive if the article file is missing
+  combined.set(a.id,a);
+}
+const cards=[...combined.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id,'en',{numeric:true})*-1);
 const page=await readFile(PAGE,'utf8');
 const block=/<!-- JOURNAL_CARDS_BEGIN -->[\s\S]*?<!-- JOURNAL_CARDS_END -->/;
 if(!block.test(page))throw new Error('Journal page markers missing.');
-const rendered='<!-- JOURNAL_CARDS_BEGIN -->\n'+rows.map(renderCard).join('\n')+'\n<!-- JOURNAL_CARDS_END -->';
+const rendered='<!-- JOURNAL_CARDS_BEGIN -->\n'+cards.map(renderCard).join('\n')+'\n<!-- JOURNAL_CARDS_END -->';
 const next=page.replace(block,()=>rendered);
 const json=JSON.stringify(rows,null,2)+'\n';
 if(next!==page)await writeFile(PAGE,next);
