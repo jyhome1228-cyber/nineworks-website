@@ -31,7 +31,7 @@ function validLocal(r){
   const id=String(r.id||'');
   if(!/^[a-z0-9-]+$/.test(id)||r.page!=='/journal/'+id+'.html'||!clean(r.title)||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))throw new Error('Invalid local journal record: '+id);
   const source=r.url?valid(r):null;
-  if(r.url&&(!source||source.id!==id))throw new Error('Local Brunch source does not match id: '+id);
+  if(r.url&&(!source||(/^\d+$/.test(id)&&source.id!==id)))throw new Error('Local Brunch source does not match id: '+id);
   const cover=safeImage(r.cover)||(/^\/assets\/[a-zA-Z0-9_./-]+$/.test(r.cover||'')&&!r.cover.includes('..')?r.cover:'');
   return {id,date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:source?.url||'',cover,page:r.page,category:categoryFor(r)};
 }
@@ -90,6 +90,7 @@ const localRows=JSON.parse(await readFile(LOCAL,'utf8')).map(validLocal);
 const combined=new Map(rows.map(a=>[a.id,a]));
 for(const a of localRows){
   await readFile(a.page.slice(1),'utf8'); // fail before touching the archive if the article file is missing
+  if(a.url){const sourceId=a.url.split('/').pop();if(sourceId!==a.id)combined.delete(sourceId)}
   combined.set(a.id,a);
 }
 const cards=[...combined.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id,'en',{numeric:true})*-1);
