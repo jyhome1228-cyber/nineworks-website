@@ -64,7 +64,8 @@ window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
 @media(prefers-reduced-motion:reduce){.bc-muscovy *{animation:none!important;transition:none!important}}
 `;a.prepend(st);
  const panel=cls=>{const n=el('div','md-panel md-motion '+cls);a.append(n);return n};
- const image=(src,alt,lazy=true)=>{const im=el('img');im.src=src;im.alt=alt;im.decoding='async';if(lazy)im.loading='lazy';return im};
+ const ratios={cover:[1600,900],character:[206,348],lockup:[778,572],'lockup-reverse':[778,572],'lockup-grey':[778,572],'clear-space':[128,87],'minimum-size':[128,87],'rule-grid':[108,86],'rule-distortion':[108,86],'rule-outline':[108,86],'rule-combination':[108,86],'rule-color':[108,86],'rule-effect':[108,86],'type-bold':[175,76],'type-regular':[175,76],'type-light':[175,76],'tape-black':[157095,101330],'tape-yellow':[157095,101330],'tape-white':[157095,101330]};
+ const image=(src,alt,lazy=true)=>{const im=el('img');im.src=src;im.alt=alt;im.decoding='async';if(lazy)im.loading='lazy';const name=src.startsWith(vector)?src.slice(vector.length).split('.svg')[0]:'';if(ratios[name]){const [w,h]=ratios[name];im.style.aspectRatio=w+' / '+h;}return im};
  const board=(name,src,alt,cls='',foot='')=>{const n=el('div','md-board '+cls),visual=el('div','md-visual');visual.append(image(svg(src),alt));n.append(el('div','md-caption',name),visual);if(foot)n.append(el('div','md-foot',foot));return n};
  const used=new Set([mark,vector+'cover.svg',vector+'cover.svg?v=guide-original',base+'f41a34081603e.png']);const gallery=ids=>{const n=el('div','md-gallery');for(const id of ids){const src=/^(https?:|\/)/.test(id)?id:base+id;if(used.has(src))continue;used.add(src);const f=el('figure'),im=image(src,'MUSCOVY DÜVET 브랜드 디자인');im.onerror=()=>{f.remove();if(!n.children.length)n.remove()};f.append(im);n.append(f)}if(n.children.length)a.append(n)};
  if(hero){hero.classList.add('md-panel','md-motion','md-hero');hero.replaceChildren(image(mark,'MUSCOVY DÜVET — BEYOND GOOSE 원본 로고',false))}else panel('md-hero').append(image(mark,'MUSCOVY DÜVET — BEYOND GOOSE 원본 로고',false));
@@ -85,7 +86,7 @@ window.nwMuscovyCase=(a,copy,hero,existing=[])=>{
  ['지정 외 색상 금지','rule-color','지정 외 색상 금지 사례'],
  ['그림자·입체 효과 금지','rule-effect','그림자 효과 금지 사례']
  ].forEach(([name,src,alt])=>rules.append(board(name,src,alt)));
- copy('Color System','지정 컬러 및 배경별 로고','Black, Yellow, Grey 세 가지 전용색을 기준으로 색채 체계를 구성합니다. 밝은 배경은 기본형, 어두운 배경은 가이드의 반전형을 사용합니다. 웹 컬러는 가이드에 명기된 HEX 값을 적용합니다.');
+ copy('Color System','지정 컬러 및 배경별 로고','Black, Yellow, Grey 세 가지 전용색을 기준으로 색채 체계를 구성합니다. 밝은 배경은 기본형, 어두운 배경은 가이드의 반전형을 사용합니다. 웹 컬러는 가이드에 명기된 HEX 값을 적용하며, RGB·CMYK는 가이드 표기값을 그대로 표시합니다.');
  const colors=panel('md-colors md-reveal');[
  ['Yellow','#E9CB34','#08070A','233 / 203 / 52','10 / 16 / 93 / 0'],
  ['Black','#08070A','#FFFFFF','8 / 7 / 10','75 / 69 / 65 / 86'],
