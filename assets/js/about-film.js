@@ -159,9 +159,9 @@
   const rotator=root.querySelector('[data-film-rotator]');
   if(rotator){
     const lines=[
-      '지금은, 누구나 만들 수 있는 시대입니다.',
-      '아이디어를 직접 실현할 수 있는 시대입니다.',
-      '작은 시작도 사업으로 확장할 수 있는 시대입니다.'
+      '누구나 로고를 만들 수 있습니다.',
+      '홈페이지도 만들 수 있습니다.',
+      '사업계획서도 작성할 수 있습니다.'
     ];
     const slides=lines.map((line,i)=>{
       const slide=document.createElement('span');
