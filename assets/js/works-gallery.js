@@ -4800,6 +4800,7 @@
         if(parts.length>1)paragraph.replaceWith(...parts.map(part=>copyParagraph(part,paragraph.className)));
       });
     }
+    window.nwBrandVectorQA?.apply(article,p.id,data.title);
     top.className='bc-end';article.append(top);
     const profiles={
  "muscovy-duvet":["Bedding · Lifestyle","Cozy · Character · Brand Identity","E9CB34 08070A 717071","머스코비 듀벳의 침구 브랜드 아이덴티티와 제품 비주얼입니다.\n밝은 옐로우와 오리 캐릭터를 중심으로 포근하고 친근한 인상을 구성했습니다.\n제품 패키지와 매장 시각물까지 일관된 브랜드 경험을 연결했습니다."],

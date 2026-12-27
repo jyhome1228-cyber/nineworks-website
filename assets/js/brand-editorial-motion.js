@@ -23,6 +23,7 @@
   function artwork(t){
     if(t.matches('.nw-work-hero')){
       const article=t.closest('.bc');
+      if(article?.hasAttribute('data-nw-vector-qa')){play(t,[{opacity:.9,translate:'0 4px'},{opacity:1,translate:'0 0'}],520);return;}
       if(!article||article.classList.length===1){
         play(t,[{opacity:.45,translate:'0 12px'},{opacity:1,translate:'0 0'}],620);
         return;
