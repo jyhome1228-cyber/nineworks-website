@@ -16,17 +16,29 @@ function valid(r){
   if(!m||!clean(r.title)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date))return null;
   return {id:m[1],date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:r.url,cover:safeImage(r.cover)};
 }
+const CATEGORY_LABELS={career:'커리어저널',daily:'일상저널',business:'비즈니스저널'};
+const CATEGORY_OVERRIDES={"44":"career","186":"career","187":"business","188":"career","191":"career","192":"business","195":"daily","196":"daily","197":"daily","201":"career","202":"daily","203":"business","205":"daily","208":"career","210":"business","213":"career","214":"daily","215":"career","216":"business","217":"career","218":"daily"};
+function categoryFor(a){
+  if(Object.hasOwn(CATEGORY_LABELS,a.category))return a.category;
+  if(Object.hasOwn(CATEGORY_OVERRIDES,a.id))return CATEGORY_OVERRIDES[a.id];
+  const text=[a.title,a.subtitle,a.series].join(' ');
+  if(/해외주식|투자이야기|주식|아파트|자가마련|카페|쿠키|여행|일상/.test(text))return 'daily';
+  if(/스타트업|브랜드|브랜딩|사업|비즈니스|창업|경영|IR덱|마케팅|디자인 회사/.test(text))return 'business';
+  if(/디자이너|대학|졸업|취업|성장|커리어|직장|학위|일의 감각|자기계발|전문가|대표의 고찰/.test(text))return 'career';
+  return 'daily';
+}
 function validLocal(r){
   const id=String(r.id||'');
   if(!/^[a-z0-9-]+$/.test(id)||r.page!=='/journal/'+id+'.html'||!clean(r.title)||!/^\d{4}-\d{2}-\d{2}$/.test(r.date))throw new Error('Invalid local journal record: '+id);
   const source=r.url?valid(r):null;
   if(r.url&&(!source||source.id!==id))throw new Error('Local Brunch source does not match id: '+id);
   const cover=safeImage(r.cover)||(/^\/assets\/[a-zA-Z0-9_./-]+$/.test(r.cover||'')&&!r.cover.includes('..')?r.cover:'');
-  return {id,date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:source?.url||'',cover,page:r.page};
+  return {id,date:r.date,title:clean(r.title),subtitle:clean(r.subtitle),series:clean(r.series),url:source?.url||'',cover,page:r.page,category:categoryFor(r)};
 }
 function renderCard(a){
+  const category=categoryFor(a);
   const target=a.page?'':' target="_blank" rel="noopener noreferrer"';
-  return '<article class="nw-journal-card" data-series="'+esc(a.series||'기타')+'"><a class="nw-journal-link" href="'+esc(a.page||a.url)+'"'+target+'><div class="nw-journal-cover">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" width="560" height="560" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div><div class="nw-journal-meta">'+(a.series?'<p class="nw-journal-series">'+esc(a.series)+'</p>':'')+'<h2>'+esc(a.title)+'</h2>'+(a.subtitle?'<p class="nw-journal-subtitle">'+esc(a.subtitle)+'</p>':'')+'<time datetime="'+esc(a.date)+'">'+esc(a.date.replaceAll('-','.'))+'</time></div></a></article>';
+  return '<article class="nw-journal-card" data-series="'+esc(a.series||'기타')+'" data-category="'+esc(category)+'"><a class="nw-journal-link" href="'+esc(a.page||a.url)+'"'+target+'><div class="nw-journal-cover">'+(a.cover?'<img src="'+esc(a.cover)+'" alt="" width="560" height="560" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div><div class="nw-journal-meta">'+'<p class="nw-journal-series">'+esc(CATEGORY_LABELS[category])+'</p>'+'<h2>'+esc(a.title)+'</h2>'+(a.subtitle?'<p class="nw-journal-subtitle">'+esc(a.subtitle)+'</p>':'')+'<time datetime="'+esc(a.date)+'">'+esc(a.date.replaceAll('-','.'))+'</time></div></a></article>';
 }
 const old=JSON.parse(await readFile(DATA,'utf8'));
 let rows=old;
