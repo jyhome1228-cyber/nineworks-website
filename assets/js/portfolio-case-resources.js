@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const cases = Object.freeze({
+  "world-cross": [["/assets/js/world-cross-story.js?v=20261227.wc1","nwWorldCrossCase"]],
   "1616-brunch-coffee": [
     [
       "/assets/js/1616-story.js?v=20261223.1616v2",
