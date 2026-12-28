@@ -20,7 +20,13 @@ function mount(parent,item){
 }
 window.nwShelf={bind,read,mount,key};
 })();
-(() => {
+(async () => {
+  try {
+    const store=await import('./post-store.js?v=29b');
+    const rows=await Promise.race([store.published(),new Promise((_,fail)=>setTimeout(fail,6000))]);
+    window.NW_MAGAZINE=store.merge(window.NW_MAGAZINE||[],window.NW_MAGAZINE_ARTICLES,rows);
+  } catch { /* Preserve the static archive offline. */ }
+   if(!(await import("./firebase-client.js")).auth?.currentUser)return;
   const root = document.querySelector('[data-magazine-detail-root]');
   if (!root) return;
 

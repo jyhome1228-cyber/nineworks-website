@@ -91,10 +91,43 @@ const ensureUI = () => {
 
 };
 
-const inquiryRow = (item) => {
-  const status=normalizeStatus(item.status); const company=item.company||item.projectName||'회사명 미입력'; const contact=item.contactName||'담당자 미입력'; const detail=typeof item.details==='string'?item.details:item.message||'상세 내용 없음';
-  return `<article class="admin-inquiry-row" data-inquiry-id="${escapeHTML(item.id)}"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(company)}</strong><span>${escapeHTML(contact)} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><select class="admin-inquiry-status" data-inquiry-status="${escapeHTML(item.id)}"><option value="new"${status==='new'?' selected':''}>신규</option><option value="open"${status==='open'?' selected':''}>진행 중</option><option value="done"${status==='done'?' selected':''}>완료</option></select></div><details class="nw-inquiry-detail"><summary>문의 상세</summary><pre>${escapeHTML(detail)}</pre><p class="nw-inquiry-source">유입 경로: ${escapeHTML(item.source||'-')}</p><button class="admin-inquiry-trash-button" type="button" data-inquiry-trash="${escapeHTML(item.id)}">휴지통으로 이동</button></details></article>`;
-};
+let selected=null;
+const mailStatus={new:'신규',open:'진행 중',done:'완료'};
+const mailInfo=item=>({
+  name:escapeHTML(item.company||item.projectName||'일반 문의'),
+  person:escapeHTML(item.contactName||'담당자 미입력'),
+  date:escapeHTML(formatDate(item.createdAt)),
+  type:escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타'),
+  status:normalizeStatus(item.status),
+  body:escapeHTML(item.details&&typeof item.details==='string'?item.details:item.message||'상세 내용 없음')
+});
+function showInbox(list,items){
+ const pane=document.getElementById('mail');
+ list.parentElement.after(pane);
+ const mobile=matchMedia('(max-width: 860px)').matches;
+ const current=items.find(x=>x.id===selected)||(!mobile&&items[0]);
+ selected=current?.id;
+ list.innerHTML=items.map(item=>{
+   const {name,person,date,type,status,body}=mailInfo(item);
+   return `<button class="letter" aria-pressed="${item===current}"><span><b>${name}</b><time>${date}</time></span><span class="excerpt">${body}</span><span><small>${type} · ${person}</small><em class="${status}">${mailStatus[status]}</em></span></button>`;
+ }).join('')||'<p class="no-mail">조건에 맞는 문의가 없습니다.</p>';
+ pane.replaceChildren();
+ list.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   selected=mobile&&items[i]===current?null:items[i].id;
+   showInbox(list,items);
+   const target=list.querySelectorAll('button')[i];target.focus({preventScroll:true});
+   if(mobile)target.scrollIntoView({block:'start'});
+ });
+ if(!current)return;
+ const {name,person,date,type,status,body}=mailInfo(current);
+ const id=escapeHTML(current.id);
+ const link=(value,scheme)=>value?`<a href="${scheme}:${encodeURIComponent(value).replace(/%40/g,'@')}">${escapeHTML(value)}</a>`:'—';
+ pane.innerHTML=`<header><div><small>${type} · ${date}</small><h2>${name}</h2></div><select aria-label="처리 상태" data-inquiry-status="${id}">${Object.entries(mailStatus).map(([k,v])=>`<option value="${k}" ${status===k?'selected':''}>${v}</option>`).join('')}</select></header>
+ <dl><div><dt>담당자</dt><dd>${person}</dd></div><div><dt>이메일</dt><dd>${link(current.email,'mailto')}</dd></div><div><dt>연락처</dt><dd>${link(current.phone,'tel')}</dd></div></dl>
+ <h3>문의 내용</h3><div class="letter-body">${body}</div><footer><span>유입 경로 · ${escapeHTML(current.source||'미기록')}</span><button data-inquiry-trash="${id}">휴지통으로 이동</button></footer>`;
+ if(mobile)list.querySelector('[aria-pressed=true]').after(pane);
+ else list.parentElement.after(pane);
+}
 const recentRow = (item) => `<article class="admin-inquiry-row"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(item.company||item.projectName||'회사명 미입력')}</strong><span>${escapeHTML(item.contactName||'담당자 미입력')} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><span class="admin-service-badge">${({new:"신규",open:"진행 중",done:"완료"})[normalizeStatus(item.status)]}</span></div></article>`;
 
 const filteredActive = () => activeInquiries().filter((item)=>{
@@ -118,7 +151,7 @@ const renderActive = () => {
   if(filterBox) filterBox.innerHTML=[`<button type="button" class="${activeService==='ALL'?'is-active':''}" data-inquiry-service-filter="ALL">전체 <b>${items.length}</b></button>`,...SERVICE_META.filter(([key])=>(serviceCounts.get(key)||0)>0||activeService===key||key==='CHATBOT').map(([key,label])=>`<button type="button" class="${activeService===key?'is-active':''}" data-inquiry-service-filter="${key}">${label} <b>${serviceCounts.get(key)||0}</b></button>`)].join('');
   document.querySelectorAll('[data-inquiry-status-filter]').forEach((b)=>b.classList.toggle('is-active',b.dataset.inquiryStatusFilter===activeStatus));
   const filtered=filteredActive();const visible=salesUI?.sort(filtered)??filtered; const list=document.querySelector('[data-inquiry-list]'); const total=document.querySelector('[data-inquiry-filter-total]');
-  if(total) total.textContent=`${visible.length}건`; if(list){const opened=new Set([...list.querySelectorAll('details[open]')].map(d=>d.closest('[data-inquiry-id]')?.dataset.inquiryId));list.innerHTML=visible.length?visible.map(inquiryRow).join(''):'<div class="admin-empty-live">조건에 맞는 문의가 없습니다.</div>';list.querySelectorAll('[data-inquiry-id]').forEach(row=>{if(opened.has(row.dataset.inquiryId))row.querySelector('details').open=true;});}
+  if(total) total.textContent=`${visible.length}건`; if(list) showInbox(list,visible);
   const dashboardStats={'new-inquiries':items.filter(i=>normalizeStatus(i.status)==='new').length,'total-inquiries':items.length,'chatbot-inquiries':serviceCounts.get('CHATBOT')||0}; Object.entries(dashboardStats).forEach(([k,v])=>{const n=document.querySelector(`[data-stat="${k}"]`);if(n)n.textContent=String(v);});
   const recent=items.slice(0,5); const recentBox=document.querySelector('[data-dashboard-recent]'); const recentCount=document.querySelector('[data-dashboard-recent-count]'); if(recentCount)recentCount.textContent=`${recent.length}건`; if(recentBox)recentBox.innerHTML=recent.length?recent.map(recentRow).join(''):'<div class="admin-empty-live">아직 접수된 문의가 없습니다.</div>';
   const category=document.querySelector('[data-dashboard-categories]'); if(category){ category.innerHTML=SERVICE_META.filter(([key])=>!['PROJECT','OTHER'].includes(key)).map(([key,label])=>`<button class="admin-category-card" type="button" data-dashboard-service="${key}"><span>${label}</span><strong>${serviceCounts.get(key)||0}</strong><p>${items.filter(i=>serviceKeyFor(i)===key&&normalizeStatus(i.status)==='new').length?`신규 ${items.filter(i=>serviceKeyFor(i)===key&&normalizeStatus(i.status)==='new').length}건`:'문의 현황'}</p></button>`).join(''); }
@@ -179,7 +212,7 @@ function clearRecords(message){
  snapshotReady=false;allItems=[];recommendationOnly=false;salesUI?.paint(null,message);paintRecommendations(null,false,message);window.NW_ADMIN_CRM_READY=false;delete window.NW_ADMIN_INQUIRY_DAILY;delete window.NW_ADMIN_INSIGHT_RECORDS;
  window.dispatchEvent(new Event('nw-admin-inquiry-metrics'));
  document.querySelectorAll('[data-stat="new-inquiries"],[data-stat="total-inquiries"],[data-stat="chatbot-inquiries"],[data-status-summary] strong').forEach(n=>n.textContent='—');
- for(const selector of ['[data-inquiry-list]','[data-dashboard-recent]','[data-trash-list]']){const node=document.querySelector(selector);if(node)node.textContent=message;}
+ selected=null;const pane=document.getElementById('mail');if(pane){pane.replaceChildren();document.querySelector('.desk-inbox').append(pane);}for(const selector of ['[data-inquiry-list]','[data-dashboard-recent]','[data-trash-list]']){const node=document.querySelector(selector);if(node)node.textContent=message;}
  for(const selector of ['[data-inquiry-service-filters]','[data-trash-count]','[data-inquiry-filter-total]']){const node=document.querySelector(selector);if(node)node.replaceChildren();}
 }
 const salesConflict=()=>Object.assign(new Error('Sales record changed'),{code:'sales-conflict'});
@@ -225,3 +258,5 @@ if(firebaseConfigReady&&auth&&db){onAuthStateChanged(auth,user=>{
  else{lock();}
 },lock);}
 function lock(){epoch++;authEpoch++;unsubscribe?.();unsubscribe=null;started=false;closeModal();const form=document.querySelector('[data-manual-inquiry-form]');form?.reset();const note=form?.querySelector('[data-manual-inquiry-note]');if(note)note.textContent='';activeService='ALL';activeStatus='all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';clearRecords('관리자 연결 대기');connection('waiting','관리자 연결 대기');}
+
+matchMedia('(max-width: 860px)').addEventListener('change',()=>{if(snapshotReady)renderActive()});

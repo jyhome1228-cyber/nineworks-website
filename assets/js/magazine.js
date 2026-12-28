@@ -1,6 +1,11 @@
 /* NINEWORKS Magazine archive renderer and filters */
-(() => {
-  'use strict';
+(async () => {
+  try {
+    const store=await import('./post-store.js?v=29b');
+    const rows=await Promise.race([store.published(),new Promise((_,fail)=>setTimeout(fail,6000))]);
+    window.NW_MAGAZINE=store.merge(window.NW_MAGAZINE||[],window.NW_MAGAZINE_ARTICLES,rows);
+  } catch { /* Preserve the static archive offline. */ }
+   'use strict';
   const data=Array.isArray(window.NW_MAGAZINE)?window.NW_MAGAZINE:[];
   const grid=document.querySelector('[data-magazine-grid]');
   const filters=[...document.querySelectorAll('[data-magazine-filter]')];
