@@ -161,3 +161,24 @@ button:focus-visible,a:focus-visible{outline:2px solid #294a76;outline-offset:3p
  .inquiry-grid ul{padding-left:14px;margin:0}
  .approach-lead{max-width:none;margin-bottom:10px}
 }
+
+/* Monthly milestones remain easy to scan without oversized numerals. */
+.schedule ol.dated-schedule{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+.schedule .dated-step{display:block;min-width:0;padding:15px 0 11px;border-top:1px solid var(--line);border-bottom:0}
+.schedule .dated-step::before{display:none}
+.schedule .step-date{display:block;font-size:12px;font-weight:650;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
+.schedule .dated-step h3{font-size:15px;font-weight:650;line-height:1.5;margin:0 0 8px}
+.schedule .dated-step p{font-size:14px;font-weight:400;line-height:1.8;margin:0;color:var(--body)}
+@media screen and (max-width:760px){
+ .schedule ol.dated-schedule{grid-template-columns:minmax(0,1fr);gap:15px}
+ .schedule .dated-step{padding:14px 0 9px}
+ .schedule .dated-step h3{font-size:14px}
+ .schedule .dated-step p{font-size:13.5px}
+}
+@media print{
+ .schedule ol.dated-schedule{gap:12px 15px}
+ .schedule .dated-step{padding:7px 0;break-inside:avoid}
+ .schedule .step-date{font-size:10px;margin-bottom:4px}
+ .schedule .dated-step h3{font-size:12px;margin-bottom:4px}
+ .schedule .dated-step p{font-size:10.5px;line-height:1.5}
+}
