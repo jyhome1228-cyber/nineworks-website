@@ -1,0 +1,81 @@
+name: Editorial responsive live audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/css/editorial-layout-20261229.css'
+      - '.github/workflows/editorial-live-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: editorial-live-audit
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Check deployed pages at mobile and desktop widths
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { mkdir, writeFile } from 'node:fs/promises';
+          const base='https://9works.kr';
+          const paths=['/','/about.html','/projects.html','/ability.html','/branding-design.html','/brand-business-consulting.html','/product-development.html','/package-design.html','/product-detail-design.html','/product-visualization.html','/website-development.html','/commerce-development.html','/ux-ui-design.html','/system-development.html','/sv-optimization.html','/visual-content-production.html','/corporate-ir-design.html','/print-graphic-design.html','/spatial-environmental-design.html','/designer.html','/partner-network.html','/designer-consulting.html','/journal/career-professional-or-job.html',...['cfinder','pentagon','ouga-x-monggo','myungwon-museum'].map(x=>'/portfolio-detail.html?work='+x)];
+          const browser=await chromium.launch({headless:true});
+          const output=[];
+          await mkdir('editorial-qa',{recursive:true});
+          const queue=paths.flatMap(path=>[390,1440].map(width=>({path,width})));
+          async function worker(){
+            const ctx=await browser.newContext();
+            await ctx.route('**/portfolio-stats.js?*',r=>r.fulfill({contentType:'text/javascript',body:'export function mountPortfolioStats(){}'}));
+            await ctx.route('**/traffic-tracker-v2.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
+            await ctx.addInitScript(()=>window.addEventListener('nw:journey-work',e=>e.stopImmediatePropagation(),true));
+            const page=await ctx.newPage();
+            while(queue.length){
+              const {path,width}=queue.shift();const errors=[];
+              try {
+                await page.setViewportSize({width,height:width===390?844:950});
+                const response=await page.goto(base+path+(path.includes('?')?'&':'?')+'editorialqa=20261229',{waitUntil:'domcontentloaded',timeout:35000});
+                if(!response?.ok())throw Error('HTTP '+response?.status());
+                await page.locator('link[href*="editorial-layout-20261229.css"]').waitFor({state:'attached',timeout:10000});
+                if(path.includes('portfolio-detail'))await page.locator('.bc-copy').first().waitFor({timeout:15000});
+                await page.waitForTimeout(path.includes('portfolio-detail')?3200:1600);
+                const detail=await page.evaluate(()=>{
+                  const groups=[...document.querySelectorAll('.nw-ability-grid,.nw-ability-entry-grid,.nw-service-option-grid')];
+                  const texts=[...document.querySelectorAll('#main .nw-ability-card p,#main .pg-description,#main .bc-text p,#main .brief-copy p,#main .nd-description,#main .dc-intro p')];
+                  return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,grids:groups.map(e=>getComputedStyle(e).gridTemplateColumns),overflow:texts.filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,65)),brandSections:document.querySelectorAll('.bc-copy').length,paragraphs:document.querySelectorAll('#main p').length};
+                });
+                if(detail.scroll>detail.viewport+2)errors.push('page overflow '+detail.scroll);
+                if(detail.overflow.length)errors.push('text overflow '+detail.overflow.join('; '));
+                if(width===390&&detail.grids.some(x=>x.trim().split(' ').length>1))errors.push('mobile grid is not single-column');
+                if(['/ability.html','/package-design.html','/projects.html'].includes(path)||path.includes('portfolio-detail')){
+                  if(path.includes('portfolio-detail'))await page.locator('.bc-copy').first().scrollIntoViewIfNeeded();
+                  await page.screenshot({path:'editorial-qa/'+path.replace(/[^a-z0-9]+/gi,'-')+'-'+width+'.png',timeout:15000});
+                }
+                output.push({path,width,...detail,errors});
+              }catch(error){output.push({path,width,errors:[String(error)]})}
+              console.log(JSON.stringify(output.at(-1)));
+            }
+            await ctx.close();
+          }
+          await Promise.all(Array.from({length:4},worker));
+          await browser.close();
+          await writeFile('editorial-qa/report.json',JSON.stringify(output,null,2));
+          const failures=output.filter(x=>x.errors.length);
+          console.log(JSON.stringify({checked:output.length,failed:failures.length}));
+          if(failures.length)process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-responsive-audit
+          path: editorial-qa
+          if-no-files-found: warn
