@@ -1,0 +1,41 @@
+name: Service editorial live audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'projects.html'
+      - 'ability.html'
+      - '*-projects.html'
+      - '*-design.html'
+      - '*-development.html'
+      - 'brand-business-consulting.html'
+      - 'product-visualization.html'
+      - 'sv-optimization.html'
+      - 'visual-content-production.html'
+      - 'assets/css/service-editorial-20261229.css'
+      - 'scripts/audit-service-editorial-live.mjs'
+      - '.github/workflows/service-editorial-live-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: service-editorial-live-audit
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/audit-service-editorial-live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: service-editorial-audit
+          path: service-editorial-audit/
+          if-no-files-found: error

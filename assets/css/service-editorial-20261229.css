@@ -1,0 +1,94 @@
+/* Phase 4: retain the existing NINEWORKS shell, symbols and archive motion.
+   Only the 9 service guides, 15 ability details and the two indexes load this file. */
+.nw-project-guide-page.nw-phase3 #main :is(h1,h2,h3,p,dt,dd,li,figcaption){
+  word-break:keep-all;overflow-wrap:anywhere;line-break:strict;
+}
+.nw-project-guide-page.nw-phase3 #main :is(h1,h2,h3){text-wrap:balance}
+.nw-project-guide-page.nw-phase3 #main :is(p,dd,li){text-wrap:pretty}
+.nw-project-guide-page.nw-phase3 #main :is(.pg-section-heading,.pg-detail-copy,.pg-fit-grid>article,.pg-scope-grid>article,.pg-process li,.pg-case,.pg-delivery,.pg-preparation){min-width:0}
+.nw-project-guide-page.nw-phase3 #main .nw-service-guide-copy p{font:inherit;color:inherit;max-width:100%;margin:0}
+.nw-project-guide-page.nw-phase3 #main .nw-service-guide-copy p+p{margin-top:.65em}
+.nw-project-guide-page.nw-phase3 #main .pg-detail-copy .pg-description{font-size:15px;line-height:1.82;color:#333}
+.nw-project-guide-page.nw-phase3 #main .pg-section{padding-block:34px;gap:clamp(24px,3.5vw,48px)}
+.nw-project-guide-page.nw-phase3 #main .pg-section-heading>p{font-size:14px;line-height:1.75;color:#444}
+.nw-project-guide-page.nw-phase3 #main :is(.pg-scope-grid,.pg-process){gap:24px 30px}
+.nw-project-guide-page.nw-phase3 #main .pg-case-copy p{font-size:14px;color:#333}
+.nw-project-guide-page.nw-phase3 #main .pg-case .pg-link-label{min-height:36px;display:inline-flex;align-items:center;margin-top:5px}
+.nw-project-guide-page.nw-phase3 #main .pg-case-grid{min-width:0}
+.nw-project-guide-page.nw-phase3 #main .pg-case .pg-media img{object-position:center}
+.nw-project-guide-page.nw-phase3 #main .pg-jump a{line-height:1.5}
+.nw-project-guide-page.nw-phase3 #main :is([id],.nw-ability-entry){scroll-margin-top:calc(var(--nw-header-height,72px) + 12px)}
+
+/* Service index: retain the original symbol interactions and their panel. */
+.nw-projects-page #main .nw-service-direct{padding:26px 0 8px;border-top:1px solid #dedede;margin-top:16px}
+.nw-projects-page #main .nw-service-direct h2{font-size:19px;margin-bottom:10px}
+.nw-projects-page #main .nw-service-direct nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.nw-projects-page #main .nw-service-direct a{min-height:44px;display:inline-flex;align-items:center;font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.nw-projects-page #main .nw-field-description,.nw-projects-page #main .nw-field-scope{line-height:1.7}
+
+/* Ability index: Korean service names lead; original English names and IDs stay. */
+.nw-ability-list #main .nw-ability-entry .pg-lead{display:flex;flex-direction:column;gap:4px;font-size:19px;line-height:1.45}
+.nw-ability-list #main .nw-ability-english{font-size:13px;font-weight:500;line-height:1.5;letter-spacing:-.02em;color:#333;text-wrap:pretty}
+.nw-ability-list #main .nw-ability-entry .pg-description{margin-top:14px}
+.nw-ability-list #main .nw-ability-entry .pg-description p+p{margin-top:.6em}
+.nw-ability-list #main .nw-ability-entry .nw-ability-actions{padding-top:12px}
+.nw-ability-list #main .nw-ability-entry .nw-service-link{min-height:44px}
+.nw-ability-list #main .nw-service-ability-group{padding-block:20px 8px}
+
+/* Ability detail: a compact decision rail beside the introduction, not a redesign. */
+.nw-ability-detail #main .nw-ability-intro{max-width:none;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:34px}
+.nw-ability-detail #main .nw-ability-intro-copy{min-width:0}
+.nw-ability-detail #main .nw-ability-intro-copy .pg-description{margin-top:14px;max-width:52em;font-size:15px;line-height:1.82}
+.nw-ability-detail #main .nw-ability-intro-copy .nw-service-overview-nav{gap:0 20px}
+.nw-ability-detail #main .nw-ability-intro-action{margin:18px 0 4px}
+.nw-ability-detail #main .nw-ability-intro-action .pg-button{min-height:44px}
+.nw-ability-detail #main .nw-ability-decisions{min-width:0;align-self:start;padding-top:40px}
+.nw-ability-detail #main .nw-ability-decisions h2{font-size:17px;line-height:1.45;margin:0 0 10px}
+.nw-ability-detail #main .nw-ability-decisions dl{margin:0}
+.nw-ability-detail #main .nw-ability-decisions dl>div{display:grid;grid-template-columns:minmax(105px,36%) minmax(0,1fr);gap:10px 16px;padding:12px 0;border-top:1px solid #dedede}
+.nw-ability-detail #main .nw-ability-decisions dl>div:last-child{border-bottom:1px solid #dedede}
+.nw-ability-detail #main .nw-ability-decisions dt{font-weight:600;font-size:14px;line-height:1.65}
+.nw-ability-detail #main .nw-ability-decisions dd{margin:0;font-size:14px;line-height:1.7;color:#333}
+.nw-ability-detail #main .nw-ability-scope-title{grid-column:1/-1;font-size:21px;margin:0 0 14px;line-height:1.45}
+.nw-ability-detail #main .nw-ability-card{padding-block:22px 26px;gap:10px}
+.nw-ability-detail #main .nw-ability-card h2{font-size:18px;line-height:1.5}
+.nw-ability-detail #main .nw-ability-card h3{font-size:17px;line-height:1.5}
+.nw-ability-detail #main .nw-ability-card p{font-size:15px;line-height:1.8;color:#333}
+.nw-ability-detail #main .nw-ability-process{margin-top:26px}
+.nw-ability-detail #main .nw-service-delivery{margin-top:24px}
+.nw-ability-detail #main .nw-service-ability-related{padding-bottom:18px}
+.nw-ability-detail #main .nw-ability-evidence{margin-top:12px}
+.nw-ability-detail #main .nw-ability-evidence .pg-case-grid:has(>.pg-case:only-child){grid-template-columns:minmax(0,1fr)}
+.nw-ability-detail #main .nw-ability-evidence .pg-case:only-child{max-width:760px}
+.nw-ability-detail #main .nw-ability-evidence .pg-case:only-child .pg-media{aspect-ratio:16/9}
+.nw-ability-detail #main .nw-ability-evidence .pg-case-copy{padding-top:12px}
+@media(max-width:1000px){
+  .nw-ability-detail #main .nw-ability-intro{grid-template-columns:minmax(0,1fr)}
+  .nw-ability-detail #main .nw-ability-decisions{padding-top:0;max-width:760px;width:100%}
+}
+@media(max-width:760px){
+  .nw-project-guide-page.nw-phase3 #main .pg-section{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:26px}
+  .nw-project-guide-page.nw-phase3 #main .pg-section-heading>p{margin-top:7px}
+  .nw-project-guide-page.nw-phase3 #main :is(.pg-fit-grid,.pg-scope-grid,.pg-process,.pg-case-grid,.pg-preparation ul,.pg-qa-grid){grid-template-columns:minmax(0,1fr);gap:16px}
+  .nw-project-guide-page.nw-phase3 #main .pg-detail-intro{grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:28px}
+  .nw-project-guide-page.nw-phase3 #main .pg-detail-copy .pg-description{line-height:1.8}
+  .nw-project-guide-page.nw-phase3 #main .pg-detail-copy .pg-button{margin-top:18px}
+  .nw-project-guide-page.nw-phase3 #main .pg-case .pg-link-label{min-height:44px}
+  .nw-project-guide-page.nw-phase3 #main .pg-index-note{gap:16px}
+  .nw-projects-page #main .nw-service-direct{margin-top:8px;padding:20px 0 8px}
+  .nw-projects-page #main .nw-service-direct nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+  .nw-projects-page #main .nw-service-direct a{border-bottom:1px solid #e5e5e5}
+  .nw-ability-list #main .nw-ability-entry .pg-lead{font-size:18px}
+  .nw-ability-list #main .nw-ability-entry .pg-description{margin-top:10px}
+  .nw-ability-detail #main .nw-ability-intro{gap:20px;padding-bottom:26px}
+  .nw-ability-detail #main .nw-ability-intro-copy .nw-service-overview-nav{gap:0 16px;margin-top:6px}
+  .nw-ability-detail #main .nw-ability-intro-action{margin-top:14px}
+  .nw-ability-detail #main .nw-ability-decisions dl>div{grid-template-columns:minmax(0,1fr);gap:3px;padding:10px 0}
+  .nw-ability-detail #main .nw-ability-scope-title{font-size:19px;margin-bottom:10px}
+  .nw-ability-detail #main .nw-ability-card{padding-block:18px 20px;gap:8px}
+  .nw-ability-detail #main .nw-ability-card h2{font-size:17px}
+  .nw-ability-detail #main .nw-ability-card p{font-size:14px}
+  .nw-ability-detail #main .nw-ability-process{margin-top:18px}
+  .nw-ability-detail #main .nw-service-ability-related{padding-bottom:8px}
+  .nw-ability-detail #main .nw-ability-evidence{margin-top:8px}
+}
