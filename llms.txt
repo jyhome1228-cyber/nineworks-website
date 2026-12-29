@@ -44,15 +44,6 @@
 - [화장품·뷰티 패키지 디자인 및 브랜딩](https://9works.kr/beauty-package-design.html): 스킨케어·헤어케어 브랜드 아이덴티티, 용기와 단상자, 제품 비주얼, 쇼핑몰·상세페이지 디자인 실제 사례.
 - [스타트업·중소기업 브랜딩, 기업 CI·IR 디자인](https://9works.kr/corporate-startup-branding.html): 기업 아이덴티티, 홈페이지 제작, IR·회사소개서와 사업 모델 고도화 디자인. TERRACLE, PRIVION, FINE.B, Gbrain 등 실제 포트폴리오.
 
-## 프로젝트 인사이트 (공개 아티클)
-
-- [숙박 브랜드는 예약하기 전부터 시작된다](https://9works.kr/magazine/hospitality-brand-experience.html): 우제스테이와 ALSOLE 사례로 살펴보는 호텔·스테이 브랜딩과 고객 경험 설계. 실제 작업에 근거한 편집 콘텐츠입니다.
-- [식품 패키지는 제품군을 어떻게 구분하고 연결하는가](https://9works.kr/magazine/food-packaging-product-lines.html): 할리스 스틱커피, 공차 우유 앙빵, PUUR로 보는 식품 패키지 디자인의 구조. 실제 작업에 근거한 편집 콘텐츠입니다.
-- [화장품 브랜딩, 용기에서 온라인 구매 경험까지](https://9works.kr/magazine/beauty-brand-packaging-commerce.html): FULIM, 보태니컬, 리셀레클로레 및 뷰티 상세페이지 작업에서 살펴본 시각 체계. 실제 작업에 근거한 편집 콘텐츠입니다.
-- [기술기업의 CI는 사업의 언어를 어떻게 시각화하는가](https://9works.kr/magazine/corporate-identity-startup.html): 테라클·프리비온·태평제지·펜타곤 사례로 살펴보는 기업 브랜딩. 실제 작업에 근거한 편집 콘텐츠입니다.
-- [기업 홈페이지와 IR 디자인은 사업 정보를 어떻게 전달해야 하는가](https://9works.kr/magazine/business-website-ir-design.html): FINE.B·AESOST·Gbrain·QUEST SCHOOL의 공개 프로젝트로 보는 사업 설명과 디지털 운영. 실제 작업에 근거한 편집 콘텐츠입니다.
-- [프로젝트 인사이트 RSS](https://9works.kr/case-insights.xml)
-
 ## 회사와 작업 사례
 
 - [회사 소개](https://9works.kr/about.html): 나인웍스의 미션과 운영 방향.
