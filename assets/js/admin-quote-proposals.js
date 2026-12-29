@@ -1,7 +1,7 @@
 import {auth,db} from './firebase-client.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js';
 import {collection,doc,getDocFromServer,getDocsFromServer,setDoc,writeBatch,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
-import {HOWLIM,VALID_ID,portalKey,quotePath,scopeToText,textToScope,cleanProposal,publicProposalRecord,proposalWithDefaults,won,vat} from './proposal-content.js?v=20261229.9';
+import {HOWLIM,VALID_ID,portalKey,quotePath,scopeToText,textToScope,cleanProposal,publicProposalRecord,proposalWithDefaults,won,vat} from './proposal-content.js?v=20261229.10';
 const el=document.querySelector('[data-admin-panel=proposals]');
 const statuses={ready:'제안 준비',sent:'전달 완료',review:'검토 중',won:'수주 확정',closed:'종료',archived:'보관'};
 const legacy=['airrex','brownrice','daz','iskey','lumiel','migung365','myv','orientgroup','rpbio','s2h','welcare'];
