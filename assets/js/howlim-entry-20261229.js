@@ -42,7 +42,7 @@ form.addEventListener('submit',async event=>{
     }
     message('');
     button.textContent='제안서를 여는 중입니다';
-    await import('./proposal-view.js?v=20261229.7');
+    await import('./proposal-view.js?v=20261229.8');
     unlocked=true;
     password.value='';
     proposal.hidden=false;

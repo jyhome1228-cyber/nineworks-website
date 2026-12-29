@@ -48,3 +48,14 @@ body[data-proposal-id="howlim"] #howlim-proposal[hidden]{display:none!important}
  .howlim-gate.is-leaving{visibility:hidden}
 }
 @media print{.howlim-intro,.howlim-gate.is-leaving{display:none!important}#howlim-proposal.is-revealed{animation:none}}
+
+/* HOWLIM proposal visual refinement: centered entry and neutral outlined boxes. */
+.howlim-entry{text-align:center}
+.howlim-entry-logo{margin-inline:auto}
+.howlim-entry-form label{text-align:center}
+.howlim-password-field{position:relative}
+.howlim-password-field input{padding-inline:52px;text-align:center}
+.howlim-password-toggle{position:absolute;inset-block:0;right:0;min-width:48px}
+body[data-proposal-id="howlim"] .mood-note,
+body[data-proposal-id="howlim"] .money{background:transparent;border:1px solid var(--line);border-radius:6px}
+@media(max-width:360px){.howlim-password-field input{padding-inline:43px}.howlim-password-toggle{min-width:43px;padding-inline:10px}}
