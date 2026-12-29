@@ -35,7 +35,7 @@ window.nwShelf={bind,read,mount,key};
   const params = new URLSearchParams(window.location.search);
   const id = (params.get('article') || '').replace(/[^a-z0-9-]/gi, '');
   const article = data[id];
-  const labels = { strategy: 'Brand Strategy', story: 'Brand Story', experience: 'Retail & Experience' };
+  const labels = { strategy: 'Brand Strategy', story: 'Brand Story', experience: 'Retail & Experience', ai: 'Design After AI' };
 
   const escapeHTML = (value = '') => String(value)
     .replaceAll('&', '&amp;')
@@ -87,6 +87,8 @@ window.nwShelf={bind,read,mount,key};
     </section>`;
   }).join('');
 
+  const signatureHTML = article.signature ? '<div class="magazine-detail-block magazine-detail-copy nw-ai-signature">' + article.signature.map(t=>'<p>'+escapeHTML(t).replaceAll('\n','<br>')+'</p>').join('') + '</div>' : '';
+  const referencesHTML = article.references?.length ? '<section class="magazine-detail-block magazine-detail-copy nw-ai-references"><h2>'+escapeHTML(article.referenceTitle||'참고자료')+'</h2><ul>'+article.references.map(r=>'<li>'+escapeHTML(r.prefix)+'<a href="'+escapeHTML(r.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(r.title)+'</a>'+escapeHTML(r.suffix)+'</li>').join('')+'</ul></section>' : '';
   const currentIndex = list.findIndex((item) => item.id === id);
   const previous = currentIndex > 0 ? list[currentIndex - 1] : null;
   const next = currentIndex >= 0 && currentIndex < list.length - 1 ? list[currentIndex + 1] : null;
@@ -96,16 +98,17 @@ window.nwShelf={bind,read,mount,key};
   </nav>` : '';
 
   root.className = 'portfolio-split-detail';
+  if (article.series) root.classList.add('nw-ai-editorial');
   root.innerHTML = `<aside class="portfolio-detail-sidebar"><div class="portfolio-detail-sidebar__inner">
     <div class="portfolio-detail-sidebar__top">
-      <p class="portfolio-detail-kicker">Design Article / ${escapeHTML(category)}</p>
+      <p class="portfolio-detail-kicker">${escapeHTML(article.series || ('Design Article / '+category))}</p>
       <h1>${escapeHTML(article.title)}</h1>
       <p class="portfolio-detail-scope">${escapeHTML(article.subtitle || '')}</p>
     </div>
     <div class="portfolio-detail-story"><p class="portfolio-detail-story__summary">${escapeHTML(article.summary || '')}</p></div>
     <dl class="portfolio-detail-facts">
       <div><dt>Category</dt><dd>${escapeHTML(category)}</dd></div>
-      <div><dt>Archive</dt><dd>NINEWORKS Design Articles</dd></div>
+      ${article.author ? `<div><dt>Author</dt><dd>${escapeHTML(article.author)}</dd></div>` : ''}<div><dt>Archive</dt><dd>NINEWORKS Design Articles</dd></div>
     </dl>
     ${indexHTML ? `<nav class="portfolio-detail-index" aria-label="아티클 챕터">${indexHTML}</nav>` : ''}
     <a class="portfolio-detail-back" href="magazine.html">← Back to Design Articles</a>
@@ -113,6 +116,8 @@ window.nwShelf={bind,read,mount,key};
   <article class="portfolio-detail-scroll">
     ${introHTML ? `<section class="magazine-detail-intro">${introHTML}</section>` : ''}
     ${sectionsHTML}
+    ${signatureHTML}
+    ${referencesHTML}
     ${endHTML}
   </article>`;
 

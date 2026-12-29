@@ -115,3 +115,14 @@ html body.magazine-detail-page .magazine-member-lock h1{
   line-height:1.4;
   letter-spacing:-.03em;
 }
+
+/* DESIGN AFTER AI: shared article/image reading width and accessible source links. */
+.nw-ai-editorial .magazine-detail-copy,.nw-ai-editorial .magazine-detail-images{width:100%;max-width:720px;margin-inline:0}
+.nw-ai-editorial .magazine-detail-copy p{font-size:16px;line-height:1.88;overflow-wrap:break-word}
+.nw-ai-editorial .nw-ai-signature{margin-top:64px;padding-top:22px;border-top:1px solid #d7d7d3}
+.nw-ai-editorial .nw-ai-references{margin-top:36px;padding:24px 0;border-top:1px solid #d7d7d3;overflow-wrap:anywhere}
+.nw-ai-editorial .nw-ai-references h2{font-size:17px;margin-bottom:16px;font-weight:600}
+.nw-ai-editorial .nw-ai-references ul{padding-left:18px;margin:0;list-style:disc}
+.nw-ai-editorial .nw-ai-references li{font-size:13px;line-height:1.7;margin-bottom:10px}
+.nw-ai-editorial .nw-ai-references a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.nw-ai-editorial .magazine-detail-copy p{font-size:15px;line-height:1.85}.nw-ai-editorial .portfolio-detail-index{max-height:220px;overflow:auto}.nw-ai-editorial .magazine-detail-intro{margin-bottom:64px}.nw-ai-editorial .portfolio-scroll-section+.portfolio-scroll-section{margin-top:68px}}

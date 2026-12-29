@@ -1,6 +1,6 @@
 import {db} from './firebase-client.js';
 import {collection,query,where,getDocs} from 'https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js';
-export const categories={strategy:'브랜드 전략',story:'브랜드 스토리',experience:'공간과 경험'};
+export const categories={strategy:'브랜드 전략',story:'브랜드 스토리',experience:'공간과 경험',ai:'DESIGN AFTER AI'};
 export const validCover=s=>typeof s==='string'&&/^(https:\/\/|\/(?!\/))[^\s\\]+$/i.test(s);
 export function blocks(article){
  return [article?.intro,...(article?.sections||[]).map(s=>s.blocks)].flat().filter(b=>Array.isArray(b?.paragraphs));

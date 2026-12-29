@@ -28,7 +28,7 @@
     const label=root.querySelector('.portfolio-loading p');
     if(label)label.textContent='글을 불러오고 있습니다.';
     const scripts = [
-      'assets/js/magazine-data.js',
+      'assets/js/magazine-data.js?v=20261229.ai1',
       'assets/js/magazine-articles-1.js',
       'assets/js/magazine-articles-2.js',
       'assets/js/magazine-articles-3.js',
@@ -36,8 +36,9 @@
       'assets/js/magazine-articles-5.js',
       'assets/js/magazine-articles-6.js',
       'assets/js/magazine-articles-7.js',
+      'assets/js/magazine-articles-8.js?v=20261229.ai1',
       'assets/js/magazine-hotfix-20260819.js?v=20260819-1',
-      'assets/js/magazine-detail.js?v=29b'
+      'assets/js/magazine-detail.js?v=20261229.ai1'
     ];
     for (const src of scripts) await loadScript(src);
   };

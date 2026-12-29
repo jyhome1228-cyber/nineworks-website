@@ -11,7 +11,7 @@
   const filters=[...document.querySelectorAll('[data-magazine-filter]')];
   const count=document.querySelector('[data-magazine-count]');
   if(!grid)return;
-  const labels={strategy:'Brand Strategy',story:'Brand Story',experience:'Retail & Experience'};
+  const labels={strategy:'Brand Strategy',story:'Brand Story',experience:'Retail & Experience',ai:'Design After AI'};
   const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;");
   if(!data.length){grid.innerHTML='<p class="nw-magazine-empty">등록된 매거진 콘텐츠가 없습니다.</p>';return;}
   // Network failures should leave a readable article link, without a broken cover.
@@ -22,7 +22,7 @@
     <article class="nw-magazine-card" id="mag-${esc(article.id)}" data-category="${esc(article.category)}">
       <a href="/magazine-detail.html?article=${encodeURIComponent(article.id)}" aria-label="${esc(article.title)} 읽기">
         <span class="nw-magazine-card-media"><img src="${esc(article.thumbnail)}" alt="${esc(article.title)}" loading="${index===0?'eager':'lazy'}" decoding="async"></span>
-        <span class="nw-magazine-card-meta"><span>${String(index+1).padStart(2,'0')}</span><span>${esc(labels[article.category]||article.category||'ARTICLE')}</span></span>
+        <span class="nw-magazine-card-meta"><span>${String(index+1).padStart(2,'0')}</span><span>${esc(article.series||labels[article.category]||article.category||'ARTICLE')}</span></span>
         <h2>${esc(article.title)}</h2>
         <p class="nw-magazine-card-summary">${esc(article.subtitle)}</p>
         <span class="nw-magazine-card-read">글 읽기</span>

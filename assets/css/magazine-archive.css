@@ -57,3 +57,6 @@
 }
 .nw-magazine-card-media.is-missing{display:none}
 .nw-magazine-card-media.is-missing+.nw-magazine-card-meta{border-top:1px solid #dedede;padding-top:14px}
+
+@media(min-width:501px) and (max-width:760px){.nw-magazine-filter{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.nw-magazine-filter button{font-size:11px}}
+@media(max-width:500px){.nw-magazine-filter button:nth-child(-n+4){border-bottom:1px solid #ededed}}
