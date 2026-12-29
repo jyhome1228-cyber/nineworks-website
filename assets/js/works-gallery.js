@@ -4294,9 +4294,9 @@
       return groups;
     });
   }
-  function appendCopy(parent, value, cls = '') {
+  function appendCopy(parent, value, cls = '', breakParagraphs = false) {
     if (!text(value)) return;
-    const parts = parent.classList.contains('bc-text') ? editorialParts(value) : value.split(/\n\s*\n/).filter(text);
+    const parts = (breakParagraphs || parent.classList.contains('bc-text')) ? editorialParts(value) : value.split(/\n\s*\n/).filter(text);
     parts.forEach(paragraph => parent.append(copyParagraph(paragraph, cls)));
   }
   function completeSummary(value) {
@@ -4524,7 +4524,7 @@
       if (!details.facts) specs.append(el('p','nw-package-spec-note','소재·인쇄 도수·후가공은 대표 패키지 기준 권장 사양입니다.'));
       const story = el('section','nw-package-story');
       story.append(el('h3','',details.storyTitle || (details.facts ? '상세페이지 구성 의도' : '디자인 설명')));
-      for (const line of list(details.description)) story.append(copyParagraph(String(line)));
+      for (const line of list(details.description)) editorialParts(String(line)).forEach(part => story.append(copyParagraph(part)));
       const detailsGrid = el('div','nw-package-detail-grid');
       detailsGrid.append(specs,story); info.append(detailsGrid);
     }
@@ -5139,6 +5139,8 @@
     if (revision !== hubRevision || hub.state.remoteStatus === 'unavailable') return false;
     const restoreFocus = root.contains(document.activeElement);
     const work = bundle?.caseData || {}, data = { ...p, ...work }, seen = new Set();
+    const general = !isBrandCase(p) && !isConceptWork(p);
+    const narrative = (parent,value,cls='') => appendCopy(parent,value,cls,general);
     // Sidebar summaries supplement the original case copy; CMS edits keep priority.
     ['title', 'subtitle'].forEach(key => {
       if ((p.cmsData && Object.prototype.hasOwnProperty.call(p.cmsData, key)) || text(p[key])) data[key] = p[key];
@@ -5186,7 +5188,7 @@
     if (lead || summary || list(p.features).length) {
       overview.append(el('h2', '', '프로젝트 개요'));
       appendCopy(overview, lead, 'nw-work-lead');
-      if (summary && norm(summary) !== norm(lead)) appendCopy(overview, summary, 'nw-work-summary');
+      if (summary && norm(summary) !== norm(lead)) narrative(overview, summary, 'nw-work-summary');
       if (list(p.features).length) {
         const features = el('ul', 'nw-work-features'); p.features.forEach(value => features.append(el('li', '', value))); overview.append(features);
       }
@@ -5219,11 +5221,11 @@
             list(item.items).forEach(value => { if (text(value)) points.append(el('li', '', value)); });
             if (points.childElementCount) copy.append(points);
           } else {
-            appendCopy(copy, item.text);
+            narrative(copy, item.text);
           }
         });
       } else {
-        list(source.paragraphs).forEach(value => appendCopy(copy, value));
+        list(source.paragraphs).forEach(value => narrative(copy, value));
       }
       if (copy.childElementCount) block.append(copy);
       appendImages(block, source.images, data.title, seen);
@@ -5261,7 +5263,7 @@
       if (target) heading.append(link(label, target, ''));
       else heading.textContent = label;
       section.append(heading);
-      appendCopy(section, copy, 'nw-work-sidebar-copy');
+      narrative(section, copy, 'nw-work-sidebar-copy');
       navigation.append(section);
     };
     if (sidebarOverview || overview.childElementCount) appendSidebarSummary('프로젝트 개요', sidebarOverview, overview.childElementCount ? '#project-overview' : null);
@@ -5280,7 +5282,7 @@
     [overview, projectSections, implementation, related].filter(Boolean).forEach(section => { section.tabIndex = -1; });
     const end = el('section', 'nw-work-next-step');
     end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', contactHref(p)), link(backLabel(true), backHref(p)));
-    const layout = el('div', 'nw-work-layout');
+    const layout = el('div', general ? 'nw-work-layout nw-general-case' : 'nw-work-layout');
     const sidebar = el('aside', 'nw-work-sidebar');
     sidebar.setAttribute('aria-label', '프로젝트 정보');
     const sidebarInner = el('div', 'nw-work-sidebar-inner');

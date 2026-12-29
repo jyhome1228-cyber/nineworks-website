@@ -55,7 +55,7 @@
   const onIntersect=(entries,observer)=>{
     const counts=new Map();
     const lead=document.getElementById('nw-brand-entry')?185:0;
-    const branding=Boolean(root.querySelector('.bc[data-nw-brand-quality]'));
+    const readable=Boolean(root.querySelector('.bc[data-nw-brand-quality],.nw-general-case'));
     for(const {target:t,isIntersecting} of entries){
       if(!isIntersecting)continue;
       observer.unobserve(t);
@@ -67,7 +67,7 @@
       const heading=t.matches('h1,h2,h3');
       // Brand copy must remain readable during fast scrolling. Keep the same
       // rise/ease rhythm, but start slightly faded instead of fully clipped.
-      if(branding){
+      if(readable){
         const small=mobile.matches;
         const frames=[{opacity:small ? .72 : .55,translate:small?'0 4px':'0 8px'},{opacity:1,translate:'0 0'}];
         const delay=Math.min(index,2)*(small?36:step);
@@ -92,7 +92,7 @@
     if(!article||article===current)return;
     current=article;
     normalIo.disconnect();brandIo.disconnect();
-    const io=article.hasAttribute('data-nw-brand-quality')?brandIo:normalIo;
+    const io=article.matches('.bc[data-nw-brand-quality],.nw-general-case')?brandIo:normalIo;
     root.querySelectorAll(copyBlocks).forEach(block=>{
       // These stories have their own text sequences.
       if(block.matches('.bc-copy')&&block.closest('.bc-botanical,.bc-mayer,.bc-reading'))return;
