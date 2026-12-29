@@ -78,3 +78,86 @@ button:focus-visible,a:focus-visible{outline:2px solid #294a76;outline-offset:3p
  .part{padding:15px 0}.part h2{font-size:16px;margin-bottom:10px}.approach-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.approach-grid article{padding:0}.approach-grid p{font-size:10.5px}.scope{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.scope article{padding:8px 0}.scope h3,.approach-grid h3{font-size:13px}.scope li,.terms li{font-size:10.5px;line-height:1.5;margin:3px 0}.schedule,.estimate,.money,.payment{break-inside:avoid}.schedule ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.schedule li{font-size:10.5px;display:block;border-top:1px solid var(--navy);border-bottom:0;padding:6px 0}.estimate{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.money{padding:11px}.money strong{font-size:21px}.foot{padding:10px 0;flex-direction:row}.part h2,.scope h3,.approach-grid h3{break-after:avoid}
  @page{size:A4;margin:13mm}body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Proposal reading rhythm: keep compact type, make the information groups breathe. */
+@media screen{
+ .hero{padding:46px 0 42px}
+ .hero-grid{gap:64px;align-items:center}
+ .eyebrow{margin-bottom:12px}
+ .hero h1{margin-bottom:7px}
+ .project{margin:24px 0 0}
+ .hero .summary{margin-top:12px}
+ .facts{margin:0}
+ .facts div{padding:12px 0}
+ .part{padding:44px 0 46px}
+ .part h2{margin-bottom:26px}
+ .inquiry-grid,.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+ .inquiry-grid article{min-width:0;border-top:1px solid var(--line);padding:18px 0 0}
+ .inquiry-grid h3{font-size:15px;font-weight:650;line-height:1.45;margin:0 0 14px}
+ .inquiry-grid p{margin:0 0 12px;color:var(--body);line-height:1.85}
+ .inquiry-grid p:last-child{margin-bottom:0}
+ .inquiry-grid ul{padding:0;margin:0;list-style:none;color:var(--body)}
+ .inquiry-grid li{position:relative;padding-left:12px;margin:8px 0;line-height:1.8}
+ .inquiry-grid li::before{content:"";position:absolute;left:0;top:.78em;width:3px;height:3px;background:#526579}
+ .approach-lead{max-width:940px;line-height:1.85;margin:0 0 26px}
+ .approach-grid{gap:34px}
+ .approach-grid article{border-top:1px solid var(--line);padding:18px 10px 0 0}
+ .approach-grid h3,.scope h3,.payment h3{margin-bottom:11px}
+ .approach-grid p{line-height:1.85}
+ .scope article{padding:25px 0 29px}
+ .scope article:nth-last-child(-n+2){padding-bottom:0}
+ .scope li,.terms li{margin:7px 0;line-height:1.8}
+ .schedule ol{gap:20px}
+ .schedule li{padding-top:15px;padding-bottom:9px}
+ .schedule li::before{margin-bottom:9px}
+ .schedule>p{margin-top:22px}
+ .estimate{gap:48px}
+ .money{padding:25px 26px}
+ .money strong{margin:9px 0 21px}
+ .money dl div{padding:12px 0}
+ .payment{padding:10px 0}
+ .payment p{margin:10px 0}
+ .terms li{margin:10px 0}
+ .foot{padding:30px 0 36px}
+}
+@media screen and (max-width:900px){
+ .hero-grid{gap:32px}
+ .inquiry-grid,.scope,.estimate{column-gap:28px}
+ .approach-grid{gap:20px}
+}
+@media screen and (max-width:760px){
+ .hero{padding:32px 0 30px}
+ .hero-grid{gap:23px;align-items:start}
+ .eyebrow{margin-bottom:9px}
+ .hero h1{margin-bottom:5px}
+ .project{margin-top:20px}
+ .facts div{padding:10px 0}
+ .part{padding:33px 0 35px}
+ .part h2{margin-bottom:21px}
+ .inquiry-grid,.scope,.estimate,.approach-grid{grid-template-columns:minmax(0,1fr)}
+ .inquiry-grid,.approach-grid{gap:24px}
+ .inquiry-grid article,.approach-grid article{padding:15px 0 0}
+ .inquiry-grid h3,.approach-grid h3,.scope h3,.payment h3{font-size:14px;margin-bottom:10px}
+ .inquiry-grid p,.inquiry-grid li{font-size:13.5px;line-height:1.82}
+ .approach-lead{margin-bottom:20px}
+ .scope article,.scope article:nth-last-child(-n+2){padding:20px 0 24px}
+ .scope article:last-child{padding-bottom:0}
+ .scope li,.terms li{font-size:13.5px;margin:7px 0;line-height:1.8}
+ .schedule ol{gap:0}
+ .schedule li{padding:11px 0}
+ .schedule li::before{margin:0}
+ .schedule>p{margin-top:18px}
+ .estimate{gap:24px}
+ .money{padding:19px 18px}
+ .money strong{margin:7px 0 16px}
+ .money dl div{padding:10px 0}
+ .payment{padding:0}
+ .foot{padding:24px 0 28px}
+}
+@media print{
+ .inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;break-inside:avoid}
+ .inquiry-grid h3{font-size:13px;margin:0 0 6px}
+ .inquiry-grid p,.inquiry-grid li{font-size:10.5px;line-height:1.55;margin:4px 0}
+ .inquiry-grid ul{padding-left:14px;margin:0}
+ .approach-lead{max-width:none;margin-bottom:10px}
+}
