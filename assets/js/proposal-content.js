@@ -22,7 +22,7 @@ export const HOWLIM = Object.freeze({
     {title:'브랜드 아이덴티티 및 가이드라인',items:['로고·심볼, 컬러·서체 등 핵심 시각 시스템 구축','브랜드 기본 가이드 및 응용 방향 정리']},
     {title:'공간 사인 및 인쇄물',items:['공간 사인 및 현장 안내 디자인 지원','명함·포스터·안내자료 등 필요한 인쇄물 디자인 및 제작 협의 지원']},
     {title:'홈페이지 및 관리자 구축',items:['PC·모바일 반응형 공식 홈페이지 및 예약 서비스 연결','홈페이지 운영에 필요한 기본 관리자 기능 구축','네이버·구글·빙 기본 검색 등록 및 SEO·GEO 설정']},
-    {title:'SNS 및 브랜드 콘텐츠',items:['인스타그램 피드 등 브랜드 콘텐츠 기획·디자인 지원','오픈 및 운영 일정에 맞춘 홈페이지·SNS 콘텐츠 구축']},
+    {title:'SNS 및 브랜드 콘텐츠',items:['인스타그램 피드 등 브랜드 콘텐츠 기획·디자인 지원','오픈 및 운영 일정에 맞춘 홈페이지·SNS 콘텐츠 구축','매거진형 브랜드 콘텐츠 기획·제작 및 웹페이지 적용']},
     {title:'프로젝트 지원 및 보완',items:['6개월간 협의된 범위 내 디자인 및 홈페이지 보완','최종 디자인 자료 정리 및 홈페이지 운영 안내']}
   ],
   terms:[
@@ -116,5 +116,10 @@ export function proposalWithDefaults(id,proposal={}){
     return LEGACY_HOWLIM.sections.find(old=>old.title===priorTitle)||s;
   });
   if(revised.sections===undefined||same(revised.sections,PREVIOUS_HOWLIM.sections)||same(revised.sections,olderSections))revised.sections=HOWLIM.sections;
+  // Extend the unchanged prior content scope; preserve administrator-customized sections.
+  const priorContentScope={title:'SNS 및 브랜드 콘텐츠',items:['인스타그램 피드 등 브랜드 콘텐츠 기획·디자인 지원','오픈 및 운영 일정에 맞춘 홈페이지·SNS 콘텐츠 구축']};
+  if(Array.isArray(revised.sections))revised.sections=revised.sections.map(section=>
+    same(section,priorContentScope)?HOWLIM.sections.find(s=>s.title===priorContentScope.title):section
+  );
   return revised;
 }

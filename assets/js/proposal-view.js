@@ -1,4 +1,4 @@
-import { HOWLIM, VALID_ID, portalKey, cleanProposal, proposalWithDefaults, won, vat } from './proposal-content.js?v=20261229.7';
+import { HOWLIM, VALID_ID, portalKey, cleanProposal, proposalWithDefaults, won, vat } from './proposal-content.js?v=20261229.8';
 const id=document.body.dataset.proposalId||new URLSearchParams(location.search).get('id')||'';
 const root=document.querySelector('#proposal-root');
 const note=document.querySelector('#proposal-notice');
