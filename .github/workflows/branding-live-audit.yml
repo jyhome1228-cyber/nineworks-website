@@ -7,6 +7,8 @@ on:
       - 'portfolio-detail.html'
       - 'selected-works.html'
       - 'assets/js/brand-live-quality.js'
+      - 'assets/js/brand-editorial-motion.js'
+      - 'assets/css/branding-editorial-20261229.css'
       - 'assets/js/brand-vector-qa.js'
       - 'assets/js/selected-works.js'
       - 'assets/js/*-story.js'
@@ -34,5 +36,7 @@ jobs:
         if: always()
         with:
           name: branding-live-audit
-          path: branding-live-audit.json
+          path: |
+            branding-live-audit.json
+            branding-editorial-screens/
           if-no-files-found: warn

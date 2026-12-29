@@ -1,8 +1,10 @@
 /* Read-only deployment QA. Run after GitHub Pages has published the branding changes. */
 import { chromium } from 'playwright';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 const base=process.env.BRANDING_QA_BASE || 'https://9works.kr';
 const galleryScript=(await readFile(new URL('../portfolio-detail.html',import.meta.url),'utf8')).match(/src="([^"]*\/works-gallery\.js\?[^"]+)"/)?.[1];
+const sampleIds=new Set(['cfinder','pentagon','ouga-x-monggo','myungwon-museum']);
+await mkdir('branding-editorial-screens',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
 const report={base,started:new Date().toISOString(),projects:[],list:null};
@@ -12,6 +14,7 @@ async function fresh(){
  const page=await context.newPage();
  // QA visits must not add portfolio view/like events.
  await page.route('**/portfolio-stats.js?*',r=>r.fulfill({contentType:'text/javascript',body:'export function mountPortfolioStats(){}'}));
+ await page.route('**/traffic-tracker-v2.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
  await page.addInitScript(()=>window.addEventListener('nw:journey-work',e=>e.stopImmediatePropagation(),true));
  return page;
 }
@@ -41,7 +44,8 @@ try{
  const listImages=await inspectImages(list,'main .nw-selected-card img');
  report.list={count:links.length,images:listImages,failures:listImages.filter(x=>!x.loaded||x.src!==x.resolvedSrc)};
  await list.close();
- const jobs=[...links], workers=Array.from({length:3},async()=>{
+ // Verify the exact responsive CSS + motion bundle served by the live site.
+ const jobs=[...links].sort((a,b)=>Number(sampleIds.has(id(b)))-Number(sampleIds.has(id(a)))), workers=Array.from({length:3},async()=>{
    const page=await fresh();
    while(jobs.length){
      const url=jobs.shift(),row={id:id(url),url,errors:[]};
@@ -52,15 +56,47 @@ try{
        row.images=await inspectImages(page,'#main .bc img');
        row.failedImages=row.images.filter(x=>!x.loaded||x.src!==x.resolvedSrc);
        const dimensions=async()=>page.evaluate(()=>({
+         editorial:(()=>{
+           const article=document.querySelector('.bc[data-nw-brand-quality]');
+           const main=document.querySelector('#main');
+           const sections=[...article.querySelectorAll(':scope > .bc-copy')];
+           const paragraphs=[...article.querySelectorAll('.bc-copy .bc-text > p')];
+           const first=sections[0];
+           const a=article.getBoundingClientRect(),m=main.getBoundingClientRect();
+           return {mainWidth:m.width,articleWidth:a.width,inset:Math.round(a.left-m.left),
+             firstColumns:first?getComputedStyle(first).gridTemplateColumns:null,
+             firstPadding:first?getComputedStyle(first).paddingTop:null,
+             paragraphCount:paragraphs.length,
+             overflow:paragraphs.filter(p=>p.clientWidth&&p.scrollWidth>p.clientWidth+2).map(p=>p.textContent.slice(0,70)),
+             tiny:paragraphs.filter(p=>p.getClientRects().length&&parseFloat(getComputedStyle(p).fontSize)<14).length};
+         })(),
          viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
          logos:[...document.querySelectorAll('.nw-vqa-board img,.bc img[data-nw-brand-logo]')].filter(i=>i.getClientRects().length>0).map(i=>({src:i.getAttribute('src'),fit:getComputedStyle(i).objectFit,clip:getComputedStyle(i).clipPath})),
          sections:document.querySelectorAll('.bc-copy').length
        }));
+       const snapshot=async width=>{
+         // Capture a settled live page and the first narrative section below the sticky header.
+         if(!sampleIds.has(row.id))return;
+         await page.evaluate(()=>window.scrollTo(0,0));
+         await page.locator('#nw-brand-entry').waitFor({state:'detached',timeout:12000});
+         await page.waitForTimeout(650);
+         await page.screenshot({path:'branding-editorial-screens/'+row.id+'-'+width+'-intro.png'});
+         const first=page.locator('.bc-copy').first();
+         await first.evaluate(e=>window.scrollTo({top:e.getBoundingClientRect().top+scrollY-84,behavior:'instant'}));
+         await page.waitForTimeout(700);
+         await page.screenshot({path:'branding-editorial-screens/'+row.id+'-'+width+'-copy.png'});
+       };
        row.mobile=await dimensions();
+       await snapshot(390);
        await page.setViewportSize({width:1440,height:950});
+       await page.waitForTimeout(180);
        row.desktop=await dimensions();
+       await snapshot(1440);
        for(const [name,size] of Object.entries({mobile:row.mobile,desktop:row.desktop})){
          if(size.scroll>size.viewport+1)row.errors.push(name+' overflow');
+         if(size.editorial.overflow.length)row.errors.push(name+' copy overflow');
+         if(name==='mobile'&&size.editorial.firstColumns?.trim().split(/\s+/).length>1)row.errors.push('mobile copy not single-column');
+         if(name==='mobile'&&size.editorial.firstPadding&&parseFloat(size.editorial.firstPadding)>30)row.errors.push('mobile copy padding');
          if(size.logos.some(i=>i.fit!=='contain'||i.clip!=='none'))row.errors.push(name+' unsafe logo fit');
        }
        const board=page.locator('.nw-vqa-board');

@@ -3,6 +3,7 @@
   if(!root||!window.IntersectionObserver||!Element.prototype.animate)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const effects=new Set();
+  const mobile=matchMedia('(max-width: 760px)');
   const tokens=getComputedStyle(document.documentElement);
   const ease=tokens.getPropertyValue('--nw-ease').trim()||'cubic-bezier(.22,1,.36,1)';
   const step=parseFloat(tokens.getPropertyValue('--nw-step'))||72;
@@ -51,25 +52,37 @@
 
   // Observe paragraphs, not whole columns. Stagger only visible siblings in the same frame.
   const groups=new WeakMap();
-  const io=new IntersectionObserver(entries=>{
+  const onIntersect=(entries,observer)=>{
     const counts=new Map();
     const lead=document.getElementById('nw-brand-entry')?185:0;
+    const branding=Boolean(root.querySelector('.bc[data-nw-brand-quality]'));
     for(const {target:t,isIntersecting} of entries){
       if(!isIntersecting)continue;
-      io.unobserve(t);
+      observer.unobserve(t);
       if(reduced.matches||document.hidden||!t.isConnected||t.matches(':focus-within'))continue;
       const group=groups.get(t);
       if(!group){artwork(t);continue}
       const index=counts.get(group)||0;
       counts.set(group,index+1);
       const heading=t.matches('h1,h2,h3');
+      // Brand copy must remain readable during fast scrolling. Keep the same
+      // rise/ease rhythm, but start slightly faded instead of fully clipped.
+      if(branding){
+        const small=mobile.matches;
+        const frames=[{opacity:small ? .72 : .55,translate:small?'0 4px':'0 8px'},{opacity:1,translate:'0 0'}];
+        const delay=Math.min(index,2)*(small?36:step);
+        play(t,frames,heading?(small?340:460):(small?300:400),delay);
+        continue;
+      }
       const frames=heading?[
         {opacity:0,translate:'0 var(--nw-rise,16px)',clipPath:'inset(-.25em -.35em 96%)'},
         {opacity:1,translate:'0 0',clipPath:'inset(-.25em -.35em -.25em)'}
       ]:[{opacity:0,translate:'0 calc(var(--nw-rise,16px) * .7)'},{opacity:1,translate:'0 0'}];
       play(t,frames,heading?titleTime:copyTime,lead+Math.min(index,3)*step);
     }
-  },{rootMargin:'0px 0px 12px 0px'});
+  };
+  const normalIo=new IntersectionObserver(onIntersect,{rootMargin:'0px 0px 12px 0px'});
+  const brandIo=new IntersectionObserver(onIntersect,{rootMargin:'0px 0px 96px 0px'});
 
   const copyBlocks='.bc-meta,.project-brief,.bc-copy,.nw-work-intro,.nw-work-sidebar-section,.nw-work-overview,.nw-work-chapter-copy,.nw-work-next-step,.nw-work-spec';
   const copyParts=':scope > :is(h1,h2,h3,p,ul,dl,.brief-copy,.brief-tags,.brief-chips),:scope > .bc-text > :is(h3,p,ul)';
@@ -78,7 +91,8 @@
     const article=root.querySelector('.bc,.nw-work-layout');
     if(!article||article===current)return;
     current=article;
-    io.disconnect();
+    normalIo.disconnect();brandIo.disconnect();
+    const io=article.hasAttribute('data-nw-brand-quality')?brandIo:normalIo;
     root.querySelectorAll(copyBlocks).forEach(block=>{
       // These stories have their own text sequences.
       if(block.matches('.bc-copy')&&block.closest('.bc-botanical,.bc-mayer,.bc-reading'))return;

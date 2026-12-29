@@ -1,0 +1,82 @@
+/* Branding phase 2 — typography and editorial rhythm, not the artwork.
+   The quality marker excludes development, independent concepts and other portfolios. */
+#main .bc[data-nw-brand-quality] > .bc-copy {
+  align-items:start;
+  min-width:0;
+  margin-inline:0;
+  width:100%;
+  box-sizing:border-box;
+  padding-block:clamp(24px,3.1vw,44px);
+}
+#main .bc[data-nw-brand-quality] > .bc-copy > h2 {
+  font-size:clamp(15px,1.15vw,17px);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+#main .bc[data-nw-brand-quality] .bc-copy > .bc-text {
+  min-width:0;
+  max-width:52em;
+}
+#main .bc[data-nw-brand-quality] .bc-copy .bc-text > h3 {
+  font-size:clamp(16px,1.2vw,18px);
+  line-height:1.5;
+  font-weight:600;
+}
+#main .bc[data-nw-brand-quality] .bc-copy .bc-text > p {
+  font-size:15px;
+  line-height:1.82;
+  letter-spacing:-.03em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+  margin-block:0;
+}
+#main .bc[data-nw-brand-quality] .bc-copy .bc-text > h3 + p,
+#main .bc[data-nw-brand-quality] .bc-copy .bc-text > p + p {margin-top:.75em}
+#main .bc[data-nw-brand-quality] .bc-copy + .bc-copy {border-top:0;padding-top:0}
+#main .bc[data-nw-brand-quality] .bc-copy :is(h2,h3) {
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
+}
+#main .brand-split:has(>.bc[data-nw-brand-quality]) .brief-copy > p {font-size:14px;line-height:1.78}
+#main .brand-split:has(>.bc[data-nw-brand-quality]) .brief-copy > p + p {margin-top:.65em}
+@media(max-width:760px){
+  /* Use the shell's 16px inset once. Project-specific image proportions stay intact. */
+  body.nw-work-page #main.bc-main:has(.bc[data-nw-brand-quality]){
+    width:calc(100% - 32px)!important;
+    max-width:none!important;
+    margin-inline:auto!important;
+    padding-inline:0!important;
+  }
+  #main.bc-main .bc[data-nw-brand-quality]{
+    width:100%!important;max-width:none!important;min-width:0;
+    margin-inline:0!important;padding-inline:0!important;
+    --space:28px!important;
+  }
+  #main .bc[data-nw-brand-quality] > .bc-copy {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+    padding-block:22px 18px;
+    margin-top:0;
+    scroll-margin-top:calc(var(--nw-header-height,72px) + 12px);
+  }
+  #main .bc[data-nw-brand-quality] > .bc-copy + .bc-copy{padding-top:0}
+  #main .bc[data-nw-brand-quality] .bc-copy > .bc-text{width:100%;max-width:none}
+  #main .bc[data-nw-brand-quality] > .bc-copy > h2{font-size:15px;line-height:1.45}
+  #main .bc[data-nw-brand-quality] .bc-copy .bc-text > h3{font-size:16px;line-height:1.5}
+  #main .bc[data-nw-brand-quality] .bc-copy .bc-text > p{font-size:15px;line-height:1.78}
+  #main .bc[data-nw-brand-quality] > .bc-meta{
+    grid-template-columns:minmax(0,1fr);gap:12px;
+    padding-block:20px 18px;
+  }
+  #main .bc[data-nw-brand-quality] > .bc-meta h1{font-size:22px;line-height:1.35}
+  #main .brand-split > .bc[data-nw-brand-quality] > .project-brief{
+    padding:16px 0 0;margin:0 0 20px;
+  }
+  #main .brand-split > .bc[data-nw-brand-quality] > .project-brief h2{margin-top:16px}
+  #main .brand-split > .bc[data-nw-brand-quality] > .project-brief h2:first-child{margin-top:0}
+  #main .brand-split > .bc[data-nw-brand-quality] > .project-brief .brief-link{margin-top:16px}
+  #main .bc[data-nw-brand-quality] > .bc-gallery{gap:12px;margin-bottom:20px}
+  #main .bc[data-nw-brand-quality] > .bc-gallery:has(+.bc-gallery){margin-bottom:12px}
+}
