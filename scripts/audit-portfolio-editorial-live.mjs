@@ -47,17 +47,21 @@ async function archive(page,row){
  const activation=page.locator('[data-work-grid] a[data-work-id][aria-haspopup="dialog"]').first();
  if(await activation.count()){
    await activation.click();const dialog=page.locator('dialog[open]').first();await dialog.waitFor({timeout:12000});
-   await page.waitForTimeout(500);checkImages(row,await images(page,'dialog[open] img',2));
+   await dialog.locator('img').first().waitFor({timeout:15000});checkImages(row,await images(page,'dialog[open] img',2));
    row.modal=await dialog.evaluate(e=>{const r=e.getBoundingClientRect(), c=e.querySelector('.nw-package-content'), x=e.querySelector('.nw-package-close');return {width:r.width,height:r.height,left:r.left,right:r.right,viewport:innerWidth,contentWidth:c?.clientWidth,contentScroll:c?.scrollWidth,closeWidth:x?.getBoundingClientRect().width}});
    if(row.modal.left<-2||row.modal.right>row.modal.viewport+2)row.errors.push('modal outside viewport');
    if(row.modal.contentScroll>row.modal.contentWidth+3)row.errors.push('modal horizontal overflow');
    await snap(page,row,'modal');
+   if(row.width===390&&await dialog.locator('.nw-package-info').count()){
+     const action=dialog.locator('.nw-package-info :is(button,a[href])').last();
+     if(await action.count()){await action.scrollIntoViewIfNeeded();await snap(page,row,'modal-bottom');}
+   }
    await page.keyboard.press('Escape');
    await dialog.waitFor({state:'hidden',timeout:5000});row.closed=true;
  }else if(row.cards){
    const a=page.locator('[data-work-grid] a[data-work-id]').first();
    row.detail=await a.getAttribute('href');
-   if(row.detail?.includes('portfolio-detail')){await a.click();await page.locator('#main .nw-work-layout,#main .bc').first().waitFor({timeout:18000});checkLayout(row,await layout(page,'#main .nw-general-case'),row.width===390);await snap(page,row,'detail')}
+   if(row.detail?.includes('portfolio-detail')){await a.click();await page.locator('#main .nw-work-layout,#main .bc').first().waitFor({timeout:18000});row.detailLayout=await layout(page,'#main .nw-general-case');checkLayout(row,row.detailLayout,row.width===390);checkImages(row,await images(page,'#main .nw-work-story img,#main .bc img',3));await snap(page,row,'detail')}
  }
 }
 async function development(page,row){
@@ -69,15 +73,21 @@ async function development(page,row){
    checkImages(row,await images(page,'.nw-dev-case img'));await snap(page,row,'list');return;
  }
  const path=row.id==='fineb'?'/works/fineb/':row.id==='tne-epc'?'/works/tne-epc/':'/portfolio-detail.html?work='+row.id+'&from=projects&type=website';
- const selector=row.id==='fineb'||row.id==='tne-epc'?'#main.nw-dev-case-detail .nw-work-layout':'#main .nw-general-case';
+ const dedicated=row.id==='fineb'||row.id==='tne-epc';
+ // REL:IM and KEKOMI are existing hybrid website/branding stories, not dedicated development cases.
+ const selector=dedicated?'#main.nw-dev-case-detail .nw-work-layout':'#main :is(.nw-general-case,.bc)';
  await goto(page,path);
  await page.locator(selector).first().waitFor({timeout:18000});
- row.layout=await layout(page,selector);checkLayout(row,row.layout,row.width===390,row.width===1440);
- checkImages(row,await images(page,'#main .nw-work-story img',5));await snap(page,row,'overview');
+ row.layout=await layout(page,selector);checkLayout(row,row.layout,dedicated&&row.width===390,dedicated&&row.width===1440);
+ checkImages(row,await images(page,'#main .nw-work-story img,#main .bc img',5));await snap(page,row,'overview');
  if(row.id==='fineb'){
    await page.locator('#fb-page-picker').selectOption('/production.html');
    await page.waitForFunction(()=>document.querySelector('#fb-view-url')?.textContent.includes('production.html'),null,{timeout:7000});
-   await page.locator('[data-view-mode="mobile"]').click();row.interaction='page selection and mobile preview';
+   await page.locator('[data-view-mode="mobile"]').click();
+   await page.waitForFunction(()=>document.querySelector('[data-view-mode="mobile"]')?.getAttribute('aria-pressed')==='true');
+   await page.waitForFunction(()=>!document.querySelector('.fb-view-stage')?.classList.contains('is-loading'),null,{timeout:15000});
+   row.interaction='page selection and mobile preview';row.viewerStatus=await page.locator('#fb-view-status').textContent();
+   if(!row.viewerStatus.includes('읽기 전용'))row.warnings.push({externalViewer:row.viewerStatus});
    await snap(page,row,'viewer');
  }else if(row.id==='tne-epc'){
    const tab=page.locator('#region-tabs [data-region="incheon"]');
