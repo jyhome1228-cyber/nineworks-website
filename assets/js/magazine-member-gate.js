@@ -38,7 +38,7 @@
       'assets/js/magazine-articles-7.js',
       'assets/js/magazine-articles-8.js?v=20261229.ai1',
       'assets/js/magazine-hotfix-20260819.js?v=20260819-1',
-      'assets/js/magazine-detail.js?v=20261229.ai1'
+      'assets/js/magazine-detail.js?v=20261229.reading2'
     ];
     for (const src of scripts) await loadScript(src);
   };

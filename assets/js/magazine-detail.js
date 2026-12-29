@@ -4,7 +4,7 @@ function read(){
  try{return JSON.parse(localStorage.getItem(key)||'[]').filter(i=>typeof i.title==='string'&&/^\/(?!\/)/.test(i.url)&&new URL(i.url,location.origin).origin===location.origin)}catch{return []}
 }
 function bind(btn,item){
- const note=document.createElement('span');note.setAttribute('role','status');note.style.cssText='display:block;font:400 14px/1.6 Pretendard,sans-serif';
+ const note=document.createElement('span');note.setAttribute('role','status');note.className='nw-magazine-save-status';
  btn.after(note);
  const sync=()=>{const active=read().some(i=>i.url===item.url);btn.textContent=active?'저장 취소':item.kind+' 담기';btn.setAttribute('aria-pressed',String(active))};
  sync();
@@ -16,7 +16,7 @@ function bind(btn,item){
  };
 }
 function mount(parent,item){
- const b=document.createElement('button');b.type='button';b.style.cssText='display:block;margin:14px 0 6px;background:white;color:#171717;border:1px solid #bbb;padding:7px 12px;font:500 13px Pretendard,sans-serif;cursor:pointer;border-radius:0';parent.append(b);bind(b,item)
+ const b=document.createElement('button');b.type='button';b.className='nw-magazine-save';parent.append(b);bind(b,item)
 }
 window.nwShelf={bind,read,mount,key};
 })();
@@ -75,12 +75,16 @@ window.nwShelf={bind,read,mount,key};
   const category = labels[article.category] || article.category || 'Design Article';
   const indexHTML = sections.map((section, index) => `<a href="#work-section-${index + 1}"><span>${String(index + 1).padStart(2, '0')}</span>${escapeHTML(section.title || section.label || `Chapter ${index + 1}`)}</a>`).join('');
 
+  const summary = String(article.summary || "").trim();
+  const normalized = text => String(text || "").replace(/\s+/g, " ").trim();
+  const introText = (article.intro || []).filter(b=>b.type==="text").flatMap(b=>b.paragraphs || []).map(normalized).join(" ");
+  const sidebarSummary = summary && !introText.includes(normalized(summary)) ? summary : "";
   const introHTML = (article.intro || []).map((block, index) => renderBlock(block, index < 2 ? 'eager' : 'lazy')).join('');
   const sectionsHTML = sections.map((section, index) => {
     const blocks = (section.blocks || []).map((block) => renderBlock(block)).join('');
     return `<section class="portfolio-scroll-section" id="work-section-${index + 1}">
       <header class="portfolio-scroll-section__head">
-        <div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">${String(index + 1).padStart(2, '0')}</span><span class="portfolio-scroll-section__label">${escapeHTML(section.label || `Chapter ${index + 1}`)}</span></div>
+        <div class="portfolio-scroll-section__meta"><span class="portfolio-scroll-section__index">${String(index + 1).padStart(2, '0')}</span><span class="portfolio-scroll-section__label">${escapeHTML(section.label || "")}</span></div>
         <h2>${escapeHTML(section.title || `Chapter ${index + 1}`)}</h2>
       </header>
       ${blocks}
@@ -105,23 +109,46 @@ window.nwShelf={bind,read,mount,key};
       <h1>${escapeHTML(article.title)}</h1>
       <p class="portfolio-detail-scope">${escapeHTML(article.subtitle || '')}</p>
     </div>
-    <div class="portfolio-detail-story"><p class="portfolio-detail-story__summary">${escapeHTML(article.summary || '')}</p></div>
+    ${sidebarSummary ? `<div class="portfolio-detail-story"><p class="portfolio-detail-story__summary">${escapeHTML(sidebarSummary)}</p></div>` : ""}
     <dl class="portfolio-detail-facts">
       <div><dt>Category</dt><dd>${escapeHTML(category)}</dd></div>
-      ${article.author ? `<div><dt>Author</dt><dd>${escapeHTML(article.author)}</dd></div>` : ''}<div><dt>Archive</dt><dd>NINEWORKS Design Articles</dd></div>
+      ${article.author ? `<div><dt>Author</dt><dd>${escapeHTML(article.author)}</dd></div>` : ''}
     </dl>
-    ${indexHTML ? `<nav class="portfolio-detail-index" aria-label="아티클 챕터">${indexHTML}</nav>` : ''}
+    ${indexHTML ? `<details class="magazine-toc"><summary>목차 (${sections.length})</summary><nav class="portfolio-detail-index" aria-label="아티클 챕터">${indexHTML}</nav></details>` : ''}
     <a class="portfolio-detail-back" href="magazine.html">← Back to Design Articles</a>
   </div></aside>
-  <article class="portfolio-detail-scroll">
+  <article class="portfolio-detail-scroll"><div class="magazine-reading-column">
     ${introHTML ? `<section class="magazine-detail-intro">${introHTML}</section>` : ''}
     ${sectionsHTML}
     ${signatureHTML}
     ${referencesHTML}
     ${endHTML}
-  </article>`;
+  </div></article>`;
 
   const title=root.querySelector('h1');
   if(title)nwShelf.mount(title.parentElement,{title:article.title,kind:'매거진',url:'/magazine-detail.html?article='+encodeURIComponent(id)});
+  const sidebar = root.querySelector('.portfolio-detail-sidebar__inner');
+  const toc = root.querySelector('.magazine-toc');
+  // Keep the left column fixed only when all of it fits in the viewport.
+  // Expanded long tables of contents flow naturally with the document.
+  const desktop = window.matchMedia('(min-width:1001px)');
+  const refreshSticky = () => {
+    if (!sidebar) return;
+    const header = document.querySelector('.nw-header');
+    const available = window.innerHeight - (header?.getBoundingClientRect().height || 72) - 8;
+    sidebar.classList.toggle('is-reading-sticky', desktop.matches && sidebar.offsetHeight <= available);
+  };
+  if (sidebar && window.ResizeObserver) new ResizeObserver(refreshSticky).observe(sidebar);
+  if (toc) {
+    toc.addEventListener('toggle', refreshSticky);
+    // On tall desktops, expose the index if it fits; otherwise leave it collapsed.
+    if (desktop.matches && window.innerHeight >= 900) {
+      toc.open = true;
+      if (sidebar.offsetHeight > window.innerHeight - (document.querySelector('.nw-header')?.offsetHeight || 72) - 8) toc.open = false;
+    }
+  }
+  refreshSticky();
+  window.addEventListener('resize',refreshSticky,{passive:true});
+  document.fonts?.ready.then(refreshSticky);
   window.dispatchEvent(new Event('resize'));
 })();
