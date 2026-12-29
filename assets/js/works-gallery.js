@@ -4281,10 +4281,16 @@
   function editorialParts(value) {
     return value.split(/\n\s*\n/).map(part=>part.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).flatMap(part=>{
       const sentences=part.split(/(?<=[가-힣][.!?。])\s+|(?<=[가-힣][.!?。][”’"'])\s+|(?<=[가-힣]\.)(?=[가-힣A-Z])/u);
-      // Combine closely related sentences in readable groups; preserve all original wording.
-      if(sentences.length<3 || part.length<120)return [part];
+      // Preserve short thought groups and authored paragraph boundaries. Long sections
+      // become two balanced paragraphs rather than one forced line per sentence.
+      if(sentences.length<2 || part.length<120)return [part];
+      if(sentences.length===2)return sentences.every(x=>x.length>=55)&&part.length>=150 ? sentences : [part];
       const groups=[];
-      for(let i=0;i<sentences.length;i+=2)groups.push(sentences.slice(i,i+2).join(' '));
+      for(let i=0;i<sentences.length;){
+        const remaining=sentences.length-i;
+        const count=remaining===3 ? (sentences[i].length>=55 ? 1 : 3) : Math.min(2,remaining);
+        groups.push(sentences.slice(i,i+count).join(' '));i+=count;
+      }
       return groups;
     });
   }
@@ -5078,12 +5084,16 @@
         };
         chips.append(chip);
       }
-      info.append(el('h2','','Project Overview'),el('div','brief-copy',description.replaceAll('. ','.\n')),el('h2','','Keywords'),el('div','brief-tags',keywords),label,chips,link('프로젝트 문의하기','/contact.html','brief-link'));
+      const briefCopy=el('div','brief-copy');
+      // The rail uses normal semantic paragraphs on both desktop and mobile.
+      // Existing single newlines were sentence separators, not layout instructions.
+      editorialParts(description).forEach(part=>briefCopy.append(copyParagraph(part)));
+      info.append(el('h2','','Project Overview'),briefCopy,el('h2','','Keywords'),el('div','brief-tags',keywords),label,chips,link('프로젝트 문의하기','/contact.html','brief-link'));
       css.textContent+=`
 #main .brand-split .project-brief{border-top:1px solid #ddd;padding:20px 0 6px;margin:22px 0 0;display:block;width:100%;font:400 15px/1.72 Pretendard,sans-serif;color:#181818;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
 #main .project-brief h2{font:600 14px/1.5 Pretendard,sans-serif;letter-spacing:-.02em;margin:20px 0 6px}
 #main .project-brief h2:first-child{margin-top:0}
-#main .brief-copy{white-space:pre-line;text-wrap:pretty}
+#main .brief-copy{white-space:normal;text-wrap:pretty}
 #main .brief-tags{font-size:14px}
 #main .brief-chips{display:flex;gap:5px}
 #main .brief-chips button{border:0;box-shadow:inset 0 0 0 1px #0001;flex:1;min-width:0;cursor:pointer;border-radius:0;height:32px;transition:transform .2s}
