@@ -2,6 +2,11 @@ export const HOWLIM = Object.freeze({
   title:'HOWLIM 하울림', client:'하울림', subtitle:'Premium Outdoor Retreat', project:'통합 브랜드 아이덴티티 및 디지털 서비스 구축',
   date:'2026-12-29', amount:15000000, weeks:'약 10주',
   summary:'경기도 포천의 자연환경과 건축적 완성도를 바탕으로 하울림만의 아웃도어 스테이 경험을 구축합니다. 브랜드 전략부터 시각 체계, 현장 안내, 인쇄물, 홈페이지 및 관리자 시스템까지 하나의 브랜드 언어로 연결하여 오픈에 필요한 디자인과 운영 기반을 마련합니다.',
+  approach:[
+    {title:'건축과 브랜드의 연결',items:['포천의 자연환경과 건축의 소재, 비례, 공간 동선을 이해하고 하울림만의 시각 언어와 안내 체계로 확장합니다.']},
+    {title:'일관된 체류 경험',items:['홈페이지에서의 공간 탐색과 예약, 현장 도착과 객실 이용까지 고객이 마주하는 브랜드의 흐름을 정리합니다.']},
+    {title:'오픈 이후의 운영 기반',items:['인쇄 제작 지원, 응용 디자인 가이드, 웹사이트 관리자 기능을 연결해 운영 과정에서도 브랜드의 일관성을 유지하도록 설계합니다.']}
+  ],
   sections:[
     {title:'브랜드 전략 및 기획',items:['시장 및 경쟁 브랜드 조사, 핵심 고객과 포지셔닝 정의','브랜드 미션·비전·핵심 가치 수립','브랜드 스토리, 슬로건 및 커뮤니케이션 톤앤매너 개발','향후 아웃도어 라이프스타일 브랜드 확장 방향 제안']},
     {title:'브랜드 아이덴티티 및 가이드라인',items:['국문·영문 로고, 심볼 및 로고 조합 시스템','브랜드 컬러, 국문·영문 서체, 그래픽 모티브','이미지 및 사진 아트디렉션 방향','로고 사용 규정과 응용 체계를 포함한 브랜드 디자인 가이드라인']},
@@ -36,6 +41,16 @@ export function cleanProposal(p={}){
   const lines=(v,n=50)=>Array.isArray(v)?v.slice(0,n).map(x=>text(x,1000)).filter(Boolean):[];
   const amount=Number(p.amount);
   if(!Number.isSafeInteger(amount)||amount<0||amount>10000000000)throw new Error('견적 금액을 확인해 주세요.');
-  const sections=Array.isArray(p.sections)?p.sections.slice(0,30).map(s=>({title:text(s.title,150),items:lines(s.items)})).filter(s=>s.title&&s.items.length):[];
-  return {title:text(p.title,150),client:text(p.client,150),subtitle:text(p.subtitle,150),project:text(p.project,200),date:text(p.date,10),amount,weeks:text(p.weeks,80),summary:text(p.summary,3000),sections,terms:lines(p.terms),payment:text(p.payment,200),schedule:lines(p.schedule,15)};
+  const blocks=(v,n=30)=>Array.isArray(v)?v.slice(0,n).map(s=>({title:text(s?.title,150),items:lines(s?.items)})).filter(s=>s.title&&s.items.length):[];
+  const sections=blocks(p.sections);
+  return {title:text(p.title,150),client:text(p.client,150),subtitle:text(p.subtitle,150),project:text(p.project,200),date:text(p.date,10),amount,weeks:text(p.weeks,80),summary:text(p.summary,3000),approach:blocks(p.approach,8),sections,terms:lines(p.terms),payment:text(p.payment,200),schedule:lines(p.schedule,15)};
+}
+
+
+// Published snapshots are intentionally restricted to client-facing fields.
+export function publicProposalRecord(proposal,updatedAt){
+  return {kind:'quoteProposal',enabled:true,proposal:cleanProposal(proposal),updatedAt};
+}
+export function proposalWithDefaults(id,proposal={}){
+  return id==='howlim'&&proposal.approach===undefined?{...proposal,approach:HOWLIM.approach}:proposal;
 }
