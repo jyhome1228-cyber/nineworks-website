@@ -1,0 +1,50 @@
+/* HOWLIM · client proposal entrance. Separate from the shared proposal design. */
+body[data-proposal-id="howlim"] #howlim-proposal[hidden]{display:none!important}
+.howlim-intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#fff;pointer-events:none;animation:howlim-intro-out 1.3s ease both}
+.howlim-intro img{width:142px;max-width:48vw;height:auto;animation:howlim-logo-in .65s cubic-bezier(.2,.75,.25,1) both}
+.howlim-gate{position:fixed;inset:0;z-index:20;background:#fff;overflow:auto;overscroll-behavior:contain;display:flex;align-items:center;justify-content:center;padding:36px 24px;min-height:100%}
+.howlim-gate[hidden]{display:none!important}
+.howlim-entry{width:100%;max-width:400px;min-width:0;padding:16px 0;animation:howlim-reveal .7s .68s cubic-bezier(.2,.72,.25,1) both}
+.howlim-entry-logo{display:block;width:124px;height:auto;margin:0 0 32px}
+.howlim-entry-heading{padding-bottom:24px;border-bottom:1px solid #202832;margin-bottom:24px}
+.howlim-entry-greeting{margin:0 0 5px;font-size:14px;font-weight:550;line-height:1.6;color:#303942}
+.howlim-entry-thanks{margin:0;color:#616a73;font-size:13px;line-height:1.7}
+.howlim-entry h1{margin:18px 0 0;font-size:25px;line-height:1.38;font-weight:650;letter-spacing:-.045em;word-break:keep-all}
+.howlim-entry-form{display:block;margin:0}
+.howlim-entry-form label{display:block;font-size:13px;font-weight:600;margin:0 0 8px;color:#252a30}
+.howlim-password-field{display:flex;min-width:0;align-items:stretch;border:1px solid #c7cdd2;background:#fff;transition:border-color .16s ease,box-shadow .16s ease}
+.howlim-password-field:focus-within{border-color:#273644;box-shadow:0 0 0 1px #273644}
+.howlim-password-field input{width:100%;min-width:0;flex:1;border:0;background:transparent;outline:none;padding:13px 14px;min-height:48px;font:inherit;font-size:16px;letter-spacing:-.02em;color:#1c232a;border-radius:0;appearance:none}
+.howlim-password-field input::placeholder{font-size:13px;color:#69737d;letter-spacing:-.03em}
+.howlim-password-toggle{flex:0 0 auto;border:0;background:#fff;color:#56616d;font:inherit;font-size:12px;padding:0 14px;cursor:pointer;border-radius:0}
+.howlim-password-toggle:focus-visible{outline:2px solid #294a76;outline-offset:-3px}
+.howlim-entry-status{font-size:12px;line-height:1.5;min-height:19px;margin:6px 0 10px;color:#626d76}
+.howlim-entry-status[data-error="true"]{color:#9d2928}
+.howlim-entry-submit{width:100%;min-height:48px;border:1px solid #202a36;background:#202a36;color:#fff;text-align:center;font-size:14px;font-weight:550;font-family:inherit;letter-spacing:-.025em;padding:11px 16px;border-radius:0;transition:background .2s ease,border-color .2s ease;cursor:pointer}
+.howlim-entry-submit:hover{background:#384859;border-color:#384859}
+.howlim-entry-submit:disabled{opacity:.68;cursor:wait}
+.howlim-entry-contact{margin:21px 0 0;font-size:12px;color:#66717b;text-align:center}
+.howlim-entry-contact a{color:inherit;text-decoration:none}
+.howlim-entry-contact a:hover{text-decoration:underline}
+.howlim-gate.is-leaving{animation:howlim-entry-out .43s ease both;pointer-events:none}
+#howlim-proposal.is-revealed{animation:howlim-proposal-in .5s .12s ease both}
+@keyframes howlim-logo-in{from{opacity:0;transform:translateY(5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes howlim-intro-out{0%,53%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes howlim-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes howlim-entry-out{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes howlim-proposal-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .howlim-gate{padding:28px 24px;align-items:safe center}
+ .howlim-entry{max-width:380px;padding:8px 0}
+ .howlim-entry-logo{width:112px;margin-bottom:27px}
+ .howlim-entry h1{font-size:23px;line-height:1.4}
+ .howlim-entry-heading{margin-bottom:20px;padding-bottom:22px}
+ .howlim-entry-submit{min-height:50px}
+}
+@media(max-height:550px){.howlim-gate{align-items:flex-start;padding-top:24px;padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){
+ .howlim-intro{display:none}
+ .howlim-entry,.howlim-gate.is-leaving,#howlim-proposal.is-revealed{animation:none}
+ .howlim-gate.is-leaving{visibility:hidden}
+}
+@media print{.howlim-intro,.howlim-gate.is-leaving{display:none!important}#howlim-proposal.is-revealed{animation:none}}
