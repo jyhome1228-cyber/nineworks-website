@@ -23,6 +23,7 @@ function render(){
  const all=new Map(base.map(x=>[x.id,x]));
  for(const [id,row] of [...live,...drafts])all.set(id,row);
  const rows=[...all.values()].filter(x=>x.title.toLowerCase().includes(search.value.trim().toLowerCase())).sort((a,b)=>(b.created||0)-(a.created||0));
+ $('post-count').textContent='발행 '+[...all.keys()].filter(id=>live.has(id)||base.some(x=>x.id===id)).length+'편 · 초안 '+drafts.size+'편';
  list.replaceChildren();
  note.textContent='전체 '+all.size+'편 · 초안 '+drafts.size+'편 · 검색 결과 '+rows.length+'편';
  for(const row of rows){
@@ -84,7 +85,7 @@ window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();
 search.oninput=render;
 $('write').onclick=()=>openPost({id:'post-'+crypto.randomUUID(),title:'',category:'strategy'});
 onAuthStateChanged(auth,user=>{
- stop?.();dialog.close();list.replaceChildren();live.clear();drafts.clear();$('write').disabled=true;note.textContent='글 연결 중';
+ stop?.();$('post-count').textContent='—';dialog.close();list.replaceChildren();live.clear();drafts.clear();$('write').disabled=true;note.textContent='글 연결 중';
  if(user?.email?.toLowerCase()!=='info@9works.kr')return;
  stop=onSnapshot(collection(db,'magazines'),{includeMetadataChanges:true},snap=>{
   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;

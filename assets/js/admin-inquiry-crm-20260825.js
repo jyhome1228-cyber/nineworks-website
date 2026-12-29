@@ -128,7 +128,11 @@ function showInbox(list,items){
  if(mobile)list.querySelector('[aria-pressed=true]').after(pane);
  else list.parentElement.after(pane);
 }
-const recentRow = (item) => `<article class="admin-inquiry-row"><div class="admin-inquiry-row__top"><div class="admin-inquiry-row__name"><strong>${escapeHTML(item.company||item.projectName||'회사명 미입력')}</strong><span>${escapeHTML(item.contactName||'담당자 미입력')} · ${escapeHTML(formatDate(item.createdAt))}</span></div><div class="admin-inquiry-row__service"><span class="admin-service-badge">${escapeHTML(SERVICE_LABEL.get(serviceKeyFor(item))||'기타')}</span><span>${escapeHTML(item.source||'-')}</span></div><div class="admin-inquiry-row__contact">${escapeHTML(item.email||'-')}<br>${escapeHTML(item.phone||'-')}</div><span class="admin-service-badge">${({new:"신규",open:"진행 중",done:"완료"})[normalizeStatus(item.status)]}</span></div></article>`;
+const recentRow=item=>{
+ const {name,type,date,status}=mailInfo(item);
+ return `<button class="recent-mail" data-dashboard-status="all" data-mail="${escapeHTML(item.id)}"><b>${name}</b><span>${type}</span><time>${date}</time><em class="${status}">${mailStatus[status]}</em></button>`;
+};
+
 
 const filteredActive = () => activeInquiries().filter((item)=>{
   const serviceMatch=activeService==='ALL'||serviceKeyFor(item)===activeService||(activeService==='OTHER'&&['OTHER','PROJECT'].includes(serviceKeyFor(item)));
@@ -196,8 +200,8 @@ const bind = () => {
     const s=event.target.closest('[data-inquiry-service-filter]'); if(s){activeService=s.dataset.inquiryServiceFilter||'ALL';window.setTimeout(renderActive,0);return;}
     const st=event.target.closest('[data-inquiry-status-filter],[data-status-summary]'); if(st){activeStatus=st.dataset.inquiryStatusFilter||st.dataset.statusSummary||'all';window.setTimeout(renderActive,0);return;}
     if(event.target.closest('[data-rec-inquiry-filter]')){if(snapshotReady&&admin()){recommendationOnly=!recommendationOnly;renderActive();}return;}
-    if(event.target.closest('[data-rec-dashboard-open]')){if(!snapshotReady||!admin())return;recommendationOnly=true;salesUI?.reset();activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
-    const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;recommendationOnly=false;salesUI?.reset();activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();return;}
+    if(event.target.closest('[data-rec-dashboard-open]')){if(!snapshotReady||!admin())return;recommendationOnly=true;salesUI?.reset();activeService='ALL';activeStatus='all';searchTerm='';const input=document.querySelector('[data-inquiry-search]');if(input)input.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();if(selected)document.querySelector('.letter[aria-pressed=true]')?.scrollIntoView({block:'nearest'});return;}
+    const dash=event.target.closest('[data-dashboard-service],[data-dashboard-status]'); if(dash){if(!snapshotReady||!admin())return;recommendationOnly=false;salesUI?.reset();activeService=dash.dataset.dashboardService||'ALL';activeStatus=dash.dataset.dashboardStatus||'all';selected=dash.dataset.mail||null;searchTerm='';const search=document.querySelector('[data-inquiry-search]');if(search)search.value='';window.NINEWORKS_ADMIN_OPEN_PANEL?.('inquiry');renderActive();if(selected)document.querySelector('.letter[aria-pressed=true]')?.scrollIntoView({block:'nearest'});return;}
     const trash=event.target.closest('[data-inquiry-trash]'); if(trash){try{await moveToTrash(trash.dataset.inquiryTrash);}catch(e){console.error(e);window.alert('휴지통 이동에 실패했습니다.');}return;}
     const restore=event.target.closest('[data-inquiry-restore]'); if(restore){try{await restoreItem(restore.dataset.inquiryRestore);}catch(e){console.error(e);window.alert('복구에 실패했습니다.');}return;}
     const del=event.target.closest('[data-inquiry-delete]'); if(del){if(!snapshotReady||!admin()||!allItems.some(i=>i.id===del.dataset.inquiryDelete&&isTrashed(i)))return;if(!window.confirm('영구 삭제하면 복구할 수 없습니다. 정말 삭제할까요?'))return;try{await deleteDoc(doc(db,'inquiries',del.dataset.inquiryDelete));}catch(e){console.error(e);window.alert('영구 삭제에 실패했습니다.');}return;}
