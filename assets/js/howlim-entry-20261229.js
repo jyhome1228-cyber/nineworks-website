@@ -42,7 +42,8 @@ form.addEventListener('submit',async event=>{
     }
     message('');
     button.textContent='제안서를 여는 중입니다';
-    await import('./proposal-view.js?v=20261229.8');
+    await import('./howlim-documents-20261229.js');
+    await import('./proposal-view.js?v=20261229.9');
     unlocked=true;
     password.value='';
     proposal.hidden=false;
