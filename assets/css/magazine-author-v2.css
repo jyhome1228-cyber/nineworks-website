@@ -1,0 +1,42 @@
+/* Magazine author information — native disclosure with a compact editorial speech bubble. */
+.magazine-detail-page .portfolio-detail-facts .nw-author-fact{align-items:start}
+.magazine-detail-page .nw-author-disclosure{min-width:0}
+.magazine-detail-page .nw-author-disclosure summary{
+  list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:24px;
+  cursor:pointer;font-weight:600;line-height:1.5;letter-spacing:-.03em;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  text-decoration-color:#b7b7b7;
+}
+.magazine-detail-page .nw-author-disclosure summary::-webkit-details-marker{display:none}
+.magazine-detail-page .nw-author-chevron{width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .2s}
+.magazine-detail-page .nw-author-disclosure[open] .nw-author-chevron{transform:rotate(225deg);margin-top:3px}
+.magazine-detail-page .nw-author-bubble{
+  position:relative;box-sizing:border-box;width:calc(100% + 84px);max-width:380px;
+  margin:14px 0 3px -84px;padding:20px 20px 17px;border:1px solid #dedede;
+  background:#fff;color:#171717;box-shadow:0 5px 18px rgb(0 0 0 / 5%);
+  font-family:inherit;word-break:keep-all;overflow-wrap:break-word;
+}
+.magazine-detail-page .nw-author-bubble:before{content:'';width:10px;height:10px;position:absolute;top:-6px;left:95px;background:#fff;border-left:1px solid #dedede;border-top:1px solid #dedede;transform:rotate(45deg)}
+.magazine-detail-page .nw-author-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;background:transparent;color:#555;font:400 22px/1 Pretendard,sans-serif;cursor:pointer}
+.magazine-detail-page .nw-author-name{display:block;margin:0 30px 5px 0;font-size:17px;line-height:1.4;font-weight:600;letter-spacing:-.03em}
+.magazine-detail-page .nw-author-role{margin:0;color:#252525;font-size:13px;font-weight:600;line-height:1.55;letter-spacing:-.03em}
+.magazine-detail-page .nw-author-bio{margin:11px 0 0;color:#444;font-size:12.5px;line-height:1.75;letter-spacing:-.025em}
+.magazine-detail-page .nw-author-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:16px 0 0;padding:13px 0;border-top:1px solid #e4e4e4;border-bottom:1px solid #e4e4e4}
+.magazine-detail-page .nw-author-stats span{display:block;color:#666;font-size:11px;line-height:1.4;margin-bottom:4px}
+.magazine-detail-page .nw-author-stats strong{display:block;font-size:16px;line-height:1.4;font-weight:600;letter-spacing:-.03em}
+.magazine-detail-page .nw-author-views{grid-column:1/-1}
+.magazine-detail-page .nw-author-stat-note{font-size:11px;color:#666;line-height:1.5;margin:7px 0 0;letter-spacing:-.015em}
+.magazine-detail-page .nw-author-books{margin-top:14px;padding-top:13px;border-top:1px solid #e4e4e4}
+.magazine-detail-page .nw-author-books span{display:block;font-size:11px;color:#666;margin-bottom:5px}
+.magazine-detail-page .nw-author-books p{margin:0;color:#333;font-size:12px;line-height:1.7}
+.magazine-detail-page .nw-author-link{display:inline-block;margin-top:14px;font-size:12px;font-weight:600;color:#171717;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .magazine-detail-page .nw-author-disclosure summary{min-height:36px}
+  .magazine-detail-page .nw-author-bubble{max-width:none;padding:16px 15px 15px}
+  .magazine-detail-page .nw-author-close{width:36px;height:36px;top:4px;right:5px}
+}
+@media(prefers-reduced-motion:reduce){.magazine-detail-page .nw-author-chevron{transition:none}}
+
+.magazine-detail-page .nw-author-paper+.nw-author-paper{margin-top:10px}
+.magazine-detail-page .nw-author-paper small{display:block;color:#666;font-size:11px;line-height:1.5;margin-top:3px;letter-spacing:-.015em}
+.magazine-detail-page .nw-author-paper a{color:inherit;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}
