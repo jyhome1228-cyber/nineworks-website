@@ -182,3 +182,27 @@ button:focus-visible,a:focus-visible{outline:2px solid #294a76;outline-offset:3p
  .schedule .dated-step h3{font-size:12px;margin-bottom:4px}
  .schedule .dated-step p{font-size:10.5px;line-height:1.5}
 }
+
+/* Preliminary brand directions are intentionally separate from contracted deliverables. */
+.mood-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mood-grid article{min-width:0;border-top:1px solid var(--navy);padding:18px 0 0;break-inside:avoid}
+.mood-grid h3{font-size:15px;line-height:1.5;font-weight:650;margin:0 0 11px;letter-spacing:-.03em}
+.mood-grid p{color:var(--body);font-size:14px;line-height:1.8;margin:0}
+.mood-grid p+p{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.mood-note{margin:28px 0 0;padding:16px 18px;border-left:2px solid var(--navy);background:var(--soft);font-size:13px;line-height:1.8;color:var(--body)}
+@media screen and (max-width:760px){
+ .mood-grid{grid-template-columns:minmax(0,1fr);gap:23px}
+ .mood-grid article{padding-top:14px}
+ .mood-grid h3{font-size:14px;margin-bottom:8px}
+ .mood-grid p{font-size:13.5px}
+ .mood-grid p+p{margin-top:8px}
+ .mood-note{margin-top:23px;font-size:13px;padding:13px 14px}
+}
+@media print{
+ .mood-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .mood-grid article{padding-top:8px}
+ .mood-grid h3{font-size:12px;margin-bottom:5px}
+ .mood-grid p,.mood-grid p+p{font-size:10.5px;line-height:1.5}
+ .mood-grid p+p{margin-top:6px}
+ .mood-note{margin-top:12px;padding:8px 10px;font-size:10.5px;line-height:1.5;break-inside:avoid}
+}
