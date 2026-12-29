@@ -1,0 +1,160 @@
+/* NINEWORKS magazine reading layout — shared by every article. */
+body.magazine-detail-page{background:#fff;color:#171717}
+html body.magazine-detail-page>.site-shell{padding-top:calc(var(--nw-header-height,72px) + 1px)!important}
+html body.magazine-detail-page main.portfolio-split-detail{
+  display:grid!important;grid-template-columns:minmax(300px,min(34%,560px)) minmax(0,1fr)!important;
+  align-items:start!important;width:100%;max-width:none;min-width:0;
+  margin:0;border-top:0;background:#fff;overflow:visible;
+}
+html body.magazine-detail-page main .portfolio-detail-sidebar{
+  position:relative;align-self:stretch;min-width:0;border-right:1px solid #e5e5e5;
+}
+html body.magazine-detail-page main .portfolio-detail-sidebar__inner{
+  position:relative!important;top:auto!important;display:flex;flex-direction:column;align-items:stretch;
+  width:100%;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;overscroll-behavior:auto;overflow-wrap:break-word;
+  box-sizing:border-box;padding:40px clamp(24px,3vw,48px) 36px var(--nw-page-gutter,24px)!important;
+}
+@media(min-width:1001px){
+  html body.magazine-detail-page main .portfolio-detail-sidebar__inner.is-reading-sticky{
+    position:sticky!important;top:calc(var(--nw-header-height,72px) + 1px)!important;
+  }
+}
+.magazine-detail-page .portfolio-detail-sidebar__inner>*{width:100%;max-width:none;min-width:0}
+.magazine-detail-page .portfolio-detail-kicker{margin:0 0 16px;color:#666;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:.015em}
+html body.magazine-detail-page main .portfolio-detail-sidebar h1{
+  max-width:none!important;margin:0!important;font-size:clamp(25px,2.05vw,34px)!important;
+  font-weight:600;line-height:1.34!important;letter-spacing:-.03em!important;
+  word-break:keep-all;overflow-wrap:break-word;line-break:auto;text-wrap:pretty;
+}
+.magazine-detail-page .portfolio-detail-scope{max-width:none;margin:16px 0 0;color:#555;font-size:15px;line-height:1.7;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.magazine-detail-page .portfolio-detail-scope:empty,.magazine-detail-page .portfolio-detail-story:has(.portfolio-detail-story__summary:empty){display:none}
+.magazine-detail-page .portfolio-detail-story{max-width:none;margin:24px 0 0}
+.magazine-detail-page .portfolio-detail-story__summary{margin:0;color:#444;font-size:14px;line-height:1.75;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word}
+.magazine-detail-page .portfolio-detail-facts{display:grid;grid-template-columns:1fr;margin:26px 0 0;border:0;border-top:1px solid #dedede}
+.magazine-detail-page .portfolio-detail-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border:0;border-bottom:1px solid #dedede;font-size:13px;line-height:1.5}
+.magazine-detail-page .portfolio-detail-facts dt{margin:0;color:#666}
+.magazine-detail-page .portfolio-detail-facts dd{margin:0;font-weight:500;color:#222;overflow-wrap:anywhere}
+.magazine-detail-page .magazine-toc{margin:22px 0 0;border-bottom:1px solid #dedede;min-width:0}
+.magazine-detail-page .magazine-toc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:12px 0;color:#222;font-size:14px;font-weight:600;border-top:1px solid #dedede}
+.magazine-detail-page .magazine-toc summary::-webkit-details-marker{display:none}
+.magazine-detail-page .magazine-toc summary::after{content:'+';font-size:18px;font-weight:400;line-height:1}
+.magazine-detail-page .magazine-toc[open] summary::after{content:'−'}
+.magazine-detail-page .magazine-toc .portfolio-detail-index{display:grid;grid-template-columns:1fr;gap:0;max-height:none;overflow:visible;margin:0 0 8px;border:0}
+.magazine-detail-page .portfolio-detail-index a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:9px 0!important;border:0!important;font-size:13px;line-height:1.5;color:#444;word-break:keep-all;overflow-wrap:break-word;transition:color .2s}
+.magazine-detail-page .portfolio-detail-index a:hover{opacity:1;color:#111;transform:none;text-decoration:underline;text-underline-offset:3px}
+.magazine-detail-page .portfolio-detail-index span{color:#767676;font-size:12px}
+.magazine-detail-page .portfolio-detail-back{display:inline-block;width:fit-content;margin:24px 0 0;padding:0;font-size:13px;font-weight:500}
+.magazine-detail-page .portfolio-detail-back:hover{text-decoration:underline;text-underline-offset:3px}
+.magazine-detail-page .nw-magazine-save{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 14px;background:#fff;color:#171717;border:1px solid #bcbcbc;border-radius:0;margin:18px 0 0;font:500 13px/1.4 Pretendard,sans-serif;cursor:pointer}
+.magazine-detail-page .nw-magazine-save:hover,.magazine-detail-page .nw-magazine-save[aria-pressed=true]{background:#171717;color:#fff;border-color:#171717}
+.magazine-detail-page .nw-magazine-save-status{display:block;margin-top:5px;color:#555;font-size:12px;line-height:1.5}
+.magazine-detail-page .nw-magazine-save-status:empty{display:none}
+html body.magazine-detail-page main .portfolio-detail-scroll{
+  box-sizing:border-box;min-width:0;max-width:none!important;width:100%;margin:0;
+  padding:40px var(--nw-page-gutter,24px) 92px clamp(28px,4vw,68px)!important;
+}
+.magazine-detail-page .magazine-reading-column{width:100%;max-width:900px;margin-inline:auto;min-width:0}
+.magazine-detail-page .magazine-detail-intro{margin-bottom:54px}
+.magazine-detail-page .magazine-detail-block+.magazine-detail-block{margin-top:28px}
+.magazine-detail-page .magazine-detail-copy,
+.magazine-detail-page .magazine-detail-images,
+.magazine-detail-page .magazine-detail-note{width:100%;max-width:none;margin-inline:0;min-width:0}
+.magazine-detail-page .magazine-detail-copy p{margin:0;color:#252525;font-size:16px;line-height:1.88;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;line-break:auto;text-wrap:pretty}
+.magazine-detail-page .magazine-detail-copy p+p{margin-top:18px}
+.magazine-detail-page .magazine-detail-images{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.magazine-detail-page .magazine-detail-images figure{margin:0;min-width:0}
+.magazine-detail-page .magazine-detail-images img{display:block;width:100%;height:auto;background:#f2f2f2}
+.magazine-detail-page .magazine-detail-note{padding:20px 0;border-block:1px solid #dedede}
+.magazine-detail-page .magazine-detail-note h3{margin:0 0 12px;color:#555;font-size:13px;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.magazine-detail-page .magazine-detail-note p{margin:0;color:#444;font-size:14px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+.magazine-detail-page .magazine-detail-note p+p{margin-top:12px}
+.magazine-detail-page .portfolio-scroll-section{scroll-margin-top:12px;padding-top:38px;border-top:1px solid #dedede}
+.magazine-detail-page .portfolio-scroll-section+.portfolio-scroll-section{margin-top:54px}
+.magazine-detail-page .portfolio-scroll-section__head{margin-bottom:24px!important}
+.magazine-detail-page .portfolio-scroll-section__head h2{max-width:none!important;margin:0;font-size:clamp(21px,1.6vw,26px)!important;line-height:1.45!important;font-weight:600;letter-spacing:-.03em!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+.magazine-detail-page .portfolio-scroll-section__meta{display:flex;gap:10px;align-items:center;margin-bottom:10px;color:#767676;font-size:12px;line-height:1.4}
+.magazine-detail-page .portfolio-scroll-section__meta span{font-size:inherit;color:inherit}
+.magazine-detail-end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:58px;padding:24px 0 0;border-top:1px solid #dedede}
+.magazine-detail-end a{display:block;min-width:0}
+.magazine-detail-end span{display:block;margin-bottom:8px;color:#666;font-size:12px}
+.magazine-detail-end strong{display:block;font-size:15px;font-weight:600;line-height:1.55;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word}
+.magazine-detail-end a:last-child{text-align:right}
+.magazine-detail-page .nw-ai-signature{margin-top:46px;padding-top:22px;border-top:1px solid #dedede}
+.magazine-detail-page .nw-ai-references{margin-top:30px;padding:24px 0 0;border-top:1px solid #dedede;overflow-wrap:anywhere}
+.magazine-detail-page .nw-ai-references h2{font-size:18px;margin:0 0 16px;font-weight:600}
+.magazine-detail-page .nw-ai-references ul{padding-left:18px;margin:0;list-style:disc}
+.magazine-detail-page .nw-ai-references li{font-size:14px;line-height:1.75;margin-bottom:10px}
+.magazine-detail-page .nw-ai-references a{text-decoration:underline;text-underline-offset:3px}
+.magazine-detail-page :is(a,button,summary):focus-visible{outline:2px solid #171717;outline-offset:4px}
+/* Preserve existing member access; no changes to authentication. */
+html body.magazine-detail-page .magazine-member-lock.container{box-sizing:border-box;padding-inline:var(--nw-page-gutter,16px)}
+html body.magazine-detail-page .magazine-member-lock h1{font-family:var(--nw-font-sans,Pretendard,sans-serif);font-size:var(--nw-title-size,28px);line-height:1.4;letter-spacing:-.03em}
+/* Migrated magazine articles use the same typography, without affecting concept pages. */
+body.magazine-detail-page .source-archive .article-hero h1{max-width:none!important;font-size:clamp(26px,2.8vw,38px)!important;line-height:1.35!important;font-weight:600!important;letter-spacing:-.03em!important;text-wrap:pretty}
+body.magazine-detail-page .source-archive .article-summary{font-size:15px!important;line-height:1.75!important}
+body.magazine-detail-page .source-archive .article-body>p{font-size:16px!important;line-height:1.88!important}
+body.magazine-detail-page .source-archive .article-body h2{font-size:clamp(21px,1.6vw,26px)!important;line-height:1.45!important;letter-spacing:-.03em!important}
+@media(max-width:1000px){
+  html body.magazine-detail-page main.portfolio-split-detail{display:block!important}
+  html body.magazine-detail-page main .portfolio-detail-sidebar{border:0}
+  html body.magazine-detail-page main .portfolio-detail-sidebar__inner{position:relative!important;top:auto!important;max-width:900px;margin-inline:auto;padding:32px var(--nw-page-gutter,18px) 24px!important}
+  html body.magazine-detail-page main .portfolio-detail-sidebar h1{font-size:clamp(25px,4vw,32px)!important}
+  html body.magazine-detail-page main .portfolio-detail-scroll{padding:12px var(--nw-page-gutter,18px) 64px!important}
+  .magazine-detail-page .portfolio-detail-facts{margin-top:20px}
+  .magazine-detail-page .magazine-toc{margin-top:16px}
+  .magazine-detail-page .portfolio-detail-back{margin-top:18px}
+}
+@media(max-width:600px){
+  html body.magazine-detail-page main .portfolio-detail-sidebar__inner{padding-top:24px!important}
+  .magazine-detail-page .portfolio-detail-kicker{margin-bottom:12px;font-size:11px}
+  html body.magazine-detail-page main .portfolio-detail-sidebar h1{font-size:25px!important;line-height:1.38!important}
+  .magazine-detail-page .portfolio-detail-scope{font-size:14px;margin-top:12px}
+  .magazine-detail-page .portfolio-detail-story{margin-top:18px}
+  .magazine-detail-page .magazine-detail-copy p{font-size:15px;line-height:1.85}
+  .magazine-detail-page .magazine-detail-copy p+p{margin-top:16px}
+  .magazine-detail-page .magazine-detail-intro{margin-bottom:38px}
+  .magazine-detail-page .portfolio-scroll-section{padding-top:28px}
+  .magazine-detail-page .portfolio-scroll-section+.portfolio-scroll-section{margin-top:40px}
+  .magazine-detail-page .portfolio-scroll-section__head{margin-bottom:18px!important}
+  .magazine-detail-page .magazine-detail-block+.magazine-detail-block{margin-top:22px}
+  .magazine-detail-end{grid-template-columns:1fr;gap:20px;margin-top:44px}
+  .magazine-detail-end a:last-child{text-align:left}
+  body.magazine-detail-page .source-archive .article-hero h1{font-size:25px!important}
+  body.magazine-detail-page .source-archive .article-body>p{font-size:15px!important}
+}
+
+/* Long-form Korean editorial rhythm: consistent text measures and real paragraphs. */
+.magazine-detail-page .magazine-reading-column{max-width:780px}
+html body.magazine-detail-page main .portfolio-detail-sidebar h1{
+  font-size:clamp(25px,2vw,32px)!important;line-height:1.36!important;
+  text-wrap:balance;word-break:keep-all;overflow-wrap:break-word
+}
+.magazine-detail-page .magazine-detail-copy p{
+  font-size:16px;line-height:1.85;letter-spacing:-.025em;word-break:keep-all;
+  overflow-wrap:break-word;text-wrap:pretty
+}
+.magazine-detail-page .magazine-detail-copy p+p{margin-top:18px}
+.magazine-detail-page .portfolio-scroll-section__head h2{
+  font-size:clamp(21px,1.55vw,25px)!important;line-height:1.45!important;text-wrap:balance
+}
+.magazine-detail-page .portfolio-scroll-section__meta{margin-bottom:8px}
+.magazine-detail-page .portfolio-scroll-section__label:empty{display:none}
+.magazine-detail-page .portfolio-scroll-section__head{margin-bottom:20px!important}
+.magazine-detail-page .portfolio-scroll-section{padding-top:32px}
+.magazine-detail-page .portfolio-scroll-section+.portfolio-scroll-section{margin-top:46px}
+.magazine-detail-page .magazine-detail-intro{margin-bottom:46px}
+@media(max-width:1000px){
+  html body.magazine-detail-page main .portfolio-detail-sidebar__inner{max-width:780px}
+  html body.magazine-detail-page main .portfolio-detail-sidebar h1{font-size:clamp(24px,4vw,30px)!important}
+}
+@media(max-width:600px){
+  html body.magazine-detail-page main .portfolio-detail-sidebar h1{font-size:clamp(23px,6.4vw,25px)!important;line-height:1.38!important}
+  .magazine-detail-page .magazine-detail-copy p{font-size:15px;line-height:1.82}
+  .magazine-detail-page .magazine-detail-copy p+p{margin-top:15px}
+  .magazine-detail-page .portfolio-scroll-section__head h2{font-size:21px!important;line-height:1.45!important}
+  .magazine-detail-page .portfolio-scroll-section__head{margin-bottom:17px!important}
+  .magazine-detail-page .portfolio-scroll-section{padding-top:25px}
+  .magazine-detail-page .portfolio-scroll-section+.portfolio-scroll-section{margin-top:36px}
+  .magazine-detail-page .magazine-detail-intro{margin-bottom:36px}
+}
