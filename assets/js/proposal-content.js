@@ -1,7 +1,7 @@
 export const HOWLIM = Object.freeze({
   title:'HOWLIM 하울림', client:'하울림', subtitle:'Premium Outdoor Retreat', project:'통합 브랜드 아이덴티티 및 디지털 서비스 구축',
   date:'2026-12-29', amount:15000000, weeks:'6개월 (2027년 1월–6월)',
-  summary:'미팅을 통해 확인한 고객층과 입지, 현재 건축물의 특성을 고려하면 하울림의 브랜드 무드는 어느 정도 선명하게 드러납니다. 서울에서 멀지 않은 숲속에서 아늑하게 머무는 시간과 건축적 완성도를 중심으로, 시설이나 전망을 내세우기보다 하울림만의 체류 경험을 브랜드 언어로 정리하고자 합니다.',
+  summary:'미팅을 통해 확인한 고객층과 입지, 현재 건축물의 특성을 바탕으로 하울림이 지향할 브랜드의 주요 키워드를 가늠해 볼 수 있습니다. 서울에서 멀지 않은 숲속에서 아늑하게 머무는 시간과 건축적 완성도를 중심으로 하울림만의 체류 경험을 브랜드 언어로 정리하고자 합니다.',
   inquiry:[
     {title:'미팅에서 확인한 니즈',items:['30대를 이상적인 핵심 고객층으로 설정하고, 공간과 라이프스타일에 관심이 높은 고객을 중심으로 브랜드를 구축하고자 합니다.','가족 단위의 놀이 시설이나 탁 트인 전망에 의존하기보다 서울과의 접근성, 숲속의 자연환경과 아늑한 공간이 주요 차별점이라고 이해했습니다.','포천에 스테이 4동과 캠핑사이트 13개를 조성 중이며, 2027년 3월 시범운영을 목표로 하고 있습니다.']},
     {title:'주요 의뢰 사항',items:['하울림의 정체성과 브랜드 아이덴티티 구축','브랜드 스토리 및 커뮤니케이션 방향 정립','공간 사인, 인쇄물 및 현장 안내 디자인','홈페이지·예약 연결·관리자 기능 및 SNS 콘텐츠 디자인']}
@@ -12,11 +12,11 @@ export const HOWLIM = Object.freeze({
     {title:'브랜드 경험과 시각 언어',items:['숲의 아늑함과 건축적 절제를 바탕으로 로고와 그래픽, 공간 안내, 웹사이트, 콘텐츠가 하나의 인상으로 연결되도록 기획합니다. 스테이와 캠핑은 자연에 머무는 두 가지 방식으로 제안합니다.']}
   ],
   moods:[
-    {title:'A. Quiet Architecture · 건축적 고요함',items:['건축의 구조와 비례, 목재의 반복성과 여백을 정제된 시각 언어로 해석합니다.','절제된 타이포그래피 · 구조적인 그래픽 · 차콜과 목재의 대비']},
-    {title:'B. Forest Hideaway · 숲속의 아늑함',items:['넓은 전망보다 숲에 둘러싸인 공간의 온기와 사적인 휴식에 집중합니다.','자연의 물성 · 차분한 색채 · 빛과 그림자 중심의 사진']},
-    {title:'C. Everyday Escape · 가까운 비일상',items:['서울에서의 접근성을 바탕으로 일상과 자연을 가볍게 오가는 아웃도어 라이프스타일을 제안합니다.','담백한 에디토리얼 · 실용적 그래픽 · 일상과 자연의 연결']}
+    {title:'건축적 절제 · Architecture',items:['건축의 구조와 비례, 목재의 반복성, 공간의 여백']},
+    {title:'숲속의 아늑함 · Nature',items:['숲에 둘러싸인 자연, 소재의 온기, 고요한 휴식']},
+    {title:'가까운 비일상 · Retreat',items:['서울에서의 접근성, 일상에서 벗어나는 시간']}
   ],
-  moodNote:'위 세 방향은 미팅과 현재 공유된 자료를 기반으로 한 초기 무드 제안이며, 확정 콘셉트나 개별 디자인 시안이 아닙니다. 실제 브랜딩 과정에서 건축 설계 의도, 현장 환경, 고객 특성과 운영 방향을 더 깊이 이해하고 협의하여 하울림에 적합한 하나의 브랜드 방향으로 구체화하겠습니다.',
+  moodNote:'미팅 내용과 현재 공유해주신 자료를 바탕으로, 하울림의 브랜딩은 위와 같은 주요 키워드에서 출발할 수 있을 것으로 생각합니다. 구체적인 브랜드 방향은 본격적인 브랜딩 과정에서 공간과 고객을 더 깊이 이해하며 함께 정립해 나가고자 합니다.',
   sections:[
     {title:'브랜드 전략 및 기획',items:['브랜드 방향성 및 포지셔닝 정립','브랜드 스토리 및 커뮤니케이션 방향 기획']},
     {title:'브랜드 아이덴티티 및 가이드라인',items:['로고·심볼, 컬러·서체 등 핵심 시각 시스템 구축','브랜드 기본 가이드 및 응용 방향 정리']},
@@ -73,6 +73,15 @@ export function publicProposalRecord(proposal,updatedAt){
   return {kind:'quoteProposal',enabled:true,proposal:cleanProposal(proposal),updatedAt};
 }
 // Migrate only unchanged fields from the earlier HOWLIM seed; retain custom admin edits.
+const PRIOR_MOOD_HOWLIM = {
+  summary:'미팅을 통해 확인한 고객층과 입지, 현재 건축물의 특성을 고려하면 하울림의 브랜드 무드는 어느 정도 선명하게 드러납니다. 서울에서 멀지 않은 숲속에서 아늑하게 머무는 시간과 건축적 완성도를 중심으로, 시설이나 전망을 내세우기보다 하울림만의 체류 경험을 브랜드 언어로 정리하고자 합니다.',
+  moods:[
+    {title:'A. Quiet Architecture · 건축적 고요함',items:['건축의 구조와 비례, 목재의 반복성과 여백을 정제된 시각 언어로 해석합니다.','절제된 타이포그래피 · 구조적인 그래픽 · 차콜과 목재의 대비']},
+    {title:'B. Forest Hideaway · 숲속의 아늑함',items:['넓은 전망보다 숲에 둘러싸인 공간의 온기와 사적인 휴식에 집중합니다.','자연의 물성 · 차분한 색채 · 빛과 그림자 중심의 사진']},
+    {title:'C. Everyday Escape · 가까운 비일상',items:['서울에서의 접근성을 바탕으로 일상과 자연을 가볍게 오가는 아웃도어 라이프스타일을 제안합니다.','담백한 에디토리얼 · 실용적 그래픽 · 일상과 자연의 연결']}
+  ],
+  moodNote:'위 세 방향은 미팅과 현재 공유된 자료를 기반으로 한 초기 무드 제안이며, 확정 콘셉트나 개별 디자인 시안이 아닙니다. 실제 브랜딩 과정에서 건축 설계 의도, 현장 환경, 고객 특성과 운영 방향을 더 깊이 이해하고 협의하여 하울림에 적합한 하나의 브랜드 방향으로 구체화하겠습니다.',
+};
 const RECENT_HOWLIM = {
   summary:'경기도 포천의 자연환경과 건축적 완성도를 바탕으로 하울림만의 아웃도어 스테이 경험을 구축합니다. 브랜드 전략부터 시각 체계, 공간 안내, 인쇄물, 웹사이트 및 기본 관리자 기능까지 일관된 경험으로 연결합니다. 2월 말까지 핵심 브랜딩을 정리하고 3월 중 웹사이트를 활용 가능한 상태로 오픈한 뒤, 4월부터 6월까지 콘텐츠 구축과 운영 보완을 이어갑니다.',
   inquiry:[
@@ -95,6 +104,9 @@ const same=(a,b)=>{
 export function proposalWithDefaults(id,proposal={}){
   if(id!=='howlim')return proposal;
   const revised={...proposal,moods:proposal.moods??HOWLIM.moods,moodNote:proposal.moodNote??HOWLIM.moodNote};
+  for(const k of ['moods','moodNote','summary']){
+    if(same(revised[k],PRIOR_MOOD_HOWLIM[k]))revised[k]=HOWLIM[k];
+  }
   for(const k of ['weeks','payment','summary','schedule','terms','inquiry','approach']){
     if(revised[k]===undefined||same(revised[k],LEGACY_HOWLIM[k])||same(revised[k],PREVIOUS_HOWLIM[k])||same(revised[k],RECENT_HOWLIM[k]))revised[k]=HOWLIM[k];
   }
