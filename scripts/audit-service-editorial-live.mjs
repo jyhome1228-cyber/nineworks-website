@@ -59,8 +59,8 @@ async function audit(page,row){
    row.panels=[];
    for(let i=0;i<9;i++){
     const a=cards.nth(i);await a.click();const panel=page.locator('#nw-field-detail');await panel.waitFor({state:'visible',timeout:7000});
-    const actual=await panel.locator('.nw-field-detail-link').getAttribute('href');
-    if(actual!==await a.getAttribute('href'))row.errors.push('panel destination mismatch '+i);
+    const actual=await panel.locator('.nw-field-detail-link').evaluate(el=>el.href);
+    if(actual!==await a.evaluate(el=>el.href))row.errors.push('panel destination mismatch '+i);
     await page.waitForTimeout(400);
     if(i===0)await snap(page,row,'panel');
     row.panels.push(await a.getAttribute('aria-expanded'));
