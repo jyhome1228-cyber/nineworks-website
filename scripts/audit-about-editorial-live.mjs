@@ -13,7 +13,7 @@ async function newPage(width){
  return page;
 }
 async function goto(page,id){
- const res=await page.goto(new URL('/'+id+'.html?stage5qa=20261229',base).href,{waitUntil:'domcontentloaded',timeout:45000});
+ const res=await page.goto(new URL('/'+id+'.html?stage5qa=20261230-no-cases',base).href,{waitUntil:'domcontentloaded',timeout:45000});
  if(!res?.ok())throw Error('HTTP '+res?.status()+' '+id);
 }
 async function snap(page,row,suffix){await page.waitForTimeout(500);await page.screenshot({path:out+'/'+row.id+'-'+row.width+'-'+suffix+'.png',timeout:15000})}
@@ -35,25 +35,21 @@ async function audit(page,row){
  if(row.id==='about'){
   const scenes=page.locator('[data-film-scene]'),dots=page.locator('[data-film-progress] button');
   await dots.first().waitFor({state:'attached'});
-  assert(row,await scenes.count()===6&&await dots.count()===6,'film scene count changed');
+  assert(row,await scenes.count()===5&&await dots.count()===5,'film scene count changed');
+  assert(row,await page.locator('.nw-film-case,#film-ai').count()===0,'removed case scene is still present');
+  assert(row,await scenes.last().getAttribute('id')==='film-mission','final scene order changed');
   row.scenes=[];
   if(row.width===1440){
    await page.mouse.move(600,400);await page.mouse.wheel(0,500);await page.waitForTimeout(1000);
    assert(row,await dots.nth(1).getAttribute('aria-current')==='true','wheel did not move to scene 2');
   }
-  for(let i=0;i<6;i++){
+  for(let i=0;i<5;i++){
    await dots.nth(i).click();await page.waitForTimeout(1500);
    const scene=scenes.nth(i),box=await scene.boundingBox();
    const current=await dots.nth(i).getAttribute('aria-current');
    row.scenes.push({id:await scene.getAttribute('id'),current,top:box?.y,height:box?.height});
    assert(row,box&&box.y<150&&box.y+box.height>300,'scene not visible '+i);
    assert(row,current==='true','progress not activated '+i);
-   if(i===4){
-    const imgs=scene.locator('img');await imgs.evaluateAll(async els=>{els.forEach(e=>e.loading='eager');await Promise.allSettled(els.map(e=>Promise.race([e.decode(),new Promise(r=>setTimeout(r,10000))])))});
-    row.images=await imgs.evaluateAll(els=>els.map(e=>({src:e.getAttribute('src'),width:e.naturalWidth})));
-    assert(row,row.images.length===3&&row.images.every(e=>e.width>0),'case images missing');
-    assert(row,await scene.locator('.nw-film-case').count()===3,'case count changed');
-   }
    await snap(page,row,'scene-'+(i+1));
   }
   assert(row,await page.locator('.nw-film-cta').getAttribute('href')==='/portfolio.html','portfolio CTA changed');
@@ -111,8 +107,12 @@ async function audit(page,row){
 try{
  const probe=await newPage(390),deadline=Date.now()+210000;
  while(true){
-  await goto(probe,'designer');
-  if(await probe.locator('#designer-research').count()&&await probe.evaluate(()=>[...document.styleSheets].some(s=>s.href?.includes('about-editorial-20261229.css'))))break;
+  await goto(probe,'about');
+  const aboutReady=await probe.locator('[data-film-scene]').count()===5&&await probe.locator('.nw-film-case,#film-ai').count()===0;
+  if(aboutReady){
+   await goto(probe,'designer');
+   if(await probe.locator('#designer-research').count()&&await probe.evaluate(()=>[...document.styleSheets].some(s=>s.href?.includes('about-editorial-20261229.css'))))break;
+  }
   if(Date.now()>deadline)throw Error('New deployment not detected');await probe.waitForTimeout(8000);
  }
  await probe.close();
