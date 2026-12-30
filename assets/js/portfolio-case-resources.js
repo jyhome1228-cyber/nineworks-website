@@ -5,6 +5,7 @@
   const cases = Object.freeze({
   "ouga-x-monggo": [["/assets/js/ouga-monggo-story.js?v=20261227.ougamonggo1","nwOugaMonggoCase"]],
   "myungwon-museum": [["/assets/js/ink-memories-story.js?v=20261227.ink1","nwInkMemoriesCase"]],
+  "haveaseat": [["/assets/js/haveaseat-story.js","nwSeatCase"]],
   "alsole": [["/assets/js/alsole-story.js?v=20261227.alsole2","nwAlsoleCase"]],
   "viva": [["/assets/js/viva-story.js?v=20261227.vivamock1","nwVivaCase"]],
   "world-cross": [["/assets/js/world-cross-story.js?v=20261227.wc3","nwWorldCrossCase"]],
