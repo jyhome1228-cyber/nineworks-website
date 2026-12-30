@@ -4830,6 +4830,12 @@
     if(!isConceptWork(p)&&!window.NW_CONCEPT_PROJECT_IDS?.includes(p.id))window.nwBrandLiveQuality?.apply(article,p.id,data.title);
     top.className='bc-end';article.append(top);
     const profiles={
+ "haveaseat": [
+  "Furniture · Hospitality",
+  "Space · People · Perspective",
+  "4B443E AB8F76 C8C2B9 DFDDD7",
+  "해버싯은 카페와 레스토랑에 어울리는 가구를 제안합니다. 의자의 등받이와 좌판을 닮은 h에 작은 점을 더해 앉아 있는 사람을 표현했습니다. 워드마크와 네 가지 색을 포스터와 배송 패키지에 적용했습니다."
+ ],
  "ouga-x-monggo":["F&B · Pop-up","Collaboration · Taste · Packaging","FDDC01 271513 DE1E19 FFFFFF","오우가와 몽고간장이 만난 F&B 협업 팝업의 아이덴티티를 구축했습니다. 커피와 베이커리라는 일상의 경험에 전통 식문화의 소재를 연결하고, 두 브랜드의 만남이 제품과 공간에서 자연스럽게 드러나도록 구성했습니다."],
  "myungwon-museum":["Culture · Exhibition","Rubbing · Memory · Exhibition Graphics","242424 777777 D9D9D9 FFFFFF","INK MEMORIES는 명원박물관의 탁본 전시 ‘먹으로 남긴 기억’을 위한 전시 브랜딩 프로젝트입니다. 먹의 농담과 종이에 남겨진 흔적을 중심으로 포스터, 전시 안내물과 공간 그래픽을 일관된 시각 언어로 구성했습니다."],
  alsole:["Hospitality · Glamping","Resort · Sunshine · Brand Experience","EC722A FFFFFF","알솔레는 용인에서 글램핑, 야외 수영장, 카페와 다이닝을 함께 즐기는 복합 휴양 브랜드입니다. 지중해의 햇살과 여유를 모티브로, 자연 속에서 머무는 시간 전체에 하나의 브랜드 인상을 담았습니다."],
