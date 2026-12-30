@@ -414,3 +414,44 @@ html body main#main :is(.nw-field,.pn-field,.member-field) :is(input:not([type="
   html body main#main [data-nw-enter="figure"]{animation-name:nw-ink-in;animation-duration:540ms}
 }
 
+
+/* Public archive typography and actions. Keep case studies, film, and motion independent. */
+:root{
+  --nw-intro-size:var(--nw-text-size);
+  --nw-card-title-size:17px;
+  --nw-card-title-weight:550;
+  --nw-action-size:14px;
+  --nw-action-weight:500;
+  --nw-action-height:48px;
+  --nw-link-offset:4px;
+}
+@media(max-width:760px){
+  :root{--nw-intro-size:14px;--nw-card-title-size:16px}
+}
+body.nw-selected-page #main .nw-selected-intro h1+p,
+body.nw-works-page #main .nw-works-intro h1+p,
+body.nw-contact-page #main .nw-page-heading h1+p{
+  font-size:var(--nw-intro-size);letter-spacing:var(--nw-tracking)
+}
+body.nw-selected-page #main .nw-selected-copy h2,
+body.nw-works-page #main .nw-work-grid .nw-work-card .nw-card-meta h3{
+  font-size:var(--nw-card-title-size);font-weight:var(--nw-card-title-weight);
+  line-height:1.45;letter-spacing:var(--nw-tracking)
+}
+body.nw-selected-page #main .nw-selected-copy .nw-selected-scope,
+body.nw-works-page #main .nw-work-grid .nw-work-card .nw-card-meta .nw-work-card-category{
+  font-size:var(--nw-detail-size);letter-spacing:var(--nw-tracking);line-height:1.65
+}
+body.nw-home-page #main .nw-home-contact-action,
+body.nw-contact-page #main .nw-submit,
+body.nw-works-page #main .nw-work-pagination .nw-work-more{
+  box-sizing:border-box;min-height:var(--nw-action-height);padding-block:11px;
+  font-size:var(--nw-action-size);font-weight:var(--nw-action-weight);
+  line-height:1.6;letter-spacing:var(--nw-tracking)
+}
+body.nw-home-page #main .nw-home-section-link,
+body.nw-phase3 #main .nw-service-link,
+body:is(.nw-selected-page,.nw-works-page) #main .nw-discovery-crosslink{
+  font-weight:var(--nw-action-weight);letter-spacing:var(--nw-tracking);
+  text-underline-offset:var(--nw-link-offset);text-decoration-thickness:1px
+}
