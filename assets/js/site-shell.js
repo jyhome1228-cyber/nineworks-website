@@ -163,12 +163,14 @@ window.nwShelf={bind,read,mount,key};
   header.append(backdrop);
   let restoreMenuScroll = null;
   function lockMenuScroll() {
-    const elements = [document.documentElement, document.body];
-    const previous = elements.map(element => [element, element.style.getPropertyValue('overflow'), element.style.getPropertyPriority('overflow')]);
-    elements.forEach(element => element.style.setProperty('overflow', 'hidden'));
-    return () => previous.forEach(([element, value, priority]) => {
-      if (value) element.style.setProperty('overflow', value, priority);
-      else element.style.removeProperty('overflow');
+    // Lock only the viewport. A scrollable body would pull the sticky header offscreen.
+    const style = document.documentElement.style;
+    const previous = ['overflow-x', 'overflow-y'].map(name =>
+      [name, style.getPropertyValue(name), style.getPropertyPriority(name)]);
+    style.setProperty('overflow', 'hidden');
+    return () => previous.forEach(([name, value, priority]) => {
+      if (value) style.setProperty(name, value, priority);
+      else style.removeProperty(name);
     });
   }
   // In-app browsers can expose a smaller visual viewport than 100vh, especially in landscape.
@@ -176,7 +178,8 @@ window.nwShelf={bind,read,mount,key};
     if (!nav.classList.contains('open')) return;
     const viewport = window.visualViewport;
     const bottom = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
-    const top = nav.getBoundingClientRect().top;
+    // offsetTop ignores the menu's slide-in transform.
+    const top = header.getBoundingClientRect().top + nav.offsetTop;
     nav.style.setProperty('--nw-menu-available', Math.max(0, Math.floor(bottom - top)) + 'px');
   }
   window.addEventListener('resize', sizeOpenNav);
@@ -192,7 +195,7 @@ window.nwShelf={bind,read,mount,key};
     restoreMenuScroll = null;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', '메뉴 열기');
-    if (restoreFocus) toggle.focus();
+    if (restoreFocus) toggle.focus({preventScroll: true});
   }
   toggle.addEventListener('click', () => {
     if (nav.classList.contains('open')) { closeNav(); return; }
