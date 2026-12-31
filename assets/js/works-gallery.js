@@ -3870,9 +3870,13 @@
       return (a.p.sortOrder || 0) - (b.p.sortOrder || 0) || ar - br || (a.p.kind === b.p.kind ? 0 : a.p.kind === 'project' ? -1 : 1) || a.index - b.index;
     }).map(entry => entry.p);
   }
-  function socialRatio(img) { return img.naturalWidth > 0 && img.naturalHeight > 0 && Math.abs((img.naturalWidth/img.naturalHeight)/.8-1)<=.035; }
+  function socialRatio(img) {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    // Include the original 1920 × 2214 portrait series as well as 4:5 posts.
+    return Math.abs(ratio / .8 - 1) <= .035 || Math.abs(ratio - 1920 / 2214) < .002;
+  }
   function socialSources(p) { return [...new Set([imageUrl(p), ...list(p.images).map(v=>safeUrl(typeof v==='string'?v:v?.src||v?.url))].filter(Boolean))]; }
-  const isKnownSocial = p => /^(s2h|aimingj)-social-/.test(p.id);
+  const isKnownSocial = p => /^(s2h|aimingj)-social-/.test(p.id) || p.id === 'instagram-feed-06';
   function card(p, index, openPackage) {
     const article = el('article', 'nw-card nw-work-card');
     article.id = 'work-' + p.id;
@@ -4374,7 +4378,7 @@
     stage.addEventListener('pointercancel',e=>finishDrag(e,true));
     stage.addEventListener('lostpointercapture',e=>finishDrag(e,true));
     function release(){if(!document.querySelector('.nw-work-viewer[open]'))document.documentElement.classList.remove('nw-image-viewer-open')}
-    dialog.addEventListener('close',()=>{version++;stop();drag=null;hovered=false;stage.classList.remove('is-dragging');release();if(!disposed)(opener?.isConnected?opener:document.getElementById('work-'+workId)?.querySelector('a'))?.focus({preventScroll:true});opener=null;stage.replaceChildren()});
+    dialog.addEventListener('close',()=>{if(dialog.open)return;version++;stop();drag=null;hovered=false;stage.classList.remove('is-dragging');release();if(!disposed)(opener?.isConnected?opener:document.getElementById('work-'+workId)?.querySelector('a'))?.focus({preventScroll:true});opener=null;stage.replaceChildren()});
     dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()});
     dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const dotFocused=dots.contains(document.activeElement);move(e.key==='ArrowLeft'?-1:1);if(dotFocused)dots.children[index]?.focus({preventScroll:true})}else if(e.key===' '&&document.activeElement===stage){e.preventDefault();paused=!paused;start()}});
     return {
@@ -4385,8 +4389,9 @@
         urls=[];index=0;hovered=false;drag=null;paused=Boolean(viewerMotion?.matches);buildDots();stage.replaceChildren(el('p','','이미지를 불러오는 중입니다.'));
         try{if(!dialog.open)dialog.showModal()}catch(_){return false}
         document.documentElement.classList.add('nw-image-viewer-open');close.focus({preventScroll:true});
+        footer.scrollTop=0;
         activateStats(footer,p.id,{title:p.title,image:candidates[0],url:previewUrl(p)});
-        const ready=valid=>{if(disposed||!dialog.open||current!==version)return;urls=valid;buildDots();if(!urls.length){stage.replaceChildren(el('p','','4:5 비율의 이미지가 없습니다.'));return}show(0);start()};
+        const ready=valid=>{if(disposed||!dialog.open||current!==version)return;urls=valid;buildDots();if(!urls.length){stage.replaceChildren(el('p','','표시할 세로형 이미지가 없습니다.'));return}show(0);start()};
         if(isKnownSocial(p))ready(candidates);
         else Promise.all(candidates.map(src=>new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(socialRatio(im)?src:null);im.onerror=()=>resolve(null);im.src=src}))).then(values=>ready(values.filter(Boolean)));
         return true;
@@ -4418,7 +4423,7 @@
     error.setAttribute('role', 'status');
     stage.append(loading, error);
     let current = 0, picture = null, opener = null, disposed = false;
-    let rollingTimer = 0, rollingPaused = false;
+    let rollingTimer = 0, rollingPaused = false, centred = false;
     function stopRolling() { if (rollingTimer) clearInterval(rollingTimer); rollingTimer = 0; }
     function startRolling() {
       stopRolling();
@@ -4435,7 +4440,15 @@
       const settle = failed => {
         if (picture !== nextPicture || disposed || !dialog.open || nextPicture.isConnected) return;
         previous?.remove();
-        if (!failed) stage.prepend(nextPicture);
+        if (!failed) {
+          if (packageMode && info.querySelector('.nw-package-spec-note')) {
+            // Keep the full frame for product ranges. Only centred shots with clear margins can bleed.
+            nextPicture.toggleAttribute('data-centred', centred);
+            const ratio = nextPicture.naturalWidth / nextPicture.naturalHeight;
+            stage.style.setProperty('--nw-photo-ratio', centred ? Math.min(ratio, 1.55) : ratio);
+          }
+          stage.prepend(nextPicture);
+        }
         loading.hidden = true;
         error.hidden = !failed;
         stage.setAttribute('aria-busy', 'false');
@@ -4567,8 +4580,12 @@
         entries.splice(0, entries.length, ...items);
         if (packageMode) {
           dialog.classList.toggle('nw-detail-viewer', Boolean(details?.facts));
+          stage.style.removeProperty('--nw-photo-ratio');
+          centred = /^(hollys|gong-cha|package-hollys-vanilla-tumbler|package-cold-brew-20261217|package-drink-20261217)$/.test(workId);
           renderPackageInfo(details);
           if(workId){info.hidden=false;packageTools(info,details,inquiry,likeItem);activateStats(info,workId,likeItem);}
+          info.tabIndex = info.querySelector('.nw-package-spec-note') ? 0 : -1;
+          info.scrollTop = 0;
           scrollContent.scrollTop = 0;
         }
         setPaused(Boolean(details?.facts || viewerMotion?.matches));
