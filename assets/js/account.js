@@ -14,19 +14,35 @@ if($('#mag')){
 }
 function draw(){
  const box=$('#items');if(!box||!likes)return;
+ $('#savedNotice')?.replaceChildren();
  const all=likes.likedWorks();box.replaceChildren();
- if(taste)taste.renderTaste($('#tasteResult'),all);
- for(const p of all)card(box,p,()=>likes.setLiked(p,false));
- if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';box.append(p)}
+ const count=$('#savedCount');if(count)count.textContent=String(all.length);
+ if(taste){
+  const open=[...document.querySelectorAll('#tasteResult details[open]')].map(el=>el.className);
+  taste.renderTaste($('#tasteResult'),all);
+  for(const el of document.querySelectorAll('#tasteResult details'))el.open=open.includes(el.className);
+ }
+ for(const p of all)card(box,p,()=>{
+  likes.setLiked(p,false);
+  const notice=$('#savedNotice');if(!notice)return;
+  const undo=make('button','실행 취소');
+  undo.onclick=()=>{
+   try{likes.setLiked(p,true);box.querySelector('button')?.focus({preventScroll:true})}
+   catch{notice.textContent='브라우저 저장 설정을 확인해 주세요.'}
+  };
+  notice.replaceChildren(make('span',p.title+' 좋아요를 취소했어요.'),undo);
+  undo.focus();
+ });
+ if(!box.children.length){const p=make('p','아직 좋아요한 포트폴리오가 없습니다.');p.className='empty';const link=make('a','포트폴리오 둘러보기');link.href='/portfolio.html';link.className='action dark';p.append(link);box.append(p)}
 }
 if($('#items')){
  // A previously liked project may have a retired thumbnail. Keep its text link usable.
  for(const box of [$('#items'),$('#tasteResult')]){
   box?.addEventListener('error',event=>{if(event.target.tagName==='IMG')event.target.remove()},true);
  }
- const report=import('./portfolio-taste.js?v=20261226.discovery4').then(module=>{taste=module;draw()})
+ import('./portfolio-taste.js?v=20261231.home1').then(module=>{taste=module;draw()})
   .catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
- const library=import('./portfolio-likes.js?v=20261222.1').then(module=>{
+ import('./portfolio-likes.js?v=20261222.1').then(module=>{
   likes=module;draw();
   window.addEventListener('pageshow',event=>{if(event.persisted)draw()});
   window.addEventListener('storage',event=>{if(!event.key||event.key===likes.LIKE_KEY)draw()});
@@ -35,31 +51,28 @@ if($('#items')){
   $('#items').textContent='좋아요 목록을 불러오지 못했습니다.';
   $('#tasteResult').textContent='목록을 불러온 뒤 취향을 분석할 수 있습니다. 페이지를 새로고침해 주세요.';
  });
- // The report can move the initial fragment several screens below the browser's first scroll.
- const anchor=location.hash;
- if(['#taste','#saved','#subscription'].includes(anchor)){
-  const section=$(anchor);
-  const events=['pointerdown','touchstart','wheel','keydown','hashchange','pagehide'];
-  let observer,stopped=false;
-  const stop=()=>{
-   stopped=true;
-   observer?.disconnect();
-   events.forEach(event=>window.removeEventListener(event,stop));
-  };
-  const align=()=>{
-   if(!stopped&&location.hash===anchor)section.scrollIntoView({behavior:'instant',block:'start'});
-  };
-  events.forEach(event=>window.addEventListener(event,stop,{passive:true}));
-  Promise.all([report,library]).then(()=>{
-   if(stopped)return;
-   align();
-   // Signing in can resize the profile above the target after the report is ready.
-   if(window.ResizeObserver){
-    observer=new ResizeObserver(align);
-    for(let node=section.previousElementSibling;node;node=node.previousElementSibling)observer.observe(node);
-   }
-   setTimeout(stop,5000);
+ const links=[...document.querySelectorAll('.my-nav a')];
+ function selectPanel(){
+  const active=links.find(link=>link.hash===location.hash)||links[0];
+  for(const link of links){
+   const selected=link===active;
+   $(link.hash).hidden=!selected;
+   if(selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  for(const link of document.querySelectorAll('#guest a')){
+   const url=new URL(link.href);
+   url.searchParams.set('return','my.html'+active.hash);link.href=url;
+  }
+ }
+ if(links.length){
+  selectPanel();
+  for(const link of links)link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0)return;
+   event.preventDefault();
+   if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+   selectPanel();
   });
+  window.addEventListener('hashchange',selectPanel);
  }
 }
 const form=$('#authForm'),note=$('#identity')||$('#authForm .member-form-note'),signup=$('[data-signup-form]');
@@ -211,36 +224,54 @@ function initSubscription(user,auth,db,a,d){
  let current=null,loading=false;
  const valid=()=>epoch===subscriptionEpoch&&auth.currentUser?.uid===user?.uid;
  const query=new URLSearchParams(location.search).get('magazine');
+ const retry=$('#retrySubscription')||make('button','다시 확인');
+ if(!retry.parentElement)subscribe.after(retry);
  note.textContent='';box.hidden=!user;guest.hidden=!!user;
- subscribe.disabled=true;cancel.hidden=true;
+ subscribe.disabled=true;cancel.hidden=true;retry.hidden=true;
  if(!user){email.textContent='';state.textContent='';return;}
  email.textContent=user.email||'';
- state.textContent='구독 상태를 확인하고 있습니다.';
  function render(){
   if(!valid())return;
   const mode=current?.state||'unsubscribed';
-  state.textContent=mode==='subscribed'?'구독 완료':mode==='requested'?'구독 신청 완료':'구독하지 않음';
-  subscribe.hidden=mode!=='unsubscribed';subscribe.disabled=loading;
-  cancel.hidden=mode==='unsubscribed';cancel.disabled=loading;
+  state.textContent=mode==='subscribed'?'구독 중':mode==='requested'?'구독 신청 완료':'구독하지 않음';
+  const active=mode==='requested'||mode==='subscribed';
+  subscribe.hidden=active;subscribe.disabled=loading;
+  cancel.hidden=!active;cancel.disabled=loading;retry.hidden=true;
  }
- async function refresh(){
-  const snap=await d.getDoc(subscriptionRef(d,db,user));
-  if(!valid())return;
-  current=snap.exists()?snap.data():null;render();
+ async function refresh(initial=false){
+  if(!valid()||loading)return;
+  loading=true;retry.hidden=true;subscribe.hidden=true;cancel.hidden=true;
+  note.textContent='';state.textContent='구독 상태를 확인하고 있습니다.';
+  try{
+   const snap=await d.getDocFromServer(subscriptionRef(d,db,user));
+   if(!valid())return;
+   current=snap.exists()?snap.data():null;
+   if(initial&&query==='retry'&&(!current||current.state==='unsubscribed'))note.textContent='회원가입이 완료됐어요. 구독 신청은 다시 시도해 주세요.';
+   loading=false;render();
+  }catch{
+   if(!valid())return;
+   loading=false;state.textContent='구독 상태를 불러오지 못했습니다.';retry.hidden=false;
+  }
  }
- async function run(action){
-  if(loading||!valid())return;
+ async function run(enable){
+  if(!valid()||loading)return;
   loading=true;render();note.textContent='처리 중입니다.';
-  try{await action();await refresh();}
-  catch(e){if(valid())note.textContent='구독 설정을 저장하지 못했습니다. 잠시 후 다시 시도하거나 info@9works.kr로 문의해 주세요.';}
-  finally{loading=false;if(valid())render();}
+  try{
+   let next='unsubscribed';
+   if(enable)next=await requestSubscription(d,db,user);
+   else await changeSubscription(d,db,user,next);
+   if(!valid())return;
+   current={state:next};
+   note.textContent=enable?(next==='subscribed'?'이미 구독 중입니다.':'구독 신청이 접수되었습니다.'):'매거진 수신 동의를 철회했습니다.';
+  }catch{
+   if(valid())note.textContent='구독 설정을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }finally{loading=false;render()}
  }
- subscribe.onclick=()=>run(async()=>{
-  const result=await requestSubscription(d,db,user);
-  if(valid())note.textContent=result==='subscribed'?'이미 구독 중입니다.':'구독 신청이 접수되었습니다.';
- });
- cancel.onclick=()=>run(async()=>{await changeSubscription(d,db,user,'unsubscribed');note.textContent='매거진 수신 동의를 철회했습니다.';});
- refresh().then(()=>{if(!valid())return;if(query==='retry')note.textContent='회원가입은 완료됐지만 구독 요청을 저장하지 못했습니다. 구독 신청을 다시 시도해 주세요.';else if(['requested','mail-failed','verified'].includes(query)&&current?.state==='requested')note.textContent='구독 신청이 접수되었습니다.';}).catch(()=>{if(!valid())return;state.textContent='구독 상태를 불러오지 못했습니다.';subscribe.hidden=false;subscribe.disabled=true;note.textContent='구독 서비스 연결 준비 중입니다. 기존 회원 서비스는 계속 이용할 수 있습니다.';});
+ subscribe.onclick=()=>run(true);
+ cancel.onclick=()=>run(false);
+ retry.onclick=()=>refresh();
+ refresh(true);
+
 }
 
 ready.then(([{auth,db},a,d])=>{
@@ -252,11 +283,11 @@ ready.then(([{auth,db},a,d])=>{
  const signin=$('#signin'),receipt=$('#receipt');
  if(signin)signin.hidden=!!user;if(request)request.hidden=!user;
  $('#identity').textContent=user?user.email:'로그인하면 매거진 전문을 읽고 구독을 관리할 수 있습니다.';
- $('#member').textContent=user?(user.displayName||'나인웍스 회원'):'나인웍스 회원';
+ $('#member').textContent=user?(user.displayName||'나인웍스 회원'):'';
  if(receipt)receipt.textContent='';if(request)request.reset();
  if($('#subscriptionControl'))initSubscription(user,auth,db,a,d);
  if(!user)return;
- $('#logout').onclick=()=>a.signOut(auth);
+ $('#logout').onclick=()=>a.signOut(auth).catch(()=>{note.textContent='로그아웃하지 못했습니다. 다시 시도해 주세요.'});
  if(request&&receipt)request.onsubmit=async e=>{
  e.preventDefault();const data=new FormData(request),message=data.get('message').trim(),topic=data.get('topic'),receipt=$('#receipt'),button=request.querySelector('button');
  if(!message||button.disabled||auth.currentUser?.uid!==user.uid)return;
@@ -272,5 +303,5 @@ ready.then(([{auth,db},a,d])=>{
  if(profile.status==='blocked'&&request)request.hidden=true
  }catch{}
  });
-}).catch(()=>{note.textContent='회원 서비스에 연결하지 못했습니다. 새로고침해 주세요.'})
+}).catch(()=>{if($('#guest'))$('#guest').hidden=false;if($('#subscriptionGuest'))$('#subscriptionGuest').hidden=false;note.textContent='회원 서비스에 연결하지 못했습니다. 새로고침해 주세요.'})
 })();

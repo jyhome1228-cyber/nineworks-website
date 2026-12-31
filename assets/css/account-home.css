@@ -1,0 +1,85 @@
+/* My page */
+.account.account-home{padding-block:clamp(34px,5vh,60px) 80px;min-height:67vh;font-size:14px;line-height:1.65;letter-spacing:-.03em;overflow-wrap:anywhere}
+.account-home .member-page-heading{align-items:center;gap:16px;padding:0 0 26px}
+.account-home .member-page-heading>div:first-child{min-width:0}
+.account-home h1{font-size:23px;font-weight:650;line-height:1.4;letter-spacing:-.03em}
+.account-home :is(#identity,#member){display:inline-block;font-size:14px;margin-top:8px;color:#555;max-width:100%}
+.account-home #member:not(:empty){font-weight:600;margin-right:12px;color:#171717}
+.account-home #member:empty{display:none}
+.account-home :is(button,.actions a,.action){min-height:44px;padding:8px 20px;white-space:nowrap}
+.account-home .actions{gap:8px;flex:none}
+.account-home .my-nav{display:flex;gap:32px;border-block:1px solid #ddd;align-items:stretch}
+.my-nav a{display:flex;align-items:center;gap:6px;min-height:50px;position:relative;font-weight:500;color:#606060}
+.my-nav a[aria-current]{color:#171717;font-weight:650}
+.my-nav a[aria-current]:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+.my-nav a:hover{color:#171717}
+.my-nav #savedCount{font-variant-numeric:tabular-nums;font-size:13px}
+.account-home>section,.account-home #subscription{display:block;padding:30px 0 0;border:none;background:white;margin:0;scroll-margin-top:320px}
+.account-home h2{font-size:19px;line-height:1.45;font-weight:650;letter-spacing:-.03em}
+.account-home .account-row{gap:6px 12px;align-items:center}
+.account-home .account-row>a{font-size:13px;min-height:32px;color:#333}
+.account-home>section>p{font-size:14px;color:#555;margin:6px 0 0}
+.account-home #items{margin-top:24px;gap:32px 20px}
+.account-home #items article{gap:8px}
+.account-home #items article>a{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.account-home #items img{aspect-ratio:16/9;object-fit:contain;background:#f6f6f6}
+.account-home #items button{background:none;border:0;color:#555;padding:0;min-height:36px;text-decoration:underline;text-underline-offset:4px}
+.account-home #items button:hover{color:#111}
+.account-home #items .empty,.account-home #subscriptionGuest{display:flex;flex-direction:column;align-items:center;gap:16px;padding:48px 16px;background:#f7f7f6;text-align:center;margin:0}
+.account-home #savedNotice:not(:empty){margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:#f6f6f5}
+.account-home #savedNotice button{background:transparent;color:#171717;text-decoration:underline;text-underline-offset:4px;border:0;padding:0}
+.account-home #subscriptionGuest,.account-home #subscriptionControl{margin-top:24px}
+.account-home #subscriptionGuest p{margin:0}
+.account-home .subscription-row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px;background:#f7f7f6}
+.account-home .subscription-row>div{min-width:0}
+.account-home #subscriptionState{font-size:17px;font-weight:600;margin:0;line-height:1.5}
+.account-home #subscriptionEmail{font-size:14px;color:#555;margin:4px 0 0}
+.account-home #subscriptionControl small{margin-top:16px;line-height:1.7;color:#555;font-size:13px}
+.account-home #subscriptionNote:not(:empty){margin:16px 0 0}
+.account-home #tasteResult .taste-lead{padding:0 0 20px;border-top:0}
+.account-home #tasteResult .taste-lead h3{font-size:19px;font-weight:650;line-height:1.5;margin:4px 0 8px}
+.account-home #tasteResult .taste-summary-cell strong{font-size:17px}
+.account-home #tasteResult .taste-reference img{object-fit:contain;background:#f7f7f6;aspect-ratio:16/9}
+.account-home #tasteResult .taste-block h3,.account-home #tasteResult .taste-direction h3{font-size:16px;font-weight:600}
+.account-home #tasteResult .taste-meta,.account-home #tasteResult .taste-foot{font-size:13px;line-height:1.7}
+.account-home #tasteResult .taste-direction-row{min-width:0}
+@media(max-width:980px){
+ .account-home #items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .account.account-home{padding:28px 0 56px}
+ .account-home h1{font-size:21px}
+ .account-home h2{font-size:17px}
+ .account-home .member-page-heading{display:flex;flex-direction:column;align-items:stretch;padding-bottom:20px;gap:14px}
+ .account-home .member-page-heading .actions a,.account-home #subscriptionGuest .actions a{flex:1}
+ .account-home #logout{align-self:flex-start}
+ .account-home .my-nav{justify-content:space-between;gap:8px}
+ .my-nav a{font-size:14px;min-height:46px}
+ .account-home>section,.account-home #subscription{padding-top:22px;scroll-margin-top:350px}
+ .account-home .account-row>a{font-size:12px;min-height:36px}
+ .account-home>section>p{font-size:13px}
+ .account-home #items{grid-template-columns:1fr;gap:22px;margin-top:18px}
+ .account-home #items article{gap:0}
+ .account-home #items button{min-height:44px}
+ .account-home #subscriptionGuest,.account-home #items .empty{padding:32px 14px}
+ .account-home #subscriptionGuest .actions{width:100%}
+ .account-home .subscription-row{flex-direction:column;align-items:stretch;padding:18px;gap:16px}
+ .account-home .subscription-actions button{width:100%}
+ .account-home #tasteResult .taste-lead h3{font-size:17px}
+ .account-home #tasteResult .taste-summary-cell strong{font-size:16px}
+}
+.account-home :is(#saved,#taste,#subscription){scroll-margin-top:580px}
+.account-home .actions a.dark{background:#171717;border-color:#171717;color:white}
+.account-home #saved:has(.empty) .account-row>a{display:none}
+.account-home #tasteResult .taste-lead{border-bottom:0;padding-bottom:0}
+.account-home #tasteResult .taste-detail{padding:0;border-block:1px solid #ddd;margin:0 0 24px}
+.account-home #tasteResult .taste-detail+.taste-detail{margin-top:-25px}
+.account-home #tasteResult .taste-detail summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:56px;font-size:15px;font-weight:600}
+.account-home .taste-detail summary::-webkit-details-marker{display:none}
+.account-home .taste-detail summary:after{content:'+';font-size:19px;font-weight:400}
+.account-home .taste-detail[open] summary:after{content:'−'}
+.account-home #tasteResult .taste-detail[open]{padding-bottom:20px}
+.account-home #tasteResult .taste-detail .taste-foot{margin-bottom:0}
+.account-home #tasteResult .taste-direction{margin-top:28px}
+.account-home #savedNotice{scroll-margin-top:120px}
+.account-home #items img[src*="cover"][src*=".svg"],.account-home #tasteResult .taste-reference img[src*="cover"][src*=".svg"]{object-fit:cover}

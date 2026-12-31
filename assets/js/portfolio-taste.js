@@ -1,4 +1,4 @@
-import {profiles} from './portfolio-taste-profiles.js?v=20261224.report2';
+import {profiles} from './portfolio-taste-profiles.js?v=20261231.home1';
 
 const guidance={
 '절제된 미니멀':'여백과 명확한 정보 위계를 우선하고, 로고와 핵심 컬러를 간결하게 운용해 보세요.',
@@ -58,7 +58,7 @@ export function analyzeTaste(items){
  const swatches=[...colors.values()].sort((a,b)=>b.n-a.n).slice(0,12);
  const examples=entries.map(e=>({...e.item,matches:leading.filter(x=>x.ids.includes(e.item.id)).map(x=>x.name)})).filter(e=>e.matches.length).slice(0,4);
  const ready=axes.styles.coverage>=3;
- return {total:saved.length,known:classified,axes,leading,swatches,examples,ready,concept:entries.filter(e=>e.profile.concept).length,stage:saved.length<3?'탐색 초기':saved.length<6?'초기 경향':saved.length<10?'경향 비교':'관심 범위 확장'};
+ return {total:saved.length,known:classified,axes,leading,swatches,examples,ready,concept:entries.filter(e=>e.profile.concept).length,stage:axes.styles.coverage<3?'탐색 초기':axes.styles.coverage<6?'초기 경향':axes.styles.coverage<10?'경향 비교':'관심 범위 확장'};
 }
 const make=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e};
 const link=(title,href,cls='taste-link')=>{const a=make('a',title,cls);a.href=href;return a};
@@ -66,24 +66,28 @@ const topNames=axis=>{const first=axis.rows[0];return first?axis.rows.filter(x=>
 export function renderTaste(root,items){
  if(!root)return;const r=analyzeTaste(items);root.replaceChildren();
  const summary=make('div','','taste-summary');
- for(const [label,value] of [['저장한 프로젝트',r.total+'개'],['등록 프로필',r.known+'개'],['스타일 분석 표본',r.axes.styles.coverage+'개'],['분석 단계',r.stage]]){const cell=make('div','','taste-summary-cell');cell.append(make('span',label),make('strong',value));summary.append(cell)}
- root.append(summary);
- if(!r.total){root.append(make('h3','좋아하는 디자인을 모아보세요.'),make('p','브랜딩, 패키지, 컨셉 등 원하는 포트폴리오의 하트를 누르면 이곳에서 취향을 확인할 수 있습니다.'),link('포트폴리오 둘러보기','/selected-works.html'));return;}
+ for(const [label,value] of [['저장한 프로젝트',r.total+'개'],['분류된 작업',r.known+'개'],['스타일 분석 대상',r.axes.styles.coverage+'개'],['분석 단계',r.stage]]){const cell=make('div','','taste-summary-cell');cell.append(make('span',label),make('strong',value));summary.append(cell)}
+ if(r.total)root.append(summary);
+ if(!r.total){root.append(make('h3','좋아하는 디자인을 모아보세요.'),make('p','브랜딩, 패키지, 컨셉 등 원하는 포트폴리오의 하트를 누르면 이곳에서 취향을 확인할 수 있습니다.'),link('포트폴리오 둘러보기','/portfolio.html'));return;}
  const lead=make('div','','taste-lead');lead.append(make('p','시각 디자인 선호 경향','taste-label'),make('h3',r.leading.length?topNames(r.axes.styles):'관심 디자인 분야를 탐색 중입니다.'));
  const evidence=r.leading.length?r.leading.map(x=>x.name+' '+x.n+'건').join(' · '):'스타일 근거가 등록된 작업이 아직 없습니다.';
  lead.append(make('p',evidence,'taste-evidence'),make('p',r.ready?'저장한 작업의 공통된 디자인 특성을 기준으로 정리한 결과입니다.':'현재 결과는 초기 참고 정보입니다. 스타일 분류가 가능한 작업을 3개 이상 모으면 비교가 더 유용해집니다.'));
  if(r.concept)lead.append(make('p','독립 콘셉트 작업 '+r.concept+'개가 포함되어 있습니다. 실제 브랜드 수행 여부와는 별개의 디자인 관심입니다.','taste-foot'));
  root.append(lead);
- const discovery=make('section','','taste-block taste-discovery');discovery.append(make('h3','비슷한 디자인 더 살펴보기'),make('p','저장한 사례의 등록 디자인 특성을 기준으로 현재 공개된 작업을 정렬합니다. 기본 순서로 돌아갈 수 있습니다.','taste-meta'),link('브랜딩 취향순','/selected-works.html?sort=match'),link('패키지 취향순','/portfolio.html?filter=package&sort=match'));root.append(discovery);
+ const discovery=make('section','','taste-block taste-discovery');discovery.append(make('h3','비슷한 디자인 더 살펴보기'),make('p','좋아요한 작업과 비슷한 디자인부터 보여드립니다.','taste-meta'),link('브랜딩 취향순','/selected-works.html?sort=match'),link('패키지 취향순','/portfolio.html?filter=package&sort=match'));root.append(discovery);
  const grid=make('div','','taste-grid');
- for(const [key] of definitions){const a=r.axes[key],section=make('section','','taste-block');section.append(make('h3',a.title),make('p',a.description+' · 분류 '+a.coverage+'/'+r.total+'개','taste-meta'));if(!a.coverage){section.append(make('p','분류 근거가 아직 충분하지 않습니다.','taste-missing'));grid.append(section);continue}
+ for(const [key] of definitions){const a=r.axes[key],section=make('section','','taste-block');section.append(make('h3',a.title),make('p',a.description+' · 분류 '+a.coverage+'/'+r.total+'개','taste-meta'));if(!a.coverage)continue;
  for(const x of a.rows.slice(0,6)){const row=make('div','','taste-row'),head=make('div','','taste-row-head'),track=make('div','','taste-track'),fill=make('span');head.append(make('span',x.name),make('span',x.n+'/'+a.coverage+'개 · '+x.pct+'%'));fill.style.width=x.pct+'%';track.setAttribute('aria-hidden','true');track.append(fill);row.append(head,track);section.append(row)}grid.append(section)}
- root.append(grid);
- if(r.swatches.length){const palette=make('section','','taste-block taste-palette');palette.append(make('h3','저장한 프로젝트의 등록 컬러'),make('p','색상이 등록된 사례에서 추출했으며, 제품 이미지 전체의 색상 면적을 측정한 값은 아닙니다.','taste-meta'));const sw=make('div','','taste-swatches');
+ if(grid.childElementCount){
+  const breakdown=make('details','','taste-detail');
+  breakdown.append(make('summary','항목별 분석'),grid);
+  root.append(breakdown);
+ }
+ if(r.swatches.length){const palette=make('details','','taste-block taste-palette taste-detail');palette.append(make('summary','저장한 작업의 대표 색상'),make('p','색상이 등록된 사례에서 추출했으며, 제품 이미지 전체의 색상 면적을 측정한 값은 아닙니다.','taste-meta'));const sw=make('div','','taste-swatches');
  for(const c of r.swatches){const cell=make('div','','taste-swatch'),chip=make('span','','taste-chip');chip.style.backgroundColor=c.hex;cell.append(chip,make('strong',c.hex),make('span',c.titles[0]+(c.n>1?' 외 '+(c.n-1)+'개':'')));sw.append(cell)}palette.append(sw);root.append(palette)}
  const direction=make('section','','taste-direction');direction.append(make('h3','브랜드 디자인 방향 제안'));
  if(r.leading.length){for(const style of r.leading.slice(0,3)){const row=make('div','','taste-direction-row');row.append(make('strong',style.name),make('p',guidance[style.name]||'해당 작업의 공통 표현을 참고해 보세요.'));direction.append(row)}}else direction.append(make('p','시각 스타일 분류가 가능한 작업을 추가하면 구체적인 디자인 방향을 제안할 수 있습니다.'));
  const hints=[['컬러',topNames(r.axes.colors)],['로고 형태',topNames(r.axes.logo)],['레이아웃',topNames(r.axes.composition)]].filter(x=>x[1]);for(const [name,value] of hints){const row=make('div','','taste-direction-row');row.append(make('strong',name),make('p',value+' 중심의 사례를 비교해 보세요.'));direction.append(row)}root.append(direction);
  if(r.examples.length){const examples=make('section','','taste-block');examples.append(make('h3','선호 경향을 보여주는 저장 작업'));const list=make('div','','taste-reference-grid');for(const p of r.examples){const a=link(p.title||p.id,p.url,'taste-reference');if(p.image){const img=make('img');img.src=p.image;img.alt='';img.loading='lazy';a.prepend(img)}a.append(make('small',p.matches.join(' · ')));list.append(a)}examples.append(list);root.append(examples)}
- root.append(make('p','각 퍼센트는 해당 항목을 분류할 수 있는 저장 작업 중 특성이 나타난 비율입니다. 한 작업에 여러 특성이 등록되어 합계가 100%를 넘을 수 있습니다. 미분류 항목은 제외하고, 좋아요 변경 즉시 다시 계산합니다. 심리검사나 전체 이미지 AI 판독 결과는 아닙니다.','taste-foot'),link('이 취향을 바탕으로 프로젝트 상담하기','/contact.html'));
+ root.querySelector('.taste-detail:not(.taste-palette)')?.append(make('p','각 항목을 분류할 수 있는 작업만 집계합니다. 한 작업에 여러 특성이 있어 비율의 합이 100%를 넘을 수 있습니다.','taste-foot'));root.append(link('이 취향을 바탕으로 프로젝트 상담하기','/contact.html'));
 }
