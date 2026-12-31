@@ -38,6 +38,21 @@
 <style>#nw-brand-entry img{scale:1}</style>
 <link rel="stylesheet" href="/assets/css/site-shell.css?v=20261226.system1">
 <link rel="stylesheet" href="/assets/css/portfolio-phase4.css?v=20261226.discovery4">
+<style>
+/* Keep the footer below the first screen while published works are checked. */
+.nw-brand-loading{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.nw-selected-collection[data-catalog-state="loading"]:has(.nw-selected-grid[hidden]) .nw-brand-loading{
+ display:grid
+}
+.nw-selected-collection[data-catalog-state="loading"]:has(.nw-selected-grid[hidden]) .nw-featured-notice{min-height:91px;box-sizing:border-box}
+@media(max-width:760px){
+ .nw-selected-collection[data-catalog-state="loading"]:has(.nw-selected-grid[hidden]) .nw-featured-notice{min-height:166px}
+}
+.nw-brand-loading span::before{content:"";display:block;aspect-ratio:3/2;background:#f5f5f3}
+.nw-brand-loading span::after{content:"";display:block;height:12px;width:38%;margin:16px 0 30px;background:#f0f0ee}
+@media(max-width:900px){.nw-brand-loading{gap:32px 16px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nw-brand-loading{grid-template-columns:1fr;gap:28px}.nw-brand-loading span:nth-child(n+4){display:none}}
+</style>
 </head>
 <body class="nw-selected-page">
 <script src="/assets/js/portfolio-return.js?v=20261222.1"></script>
@@ -207,7 +222,7 @@
 <div class="nw-selected-media"><img data-selected-cover src="/assets/images/myungwon-museum/cover.svg" alt="명원박물관 탁본 전시 INK MEMORIES 심볼" loading="lazy" decoding="async"><span class="nw-selected-fallback" hidden>INK MEMORIES</span></div>
 <div class="nw-selected-copy"><h2 id="selected-title-myungwon-museum">INK MEMORIES</h2><p class="nw-selected-scope" id="selected-scope-myungwon-museum">전시 · 그래픽 디자인</p></div>
 </a></article>
-</div></div></section>
+</div><div class="nw-brand-loading" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></section>
 <section class="nw-selected-next" aria-label="분야별 포트폴리오 탐색"><div class="nw-wrap nw-selected-next-inner"><p>패키지와 분야별 디자인 작업을 살펴보세요.</p><a href="/portfolio.html">패키지부터 포트폴리오 보기</a></div></section>
 </main>
 <footer class="nw-footer" data-nw-shell><div class="nw-wrap">
