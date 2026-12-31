@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const root = document.querySelector('[data-magazine-detail-root]');
   if (!root) return;
   const AUTH_SDK = 'https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js';
@@ -8,8 +8,28 @@
   const escapeHTML = (value = '') => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
   const currentReturn = `${location.pathname.split('/').pop() || 'magazine-detail.html'}${location.search}`;
 
+  const {list,isFree}=await window.nwMagazineAccess;
+  const id=params.get('article');
+  const selected=!migratedSource && list.find(item=>item.id===id);
   const showLock = () => {
-    root.innerHTML = `<section class="member-lock magazine-member-lock container"><p class="eyebrow">MEMBERS ONLY</p><h1>로그인하고 글을 이어서 읽으세요.</h1><p>나인웍스 회원은 매거진 전문을 무료로 읽을 수 있습니다. 처음 방문하셨다면 이메일로 가입해 주세요.</p><div class="member-lock__actions"><a class="member-button member-button--inline" href="register.html?return=${encodeURIComponent(currentReturn)}">무료 회원가입</a><a class="member-text-link" href="join.html?mode=login&return=${encodeURIComponent(currentReturn)}">로그인</a></div></section>`;
+    root.className='nw-mag-gate';
+    root.innerHTML = `<section class="nw-mag-preview">
+      ${selected?.thumbnail?`<img src="${escapeHTML(selected.thumbnail)}" alt="">`:''}
+      <div><span>${escapeHTML(selected?.series||'NINEWORKS MAGAZINE')}</span>
+      <h1>${escapeHTML(selected?.title||'나인웍스 매거진')}</h1>
+      ${selected?.subtitle?`<p>${escapeHTML(selected.subtitle)}</p>`:''}</div>
+    </section>
+    <section class="nw-mag-join">
+      <h2>무료로 가입하고 이 글을 읽어보세요.</h2>
+      <p>회원은 나인웍스 매거진의 모든 글을 무료로 읽을 수 있어요. 이메일 구독은 선택 사항입니다.</p>
+      <div class="nw-mag-actions">
+        <a href="register.html?return=${encodeURIComponent(currentReturn)}">무료 회원가입</a>
+        <a href="join.html?mode=login&return=${encodeURIComponent(currentReturn)}">로그인</a>
+      </div>
+      <a class="nw-mag-back" href="magazine.html">먼저 공개 글 4편 보기</a>
+    </section>`;
+    const image=root.querySelector('img');
+    if(image)image.onerror=()=>image.remove();
   };
 
   const showError = (message) => {
@@ -18,6 +38,7 @@
 
   const loadScript = (src) => new Promise((resolve, reject) => {
     const script = document.createElement('script');
+    script.async = false;
     script.src = src;
     script.onload = resolve;
     script.onerror = reject;
@@ -28,7 +49,7 @@
     const label=root.querySelector('.portfolio-loading p');
     if(label)label.textContent='글을 불러오고 있습니다.';
     const scripts = [
-      'assets/js/magazine-data.js?v=20261229.ai1',
+
       'assets/js/magazine-articles-1.js',
       'assets/js/magazine-articles-2.js',
       'assets/js/magazine-articles-3.js',
@@ -38,9 +59,12 @@
       'assets/js/magazine-articles-7.js',
       'assets/js/magazine-articles-8-editorial.js',
       'assets/js/magazine-hotfix-20260819.js?v=20260819-1',
-      'assets/js/magazine-reading-author-v2.js'
+
     ];
-    for (const src of scripts) await loadScript(src);
+    const editorial=['ai-designer-process','ai-designer-portfolio','ai-designer-career','ai-agency-business'];
+    if(editorial.includes(id)) await loadScript('assets/js/magazine-articles-8-editorial.js');
+    else await Promise.all(scripts.map(loadScript));
+    await loadScript('assets/js/magazine-reading-author-v2.js?v=20261231.open4');
   };
 
   const loadMigratedArticle = async () => {
@@ -50,6 +74,11 @@
     await loadScript('assets/js/source-archive-detail.js?v=20260905-1');
   };
 
+  if (selected && isFree(id)) {
+    try { await loadLegacyArticle(); }
+    catch { showError('글을 불러오지 못했습니다. 다시 시도해 주세요.'); }
+    return;
+  }
   Promise.all([import('./firebase-client.js'), import(AUTH_SDK)])
     .then(([client, authSdk]) => {
       if (!client.firebaseConfigReady || !client.auth) throw new Error('Firebase Authentication is not ready.');
@@ -58,6 +87,7 @@
           showLock();
           return;
         }
+        root.className="";
         try {
           if (migratedSource) await loadMigratedArticle();
           else await loadLegacyArticle();
