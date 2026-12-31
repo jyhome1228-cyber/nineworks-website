@@ -36,3 +36,56 @@ body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{
  .nw-discovery-crosslink{margin-top:10px}
  body.nw-works-page dialog.nw-work-viewer.nw-social-viewer.nw-social-sleek[open]{width:min(calc(100% - 24px),calc((92dvh - 145px)*.8))}
 }
+
+/* Portfolio index only. Leave the artwork, category-specific grids and viewers intact. */
+body.nw-works-page #main .nw-works-intro>p{max-width:720px;text-wrap:pretty}
+body.nw-works-page #main .nw-discovery-crosslink{margin-top:12px}
+body.nw-works-page #main .nw-works-tools{gap:20px;margin-bottom:24px}
+body.nw-works-page #main .nw-work-filter{
+  font-weight:500;letter-spacing:var(--nw-tracking,-.03em);padding-block:14px
+}
+body.nw-works-page #main .nw-work-filter[aria-pressed="true"]{font-weight:600}
+body.nw-works-page #main .nw-work-category-description{
+  margin-block:-8px 0;line-height:1.65;word-break:keep-all
+}
+body.nw-works-page #main .nw-work-toolbar{gap:12px 20px}
+body.nw-works-page #main .nw-work-count-group{gap:8px 14px}
+body.nw-works-page #main .nw-work-count{
+  font-size:var(--nw-detail-size,13px);font-variant-numeric:tabular-nums
+}
+body.nw-works-page #main :is(.nw-work-search input,.nw-work-reset,.nw-work-clear){
+  letter-spacing:var(--nw-tracking,-.03em)
+}
+body.nw-works-page #main .nw-work-search{padding-inline:12px}
+body.nw-works-page #main .nw-discovery-sort{gap:8px;min-width:0}
+body.nw-works-page #main .nw-discovery-sort select{box-sizing:border-box;min-width:0;min-height:46px}
+body.nw-works-page #main .nw-work-grid .nw-work-card .nw-card-meta p{margin-top:4px}
+body.nw-works-page #main .nw-tone-bar .nw-tone[aria-pressed="true"]::before{
+  outline:2px solid var(--nw-ink,#171717);outline-offset:2px
+}
+@media(min-width:1101px){
+  body.nw-works-page #main .nw-work-count-group{flex:1 1 auto}
+  body.nw-works-page #main .nw-discovery-controls{flex:0 0 clamp(336px,calc(94vw - 752px),520px)}
+}
+@media(min-width:761px) and (max-width:1100px){
+  body.nw-works-page #main .nw-discovery-controls .nw-work-search{max-width:none}
+}
+@media(max-width:760px){
+  body.nw-works-page #main .nw-works-intro h1{margin-bottom:8px}
+  body.nw-works-page #main .nw-discovery-crosslink{
+    display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding-block:0
+  }
+  body.nw-works-page #main>.nw-works-intro{margin-bottom:12px}
+  body.nw-works-page #main .nw-works-tools{gap:16px;margin-bottom:20px}
+  body.nw-works-page #main .nw-work-filter{padding-block:10px;min-height:44px}
+  body.nw-works-page #main .nw-work-category-description{font-size:13px}
+  body.nw-works-page #main .nw-tone-bar:not([hidden]){
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;width:100%
+  }
+  body.nw-works-page #main .nw-tone-bar span{grid-column:1/-1;margin:0 0 4px}
+  body.nw-works-page #main .nw-tone-bar .nw-tone{width:100%;height:44px}
+  body.nw-works-page #main .nw-work-grid .nw-work-card .nw-card-meta{padding-top:10px}
+}
+@media(min-width:648px) and (max-width:760px){
+  body.nw-works-page #main .nw-tone-bar:not([hidden]){grid-template-columns:repeat(14,minmax(0,1fr))}
+}
