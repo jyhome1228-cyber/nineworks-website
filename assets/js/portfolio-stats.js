@@ -134,18 +134,17 @@ export async function mountPortfolioStats(host,id,item={}){
     const stat=await getStats(id);
     if(!wrap.isConnected)return;
     const local=likeState(id);
-    data={...stat,liked:local??stat.liked,recorded:stat.liked};
-    if(local===null&&stat.liked){try{setLiked(project,true)}catch{}}
+    // A public counter receipt belongs to a browser, never to an account.
+    data={...stat,liked:local===true,recorded:stat.liked};
     render();
-    const sync=()=>{if(!wrap.isConnected)return;const state=likeState(id);if(state!==null){data.liked=state;render()}};
+    const sync=()=>{if(!wrap.isConnected)return;const state=likeState(id);data.liked=state===true;render()};
     const controller=wrap._likeController=new AbortController();
     window.addEventListener('nw:likes',sync,{signal:controller.signal});
     window.addEventListener('storage',e=>{if(!e.key||e.key===LIKE_KEY)sync()},{signal:controller.signal});
     const updateTotals=next=>{if(!next)return;data.views=Math.max(data.views,next.views);data.likes=Math.max(data.likes,next.likes);if(wrap.isConnected)render()};
     viewTask.then(updateTotals);
     const syncLikeCount=async()=>{if(data.recorded)return;try{const next=await record(id,'like');data.recorded=true;updateTotals(next)}catch(error){console.warn('[Portfolio stats] public like sync failed',error.code||error.message);if(wrap.isConnected&&data.liked)status.textContent='마이페이지에 저장했습니다. 공개 집계는 나중에 다시 동기화됩니다.'}};
-    // Retry an interrupted public count on revisit; the receipt deduplicates it.
-    if(data.liked&&data.showLikes&&!data.recorded)void syncLikeCount();
+    // Only explicit clicks count. Viewing an imported save on another device must not increment totals.
     like.addEventListener('click',()=>{
       if(!data||busy||!data.showLikes)return;
       const active=!data.liked;busy=true;

@@ -76,6 +76,22 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Private, per-work saves. Keep inactive records so older devices cannot
+    // re-import work that the account has already removed.
+    match /members/{uid}/portfolioLikes/{workId} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid
+        && nwStatsId(workId)
+        && request.resource.data.keys().hasOnly(['id','title','url','image','active','at'])
+        && request.resource.data.id == workId
+        && request.resource.data.title is string && request.resource.data.title.size() <= 512
+        && request.resource.data.url is string && request.resource.data.url.size() <= 2048
+        && request.resource.data.url.matches('^/portfolio(-detail)?[.]html([?#].*)?$')
+        && request.resource.data.image is string && request.resource.data.image.size() <= 2048
+        && request.resource.data.active is bool
+        && request.resource.data.at is int && request.resource.data.at >= 0;
+    }
+
     // Optional magazine consent is independent of account registration.
     match /magazineSubscriptions/{uid} {
       allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
@@ -311,11 +327,11 @@ service cloud.firestore {
           && d.work is string
           && ((d.kind in ['portfolio_view','like_add','recommend_click'] && nwStatsId(d.work))
             || (!(d.kind in ['portfolio_view','like_add','recommend_click']) && d.work == ''))
-          && d.service is string
+          && d['service'] is string
           && ((d.kind in ['chat_service','service_interest','service_success']
-            && d.service in ['branding','company','creation','package','detail','product','web','sv','system','editorial','content','exhibition','print','ongoing','consulting','other'])
-            || (!(d.kind in ['chat_service','service_interest','service_success']) && d.service == ''))
-          && eventId == d.session + '_' + d.kind + '_' + d.work + '_' + d.service
+            && d['service'] in ['branding','company','creation','package','detail','product','web','sv','system','editorial','content','exhibition','print','ongoing','consulting','other'])
+            || (!(d.kind in ['chat_service','service_interest','service_success']) && d['service'] == ''))
+          && eventId == d.session + '_' + d.kind + '_' + d.work + '_' + d['service']
           && d.createdAt == request.time;
       }
       allow create: if validJourney();

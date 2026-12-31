@@ -43,7 +43,25 @@ if($('#items')){
  import('./portfolio-taste.js?v=20261231.home1').then(module=>{taste=module;draw()})
   .catch(()=>{$('#tasteResult').textContent='취향 분석을 불러오지 못했습니다.'});
  import('./portfolio-likes.js?v=20261222.1').then(module=>{
-  likes=module;draw();
+  likes=module;
+  const retry=$('#likeRetry');
+  const syncMessage=()=>{
+   const mode=likes.syncState?.()||'guest';
+   const message={
+    checking:'계정의 좋아요를 확인하고 있습니다.',
+    guest:'로그인하면 이 브라우저의 좋아요를 계정에 합쳐 다른 기기에서도 볼 수 있어요.',
+    unavailable:'회원 연결을 확인할 수 없어 이 브라우저에만 저장됩니다.',
+    pending:'이 기기에 저장했습니다. 계정에 반영하는 중입니다.',
+    paused:'이 기기에 저장했습니다. 계정과의 동기화가 보류되어 다른 기기와 다를 수 있어요.',
+    synced:'같은 계정으로 로그인한 PC와 모바일에서 좋아요와 취향 분석이 함께 업데이트됩니다.'
+   }[mode];
+   if($('#likeSync'))$('#likeSync').textContent=message;
+   if($('#tasteSync'))$('#tasteSync').textContent=['pending','paused','unavailable'].includes(mode)?message:'';
+   if(retry)retry.hidden=mode!=='paused';
+  };
+  if(retry)retry.onclick=()=>likes.retrySync?.();
+  window.addEventListener('nw:like-sync',syncMessage);
+  syncMessage();draw();
   window.addEventListener('pageshow',event=>{if(event.persisted)draw()});
   window.addEventListener('storage',event=>{if(!event.key||event.key===likes.LIKE_KEY)draw()});
   window.addEventListener('nw:likes',draw)

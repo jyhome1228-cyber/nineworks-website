@@ -87,6 +87,14 @@ window.nwShelf={bind,read,mount,key};
   else wide.addListener(place);
   Promise.all([import('/assets/js/firebase-client.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js')]).then(([{auth},a])=>{
     if(!auth)return;
+    // Attach existing guest likes even if the login returns to a magazine article.
+    a.onAuthStateChanged(auth,user=>{
+      if(!user)return;
+      try{
+        const pending=localStorage.getItem('nw.portfolio.likes.v1.user.'+user.uid+'.pending');
+        if(localStorage.getItem('nw.portfolio.likes.v1')||(pending&&pending!=='{}'))import('/assets/js/portfolio-likes.js?v=20261222.1').catch(()=>{});
+      }catch{}
+    });
     a.onAuthStateChanged(auth,user=>{account.innerHTML=user?'<a href="/my.html">마이페이지</a>':guestMenu;});
   }).catch(()=>{});
   const footer = document.querySelector('.nw-footer[data-nw-shell]');
