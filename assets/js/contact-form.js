@@ -139,7 +139,13 @@
           if(field.type==='checkbox'&&field.checked===value)field.checked=false;
           else if(field.type!=='checkbox'&&field.value===value)field.value=previous||'';
         }
-        box.hidden=true;syncChoiceValidity();syncDateValidity();updateCounter();updateDraftProtection();
+        box.hidden = true;
+        syncChoiceValidity();
+        syncDateValidity();
+        updateCounter();
+        updateDraftProtection();
+        if (validationAttempted) validateForm();
+        form.querySelector('#contactFormHint')?.focus({ preventScroll: true });
       },{once:true});
       form.addEventListener('reset',()=>{box.hidden=true;});
     }
@@ -205,7 +211,11 @@
     if (input.name === 'projectType') return choices.some(choice => choice.checked)
       ? '' : '필요한 작업을 한 개 이상 선택해 주세요.';
     if (input.name === 'privacy') return input.checked ? '' : '개인정보 수집·이용 동의 여부를 확인해 주세요.';
-    if (input.required && !input.value.trim()) return (labels[input.name] || '필수 항목') + '을 입력해 주세요.';
+    if (input.required && !input.value.trim()) {
+      if (input.name === 'company') return '회사·브랜드명 또는 개인 이름을 입력해 주세요.';
+      if (input.name === 'name') return '담당자 이름을 입력해 주세요.';
+      return (labels[input.name] || '필수 항목') + '을 입력해 주세요.';
+    }
     if (input.type === 'email' && input.validity.typeMismatch) return '회신받으실 이메일 주소를 정확하게 입력해 주세요.';
     if (input === end && start.value && end.value && end.value < start.value) return '목표 완료일은 작업 시작 희망일 이후로 선택해 주세요.';
     if (input.maxLength > 0 && input.value.length > input.maxLength) return (labels[input.name] || '입력 내용') + '은 ' + input.maxLength.toLocaleString('ko-KR') + '자 이내로 작성해 주세요.';

@@ -77,3 +77,52 @@
  .nw-contact-page .nw-inquiry-guide h2{margin-bottom:8px}
  .nw-contact-page .nw-form-intro{padding-bottom:16px;margin-bottom:20px}
 }
+
+/* Align the inquiry guide and form without changing the shared page header. */
+.nw-contact-page #main .nw-page-heading h1+p{margin-top:10px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.nw-contact-page #main :is(.nw-inquiry-guide,.nw-form-intro)>h2{font-size:20px;font-weight:600;line-height:1.45;margin-bottom:10px}
+.nw-contact-page #main .nw-form-intro{padding-bottom:18px;margin-bottom:24px}
+.nw-contact-page #main :is(.nw-form-hint,.nw-inquiry-guide>p,.nw-contact-context p,.nw-project-types>p){font-size:14px;line-height:1.7;word-break:keep-all;text-wrap:pretty;overflow-wrap:anywhere}
+.nw-contact-page #main .nw-form-group{margin-bottom:32px}
+.nw-contact-page #main .nw-form-group>legend{font-size:17px;font-weight:600;margin-bottom:16px}
+.nw-contact-page #main .nw-field{gap:7px}
+.nw-contact-page #main .nw-field-grid{gap:20px 16px}
+.nw-contact-page #main .nw-field :is(input,select){min-height:48px}
+.nw-contact-page #main .nw-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nw-contact-page #main .nw-choice-grid span{min-height:46px;padding:8px 5px;word-break:keep-all;box-sizing:border-box}
+.nw-contact-page #main .nw-project-types[aria-invalid=true] .nw-choice-grid{border-left:0;padding-left:0}
+.nw-contact-page #main .nw-project-types[aria-invalid=true] legend{font-weight:650}
+.nw-contact-page #main .nw-consent{min-height:44px;align-items:center;line-height:1.6;word-break:keep-all}
+.nw-contact-page #main .nw-consent input{width:20px;height:20px;margin:0}
+.nw-contact-page #main .nw-privacy-link{display:inline-flex;align-items:center;min-height:44px;margin:0 0 0 30px}
+.nw-contact-page #main .nw-submit-row{margin-top:16px}
+.nw-contact-page #main .nw-submit{min-height:50px}
+.nw-contact-page #main .nw-form-errors:focus{outline:none;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.nw-contact-page #main .nw-form-errors a{display:flex;align-items:center;min-height:40px;line-height:1.55;word-break:keep-all}
+.nw-contact-page #main .nw-contact-context{margin:-24px 0 22px;border-top:0;padding:14px 0}
+.nw-contact-page #main .nw-contact-context p{margin:0}
+.nw-contact-page #main .nw-contact-context button{font-size:13px;min-height:44px;border:0;text-decoration:underline;text-underline-offset:4px}
+.nw-contact-page #projectInquiry{scroll-margin-top:12px}
+.nw-contact-page #projectInquiry:focus{outline:none}
+.nw-contact-page #projectInquiry:focus .nw-form-intro{border-color:currentColor}
+.nw-contact-page #main :is(.nw-choice-grid label,.nw-submit,.nw-consent,.nw-field input,.nw-field textarea,.nw-field select){scroll-margin-block:24px 76px}
+.nw-contact-page #nw-chatbot .nwcb-launch{padding:0;min-height:44px;width:44px}
+.nw-contact-page #nw-chatbot .nwcb-launch-tip{display:none}
+.nw-contact-page:has(#projectInquiry :is(input,textarea,select):focus) #nw-chatbot .nwcb-launch[aria-expanded=false]{visibility:hidden}
+@media(min-width:1180px),(min-width:640px) and (max-width:900px){
+ .nw-contact-page #main .nw-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .nw-contact-page #main :is(.nw-inquiry-guide,.nw-form-intro)>h2{font-size:18px;margin-bottom:8px}
+ .nw-contact-page #main .nw-form-group>legend{font-size:16px;margin-bottom:14px}
+ .nw-contact-page #main .nw-field-grid{row-gap:16px}
+ .nw-contact-page #main .nw-form-group{margin-bottom:26px}
+ .nw-contact-page #main .nw-choice-grid{gap:6px}
+ .nw-contact-page #main .nw-form-errors a{min-height:44px}
+ .nw-contact-page #main .nw-form-intro{padding-bottom:14px}
+ .nw-contact-page #main .nw-inquiry-guide>p br{display:none}
+ .nw-contact-page #main .nw-email-fallback{display:flex;justify-content:center;align-items:center;min-height:44px}
+}
+@media(min-width:901px){
+ .nw-contact-page #nw-chatbot{left:max(24px,env(safe-area-inset-left));right:auto}
+}
