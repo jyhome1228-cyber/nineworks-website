@@ -85,23 +85,82 @@ async function changeSubscription(d,db,user,state){
 const ready=Promise.all([import('./firebase-client.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js')]);
 if(form){
  $('#alternate').search='?return='+encodeURIComponent(target);
- if(signup){
- const select=()=>{for(const role of ['partner','creator']){const block=$('[data-'+role+'-fields]');block.hidden=form.elements.role.value!==role;block.querySelectorAll('input,select').forEach(e=>e.disabled=block.hidden)}};
- form.addEventListener('input',event=>{
-  if(event.target.name==='name')event.target.setCustomValidity('');
-  if(['password','passwordConfirm'].includes(event.target.name))form.elements.passwordConfirm.setCustomValidity('');
+ const path=new URL(target,location.href).pathname;
+ const article=path==='/magazine-detail.html';
+ const magazine=article||path==='/magazine.html';
+ if(article){
+  $('.member-lead').textContent=(signup?'무료 가입':'로그인')+' 후 선택한 매거진 글로 돌아갑니다.';
+  const script=make('script');
+  script.src='/assets/js/magazine-data.js?v=20261229.ai1';
+  script.onload=()=>{
+   const id=new URL(target).searchParams.get('article');
+   const item=window.NW_MAGAZINE?.find(row=>row.id===id);
+   if(!item)return;
+   const aside=$('.member-intro');
+   const cover=make('img');cover.alt='';cover.src=item.thumbnail;cover.onerror=()=>cover.remove();
+   aside.querySelector('h2').textContent=item.title;
+   aside.querySelector('h2').before(cover);
+   aside.querySelector('h2 + p').textContent=item.subtitle||'';
+   aside.querySelector('.member-benefits').remove();
+  };
+  document.head.append(script);
+ }
+ for(const input of form.querySelectorAll('input[type=password]')){
+  const label=input.parentElement,wrap=make('div'),button=make('button','보기');
+  wrap.className='password-field';label.before(wrap);wrap.append(label,button);
+  button.type='button';button.setAttribute('aria-pressed','false');
+  button.setAttribute('aria-label',input.name==='password'?'비밀번호 표시':'비밀번호 확인란 표시');
+  button.onclick=()=>{
+   const visible=input.type==='password';
+   input.type=visible?'text':'password';button.textContent=visible?'숨김':'보기';
+   button.setAttribute('aria-pressed',String(visible));
+  };
+ }
+ const fields=[...form.querySelectorAll('input[required],input[type=url]')];
+ const showError=(field,message)=>{
+  const id='error-'+field.name;
+  let hint=document.getElementById(id);
+  if(!hint){
+   if(!message)return;
+   hint=make('small');hint.id=id;hint.className='field-error';
+   if(field.closest('.password-field'))field.closest('.password-field').append(hint);else if(field.type==='checkbox')field.closest('label').after(hint);else field.closest('label').append(hint);
+   field.setAttribute('aria-describedby',id);
+  }
+  field.setAttribute('aria-invalid',String(!!message));
+  hint.textContent=message;hint.hidden=!message;
+ };
+ function validate(field){
+  const {name,value,validity}=field;
+  let message='';
+  if(!field.disabled){
+   if(validity.valueMissing||(name==='name'&&!value.trim()))
+    message=({name:'이름을 입력해 주세요.',email:'이메일을 입력해 주세요.',password:'비밀번호를 입력해 주세요.',passwordConfirm:'비밀번호를 다시 입력해 주세요.',privacy:'개인정보 제공 동의가 필요합니다.'})[name];
+   else if(validity.typeMismatch)message=name==='email'?'이메일 형식을 확인해 주세요.':'https://로 시작하는 주소를 입력해 주세요.';
+   else if(signup&&name==='password'&&value.length<6)message='비밀번호는 6자 이상 입력해 주세요.';
+   else if(name==='passwordConfirm'&&value!==form.elements.password.value)message='비밀번호가 일치하지 않습니다.';
+  }
+  showError(field,message);return !message;
+ }
+ form.noValidate=true;
+ form.addEventListener('input',({target:field})=>{
+  if(!busy)note.textContent='';
+  if(field.getAttribute('aria-invalid')==='true')validate(field);
+  if(signup&&field.name==='password'&&form.elements.passwordConfirm.value)validate(form.elements.passwordConfirm);
  });
- form.onchange=select;select()
+ fields.forEach(field=>field.addEventListener('blur',()=>{if(field.value&&field.type!=='checkbox')validate(field)}));
+ if(signup){
+  const select=()=>{for(const role of ['partner','creator']){
+   const block=$('[data-'+role+'-fields]');block.hidden=form.elements.role.value!==role;
+   block.querySelectorAll('input,select').forEach(e=>{e.disabled=block.hidden;if(e.disabled)showError(e,'')});
+  }};
+  form.onchange=select;select();
  }
  form.onsubmit=async ev=>{
  ev.preventDefault();if(busy)return;
  const data=new FormData(form),val=k=>String(data.get(k)||'').trim(),email=val('email'),password=data.get('password');
- if(signup){
-  form.elements.namedItem('name').setCustomValidity(val('name')?'':'이름을 입력해 주세요.');
-  form.elements.passwordConfirm.setCustomValidity(password===data.get('passwordConfirm')?'':'비밀번호가 일치하지 않습니다.');
-  if(!form.reportValidity())return;
- }
- busy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;note.textContent='확인 중입니다.';
+ const first=fields.filter(field=>!validate(field))[0];
+ if(first){first.focus();return}
+ busy=true;const submit=form.querySelector('[type=submit]');submit.disabled=true;note.textContent=signup?'가입 중입니다.':'로그인 중입니다.';
  let created=false;
  try{
  const [{auth,db},a,d]=await ready;
@@ -111,16 +170,27 @@ if(form){
  await d.setDoc(d.doc(db,'members',user.uid),{uid:user.uid,email:user.email,name:val('name'),role,organization:val('organization'),phone:val('phone'),creatorType:val('creatorType'),website:val('website'),partnerCategory:val('partnerCategory'),status:role==='partner'?'pending':'active',createdAt:d.serverTimestamp(),updatedAt:d.serverTimestamp()});
  await a.updateProfile(user,{displayName:val('name')}).catch(()=>{});
  if(data.get('magazine')){
-  try{await requestSubscription(d,db,user);location.assign('/my.html?magazine=requested#subscription');return;}
-  catch{location.assign('/my.html?magazine=retry#subscription');return;}
+  try{await requestSubscription(d,db,user);location.assign(magazine?target:'/my.html?magazine=requested#subscription');return;}
+  catch{
+   if(!magazine){location.assign('/my.html?magazine=retry#subscription');return}
+   form.hidden=true;
+   const message=make('p','가입이 완료됐어요. 이메일 구독은 마이페이지에서 다시 신청해 주세요.');
+   message.setAttribute('role','status');
+   const link=make('a',article?'읽던 글로 돌아가기':'매거진으로 돌아가기');
+   link.className='action dark';link.href=target;
+   form.before(message,link);link.focus();return;
+  }
  }
  }else await a.signInWithEmailAndPassword(auth,email,password);
  location.assign(target)
- }catch(e){note.textContent=created?'계정은 생성됐지만 회원 정보 저장에 실패했습니다. 로그인 후 info@9works.kr로 문의해 주세요.':fail(e)}
+ }catch(e){note.textContent=created?'계정은 생성됐지만 회원 정보 저장에 실패했습니다. 로그인 후 info@9works.kr로 문의해 주세요.':fail(e);
+ if(e.code==='auth/email-already-in-use'){showError(form.elements.email,note.textContent);note.textContent='';form.elements.email.focus()}
+ else note.scrollIntoView({block:'nearest'});
+ }
  finally{busy=false;submit.disabled=false}
  };
  const reset=$('[data-reset-password]');if(reset)reset.onclick=async()=>{
- const email=form.elements.email;if(!email.reportValidity())return;reset.disabled=true;
+ const email=form.elements.email;if(!validate(email)){email.focus();return;}reset.disabled=true;
  try{const [{auth},a]=await ready;await a.sendPasswordResetEmail(auth,email.value.trim());note.textContent='가입된 이메일이라면 재설정 안내가 발송됩니다.'}catch(e){note.textContent=fail(e)}finally{reset.disabled=false}
  };
 }

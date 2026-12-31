@@ -72,7 +72,13 @@ window.nwShelf={bind,read,mount,key};
   ].map(item => typeof item === 'string' ? item : '<a class="nw-nav-top" href="' + item[1] + '">' + item[0] + '</a>').join('');
   const account=document.createElement('div');
   account.className='nw-account-links';account.setAttribute('aria-label','회원 메뉴');
-  const guestMenu='<a href="/join.html">로그인</a><a href="/register.html">회원가입</a>';
+  // Preserve the selected magazine article across header links and form switches.
+  const fromMagazine=['/magazine.html','/magazine-detail.html'].includes(location.pathname);
+  const fromEntry=['/join.html','/register.html'].includes(location.pathname);
+  const destination=fromMagazine?location.pathname+location.search+location.hash:
+    (fromEntry?new URLSearchParams(location.search).get('return'):null);
+  const backQuery=destination?'?return='+encodeURIComponent(destination):'';
+  const guestMenu='<a href="/join.html'+backQuery+'">로그인</a><a href="/register.html'+backQuery+'">회원가입</a>';
   account.innerHTML=guestMenu;
   const wide=matchMedia('(min-width:1025px)');
   function place(){if(wide.matches){nav.append(account);account.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto'}}
