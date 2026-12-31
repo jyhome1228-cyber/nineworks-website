@@ -130,6 +130,20 @@
     });
   }
   window.addEventListener('hashchange', () => { anchorPending = true; restoreAnchor(); });
+  // Native fragment navigation may clear the card focus after the grid has rendered.
+  if (conceptPage && location.hash.startsWith('#work-')) {
+    const initialHash = location.hash;
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) return;
+      requestAnimationFrame(() => {
+        if (location.hash !== initialHash || document.activeElement !== document.body || grid.hidden || document.querySelector('dialog[open]')) return;
+        const card = document.getElementById(initialHash.slice(1));
+        if (!card || !grid.contains(card) || card.hidden) return;
+        const bounds = card.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < innerHeight) card.querySelector('.nw-selected-card-link')?.focus({preventScroll:true});
+      });
+    }, {once:true});
+  }
   const originalCards = [...grid.querySelectorAll('[data-selected-project]')];
   const originals = new Map(originalCards.map(card => [card.dataset.selectedProject, {
     template: card.cloneNode(true),
