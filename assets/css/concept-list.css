@@ -1,0 +1,30 @@
+/* Concept shares the Branding grid and type scale. Keep cover motion independent. */
+.nw-concept-page #main .nw-selected-intro h1+p{margin-top:8px;max-width:48em;text-wrap:pretty}
+.nw-concept-page #main .nw-selected-copy{padding-top:12px}
+.nw-concept-page #main .nw-selected-copy h2{word-break:keep-all;text-wrap:pretty;overflow-wrap:anywhere}
+.nw-concept-page #main .nw-selected-scope{margin-top:4px;text-wrap:pretty}
+.nw-concept-page #main .nw-selected-collection{padding-bottom:48px}
+.nw-concept-page #main .nw-selected-next{padding-block:24px 32px}
+.nw-concept-page #main .nw-selected-next a{font-weight:var(--nw-action-weight,500);letter-spacing:var(--nw-tracking,-.03em);text-underline-offset:4px;text-decoration-thickness:1px}
+.nw-concept-page #main .nw-selected-card{scroll-margin-top:96px}
+@media(min-width:901px){
+ .nw-concept-page #main .nw-selected-grid{row-gap:36px}
+}
+@media(max-width:760px){
+ .nw-concept-page #main .nw-selected-copy{padding-top:10px}
+ .nw-concept-page #main .nw-selected-collection{padding-bottom:32px}
+ .nw-concept-page #main .nw-selected-next{padding-block:20px 24px}
+ .nw-concept-page #main .nw-selected-next-inner{gap:2px}
+ .nw-concept-page #main .nw-selected-next a{min-height:44px}
+}
+/* Reserve the five existing cover positions only during initial catalogue loading. */
+.nw-concept-page .nw-concept-loading{display:none}
+.nw-concept-page .nw-selected-collection[data-catalog-state="loading"]:has(.nw-selected-grid[hidden]) .nw-concept-loading{display:grid}
+.nw-concept-loading span:before{content:"";display:block;aspect-ratio:3/2;background:#f5f5f3}
+.nw-concept-loading span:after{content:"";display:block;width:38%;height:12px;background:#f0f0ee;margin:18px 0 32px}
+.nw-concept-page .nw-selected-collection[data-catalog-state="loading"]:has(.nw-selected-grid[hidden]) .nw-featured-notice{
+ position:absolute;clip-path:inset(50%);height:1px;width:1px;padding:0;overflow:hidden
+}
+.nw-concept-loading{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+@media(max-width:900px){.nw-concept-loading{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}}
+@media(max-width:760px){.nw-concept-loading{grid-template-columns:1fr;gap:28px}.nw-concept-loading span:after{margin-block:16px 30px}}

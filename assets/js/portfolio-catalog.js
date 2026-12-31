@@ -1909,9 +1909,9 @@
           return result;
         } catch (error) { failure = error; }
         if (Date.now() >= deadline) {
-          // On a cold home visit the first attempt can exhaust the entire budget.
+          // On a cold home or Concept visit the first attempt can exhaust the entire budget.
           // Give the existing second attempt its own window only if no public cache can be used.
-          if (attempt || options.retry || options.timeoutMs || !document.querySelector('[data-home-branding]') || getCachedPublicRecords()) break;
+          if (attempt || options.retry || options.timeoutMs || !document.querySelector('[data-home-branding],body.nw-concept-page') || getCachedPublicRecords()) break;
           deadline = Date.now() + limit;
         }
       }
