@@ -1,0 +1,64 @@
+#main .dc-intro{padding-block:var(--nw-page-top,40px) 32px}
+#main .dc-intro h1{font-size:var(--nw-title-size,30px);margin-bottom:16px}
+#main .dc-intro p{font-size:15px;line-height:1.7;margin:4px 0;text-wrap:pretty}
+#main .dc-intro p:first-of-type{font-size:18px;margin-bottom:8px}
+#main [id^=dc-],#main .dc-apply :is(input,select,textarea,button){scroll-margin-block:12px 72px}
+#main .dc-program-nav{margin-top:14px}
+#main .dc-grid{gap:20px}
+#main .dc-grid article{padding:22px}
+#main .dc-grid article .dc-program-title{margin-bottom:14px}
+#main .dc-grid article>p:not(.dc-program-title):not(.dc-detail){font-size:15px;line-height:1.7;text-wrap:pretty}
+#main .dc-prepare{margin:0;padding-top:14px}
+#main .dc-grid article .dc-detail{margin:16px 0;line-height:1.6}
+#main .dc-options{margin-top:auto;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;width:100%}
+#main .dc-cta{font:550 14px/1.4 Pretendard,sans-serif;letter-spacing:-.03em;min-height:46px;cursor:pointer;box-sizing:border-box}
+#main .dc-email{display:inline-flex;align-items:center;min-height:42px;font-size:14px;color:inherit}
+#main .dc-apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:6%;padding-bottom:36px}
+.dc-apply p{margin:0 0 10px;max-width:32em;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.7}
+#main .dc-apply p a{display:inline;min-height:0}
+#dc-form{max-width:740px;min-width:0;width:100%;justify-self:end}
+#dc-form fieldset{margin:0;padding:0;border:0;min-width:0}
+#dc-form fieldset:not([hidden]){display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+#dc-form legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.dc-pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+#dc-form label{display:grid;gap:7px;min-width:0;font-size:14px;font-weight:600;line-height:1.55}
+#dc-form :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;border:1px solid #bbb;border-radius:0;padding:11px 12px;box-sizing:border-box;min-height:48px;color:#171717;background:white;font:400 16px/1.5 Pretendard,sans-serif;letter-spacing:-.02em}
+#dc-form textarea{resize:vertical;min-height:132px}
+#dc-hint{font-size:14px;font-weight:400;color:#454545;word-break:keep-all}
+#dc-form .dc-consent label{display:flex;align-items:center;min-height:44px;gap:10px;font-weight:400;word-break:keep-all;cursor:pointer}
+#dc-form input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:#171717}
+#dc-form .dc-consent a{margin-left:30px}
+#dc-form button{min-height:50px}
+#dc-form button:disabled{opacity:.6;cursor:wait}
+#dc-form [role=status]:not(:empty){margin-top:16px;max-width:none}
+#main :is(a,button,input,textarea,select):focus-visible{outline:2px solid #171717;outline-offset:3px}
+#dc-heading:focus,#dc-form [role=status]:focus{outline:none}
+@media(min-width:961px){
+ @supports(grid-template-rows:subgrid){
+  #main .dc-grid{row-gap:0}
+  #main .dc-grid article{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-items:start}
+  #main .dc-grid article>p:not(.dc-program-title):not(.dc-detail){padding-bottom:20px}
+ }
+}
+@media(max-width:960px){
+ #main .dc-grid,#main .dc-apply{grid-template-columns:minmax(0,1fr);gap:20px}
+ #main .dc-grid article{min-height:0}
+ #main .dc-prepare{margin-top:16px}
+ #dc-form,.dc-apply p{max-width:none}
+ #main .dc-apply h2{margin-bottom:10px}
+}
+@media(max-width:760px){
+ #main .dc-intro h1{font-size:24px}
+ #main .dc-intro p:first-of-type{font-size:16px}
+ #main .dc-intro{padding-block:28px 20px}
+ #main .dc-program-nav{display:grid;grid-template-columns:auto 1fr;gap:0 22px}
+ #main .dc-section h2{font-size:18px;margin-bottom:16px}
+ #main .dc-grid article{padding:18px}
+ #main .dc-grid article h3{font-size:17px}
+ #main .dc-options{justify-content:center;gap:4px}
+ #main .dc-apply{padding-bottom:60px}
+ .dc-pair{grid-template-columns:minmax(0,1fr)}
+ .nw-designer-consulting #nw-chatbot .nwcb-launch{padding:0;width:44px;min-height:44px}
+ .nw-designer-consulting #nw-chatbot .nwcb-launch-tip{display:none}
+ body:has(#dc-form:focus-within) #nw-chatbot .nwcb-launch[aria-expanded=false]{visibility:hidden}
+}
