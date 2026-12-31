@@ -100,3 +100,52 @@
  .nw-selected-page main>.nw-selected-intro .nw-wrap,.nw-selected-page main>.nw-selected-collection .nw-wrap,.nw-selected-page main>.nw-selected-next .nw-wrap{width:calc(100% - 32px)}
  .nw-selected-page .nw-selected-grid{grid-template-columns:minmax(0,1fr);gap:28px 0}
 }
+
+/* Branding index only. Concept shares this file and keeps its original spacing. */
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-intro h1+p{
+  margin-top:12px;word-break:keep-all;text-wrap:pretty
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-crosslink{margin-top:12px}
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-brand-tools{
+  padding-top:20px;margin-bottom:24px;gap:12px 20px
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-brand-count p{
+  font-size:var(--nw-detail-size,13px);font-variant-numeric:tabular-nums
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-brand-search input{
+  letter-spacing:var(--nw-tracking,-.03em)
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-sort{
+  gap:8px;min-width:0
+}
+/* Match the search field's 44px input plus its two 1px borders. */
+.nw-selected-page:not(.nw-concept-page) #main .nw-discovery-sort select{
+  box-sizing:border-box;min-height:46px;min-width:0
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-copy{padding-top:12px}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-copy h2{
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty
+}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-scope{margin-top:4px}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-collection{padding-bottom:48px}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-next{padding-block:24px 32px}
+.nw-selected-page:not(.nw-concept-page) #main .nw-selected-next a{
+  font-weight:var(--nw-action-weight,500);letter-spacing:var(--nw-tracking,-.03em);
+  text-underline-offset:var(--nw-link-offset,4px);text-decoration-thickness:1px
+}
+@media(min-width:901px){
+  .nw-selected-page:not(.nw-concept-page) #main .nw-selected-grid{row-gap:36px}
+}
+@media(max-width:760px){
+  .nw-selected-page:not(.nw-concept-page) #main .nw-selected-intro h1+p{margin-top:8px}
+  .nw-selected-page:not(.nw-concept-page) #main .nw-discovery-crosslink{
+    display:inline-flex;align-items:center;min-height:44px;padding-block:0;margin-top:4px
+  }
+  .nw-selected-page:not(.nw-concept-page) #main>.nw-selected-intro{padding-bottom:12px}
+  .nw-selected-page:not(.nw-concept-page) #main .nw-discovery-brand-tools{
+    padding-top:16px;row-gap:8px;margin-bottom:20px
+  }
+  .nw-selected-page:not(.nw-concept-page) #main .nw-selected-copy{padding-top:10px}
+  .nw-selected-page:not(.nw-concept-page) #main .nw-selected-collection{padding-bottom:32px}
+  .nw-selected-page:not(.nw-concept-page) #main .nw-selected-next{padding-block:20px 24px}
+}
