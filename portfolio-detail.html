@@ -4,7 +4,7 @@
 <script defer src="/assets/js/portfolio-catalog-snapshot.js?v=20261230.seat1"></script>
 <script defer src="/assets/js/portfolio-case-resources.js?v=20261230.seat1"></script>
   <script defer src="/assets/js/portfolio-data-hub.js?v=20261223.dreamhanger1"></script><link rel="stylesheet" href="/assets/css/privion.css?v=61"><link rel="stylesheet" href="/assets/css/paper-case.css?v=64"><link rel="stylesheet" href="/assets/css/wba-story.css?v=vector2"><link rel="stylesheet" href="/assets/css/reading-story.css?v=20261222.reading9"><link rel="stylesheet" href="/assets/css/blackpool-story.css?v=20261222.blackpool4">
-<script defer src="/assets/js/brand-vector-qa.js?v=20261227.vectorqa1"></script><script defer src="/assets/js/brand-live-quality.js?v=20261227.liveqa2"></script><script defer src="/assets/js/works-gallery.js?v=20261231.print1"></script><link rel="stylesheet" href="/assets/css/selit-case.css?v=20261220.56"><title>Project | NINEWORKS</title><meta name="description" content="나인웍스 프로젝트 상세 소개"><meta name="robots" content="index,follow,max-image-preview:large">
+<script defer src="/assets/js/brand-vector-qa.js?v=20261227.vectorqa1"></script><script defer src="/assets/js/brand-live-quality.js?v=20261227.liveqa2"></script><script defer src="/assets/js/works-gallery.js?v=20261231.concept2"></script><link rel="stylesheet" href="/assets/css/selit-case.css?v=20261220.56"><title>Project | NINEWORKS</title><meta name="description" content="나인웍스 프로젝트 상세 소개"><meta name="robots" content="index,follow,max-image-preview:large">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://cdn.imweb.me" crossorigin>
@@ -52,6 +52,57 @@ body.nw-work-page #main .bc.bc-wba > .nw-work-hero img{display:block;width:100%;
  #main .concept-case-split .bc-meta .bc-facts{grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
  #main .concept-case-split .bc-meta .bc-facts dd{overflow-wrap:anywhere}
 }
+/* Shared type and gutters. Keep each project's artwork, palette and transitions. */
+#main .concept-case-split .bc-meta h1{
+  font-size:24px;line-height:1.35;letter-spacing:-.03em;font-weight:600;
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
+}
+#main .concept-case-split .bc-meta .bc-facts{
+  font-size:14px;line-height:1.6;align-items:start;gap:8px 12px
+}
+#main .concept-case-split .bc-facts :is(dt,dd),
+#main .concept-case-split .bc-copy :is(h2,h3,p),
+#main .concept-case-split figcaption{
+  min-width:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty
+}
+#main .concept-case-split .bc-meta dt{font-weight:600}
+#main .concept-case-split .bc .bc-copy > h2{
+  font-size:clamp(15px,1.15vw,17px);font-weight:600;line-height:1.5;letter-spacing:-.03em
+}
+#main .concept-case-split .bc .bc-text h3{
+  font-size:clamp(17px,1.25vw,18px);font-weight:600;line-height:1.5;letter-spacing:-.03em
+}
+#main .concept-case-split .bc .bc-text p{font-size:clamp(15px,1.12vw,16px);line-height:1.78}
+#main .concept-case-split .bc .bc-text :is(h3,p)+p{margin-top:12px}
+#main .concept-case-split .bc .bc-text > p:last-child{margin-bottom:0}
+#main .concept-case-split .bc figcaption{font-size:13px;line-height:1.55}
+#main .concept-case-split .bc :is(.ty-figure,.cov-figure,.wba-photo,.reading-figure) img{object-fit:contain}
+#main:has(.concept-case-split) .nw-work-related .nw-work-card-description{
+  display:block;-webkit-line-clamp:unset;overflow:visible;line-height:1.65
+}
+#main:has(.concept-case-split) .nw-work-related h2{font-size:18px;line-height:1.45;font-weight:600}
+#main:has(.concept-case-split) .nw-work-related .nw-work-thumbnail img{object-fit:contain}
+@media(min-width:960px){
+  #main.bc-main .concept-case-split{grid-template-columns:minmax(252px,1fr) minmax(0,3fr)}
+  #main .concept-case-split .concept-case-info .bc-meta h1{margin-bottom:18px}
+  #main .concept-case-split .concept-case-info .concept-language{margin-bottom:20px}
+  #main .concept-case-split .concept-case-info .bc-meta .bc-facts{grid-template-columns:minmax(86px,32%) minmax(0,1fr)}
+}
+@media(max-width:959px){
+  #main .concept-case-split .bc .concept-language{margin:0 0 18px}
+  #main .concept-case-split .bc .concept-language button{min-height:44px}
+  #main .concept-case-split .bc .bc-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 0 24px;border:0}
+  #main .concept-case-split .bc .bc-meta h1{font-size:22px;margin:0}
+  #main .concept-case-split .bc .bc-meta .bc-facts{margin:0;grid-template-columns:minmax(88px,26%) minmax(0,1fr);gap:6px 12px}
+  #main .concept-case-split .bc .bc-meta .nw-portfolio-stats{margin-top:0}
+  #main .concept-case-split .bc .bc-copy{padding-block:24px}
+}
+@media(max-width:760px){
+  #main .concept-case-split .bc > .bc-copy{gap:10px}
+  #main:has(.concept-case-split) .nw-work-related .nw-work-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  #main:has(.concept-case-split) .nw-work-related .nw-work-card:last-child{width:100%;grid-column:auto}
+}
+
 </style>
 </head><body class="nw-work-page">
 <script src="/assets/js/portfolio-return.js?v=20261222.1"></script>

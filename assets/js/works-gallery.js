@@ -5056,6 +5056,8 @@
 @media(max-width:760px){#main.bc-main:has(.concept-case-split){width:calc(100% - 40px)!important}#main .concept-case-split>.bc>.bc-copy{grid-template-columns:minmax(0,1fr);gap:14px}#main .concept-case-split .bc-meta{grid-template-columns:minmax(0,1fr);gap:16px}}
 `;
       const bar=article.querySelector('.reading-language,.wba-language,.cov-language,.ty-language');
+      const returnLink=top.querySelector('a[href="/concept.html"]');
+      if(returnLink) returnLink.hash='work-'+p.id;
       const anchor=document.createComment('concept project details');
       meta.before(anchor);
       if(bar)bar.classList.add('concept-language');
