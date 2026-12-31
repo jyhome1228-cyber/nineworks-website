@@ -5308,6 +5308,9 @@
     const end = el('section', 'nw-work-next-step');
     end.append(el('h2', '', '함께 만들 프로젝트가 있으신가요?'), el('p', '', '필요한 디자인과 제작 범위를 함께 정리해 드립니다.'), link('프로젝트 문의', contactHref(p)), link(backLabel(true), backHref(p)));
     const layout = el('div', general ? 'nw-work-layout nw-general-case' : 'nw-work-layout');
+    if (general && ['editorial', 'ir', 'event'].includes(p.primaryCategory)) {
+      layout.classList.add('nw-publication-case');
+    }
     const sidebar = el('aside', 'nw-work-sidebar');
     sidebar.setAttribute('aria-label', '프로젝트 정보');
     const sidebarInner = el('div', 'nw-work-sidebar-inner');

@@ -258,3 +258,50 @@ body.nw-works-page dialog.nw-package-viewer[open]:not(.nw-detail-viewer,.nw-soci
   body.nw-works-page dialog.nw-package-viewer[open]:not(.nw-detail-viewer,.nw-social-viewer):has(.nw-package-spec-note) .nw-package-facts{gap:4px 10px;padding-top:8px}
   body.nw-works-page dialog.nw-package-viewer[open]:not(.nw-detail-viewer,.nw-social-viewer):has(.nw-package-spec-note) .nw-package-fact{display:block;padding:0}
 }
+
+/* Editorial, presentations and event projects with the standard detail layout. */
+#main .nw-publication-case .nw-work-sidebar-inner > *{max-width:480px}
+#main .nw-publication-case .nw-work-intro h1{
+  font-size:clamp(22px,1.8vw,26px);line-height:1.38;letter-spacing:-.03em;
+  word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;margin:0 0 10px;
+}
+#main .nw-publication-case .nw-work-subtitle{font-size:15px;line-height:1.7}
+#main .nw-publication-case .nw-work-facts{margin:18px 0 0}
+#main .nw-publication-case .nw-work-fact{
+  grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;font-size:14px;line-height:1.6
+}
+#main .nw-publication-case .nw-work-fact dt{font-weight:600}
+#main .nw-publication-case .nw-work-outline{padding:0}
+#main .nw-publication-case .nw-work-sidebar-section{padding:16px 0 0}
+#main .nw-publication-case .nw-work-sidebar-section h2{font-size:15px;line-height:1.5;margin:0 0 6px}
+#main .nw-publication-case .nw-work-sidebar-copy{line-height:1.75}
+#main .nw-publication-case .nw-work-chapter > :is(.nw-work-results-heading,.nw-work-archive-heading){
+  max-width:none;margin:0 0 14px!important;font-weight:600;line-height:1.5;
+  letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance
+}
+#main .nw-publication-case :is(.nw-work-image-open,.nw-work-figure img){
+  display:block;width:100%;max-height:none;aspect-ratio:auto;height:auto;object-fit:contain
+}
+#main .nw-publication-case .nw-work-media.is-archive{max-width:none}
+#main .nw-publication-case .nw-work-figure[aria-busy=false] .nw-work-image-open{min-height:0}
+@media(max-width:960px){
+  /* Show the first visual below the title without cloning images or moving interactive controls. */
+  #main .nw-publication-case{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  #main .nw-publication-case :is(.nw-work-sidebar,.nw-work-sidebar-inner,.nw-work-intro,.nw-work-story){display:contents}
+  #main .nw-publication-case .nw-work-sidebar-inner > *{max-width:none}
+  #main .nw-publication-case .nw-work-back{margin:0 0 12px}
+  #main .nw-publication-case .nw-work-intro h1{font-size:22px;margin:0;text-wrap:pretty}
+  #main .nw-publication-case .nw-work-subtitle{margin:8px 0 0}
+  #main .nw-publication-case .nw-work-story > *{order:3;margin:24px 0 0}
+  #main .nw-publication-case .nw-work-story > :is(.nw-work-hero,.nw-work-project-sections:only-child:has(.nw-work-archive)){
+    order:1;margin:18px 0 0
+  }
+  #main .nw-publication-case .nw-work-intro > :is(.nw-work-facts,.nw-portfolio-stats),
+  #main .nw-publication-case .nw-work-outline{order:2}
+  #main .nw-publication-case .nw-work-outline{margin-top:16px}
+  #main .nw-publication-case .nw-work-project-sections:only-child .nw-work-results-heading{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+  }
+  #main .nw-publication-case .nw-work-fact{gap:10px;padding:10px 0}
+  #main .nw-publication-case .nw-work-facts{margin-top:16px}
+}
