@@ -66,7 +66,9 @@ const form=$('#authForm'),note=$('#identity')||$('#authForm .member-form-note'),
 let busy=false;
 const dest=new URLSearchParams(location.search).get('return')||'my.html';
 let target='/my.html';try{const url=new URL(dest,location.href);if(url.origin===location.origin&&url.protocol==='https:')target=url.href}catch{}
-function fail(e){return ({'auth/invalid-credential':'이메일과 비밀번호를 확인해 주세요.','auth/email-already-in-use':'이미 가입한 이메일입니다. 로그인해 주세요.','auth/weak-password':'더 안전한 비밀번호를 입력해 주세요.','auth/too-many-requests':'잠시 후 다시 시도해 주세요.','auth/network-request-failed':'네트워크 연결을 확인해 주세요.'})[e.code]||'처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'}
+function fail(e){
+ if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found'].includes(e.code))return '이메일과 비밀번호를 확인해 주세요.';
+ return ({'auth/email-already-in-use':'이미 가입한 이메일입니다. 로그인해 주세요.','auth/weak-password':'더 안전한 비밀번호를 입력해 주세요.','auth/too-many-requests':'잠시 후 다시 시도해 주세요.','auth/network-request-failed':'네트워크 연결을 확인해 주세요.'})[e.code]||'처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'}
 const sdk='https://www.gstatic.com/firebasejs/12.16.0/';
 const SUBSCRIPTION_VERSION='monthly-magazine-v1';
 const subscriptionRef=(d,db,user)=>d.doc(db,'magazineSubscriptions',user.uid);
@@ -147,7 +149,7 @@ if(form){
   if(field.getAttribute('aria-invalid')==='true')validate(field);
   if(signup&&field.name==='password'&&form.elements.passwordConfirm.value)validate(form.elements.passwordConfirm);
  });
- fields.forEach(field=>field.addEventListener('blur',()=>{if(field.value&&field.type!=='checkbox')validate(field)}));
+ fields.forEach(field=>field.addEventListener('blur',()=>{if(field.value&&field.type!=='checkbox'&&field.getAttribute('aria-invalid')!=='true')validate(field)}));
  if(signup){
   const select=()=>{for(const role of ['partner','creator']){
    const block=$('[data-'+role+'-fields]');block.hidden=form.elements.role.value!==role;
@@ -184,7 +186,14 @@ if(form){
  }else await a.signInWithEmailAndPassword(auth,email,password);
  location.assign(target)
  }catch(e){note.textContent=created?'계정은 생성됐지만 회원 정보 저장에 실패했습니다. 로그인 후 info@9works.kr로 문의해 주세요.':fail(e);
- if(e.code==='auth/email-already-in-use'){showError(form.elements.email,note.textContent);note.textContent='';form.elements.email.focus()}
+ if(e.code==='auth/email-already-in-use'){
+  showError(form.elements.email,'이미 가입한 이메일입니다. ');
+  const login=make('a','로그인하기');
+  login.href=$('#alternate').href;
+  login.style.textDecoration='underline';
+  $('#error-email').append(login);
+  note.textContent='';form.elements.email.focus();
+ }
  else note.scrollIntoView({block:'nearest'});
  }
  finally{busy=false;submit.disabled=false}
