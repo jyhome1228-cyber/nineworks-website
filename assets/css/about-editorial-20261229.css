@@ -44,3 +44,53 @@
  .nw-designer-consulting .dc-program-nav{gap:0 16px}
  .nw-designer-consulting .dc-grid article .dc-program-title{margin-bottom:15px}
 }
+
+/* Keep film text clear of the progress rail without changing scene transitions. */
+.nw-about-film-page #main .nw-film-copy{max-width:min(43em,780px)!important;line-height:1.75!important}
+.nw-about-film-page #main .nw-film-roll-line{text-wrap:balance}
+.nw-about-film-page #main .nw-film-progress button{height:32px}
+@media(max-width:650px){
+  .nw-about-film-page #main .nw-film-wrap{width:calc(100% - 48px)!important}
+  .nw-about-film-page #main .nw-film-title{font-size:clamp(20px,6.3vw,32px)!important}
+  .nw-about-film-page #main .nw-film-circle-flow{gap:3px;margin-top:28px}
+  .nw-about-film-page #main .nw-film-circle{padding:2px;font-size:clamp(11.5px,3.25vw,15px)}
+  .nw-about-film-page #main .nw-film-progress button{height:36px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .nw-about-film-page #main .nw-film-scene{padding:8px 0!important}
+  .nw-about-film-page #main .nw-film-title{font-size:clamp(19px,6vh,24px)!important;line-height:1.3!important}
+  .nw-about-film-page #main .nw-film-copy{max-width:780px!important;margin-top:8px!important;line-height:1.55!important}
+  .nw-about-film-page #main .nw-film-circle-flow{margin-top:12px;max-width:min(460px,125vh)}
+  .nw-about-film-page #main .nw-film-cta{min-height:44px;margin-top:12px!important;padding:8px 22px!important}
+  .nw-about-film-page #main .nw-film-secondary{margin-top:2px}
+}
+
+/* Designer shares the header scroll padding in site-shell. */
+.nw-designer-page #main .nd-section[id]{scroll-margin-top:0}
+.nw-designer-page #main .nd-intro-grid{align-items:start}
+.nw-designer-page #main .nd-profile-nav{align-self:start}
+.nw-designer-page #main .nd-eyebrow{font-size:12px;line-height:1.55;margin-bottom:12px!important;color:#555}
+.nw-designer-page #main .nd-intro h1{line-height:1.35;font-weight:600}
+.nw-designer-page #main .nd-role{margin-top:6px!important}
+.nw-designer-page #main :is(.nd-lead,.nd-statement){text-wrap:balance;line-height:1.6!important}
+.nw-designer-page #main :is(.nd-description,.nd-section-body>p:not(.nd-statement)){font-size:15px;line-height:1.8;max-width:48em;text-wrap:pretty}
+.nw-designer-page #main .nd-description+.nd-description{margin-top:10px!important}
+.nw-designer-page #main .nd-intro-links{gap:0 24px;margin-top:16px}
+.nw-designer-page #main :is(.nd-intro-links a,.nd-more){font-size:14px}
+.nw-designer-page #main .nd-section-head p{margin-top:4px!important;line-height:1.55;color:#595959}
+.nw-designer-page #main :is(.nd-record,.nd-capabilities,.nd-projects)>*{min-width:0;overflow-wrap:anywhere}
+.nw-designer-page #main :is(.nd-record h3,.nd-capabilities h3,.nd-projects strong){font-size:15px;line-height:1.6;font-weight:600;text-wrap:pretty}
+.nw-designer-page #main .nd-record>strong{font-size:14px;font-weight:500;line-height:1.7}
+.nw-designer-page #main .nd-record-group{font-size:17px;line-height:1.5;padding:22px 0 10px}
+.nw-designer-page #main .nd-publication-link{text-decoration-thickness:1px;text-underline-offset:3px;line-height:1.75}
+@media(max-width:760px){
+  .nw-designer-page #main .nd-intro{padding:28px 0 32px}
+  .nw-designer-page #main .nd-intro-grid{gap:22px}
+  .nw-designer-page #main .nd-lead{margin-top:20px!important}
+  .nw-designer-page #main .nd-description{margin-top:14px!important}
+  .nw-designer-page #main .nd-section-grid{gap:18px}
+  .nw-designer-page #main .nd-section-head h2{font-size:18px}
+  .nw-designer-page #main .nd-record{padding:16px 0;gap:4px}
+  .nw-designer-page #main .nd-book>strong{display:none}
+  .nw-designer-page #main .nd-capabilities{row-gap:18px}
+}
