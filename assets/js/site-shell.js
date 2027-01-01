@@ -47,9 +47,15 @@ window.nwShelf={bind,read,mount,key};
   'use strict';
   const header = document.querySelector('.nw-header[data-nw-shell]');
   if (!header) return;
+  if (header.dataset.navBound) return;
   const toggle = header.querySelector('.nw-menu');
   const nav = header.querySelector('.nw-nav');
   if (!toggle || !nav) return;
+  header.dataset.navBound = 'true';
+  // A restored page should keep its reading position without replaying the entry.
+  if (performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward') {
+    document.documentElement.classList.add('nw-restored');
+  }
   // Keep one consistent information architecture across every public page.
   nav.innerHTML = [
     '<div class="nw-nav-group nw-nav-about">' +
@@ -80,7 +86,7 @@ window.nwShelf={bind,read,mount,key};
   const backQuery=destination?'?return='+encodeURIComponent(destination):'';
   const guestMenu='<a href="/join.html'+backQuery+'">로그인</a><a href="/register.html'+backQuery+'">회원가입</a>';
   account.innerHTML=guestMenu;
-  const wide=matchMedia('(min-width:1025px)');
+  const wide=matchMedia('not all and (max-width:1024px)');
   function place(){if(wide.matches){nav.append(account);account.style.marginLeft=''}else{toggle.before(account);account.style.marginLeft='auto'}}
   place();
   if (wide.addEventListener) wide.addEventListener('change',place);
@@ -131,7 +137,9 @@ window.nwShelf={bind,read,mount,key};
     if (bottom) {
       bottom.innerHTML = `<span>© NINEWORKS. All rights reserved.</span><nav class="nw-footer-utility" aria-label="이용 안내"><a href="/privacy.html">개인정보처리방침</a><a href="#main" data-nw-back-to-top>맨 위로</a></nav>`;
       bottom.querySelector('[data-nw-back-to-top]').addEventListener('click', event => {
-        event.preventDefault(); window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        event.preventDefault();
+        if (event.detail === 0) header.querySelector('.nw-brand')?.focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       });
     }
   }
@@ -151,18 +159,31 @@ window.nwShelf={bind,read,mount,key};
   const aboutGroup = nav.querySelector('.nw-nav-about');
   const disclosure = aboutGroup.querySelector('.nw-nav-disclosure');
   const submenu = aboutGroup.querySelector('.nw-nav-submenu');
+  let hoverPreview = false;
   function setSubmenu(open, restoreFocus=false) {
+    hoverPreview = false;
     aboutGroup.classList.toggle('is-submenu-open', open);
     disclosure.setAttribute('aria-expanded', String(open));
     disclosure.setAttribute('aria-label', 'About 하위 메뉴 '+(open?'닫기':'열기'));
-    if (restoreFocus) disclosure.focus();
+    if (restoreFocus) disclosure.focus({preventScroll:true});
   }
-  disclosure.addEventListener('click', () => {
-    setSubmenu(disclosure.getAttribute('aria-expanded') !== 'true');
+  disclosure.addEventListener('click', event => {
+    // A first mouse click confirms a hover preview. Keyboard and touch toggle directly.
+    const confirm = hoverPreview && event.detail > 0 && event.pointerType !== 'touch';
+    setSubmenu(confirm || disclosure.getAttribute('aria-expanded') !== 'true');
     sizeOpenNav();
   });
+  disclosure.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setSubmenu(true);
+    (event.key === 'ArrowDown' ? submenu.firstElementChild : submenu.lastElementChild)?.focus();
+  });
   aboutGroup.addEventListener('pointerenter', event => {
-    if (desktop.matches && event.pointerType === 'mouse') setSubmenu(true);
+    if (desktop.matches && event.pointerType === 'mouse' && disclosure.getAttribute('aria-expanded') !== 'true') {
+      setSubmenu(true);
+      hoverPreview = true;
+    }
   });
   aboutGroup.addEventListener('pointerleave', event => {
     if (desktop.matches && event.pointerType === 'mouse' && !aboutGroup.contains(document.activeElement)) setSubmenu(false);
@@ -225,9 +246,11 @@ window.nwShelf={bind,read,mount,key};
     toggle.setAttribute('aria-label', '메뉴 닫기');
   });
   backdrop.addEventListener('click', () => closeNav(true));
-  nav.querySelectorAll('a').forEach(anchor => anchor.addEventListener('click', () => closeNav()));
+  header.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) closeNav();
+  });
   document.addEventListener('pointerdown', event => {
-    if (!header.contains(event.target)) closeNav();
+    if (!header.contains(event.target) && (restoreMenuScroll || aboutGroup.classList.contains('is-submenu-open'))) closeNav();
     else if (desktop.matches && !aboutGroup.contains(event.target)) setSubmenu(false);
   });
   document.addEventListener('keydown', event => {
@@ -242,11 +265,16 @@ window.nwShelf={bind,read,mount,key};
     // A touch gesture or browser chrome interaction may report no related target.
     if (event.relatedTarget && !header.contains(event.relatedTarget)) closeNav();
   });
-  const closeOnResize = () => closeNav();
+  const closeOnResize = () => {
+    const hiddenFocus = !desktop.matches && nav.contains(document.activeElement);
+    const onToggle = desktop.matches && document.activeElement === toggle;
+    closeNav(hiddenFocus);
+    if (onToggle) (nav.querySelector('.nw-nav-top.is-current') || nav.querySelector('.nw-nav-top'))?.focus({preventScroll:true});
+  };
   if (desktop.addEventListener) desktop.addEventListener('change',closeOnResize);
   else desktop.addListener(closeOnResize);
   window.addEventListener('pagehide', () => closeNav());
-  window.addEventListener('pageshow', event => { if (event.persisted) closeNav(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) { document.documentElement.classList.add('nw-restored'); closeNav(); } });
   let current = location.pathname === '/index.html' ? '/' : location.pathname;
   if (current === '/portfolio-detail.html') {
     const params = new URLSearchParams(location.search);
@@ -264,6 +292,7 @@ window.nwShelf={bind,read,mount,key};
   else if (['/website-projects.html', '/system-projects.html', '/development-projects.html'].includes(current)) current = '/projects.html';
   else if (['/performance.html', '/recruit.html'].includes(current)) current = '/about.html';
   else if (['/services.html', '/branding-projects.html', '/company-build-projects.html', '/service-creation-projects.html',  '/package-projects.html', '/editorial-projects.html', '/content-projects.html', '/exhibition-projects.html', '/ongoing-projects.html'].includes(current)) current = '/projects.html';
+  if (current === '/development-projects.html' || /^\/works\/(fineb|tne-epc)\/(index\.html)?$/.test(current)) current = '/projects.html';
   nav.querySelectorAll('a.nw-nav-top, a.nw-nav-sub').forEach(anchor => {
     const path = new URL(anchor.href).pathname;
     const active = path === current;
