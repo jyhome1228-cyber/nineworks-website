@@ -3912,7 +3912,10 @@
       media.replaceChildren(copy);
     }
     if (src) {
-      const picture = image(src, p.title, index < 3 ? 'eager' : 'lazy');
+      const firstRow = innerWidth > 900 ? 3 : innerWidth > 560 ? 2 : 1;
+      const defer = index >= firstRow && window.nwLoadNear;
+      const picture = image(defer ? '' : src, p.title, index < firstRow ? 'eager' : 'lazy');
+      if (defer) defer(picture,src);
       picture.width = 800;
       picture.height = 600;
       if (socialMode) {
@@ -3934,7 +3937,8 @@
           preview.addEventListener('load', () => media.classList.add('is-hover-preview-ready'), {once:true});
           preview.addEventListener('error', () => {preview.remove();media.classList.remove('is-hover-preview-ready')}, {once:true});
           media.append(preview);
-          preview.src = hoverSrc;
+          if (window.nwLoadNear) window.nwLoadNear(preview,hoverSrc,true);
+          else preview.src = hoverSrc;
         }
       }
     } else fallback();

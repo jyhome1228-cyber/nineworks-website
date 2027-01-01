@@ -22,11 +22,14 @@
   // trackpad events are consumed until the gesture ends, not queued as commands.
   const header=document.querySelector('.nw-header[data-nw-shell]');
   const footer=document.querySelector('.nw-footer[data-nw-shell]');
-  const scrollPoints=()=>[...scenes,...(footer?[footer]:[])].map(node=>{
+  const scrollPoints=()=>{
     const headerHeight=header?.getBoundingClientRect().height||72;
     const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
-    return {node,top:Math.max(0,Math.min(max,scrollY+node.getBoundingClientRect().top-headerHeight))};
-  });
+    const origin=scrollY-headerHeight;
+    return [...scenes,...(footer?[footer]:[])].map(node=>({
+      node,top:Math.max(0,Math.min(max,origin+node.getBoundingClientRect().top))
+    }));
+  };
   let motionFrame=0,moving=false,lastWheel=-Infinity,gestureUsed=false,accumulated=0;
   function cancelSlide(){
     cancelAnimationFrame(motionFrame);motionFrame=0;moving=false;

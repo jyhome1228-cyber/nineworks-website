@@ -149,7 +149,7 @@
     template: card.cloneNode(true),
     title: card.querySelector('h2')?.textContent.trim() || '',
     scope: card.querySelector('.nw-selected-scope')?.textContent.trim() || '',
-    thumbnail: card.querySelector('[data-selected-cover]')?.getAttribute('src') || '',
+    thumbnail: card.querySelector('[data-selected-cover]')?.dataset.coverSrc || card.querySelector('[data-selected-cover]')?.getAttribute('src') || '',
     imageAlt: card.querySelector('[data-selected-cover]')?.getAttribute('alt') || ''
   }]));
   const metadata = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(node => {
@@ -176,7 +176,7 @@
     const title=media?.querySelector('.nw-selected-fallback');
     if(!media||!title)return;
     let attempted=false;
-    const original=image.getAttribute('src');
+    const original=image.dataset.nwSrc || image.getAttribute('src');
     const known=brandPresentation[id]?.[0];
     const safe=known&&/\.svg(?:\?|$)/i.test(known)&&!['blackpool-fc','reading-fc','west-bromwich-albion','tythonic-industries','coventry-city-fc'].includes(id)
       ? id==='muscovy-duvet'?'/assets/images/muscovy-duvet/lockup.svg?v=guide-system':known.split('/').slice(0,-1).join('/')+'/logo-safe.svg?v=20261227.vectorqa1'
@@ -196,7 +196,7 @@
     };
     image.addEventListener('load',loaded);
     image.addEventListener('error',fallback);
-    if(!original)showTitle();else if(image.complete&&image.currentSrc&&!image.naturalWidth)fallback();
+    if(!original)showTitle();else if(!image.dataset.nwSrc&&image.complete&&image.currentSrc&&!image.naturalWidth)fallback();
   }
   function createCard(view, index) {
     const template = originals.get(view.id)?.template || originalCards[0];
@@ -232,7 +232,8 @@
     const firstRow = window.innerWidth > 900 ? 3 : window.innerWidth > 560 ? 2 : 1;
     image.setAttribute('loading', index < firstRow ? 'eager' : 'lazy');
     image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
-    if (view.thumbnail) image.src = view.thumbnail;
+    if (view.thumbnail && index >= firstRow && window.nwLoadNear) window.nwLoadNear(image,view.thumbnail);
+    else if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
     attachImageFallback(image,view.id);
     const presentation = brandPresentation[view.id];
@@ -241,11 +242,13 @@
     if (presentation?.[1]) {
       const preview = document.createElement('img');
       preview.className='woo-selected-preview'; preview.alt=''; preview.setAttribute('aria-hidden','true');
-      preview.loading = index < firstRow ? 'eager' : 'lazy'; preview.decoding='async';
+      preview.loading = 'lazy'; preview.decoding='async';
       if (automatic) { media.classList.add('nw-auto-preview'); media.dataset.previewOffset = autoPreview[view.id]; }
       preview.onload=()=>{media.classList.add('woo-preview-ready');};
       preview.onerror=()=>{media.classList.remove('woo-preview-ready'); preview.remove();};
-      preview.src=presentation[1]; media.append(preview); if(preview.complete && preview.naturalWidth) preview.onload();
+      if (window.nwLoadNear) window.nwLoadNear(preview,presentation[1],true);
+      else preview.src=presentation[1];
+      media.append(preview); if(preview.complete && preview.naturalWidth) preview.onload();
     }
     return card;
   }
@@ -307,13 +310,18 @@
     }
   }
   function syncClock() {
-    clearInterval(previewClock);
-    if (reducedMotion.matches || document.hidden || !visiblePreviews.size) return;
+    if (reducedMotion.matches || document.hidden || !visiblePreviews.size) {
+      clearInterval(previewClock);
+      previewClock = 0;
+      return;
+    }
+    if (previewClock) return;
     rotatePreviews();
     previewClock = setInterval(rotatePreviews,250);
   }
   function stopPreviews() {
     clearInterval(previewClock);
+    previewClock = 0;
     previewObserver?.disconnect();
     visiblePreviews.clear();
   }

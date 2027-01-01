@@ -8,6 +8,37 @@
     document.getElementById('nw-return-curtain');
   if (restored) document.documentElement.classList.add('nw-restored');
   if (main.hasAttribute('data-nw-about-film') || !window.IntersectionObserver || !window.MutationObserver) return;
+  // Keep original files and reserved card geometry. Give covers a head start over previews.
+  const queues = new Map();
+  function requestImage(img) {
+    const src = img.dataset.nwSrc;
+    if (!src) return;
+    delete img.dataset.nwSrc;
+    img.style.removeProperty('visibility');
+    img.src = src;
+  }
+  window.nwLoadNear = (img, src, preview = false) => {
+    if (!src) return;
+    if (preview) img.fetchPriority = 'low';
+    img.removeAttribute('src');
+    img.dataset.nwSrc = src;
+    img.style.visibility = 'hidden';
+    if (!queues.has(preview)) {
+      queues.set(preview, new IntersectionObserver((entries, io) => {
+        for (const {target,isIntersecting} of entries) {
+          if (!isIntersecting || !target.isConnected) continue;
+          io.unobserve(target);
+          requestImage(target);
+        }
+      }, {rootMargin:preview ? '120px 0px' : '480px 0px'}));
+    }
+    queues.get(preview).observe(img);
+  };
+  window.addEventListener('beforeprint', () => main.querySelectorAll('img[data-nw-src]').forEach(img => {
+    queues.forEach(io => io.unobserve(img));
+    img.loading = 'eager';
+    requestImage(img);
+  }));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const step = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nw-step')) || 72;
   const active = new Set();
@@ -69,6 +100,7 @@
     if (!frame || frame.closest('.nw-work-hero')) return;
     const img = frame.querySelector('img');
     if (!img) return;
+    const started = performance.now();
     const figure = frame.matches('.nw-work-figure');
     function ready() {
       frame.removeAttribute('data-nw-wait');
@@ -76,10 +108,11 @@
       img.removeEventListener('error',ready);
       if (!img.naturalWidth || !frame.isConnected || reduce.matches || document.hidden ||
           document.getElementById('nw-brand-entry') || frame.closest('a:focus-visible')) return;
-      // A tall detail image must remain readable while the user is already scrolling through it.
+      // A slow response must not restart a stagger after the visitor has moved on.
+      if (performance.now() - started > 600) return;
       enter(frame,figure ? 'figure' : 'frame',delay);
     }
-    if (img.complete) ready();
+    if (img.complete && !img.dataset.nwSrc) ready();
     else {
       frame.setAttribute('data-nw-wait','');
       img.addEventListener('load',ready);
@@ -132,6 +165,11 @@
     for (const el of list) {
       if (watched.has(el) || !el.isConnected || el.closest('dialog,.nw-field-detail,[data-nw-about-film]')) continue;
       watched.add(el);
+      // Let the observer handle long tails without measuring every card on each filter.
+      if (!initial && list.length > 16 && deferred.length >= 6 && el.matches(grids)) {
+        deferred.push(el);
+        continue;
+      }
       const box=el.getBoundingClientRect();
       if (!box.height || box.top>=innerHeight || box.bottom<=0) deferred.push(el);
       else if (!initial || opening) entering.push(el);
@@ -149,8 +187,15 @@
     new MutationObserver(records => {
       const list=[];
       for (const record of records) record.addedNodes.forEach(node => collect(node,list));
-      observed.forEach(el => { if (!el.isConnected) { observer.unobserve(el); observed.delete(el); } });
-      if (active.size) active.forEach(el => { if (!el.isConnected) clear(el); });
+      if (records.some(record => record.removedNodes.length)) {
+        for (const record of records) for (const node of record.removedNodes) {
+          if (!queues.size || node.nodeType !== 1 || node.isConnected) continue;
+          const images = node.matches('img[data-nw-src]') ? [node] : node.querySelectorAll('img[data-nw-src]');
+          images.forEach(img => queues.forEach(io => io.unobserve(img)));
+        }
+        observed.forEach(el => { if (!el.isConnected) { observer.unobserve(el); observed.delete(el); } });
+        if (active.size) active.forEach(el => { if (!el.isConnected) clear(el); });
+      }
       if (list.length) register(list,false);
     }).observe(main,{childList:true,subtree:true});
   }

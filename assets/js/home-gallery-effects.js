@@ -36,7 +36,9 @@
     brandObserver?.observe(frame);
     preview.addEventListener('load',ready,{once:true});
     preview.addEventListener('error',()=>{frame.classList.remove('nw-brand-preview-ready','nw-brand-preview-visible');preview.remove();record.start=0},{once:true});
-    frame.append(preview);preview.src=url.startsWith('http')||url.startsWith('/')?url:'/assets/images/'+url;
+    frame.append(preview);
+    const src=url.startsWith('http')||url.startsWith('/')?url:'/assets/images/'+url;
+    if(window.nwLoadNear)window.nwLoadNear(preview,src,true);else preview.src=src;
     if(preview.complete&&preview.naturalWidth&&!record.start)ready();
     brandRecords.push(record);
   }
@@ -138,7 +140,9 @@
           img.loading=index===0?'eager':'lazy';
           if(index===0)img.fetchPriority='high';
           img.decoding='async';
-          [img.src,img.dataset.homeFrames]=brandPresentation[id];
+          const [cover,alternate]=brandPresentation[id];
+          img.dataset.homeFrames=alternate;
+          if(window.nwLoadNear)window.nwLoadNear(img,cover);else img.src=cover;
           setupBrand(article,img.parentElement,img,img.dataset.homeFrames,index);
           return article;
         }));

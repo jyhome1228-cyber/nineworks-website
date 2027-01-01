@@ -1,3 +1,10 @@
+/* Keep the footer below the fold while async archives and details resolve. */
+main:has([data-works-root][aria-busy="true"] .nw-fetching),
+main:has([data-magazine-grid]:empty),
+.nw-selected-collection:is(:not([data-catalog-state]),[data-catalog-state="loading"]):has(.nw-selected-grid[hidden]),
+main[data-magazine-detail-root]:has(.portfolio-loading) {
+  min-height: 100svh;
+}
 /* Shared archive and article loading states */
 .nw-fetching,[data-magazine-detail-root] .portfolio-loading,
 [data-magazine-grid]:empty {
