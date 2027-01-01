@@ -24,9 +24,9 @@
 
 <link rel="stylesheet" href="/assets/css/responsive-gallery.css?v=20261214">
 <link rel="stylesheet" href="/assets/css/site-pages.css?v=20261214.6">
-<link rel="stylesheet" href="/assets/css/contact-page.css?v=20261231.contact1">
+<link rel="stylesheet" href="/assets/css/contact-page.css?v=20270101.contact2">
 <script defer src="/assets/js/site-shell.js?v=20261227.journal1"></script>
-<script defer src="/assets/js/contact-form.js?v=20261231.contact1"></script>
+<script defer src="/assets/js/contact-form.js?v=20270101.contact2"></script>
 <script type="module" src="/assets/js/traffic-tracker-v2.js"></script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://9works.kr/contact.html">
@@ -79,14 +79,14 @@
 <div class="nw-form-errors" id="contactErrors" tabindex="-1" aria-labelledby="contactErrorsTitle" data-contact-errors hidden><h3 id="contactErrorsTitle">입력 내용을 확인해 주세요.</h3><p>아래 항목을 선택하면 해당 입력란으로 이동합니다.</p><ul data-contact-error-list></ul></div>
 <fieldset class="nw-form-group"><legend>연락받으실 정보</legend>
 <div class="nw-field-grid">
-<div class="nw-field"><label for="company">회사·브랜드명 <span>필수</span></label><input id="company" name="company" autocomplete="organization" required maxlength="200" placeholder="회사·브랜드명 또는 개인"></div>
-<div class="nw-field"><label for="name">담당자명 <span>필수</span></label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="성함"></div>
-<div class="nw-field"><label for="email">이메일 <span>필수</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="name@company.com"></div>
-<div class="nw-field"><label for="phone">연락처</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="80" placeholder="연락 가능한 전화번호"></div>
+<div class="nw-field"><label for="company">회사·브랜드명 <span>필수</span></label><input id="company" enterkeyhint="next" name="company" autocomplete="organization" required maxlength="200" placeholder="회사·브랜드명 또는 개인"></div>
+<div class="nw-field"><label for="name">담당자명 <span>필수</span></label><input id="name" enterkeyhint="next" name="name" autocomplete="name" required maxlength="120" placeholder="성함"></div>
+<div class="nw-field"><label for="email">이메일 <span>필수</span></label><input id="email" enterkeyhint="next" name="email" autocorrect="off" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="name@company.com"></div>
+<div class="nw-field"><label for="phone">연락처</label><input id="phone" enterkeyhint="next" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="80" placeholder="연락 가능한 전화번호"></div>
 </div></fieldset>
 <fieldset class="nw-form-group"><legend>프로젝트 내용</legend>
 <div class="nw-field-grid">
-<div class="nw-field nw-field-wide"><label for="projectName">프로젝트명</label><input id="projectName" name="projectName" maxlength="200" placeholder="예: 신규 브랜드 구축, 홈페이지 개편"></div>
+<div class="nw-field nw-field-wide"><label for="projectName">프로젝트명</label><input id="projectName" enterkeyhint="next" name="projectName" maxlength="200" placeholder="예: 신규 브랜드 구축, 홈페이지 개편"></div>
 <fieldset class="nw-project-types nw-field-wide" aria-describedby="projectTypeHint"><legend>필요한 작업 <span>필수 · 복수 선택 가능</span></legend>
 <p id="projectTypeHint">업무가 정해지지 않았다면 ‘함께 정하고 싶어요’를 선택해 주세요.</p>
 <div class="nw-choice-grid">
@@ -108,8 +108,13 @@
 <label><input type="checkbox" name="projectType" value="협의 필요"><span>함께 정하고 싶어요</span></label>
 </div></fieldset>
 <div class="nw-field nw-field-wide"><label for="requirements">요청 내용 <span>필수</span></label><textarea id="requirements" name="requirements" required maxlength="3000" rows="6" aria-describedby="requirementsHint requirementsCount" placeholder="예) 신제품 3종을 온라인에 출시합니다. 패키지를 먼저 디자인하고 상세페이지도 함께 만들고 싶습니다."></textarea><div class="nw-field-meta"><span id="requirementsHint">필요한 결과물과 우선순위를 알려주세요.</span><span id="requirementsCount" data-contact-character-count>0 / 3,000</span></div></div>
+</div></fieldset>
+<button type="button" class="nw-options-toggle" aria-expanded="true" aria-controls="contactOptions" hidden>배경·참고 링크·예산·일정 <span>선택 입력</span></button>
+<div id="contactOptions">
+<fieldset class="nw-form-group"><legend>배경 및 참고 자료</legend>
+<div class="nw-field-grid">
 <div class="nw-field nw-field-wide"><label for="situation">프로젝트 배경 및 현재 상황</label><textarea id="situation" name="situation" maxlength="3000" rows="3" placeholder="현재 진행 상황과 준비된 자료를 알려주세요."></textarea></div>
-<div class="nw-field nw-field-wide"><label for="reference">참고 링크</label><input id="reference" name="reference" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="1500" placeholder="홈페이지, 노션, 피그마 등" aria-describedby="referenceHint"><p id="referenceHint" class="nw-field-hint">공유 문서는 링크를 받은 사람이 열람할 수 있는지 확인해 주세요.</p></div>
+<div class="nw-field nw-field-wide"><label for="reference">참고 링크</label><input id="reference" enterkeyhint="next" name="reference" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="1500" placeholder="홈페이지, 노션, 피그마 등" aria-describedby="referenceHint"><p id="referenceHint" class="nw-field-hint">공유 문서는 링크를 받은 사람이 열람할 수 있는지 확인해 주세요.</p></div>
 </div></fieldset>
 <fieldset class="nw-form-group"><legend>예산과 일정</legend>
 <div class="nw-field-grid">
@@ -118,6 +123,7 @@
 <div class="nw-field"><label for="startDate">작업 시작 희망일</label><input id="startDate" name="startDate" type="date"></div>
 <div class="nw-field"><label for="endDate">목표 완료일</label><input id="endDate" name="endDate" type="date" aria-describedby="contactScheduleHint"><p class="nw-field-hint" id="contactScheduleHint">일정이 정해지지 않았다면 비워두셔도 됩니다.</p></div>
 </div></fieldset>
+</div>
 <div class="nw-form-confirm">
 <label class="nw-consent"><input id="contactConsent" type="checkbox" name="privacy" value="동의" required><span>문의 검토 및 회신을 위한 개인정보 수집·이용에 동의합니다. <strong>필수</strong></span></label>
 <a class="nw-privacy-link" href="/privacy.html" target="_blank" rel="noopener">개인정보 처리방침 보기</a>

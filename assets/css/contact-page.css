@@ -126,3 +126,44 @@
 @media(min-width:901px){
  .nw-contact-page #nw-chatbot{left:max(24px,env(safe-area-inset-left));right:auto}
 }
+
+/* Contact hierarchy and optional project details */
+.nw-contact-page #main .nw-page-heading h1{font-size:26px;line-height:1.35;font-weight:600}
+.nw-contact-page #main .nw-page-heading h1+p{font-size:15px;line-height:1.75}
+.nw-contact-page #main :is(.nw-field label,.nw-project-types legend){font-size:14px;font-weight:550}
+.nw-contact-page #main :is(.nw-field-hint,.nw-field-meta,.nw-choice-grid span){font-size:13px;line-height:1.55}
+.nw-contact-page #main :is(.nw-field-hint,.nw-field-meta,.nw-inquiry-guide p){word-break:keep-all;overflow-wrap:anywhere}
+.nw-contact-page #main .nw-form-group>legend{line-height:1.5}
+.nw-contact-page #main :is(#contactOptions,.nw-options-toggle)[hidden]{display:none}
+.nw-contact-page #main :is(.nw-submit,.nw-options-toggle){font-size:15px;font-weight:550}
+@media(min-width:901px) and (max-height:620px){
+ .nw-contact-page #main .nw-inquiry-guide{position:static}
+}
+@media(max-width:900px){
+ .nw-contact-page #main .nw-page-heading h1{font-size:23px}
+ .nw-contact-page #main .nw-inquiry-layout{gap:22px}
+ .nw-contact-page #main .nw-contact-directory>div{min-height:44px}
+ .nw-contact-page #main .nw-field :is(input,textarea,select){font-size:16px;width:100%;min-width:0;box-sizing:border-box}
+ .nw-contact-page #main .nw-field textarea{line-height:1.6}
+ .nw-contact-page #main .nw-options-toggle{
+   width:100%;min-height:54px;padding:12px 0;margin:0;border:0;border-top:1px solid var(--line);
+   display:flex;align-items:center;gap:8px;background:transparent;color:inherit;text-align:left;
+   font-family:inherit;letter-spacing:inherit;word-break:keep-all;cursor:pointer
+ }
+ .nw-contact-page #main .nw-options-toggle span{font-size:13px;font-weight:400;white-space:nowrap;color:#555}
+ .nw-contact-page #main .nw-options-toggle::after{content:"+";margin-left:auto;font-size:20px;font-weight:400;line-height:1}
+ .nw-contact-page #main .nw-options-toggle[aria-expanded=true]::after{content:"−"}
+ .nw-contact-page #main #contactOptions{padding-top:12px}
+ .nw-contact-page #main .nw-form-confirm{padding-top:14px}
+ .nw-contact-page #main .nw-submit-row{margin-top:10px;gap:6px 18px}
+ .nw-contact-page #main .nw-form-errors a{scroll-margin-top:16px}
+}
+@media(max-width:600px){
+ .nw-contact-page #main .nw-inquiry-guide>p br{display:block}
+ .nw-contact-page #main .nw-inquiry-guide>p{font-size:14px}
+ .nw-contact-page #main .nw-field-meta{flex-wrap:wrap;gap:4px 8px}
+ .nw-contact-page #main [data-contact-character-count]{margin-left:auto}
+ .nw-contact-page #main .nw-form-intro{margin-bottom:18px}
+ .nw-contact-page #main .nw-field textarea[required]{min-height:144px}
+ .nw-contact-page #main .nw-project-types>p{font-size:13px}
+}

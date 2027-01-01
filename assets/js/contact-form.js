@@ -18,6 +18,26 @@
     .filter(input => input.name !== 'projectType' || input === choices[0]);
   const draftFields = Array.from(form.querySelectorAll('input[name], select[name], textarea[name]'))
     .filter(input => input.name !== 'privacy');
+  const options = form.querySelector('#contactOptions');
+  const toggle = form.querySelector('.nw-options-toggle');
+  const compact = matchMedia('(max-width: 900px)');
+  function expandOptions(open) {
+    if (!options || !toggle) return;
+    toggle.hidden = !compact.matches;
+    options.hidden = compact.matches && !open;
+    toggle.setAttribute('aria-expanded', String(!options.hidden));
+  }
+  function syncOptions() {
+    expandOptions([...options.querySelectorAll('input, textarea, select')].some(field =>
+      field.matches('select') ? field.selectedIndex > 0 : !!field.value));
+  }
+  if (options && toggle) {
+    toggle.addEventListener('click', () => expandOptions(options.hidden));
+    // Keep visible fields accessible when rotating a phone or resizing the window.
+    const revealOptions = () => expandOptions(true);
+    if (compact.addEventListener) compact.addEventListener('change', revealOptions);
+    else compact.addListener(revealOptions);
+  }
   const fieldErrors = new Map();
   const originalDescriptions = new WeakMap();
   let pending = false;
@@ -212,6 +232,7 @@
       ? '' : '필요한 작업을 한 개 이상 선택해 주세요.';
     if (input.name === 'privacy') return input.checked ? '' : '개인정보 수집·이용 동의 여부를 확인해 주세요.';
     if (input.required && !input.value.trim()) {
+      if (input.name === 'email') return '회신받으실 이메일 주소를 입력해 주세요.';
       if (input.name === 'company') return '회사·브랜드명 또는 개인 이름을 입력해 주세요.';
       if (input.name === 'name') return '담당자 이름을 입력해 주세요.';
       return (labels[input.name] || '필수 항목') + '을 입력해 주세요.';
@@ -265,6 +286,7 @@
     syncDateValidity();
     const errors = validationTargets.map(input => ({ input, message: validationMessage(input) }))
       .filter(error => error.message);
+    if (options?.hidden && errors.some(({input}) => options.contains(input))) expandOptions(true);
     const byInput = new Map(errors.map(error => [error.input, error.message]));
     validationTargets.forEach(input => showFieldError(input, byInput.get(input) || ''));
     errorList.replaceChildren();
@@ -431,6 +453,7 @@
     const input = document.getElementById(link.getAttribute('href').slice(1));
     if (input && form.contains(input)) {
       event.preventDefault();
+      if (options?.contains(input)) expandOptions(true);
       focusElement(input);
     }
   });
@@ -439,6 +462,7 @@
     submitted = false;
     assistantSource = false;
     form.reset();
+    if (options) syncOptions();
     success.hidden = true;
     editor.hidden = false;
     button.disabled = false;
@@ -455,6 +479,7 @@
   form.noValidate = true;
   applyProjectContext();
   applyAssistantBrief();
+  if (options) syncOptions();
   syncChoiceValidity();
   syncDateValidity();
   updateCounter();
