@@ -101,6 +101,20 @@
   const compact = matchMedia('(max-width: 760px)');
   const constrained = navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 4 ||
     navigator.connection?.saveData;
+  // Skip only transient card entrances during a fast fling on a constrained phone.
+  // Image fetching, hover previews and slow scroll entrances remain independent.
+  let flingUntil = 0;
+  if (constrained && main.querySelector('[data-home-branding],.nw-selected-grid,[data-magazine-grid],[data-works-root="index"]')) {
+    let y = scrollY, last = performance.now();
+    addEventListener('scroll', () => {
+      const now = performance.now(), next = scrollY;
+      if (compact.matches && Math.abs(next - y) > Math.max(28, Math.min(80, now - last) * 1.15)) {
+        flingUntil = now + 135;
+      }
+      y = next;
+      last = now;
+    }, {passive:true});
+  }
   const queues = new Map();
   function requestImage(img) {
     const src = img.dataset.nwSrc;
@@ -201,7 +215,7 @@
       if (!img.naturalWidth || !frame.isConnected || reduce.matches || document.hidden ||
           document.getElementById('nw-brand-entry') || frame.closest('a:focus-visible')) return;
       // A slow response must not restart a stagger after the visitor has moved on.
-      if (performance.now() - started > 600) return;
+      if (performance.now() - started > 600 || performance.now() < flingUntil) return;
       enter(frame,figure || (constrained && compact.matches) ? 'figure' : 'frame',delay);
     }
     if (img.complete && !img.dataset.nwSrc) ready();
@@ -216,6 +230,7 @@
     const key = card.id || card.querySelector('a')?.href;
     if (key && played.has(key)) return;
     if (key) played.add(key);
+    if (performance.now() < flingUntil) return;
     showMedia(card.querySelector(pictures),delay);
     const copy = card.querySelector(captions) || card;
     const title = copy.querySelector('h2,h3');
