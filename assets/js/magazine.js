@@ -17,14 +17,19 @@
   grid.innerHTML=data.map((article,index)=>`
     <article class="nw-magazine-card" data-access="${isFree(article.id)?'public':'member'}" id="mag-${esc(article.id)}" data-category="${esc(article.category)}">
       <a href="/magazine-detail.html?article=${encodeURIComponent(article.id)}" aria-label="${esc(article.title)} 읽기">
-        <span class="nw-magazine-card-media"><img ${queue&&index>=lead?'data-nw-src':'src'}="${esc(article.thumbnail)}" alt="${esc(article.title)}" loading="${index===0?'eager':'lazy'}" decoding="async"></span>
+        <span class="nw-magazine-card-media"><img ${queue?'data-nw-src':'src'}="${esc(article.thumbnail)}" alt="${esc(article.title)}" loading="${index===0?'eager':'lazy'}" decoding="async"></span>
         <span class="nw-magazine-card-meta"><span>${String(index+1).padStart(2,'0')}</span><span>${esc(article.series||labels[article.category]||article.category||'ARTICLE')}</span></span>
         <h2>${esc(article.title)}</h2>
         <p class="nw-magazine-card-summary">${esc(article.subtitle)}</p>
         <span class="nw-magazine-card-read">글 읽기</span>
       </a>
     </article>`).join('');
-  if(queue)grid.querySelectorAll('img[data-nw-src]').forEach(img=>queue(img,img.dataset.nwSrc));
+  if(queue)grid.querySelectorAll('img[data-nw-src]').forEach((img,index)=>{
+    if(index>=lead || !window.nwSetCardImage) return queue(img,img.dataset.nwSrc);
+    const src=img.dataset.nwSrc;
+    delete img.dataset.nwSrc;
+    window.nwSetCardImage(img,src);
+  });
   const cards=[...grid.querySelectorAll('.nw-magazine-card')];
   const invite=document.createElement('aside');
   invite.className='nw-mag-invite';

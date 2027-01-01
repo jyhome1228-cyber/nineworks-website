@@ -233,6 +233,7 @@
     image.setAttribute('loading', index < firstRow ? 'eager' : 'lazy');
     image.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
     if (view.thumbnail && index >= firstRow && window.nwLoadNear) window.nwLoadNear(image,view.thumbnail);
+    else if (view.thumbnail && window.nwSetCardImage) window.nwSetCardImage(image,view.thumbnail);
     else if (view.thumbnail) image.src = view.thumbnail;
     else image.removeAttribute('src');
     attachImageFallback(image,view.id);

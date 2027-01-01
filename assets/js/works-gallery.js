@@ -3914,8 +3914,10 @@
     if (src) {
       const firstRow = innerWidth > 900 ? 3 : innerWidth > 560 ? 2 : 1;
       const defer = index >= firstRow && window.nwLoadNear;
-      const picture = image(defer ? '' : src, p.title, index < firstRow ? 'eager' : 'lazy');
+      const picture = image('', p.title, index < firstRow ? 'eager' : 'lazy');
       if (defer) defer(picture,src);
+      else if (window.nwSetCardImage) window.nwSetCardImage(picture,src);
+      else picture.src = src;
       picture.width = 800;
       picture.height = 600;
       if (socialMode) {
